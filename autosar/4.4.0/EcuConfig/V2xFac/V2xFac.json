@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "V2xFacConfig": {
+      "type": "object",
+      "properties": {
+        "V2xFacDmMsgConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "V2xFacDmPortId": {
+                "type": "integer",
+                "description": "This parameter contains the destination port identifier that references the V2x message.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "V2xFacV2xMessageId": {
+                "type": "integer",
+                "description": "This parameter contains the message identifier related to the V2X message that can be received on the associated BTP port as specified in ETSI ITS 102 894-2. Note: Nothing precludes to use several message configurations to receive the same type of message on several BTP ports or several messages on the same BTP port, even if this is not intended by the standard.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "V2xFacDmMsgRef": {
+                "type": "string",
+                "description": "Symbolic name reference to [V2xDMMessage]",
+                "$data": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMStack/V2xDMMessage",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMStack/V2xDMMessage"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of all messages that shall be passed on to the V2x Data Manager.",
+            "required": [
+              "V2xFacDmMsgRef",
+              "V2xFacDmPortId",
+              "V2xFacV2xMessageId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR V2xFac module.",
+      "required": [
+        "V2xFacDmMsgConfig"
+      ]
+    },
+    "V2xFacGeneral": {
+      "type": "object",
+      "properties": {
+        "V2xFacCaBsMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of V2xFac_CaBs_MainFunction.Unit: [s]",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "V2xFacDenBsMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of V2xFac_DenBs_MainFunction.Unit: [s]",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "V2xFacRxSMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of V2xFac_RxS_MainFunction.Unit: [s]",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "V2xFacDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xFacVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the V2xFac Module. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xFacStationType": {
+          "type": "string",
+          "description": "This configuration value defines the station type information of the originating ITS-S, RoadSideUnit (15) not supported by AUTOSAR.",
+          "enum": [
+            "V2XFAC_ST_BUS",
+            "V2XFAC_ST_CYCLIST",
+            "V2XFAC_ST_HEAVYTRUCK",
+            "V2XFAC_ST_LIGHTTRUCK",
+            "V2XFAC_ST_MOPED",
+            "V2XFAC_ST_MOTORCYCLE",
+            "V2XFAC_ST_PASSENGERCAR",
+            "V2XFAC_ST_PEDESTRIAN",
+            "V2XFAC_ST_SPECIALVEHICLES",
+            "V2XFAC_ST_TRAILER",
+            "V2XFAC_ST_TRAM",
+            "V2XFAC_ST_UNKNOWN"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the Vehicle-2-X Facilities",
+      "required": [
+        "V2xFacCaBsMainFunctionPeriod",
+        "V2xFacDenBsMainFunctionPeriod",
+        "V2xFacDevErrorDetect",
+        "V2xFacRxSMainFunctionPeriod",
+        "V2xFacStationType",
+        "V2xFacVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the V2xFac module.",
+  "required": [
+    "V2xFacConfig",
+    "V2xFacGeneral"
+  ]
+}

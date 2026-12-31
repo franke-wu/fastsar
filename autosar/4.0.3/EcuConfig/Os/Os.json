@@ -1,0 +1,1044 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "OsAlarm": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsAlarmAccessingApplication": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to applications which have an access to this object.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+            }
+          },
+          "OsAlarmCounterRef": {
+            "type": "string",
+            "description": "Reference to the assigned counter for that alarm",
+            "$data": "/AUTOSAR/EcucDefs/Os/OsCounter"
+          },
+          "OsAlarmAction": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "This container defines which type of notification is used when the alarm expires.",
+            "oneOf": [
+              {
+                "title": "OsAlarmActivateTask",
+                "type": "object",
+                "properties": {
+                  "OsAlarmActivateTaskRef": {
+                    "type": "string",
+                    "description": "Reference to the task that will be activated by that alarm action",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsTask"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the parameters to activate a task.",
+                "required": [
+                  "OsAlarmActivateTaskRef"
+                ]
+              },
+              {
+                "title": "OsAlarmCallback",
+                "type": "object",
+                "properties": {
+                  "OsAlarmCallbackName": {
+                    "type": "string",
+                    "description": "Name of the function that is called when this alarm callback is triggered."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the parameters to call a callback OS alarm action.",
+                "required": [
+                  "OsAlarmCallbackName"
+                ]
+              },
+              {
+                "title": "OsAlarmIncrementCounter",
+                "type": "object",
+                "properties": {
+                  "OsAlarmIncrementCounterRef": {
+                    "type": "string",
+                    "description": "Reference to the counter that will be incremented by that alarm action",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsCounter"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the parameters to increment a counter.",
+                "required": [
+                  "OsAlarmIncrementCounterRef"
+                ]
+              },
+              {
+                "title": "OsAlarmSetEvent",
+                "type": "object",
+                "properties": {
+                  "OsAlarmSetEventRef": {
+                    "type": "string",
+                    "description": "Reference to the event that will be set by that alarm action",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsEvent"
+                  },
+                  "OsAlarmSetEventTaskRef": {
+                    "type": "string",
+                    "description": "Reference to the task that will be activated by that event",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsTask"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the parameters to set an event",
+                "required": [
+                  "OsAlarmSetEventRef",
+                  "OsAlarmSetEventTaskRef"
+                ]
+              }
+            ]
+          },
+          "OsAlarmAutostart": {
+            "type": "object",
+            "properties": {
+              "OsAlarmAlarmTime": {
+                "type": "integer",
+                "description": "The relative or absolute tick value when the alarm expires for the first time. Note that for an alarm which is RELATIVE the value must be at bigger than 0.",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "OsAlarmCycleTime": {
+                "type": "integer",
+                "description": "Cycle time of a cyclic alarm in ticks. If the value is 0 than the alarm is not cyclic.",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "OsAlarmAutostartType": {
+                "type": "string",
+                "description": "This specifies the type of autostart for the alarm..",
+                "enum": [
+                  "ABSOLUTE",
+                  "RELATIVE"
+                ]
+              },
+              "OsAlarmAppModeRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the application modes for which the AUTOSTART shall be performed",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsAppMode"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "If present this container defines if an alarm is started automatically at system start-up depending on the application mode.",
+            "required": [
+              "OsAlarmAlarmTime",
+              "OsAlarmAppModeRef",
+              "OsAlarmAutostartType",
+              "OsAlarmCycleTime"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "An OsAlarm may be used to asynchronously inform or activate a specific task. It is possible to start alarms automatically at system start-up depending on the application mode.",
+        "required": [
+          "OsAlarmAction",
+          "OsAlarmCounterRef"
+        ]
+      }
+    },
+    "OsAppMode": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "OsAppMode is the object used to define OSEK OS properties for an OSEK OS application mode."
+      }
+    },
+    "OsApplication": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsApplicationCoreAssignment": {
+            "type": "integer",
+            "description": "ID of the core onto which the OsApplication is bound.",
+            "minimum": 0,
+            "maximum": 65534
+          },
+          "OsTrusted": {
+            "type": "boolean",
+            "description": "Parameter to specify if an OS-Application is trusted or not.",
+            "default": false
+          },
+          "OsAppAlarmRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Specifies the OsAlarms that belong to the OsApplication.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsAlarm"
+            }
+          },
+          "OsAppCounterRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "References the OsCounters that belong to the OsApplication.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsCounter"
+            }
+          },
+          "OsAppEcucPartitionRef": {
+            "type": "string",
+            "description": "Denotes which \"EcucPartition\" is implemented by this \"OSApplication\".",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          },
+          "OsAppIsrRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "references which OsIsrs belong to the OsApplication",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsIsr"
+            }
+          },
+          "OsAppScheduleTableRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "References the OsScheduleTables that belong to the OsApplication.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable"
+            }
+          },
+          "OsAppTaskRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "references which OsTasks belong to the OsApplication",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsTask"
+            }
+          },
+          "OsRestartTask": {
+            "type": "string",
+            "description": "Optionally one task of an OS-Application may be defined as Restart Task.",
+            "$data": "/AUTOSAR/EcucDefs/Os/OsTask"
+          },
+          "OsApplicationHooks": {
+            "type": "object",
+            "properties": {
+              "OsAppErrorHook": {
+                "type": "boolean",
+                "description": "Select the OS-Application error hook."
+              },
+              "OsAppShutdownHook": {
+                "type": "boolean",
+                "description": "Select the OS-Application specific shutdown hook for the OS-Application."
+              },
+              "OsAppStartupHook": {
+                "type": "boolean",
+                "description": "Select the OS-Application specific startup hook for the OS-Application."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container to structure the OS-Application-specific hooks",
+            "required": [
+              "OsAppErrorHook",
+              "OsAppShutdownHook",
+              "OsAppStartupHook"
+            ]
+          },
+          "OsApplicationTrustedFunction": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "OsTrustedFunctionName": {
+                  "type": "string",
+                  "description": "Trusted function (as part of a trusted OS-Application) available to other OS-Applications. This also supersedes the OSEK OIL attribute TRUSTED in APPLICATION because the optionality of this parameter is describing that already."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Container to structure the configration parameters of trusted functions",
+              "required": [
+                "OsTrustedFunctionName"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "An AUTOSAR OS must be capable of supporting a collection of OS objects (tasks, interrupts, alarms, hooks etc.) that form a cohesive functional unit. This collection of objects is termed an OS-Application.",
+        "required": [
+          "OsApplicationHooks",
+          "OsTrusted"
+        ]
+      }
+    },
+    "OsCounter": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsCounterMaxAllowedValue": {
+            "type": "integer",
+            "description": "Maximum possible allowed value of the system counter in ticks.",
+            "minimum": 1,
+            "maximum": 18446744073709551615
+          },
+          "OsCounterMinCycle": {
+            "type": "integer",
+            "description": "The MINCYCLE attribute specifies the minimum allowed number of counter ticks for a cyclic alarm linked to the counter.",
+            "minimum": 1,
+            "maximum": 18446744073709551615
+          },
+          "OsCounterTicksPerBase": {
+            "type": "integer",
+            "description": "The TICKSPERBASE attribute specifies the number of ticks required to reach a counterspecific unit. The interpretation is implementation-specific.",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "OsCounterType": {
+            "type": "string",
+            "description": "This parameter contains the natural type or unit of the counter.",
+            "enum": [
+              "HARDWARE",
+              "SOFTWARE"
+            ]
+          },
+          "OsSecondsPerTick": {
+            "type": "number",
+            "description": "Time of one counter tick in seconds.",
+            "minimum": 0
+          },
+          "OsCounterAccessingApplication": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to applications which have an access to this object.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+            }
+          },
+          "OsDriver": {
+            "type": "object",
+            "properties": {
+              "OsGptChannelRef": {
+                "type": "string",
+                "description": "Reference to the GPT channel.",
+                "$data": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration"
+              }
+            },
+            "additionalProperties": false,
+            "description": "This Container contains the information who will drive the counter."
+          },
+          "OsTimeConstant": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "OsTimeValue": {
+                  "type": "number",
+                  "description": "This parameter contains the value of the constant in seconds.",
+                  "minimum": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Allows the user to define constants which can be e.g. used to compare time values with timer tick values.",
+              "required": [
+                "OsTimeValue"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration information for the counters that belong to the OsApplication.",
+        "required": [
+          "OsCounterMaxAllowedValue",
+          "OsCounterMinCycle",
+          "OsCounterTicksPerBase",
+          "OsCounterType"
+        ]
+      }
+    },
+    "OsEvent": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsEventMask": {
+            "type": "integer",
+            "description": "If event mask would be set to AUTO in OIL, this parameter should be omitted here.",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          }
+        },
+        "additionalProperties": false,
+        "description": "Representation of OS events in the configuration context. Adopted from the OSEK OIL specification."
+      }
+    },
+    "OsIoc": {
+      "type": "object",
+      "properties": {
+        "OsIocCommunication": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "OsIocBufferLength": {
+                "type": "integer",
+                "description": "This attribute defines the size of the IOC internal queue to be allocated for a queued communication.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "OsIocDataProperties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "OsIocDataPropertyIndex": {
+                      "type": "integer",
+                      "description": "This parameter is used to define in which order the data is send, e.g. whether IocSendGroup(A,B) or IocSendGroup(B,A) shall be used.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "OsIocInitValue": {
+                      "type": "string",
+                      "description": "Initial Value for the data to be transferred on the IOC communication channel."
+                    },
+                    "OsIocDataTypeRef": {
+                      "type": "string",
+                      "description": "This is the type of the data to be transferred on the IOC communication channel. This attribute is necessary to generate the parameter type of the Ioc functions. Additionally this information should be used to compute the data size for necessary data copy operations within the Ioc module.",
+                      "$data": "IMPLEMENTATION-DATA-TYPE"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Data properties of the data to be transferred on the IOC communication channel.",
+                  "required": [
+                    "OsIocDataTypeRef"
+                  ]
+                }
+              },
+              "OsIocReceiverProperties": {
+                "type": "object",
+                "properties": {
+                  "OsIocFunctionImplementationKind": {
+                    "type": "string",
+                    "description": "This parameter is used to select whether this communication is implemented as a macro or as a function.",
+                    "enum": [
+                      "DO_NOT_CARE",
+                      "FUNCTION",
+                      "MACRO"
+                    ]
+                  },
+                  "OsIocReceiverPullCB": {
+                    "type": "string",
+                    "description": "This attribute defines the name of a callback function that the IOC shall call on the receiving core for each data reception."
+                  },
+                  "OsIocReceivingOsApplicationRef": {
+                    "type": "string",
+                    "description": "This attribute is a reference to the receiving OsApplication instance defined in the configuration file of the OS.",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Representation of receiver properties for one communication. For each OsIocCommunication (1:1 or N:1) one receiver has to be defined. This container should be instanciated within an OsIocCommunication.",
+                "required": [
+                  "OsIocReceivingOsApplicationRef"
+                ]
+              },
+              "OsIocSenderProperties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "OsIocFunctionImplementationKind": {
+                      "type": "string",
+                      "description": "This parameter is used to select whether this communication is implemented as a macro or as a function.",
+                      "enum": [
+                        "DO_NOT_CARE",
+                        "FUNCTION",
+                        "MACRO"
+                      ]
+                    },
+                    "OsIocSenderId": {
+                      "type": "integer",
+                      "description": "Representation of a sender in a N:1 communication to distinguish between senders.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "OsIocSendingOsApplicationRef": {
+                      "type": "string",
+                      "description": "This attribute is a reference to the sending OS-Application instance defined in the configuration file of the OS.",
+                      "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Representation of sender properties for one communication. For each OsIocCommunication one (1:1) or many senders (N:1) have to be defined. Multiplicity > 1 (N:1 communication) is only allowed for Multiplicity of OsIocDataTypeRef = 1.",
+                  "required": [
+                    "OsIocSendingOsApplicationRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Representation of a 1:1 or N:1 communication between software parts located in different OS-Applications that are bound to the same or to different cores.",
+            "required": [
+              "OsIocDataProperties",
+              "OsIocReceiverProperties",
+              "OsIocSenderProperties"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the IOC (Inter OS Application Communicator)."
+    },
+    "OsIsr": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsIsrCategory": {
+            "type": "string",
+            "description": "This attribute specifies the category of this ISR.",
+            "enum": [
+              "CATEGORY_1",
+              "CATEGORY_2"
+            ]
+          },
+          "OsIsrResourceRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This reference defines the resources accessed by this ISR.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsResource"
+            }
+          },
+          "OsIsrTimingProtection": {
+            "type": "object",
+            "properties": {
+              "OsIsrAllInterruptLockBudget": {
+                "type": "number",
+                "description": "This parameter contains the maximum time for which the ISR is allowed to lock all interrupts (via SuspendAllInterrupts() or DisableAllInterrupts()) (in seconds).",
+                "minimum": 0
+              },
+              "OsIsrExecutionBudget": {
+                "type": "number",
+                "description": "The parameter contains the maximum allowed execution time of the interrupt (in seconds).",
+                "minimum": 0
+              },
+              "OsIsrOsInterruptLockBudget": {
+                "type": "number",
+                "description": "This parameter contains the maximum time for which the ISR is allowed to lock all Category 2 interrupts (via SuspendOSInterrupts()) (in seconds).",
+                "minimum": 0
+              },
+              "OsIsrTimeFrame": {
+                "type": "number",
+                "description": "This parameter contains the minimum inter-arrival time between successive interrupts (in seconds).",
+                "minimum": 0
+              },
+              "OsIsrResourceLock": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "OsIsrResourceLockBudget": {
+                      "type": "number",
+                      "description": "This parameter contains the maximum time the interrupt is allowed to hold the given resource (in seconds).",
+                      "minimum": 0
+                    },
+                    "OsIsrResourceLockResourceRef": {
+                      "type": "string",
+                      "description": "Reference to the resource the locking time is depending on",
+                      "$data": "/AUTOSAR/EcucDefs/Os/OsResource"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains a list of times the interrupt uses resources.",
+                  "required": [
+                    "OsIsrResourceLockBudget",
+                    "OsIsrResourceLockResourceRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains all parameters which are related to timing protection"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The OsIsr container represents an OSEK interrupt service routine.",
+        "required": [
+          "OsIsrCategory"
+        ]
+      }
+    },
+    "OsOS": {
+      "type": "object",
+      "properties": {
+        "OsNumberOfCores": {
+          "type": "integer",
+          "description": "Maximum number of cores that are controlled by the OS.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "OsScalabilityClass": {
+          "type": "string",
+          "description": "A scalability class for each System Object \"OS\" has to be selected. In order to customize the operating system to the needs of the user and to take full advantage of the processor features the operating system can be scaled according to the scalability classes.",
+          "enum": [
+            "SC1",
+            "SC2",
+            "SC3",
+            "SC4"
+          ]
+        },
+        "OsStatus": {
+          "type": "string",
+          "description": "The Status attribute specifies whether a system with standard or extended status has to be used. Automatic assigment is not supported for this attribute.",
+          "enum": [
+            "EXTENDED",
+            "STANDARD"
+          ]
+        },
+        "OsStackMonitoring": {
+          "type": "boolean",
+          "description": "Select stack monitoring of Tasks/Category 2 ISRs"
+        },
+        "OsUseGetServiceId": {
+          "type": "boolean",
+          "description": "As defined by OSEK"
+        },
+        "OsUseParameterAccess": {
+          "type": "boolean",
+          "description": "As defined by OSEK"
+        },
+        "OsUseResScheduler": {
+          "type": "boolean",
+          "description": "The OsUseResScheduler attribute defines whether the resource RES_SCHEDULER is used within the application.",
+          "default": true
+        },
+        "OsHooks": {
+          "type": "object",
+          "properties": {
+            "OsErrorHook": {
+              "type": "boolean",
+              "description": "Error hook as defined by OSEK"
+            },
+            "OsPostTaskHook": {
+              "type": "boolean",
+              "description": "Post-task hook as defined by OSEK"
+            },
+            "OsPreTaskHook": {
+              "type": "boolean",
+              "description": "Pre-task hook as defined by OSEK"
+            },
+            "OsProtectionHook": {
+              "type": "boolean",
+              "description": "Switch to enable/disable the call to the (user supplied) protection hook."
+            },
+            "OsShutdownHook": {
+              "type": "boolean",
+              "description": "Shutdown hook as defined by OSEK"
+            },
+            "OsStartupHook": {
+              "type": "boolean",
+              "description": "Startup hook as defined by OSEK"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container to structure all hooks belonging to the OS",
+          "required": [
+            "OsErrorHook",
+            "OsPostTaskHook",
+            "OsPreTaskHook",
+            "OsShutdownHook",
+            "OsStartupHook"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "OS is the object used to define OSEK OS properties for an OSEK application.",
+      "required": [
+        "OsHooks",
+        "OsStackMonitoring",
+        "OsStatus",
+        "OsUseGetServiceId",
+        "OsUseParameterAccess",
+        "OsUseResScheduler"
+      ]
+    },
+    "OsResource": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsResourceProperty": {
+            "type": "string",
+            "description": "This specifies the type of the resource.",
+            "enum": [
+              "INTERNAL",
+              "LINKED",
+              "STANDARD"
+            ]
+          },
+          "OsResourceAccessingApplication": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to applications which have an access to this object.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+            }
+          },
+          "OsResourceLinkedResourceRef": {
+            "type": "string",
+            "description": "The link to the resource. Must be valid if OsResourceProperty is LINKED. If OsResourceProperty is not LINKED the value is ignored.",
+            "$data": "/AUTOSAR/EcucDefs/Os/OsResource"
+          }
+        },
+        "additionalProperties": false,
+        "description": "An OsResource object is used to co-ordinate the concurrent access by tasks and ISRs to a shared resource, e.g. the scheduler, any program sequence, memory or any hardware area.",
+        "required": [
+          "OsResourceProperty"
+        ]
+      }
+    },
+    "OsScheduleTable": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsScheduleTableDuration": {
+            "type": "integer",
+            "description": "This parameter defines the modulus of the schedule table (in ticks).",
+            "minimum": 0,
+            "maximum": 18446744073709551615
+          },
+          "OsScheduleTableRepeating": {
+            "type": "boolean",
+            "description": "true: first expiry point on the schedule table shall be processed at final expiry point delay ticks after the final expiry point is processed."
+          },
+          "OsSchTblAccessingApplication": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to applications which have an access to this object.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+            }
+          },
+          "OsScheduleTableCounterRef": {
+            "type": "string",
+            "description": "This parameter contains a reference to the counter which drives the schedule table.",
+            "$data": "/AUTOSAR/EcucDefs/Os/OsCounter"
+          },
+          "OsScheduleTableAutostart": {
+            "type": "object",
+            "properties": {
+              "OsScheduleTableAutostartType": {
+                "type": "string",
+                "description": "This specifies the type of the autostart for the schedule table.",
+                "enum": [
+                  "ABSOLUTE",
+                  "RELATIVE",
+                  "SYNCHRON"
+                ]
+              },
+              "OsScheduleTableStartValue": {
+                "type": "integer",
+                "description": "Absolute autostart tick value when the schedule table starts. Only used if the OsScheduleTableAutostartType is ABSOLUTE.",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "OsScheduleTableAppModeRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference in which application modes the schedule table should be started during startup",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsAppMode"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies if and how the schedule table is started on startup of the Operating System. The options to start a schedule table correspond to the API calls to start schedule tables during runtime.",
+            "required": [
+              "OsScheduleTableAppModeRef",
+              "OsScheduleTableAutostartType"
+            ]
+          },
+          "OsScheduleTableExpiryPoint": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "OsScheduleTblExpPointOffset": {
+                  "type": "integer",
+                  "description": "The offset from zero (in ticks) at which the expiry point is to be processed.",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                "OsScheduleTableEventSetting": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "OsScheduleTableSetEventRef": {
+                        "type": "string",
+                        "description": "Reference to event that will be set by action",
+                        "$data": "/AUTOSAR/EcucDefs/Os/OsEvent"
+                      },
+                      "OsScheduleTableSetEventTaskRef": {
+                        "type": "string",
+                        "$data": "/AUTOSAR/EcucDefs/Os/OsTask"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Event that is triggered by that schedule table.",
+                    "required": [
+                      "OsScheduleTableSetEventRef",
+                      "OsScheduleTableSetEventTaskRef"
+                    ]
+                  }
+                },
+                "OsScheduleTableTaskActivation": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "OsScheduleTableActivateTaskRef": {
+                        "type": "string",
+                        "description": "Reference to task that will be activated by action",
+                        "$data": "/AUTOSAR/EcucDefs/Os/OsTask"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Task that is triggered by that schedule table.",
+                    "required": [
+                      "OsScheduleTableActivateTaskRef"
+                    ]
+                  }
+                },
+                "OsScheduleTblAdjustableExpPoint": {
+                  "type": "object",
+                  "properties": {
+                    "OsScheduleTableMaxLengthen": {
+                      "type": "integer",
+                      "description": "The maximum positive adjustment that can be made to the expiry point offset (in ticks).",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "OsScheduleTableMaxShorten": {
+                      "type": "integer",
+                      "description": "The maximum negative adjustment that can be made to the expiry point offset (in ticks).",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Adjustable expiry point",
+                  "required": [
+                    "OsScheduleTableMaxLengthen",
+                    "OsScheduleTableMaxShorten"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The point on a Schedule Table at which the OS activates tasks and/or sets events",
+              "required": [
+                "OsScheduleTblExpPointOffset"
+              ]
+            }
+          },
+          "OsScheduleTableSync": {
+            "type": "object",
+            "properties": {
+              "OsScheduleTblExplicitPrecision": {
+                "type": "integer",
+                "description": "This configuration is only valid if the explicit synchronisation is used.",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "OsScheduleTblSyncStrategy": {
+                "type": "string",
+                "description": "AUTOSAR OS provides support for synchronisation in two ways: explicit and implicit.",
+                "enum": [
+                  "EXPLICIT",
+                  "IMPLICIT",
+                  "NONE"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies the synchronization parameters of the schedule table.",
+            "required": [
+              "OsScheduleTblSyncStrategy"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "An OsScheduleTable addresses the synchronization issue by providing an encapsulation of a statically defined set of alarms that cannot be modified at runtime.",
+        "required": [
+          "OsScheduleTableCounterRef",
+          "OsScheduleTableDuration",
+          "OsScheduleTableExpiryPoint",
+          "OsScheduleTableRepeating"
+        ]
+      }
+    },
+    "OsSpinlock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsSpinlockAccessingApplication": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to OsApplications that have an access to this object.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+            }
+          },
+          "OsSpinlockSuccessor": {
+            "type": "string",
+            "description": "Reference to OsApplications that have an access to this object.",
+            "$data": "/AUTOSAR/EcucDefs/Os/OsSpinlock"
+          }
+        },
+        "additionalProperties": false,
+        "description": "An OsSpinlock object is used to co-ordinate concurrent access by TASKs/ISR2s on different cores to a shared resource.",
+        "required": [
+          "OsSpinlockAccessingApplication"
+        ]
+      }
+    },
+    "OsTask": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "OsTaskActivation": {
+            "type": "integer",
+            "description": "This attribute defines the maximum number of queued activation requests for the task. A value equal to \"1\" means that at any time only a single activation is permitted for this task. Note that the value must be a natural number starting at 1.",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "OsTaskPriority": {
+            "type": "integer",
+            "description": "The priority of a task is defined by the value of this attribute. This value has to be understood as a relative value, i.e. the values show only the relative ordering of the tasks.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "OsTaskSchedule": {
+            "type": "string",
+            "description": "The OsTaskSchedule attribute defines the preemptability of the task.",
+            "enum": [
+              "FULL",
+              "NON"
+            ]
+          },
+          "OsTaskAccessingApplication": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to applications which have an access to this object.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+            }
+          },
+          "OsTaskEventRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This reference defines the list of events the extended task may react on.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsEvent"
+            }
+          },
+          "OsTaskResourceRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This reference defines a list of resources accessed by this task.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsResource"
+            }
+          },
+          "OsTaskAutostart": {
+            "type": "object",
+            "properties": {
+              "OsTaskAppModeRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to application modes in which that task is activated on startup of the OS",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsAppMode"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container determines whether the task is activated during the system start-up procedure or not for some specific application modes.",
+            "required": [
+              "OsTaskAppModeRef"
+            ]
+          },
+          "OsTaskTimingProtection": {
+            "type": "object",
+            "properties": {
+              "OsTaskAllInterruptLockBudget": {
+                "type": "number",
+                "description": "This parameter contains the maximum time for which the task is allowed to lock all interrupts (via SuspendAllInterrupts() or DisableAllInterrupts()) (in seconds).",
+                "minimum": 0
+              },
+              "OsTaskExecutionBudget": {
+                "type": "number",
+                "description": "This parameter contains the maximum allowed execution time of the task (in seconds).",
+                "minimum": 0
+              },
+              "OsTaskOsInterruptLockBudget": {
+                "type": "number",
+                "description": "This parameter contains the maximum time for which the task is allowed to lock all Category 2 interrupts (via SuspendOSInterrupts()) (in seconds).",
+                "minimum": 0
+              },
+              "OsTaskTimeFrame": {
+                "type": "number",
+                "description": "The minimum inter-arrival time between activations and/or releases of a task (in seconds).",
+                "minimum": 0
+              },
+              "OsTaskResourceLock": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "OsTaskResourceLockBudget": {
+                      "type": "number",
+                      "description": "This parameter contains the maximum time the task is allowed to lock the resource (in seconds)",
+                      "minimum": 0
+                    },
+                    "OsTaskResourceLockResourceRef": {
+                      "type": "string",
+                      "description": "Reference to the resource used by the task",
+                      "$data": "/AUTOSAR/EcucDefs/Os/OsResource"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the worst case time between getting and releasing a given resource (in seconds).",
+                  "required": [
+                    "OsTaskResourceLockBudget",
+                    "OsTaskResourceLockResourceRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains all parameters regarding timing protection of the task."
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container represents an OSEK task.",
+        "required": [
+          "OsTaskActivation",
+          "OsTaskPriority",
+          "OsTaskSchedule"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Os (Operating System) module.",
+  "required": [
+    "OsAppMode",
+    "OsOS"
+  ]
+}

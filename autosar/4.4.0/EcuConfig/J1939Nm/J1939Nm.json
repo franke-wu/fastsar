@@ -1,0 +1,439 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "J1939NmConfigSet": {
+      "type": "object",
+      "properties": {
+        "J1939NmChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939NmChannelUsesAddressArbitration": {
+                "type": "boolean",
+                "description": "Defines whether the nodes attached to this channel use an initial address claim, and whether they react to contending address claims of other nodes. True: The initial address claim is sent, and the node reacts to address claims of other nodes. False: The node only sends an address claim upon request, and does not react to other address claims.",
+                "default": true
+              },
+              "J1939NmChannelUsesDynamicAddressing": {
+                "type": "boolean",
+                "description": "Defines whether fully dynamic address resolution according to SAE J1939-81 shall be supported on this channel. * True: The dynamically allocated addresses on the bus are matched at runtime to the configured addresses (see J1939NmNode.J1939NmNodePreferredAddress and J1939NmExternalNode.J1939NmExternalNodePreferredAddress). J1939NmNodes with J1939NmAddressConfigurationCapability set to J1939NM_AAC will change their addresses dynamically in case of an address conflict. * False: The addresses on the bus resemble the configured addresses. J1939NmAddressConfigurationCapability shall not be set to J1939NM_AAC.",
+                "default": false
+              },
+              "J1939NmComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Reference to the channel defined by the ComMChannel providing access to the unique channel index ComMChannelId.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "J1939NmNodeSpecificDemEventParameterRefs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939NM_E_ADDRESS_LOST": {
+                      "type": "string",
+                      "description": "Reference to the DemEventParameter which shall be issued when the ECU failed to claim one of its addresses.",
+                      "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                      }
+                    },
+                    "J1939NmNodeRef": {
+                      "type": "string",
+                      "description": "Reference to J1939NmNode.",
+                      "$data": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmNode",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmNode"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container for the references to DemEventParameter elements related to one J1939NmNode which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references.",
+                  "required": [
+                    "J1939NM_E_ADDRESS_LOST",
+                    "J1939NmNodeRef"
+                  ]
+                }
+              },
+              "J1939NmRxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939NmRxPduId": {
+                    "type": "integer",
+                    "description": "The PDU identifier used for RxIndication from LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939NmRxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the PDU used to receive the AddressClaimed PG. This PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939NmRxPduId",
+                  "J1939NmRxPduRef"
+                ]
+              },
+              "J1939NmTxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939NmTxPduId": {
+                    "type": "integer",
+                    "description": "The PDU identifier used for TxConfirmation from LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939NmTxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the PDU used to transmit the AddressClaimed PG. This PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939NmTxPduId",
+                  "J1939NmTxPduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Physical CAN channel handled by J1939Nm.",
+            "required": [
+              "J1939NmChannelUsesAddressArbitration",
+              "J1939NmComMNetworkHandleRef",
+              "J1939NmRxPdu",
+              "J1939NmTxPdu"
+            ]
+          }
+        },
+        "J1939NmExternalNode": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939NmExternalNodeId": {
+                "type": "integer",
+                "description": "Unique identifier of this external node.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "J1939NmExternalNodeNameECUInstance": {
+                "type": "integer",
+                "description": "ECU Instance field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "J1939NmExternalNodeNameFunction": {
+                "type": "integer",
+                "description": "Function field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939NmExternalNodeNameFunctionInstance": {
+                "type": "integer",
+                "description": "Function Instance field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "J1939NmExternalNodeNameIdentityNumber": {
+                "type": "integer",
+                "description": "Identity Number field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 2097151
+              },
+              "J1939NmExternalNodeNameIndustryGroup": {
+                "type": "integer",
+                "description": "Industry Group field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "J1939NmExternalNodeNameManufacturerCode": {
+                "type": "integer",
+                "description": "Manufacturer Code field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 2047
+              },
+              "J1939NmExternalNodeNameVehicleSystem": {
+                "type": "integer",
+                "description": "Vehicle System field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "J1939NmExternalNodeNameVehicleSystemInstance": {
+                "type": "integer",
+                "description": "Vehicle System Instance field of the NAME of this external node.",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "J1939NmExternalNodePreferredAddress": {
+                "type": "integer",
+                "description": "Source address of this external node.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "J1939NmExternalNodeNameArbitraryAddressCapable": {
+                "type": "boolean",
+                "description": "Arbitrary Address Capable field of the NAME of this external node."
+              },
+              "J1939NmExternalNodeChannelRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the channels of the local ECU this external node has access to.",
+                  "$data": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel"
+                  }
+                }
+              },
+              "J1939NmExternalNodeGatewayedChannelRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the channels on which messages to/from this external node shall be gatewayed. The address claim from the external node will be replicated on these channels.",
+                  "$data": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Logical node implemented in another ECU. Configures potential communication partners. If this container is connected to more than one channel, the external ECU is linked to the local ECU by each of these channels.",
+            "required": [
+              "J1939NmExternalNodeChannelRef",
+              "J1939NmExternalNodeId",
+              "J1939NmExternalNodeNameArbitraryAddressCapable",
+              "J1939NmExternalNodeNameECUInstance",
+              "J1939NmExternalNodeNameFunction",
+              "J1939NmExternalNodeNameFunctionInstance",
+              "J1939NmExternalNodeNameIdentityNumber",
+              "J1939NmExternalNodeNameIndustryGroup",
+              "J1939NmExternalNodeNameManufacturerCode",
+              "J1939NmExternalNodeNameVehicleSystem",
+              "J1939NmExternalNodeNameVehicleSystemInstance",
+              "J1939NmExternalNodePreferredAddress"
+            ]
+          }
+        },
+        "J1939NmNode": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939NmAddressConfigurationCapability": {
+                "type": "string",
+                "description": "Defines the Address Configuration Capability of the J1939NmNode (corresponding to an SAE J1939 Controller Application, CA).",
+                "enum": [
+                  "J1939NM_AAC",
+                  "J1939NM_CCA",
+                  "J1939NM_NCA",
+                  "J1939NM_SCA",
+                  "J1939NM_SVCA"
+                ]
+              },
+              "J1939NmNodeId": {
+                "type": "integer",
+                "description": "Unique identifier of this node.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939NmNodeNameECUInstance": {
+                "type": "integer",
+                "description": "ECU Instance field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "J1939NmNodeNameFunction": {
+                "type": "integer",
+                "description": "Function field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939NmNodeNameFunctionInstance": {
+                "type": "integer",
+                "description": "Function Instance field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "J1939NmNodeNameIdentityNumber": {
+                "type": "integer",
+                "description": "Identity Number field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 2097151
+              },
+              "J1939NmNodeNameIndustryGroup": {
+                "type": "integer",
+                "description": "Industry Group field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "J1939NmNodeNameManufacturerCode": {
+                "type": "integer",
+                "description": "Manufacturer Code field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 2047
+              },
+              "J1939NmNodeNameVehicleSystem": {
+                "type": "integer",
+                "description": "Vehicle System field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "J1939NmNodeNameVehicleSystemInstance": {
+                "type": "integer",
+                "description": "Vehicle System Instance field of the NAME of this node.",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "J1939NmNodePreferredAddress": {
+                "type": "integer",
+                "description": "Source address of this node used for address claiming.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "J1939NmNodeNameArbitraryAddressCapable": {
+                "type": "boolean",
+                "description": "Arbitrary Address Capable field of the NAME of this node."
+              },
+              "J1939NmNodeStartUpDelay": {
+                "type": "boolean",
+                "description": "If enabled, the node will start communication after a delay of 250ms after transmission of the initial AddressClaimed, depending on the configured J1939NmNodePreferredAddress. If disabled, the node will start communication immediately at network start-up. Please note: According to J1939/81, the 250ms delay is not required for single address CAs with desired source addresses in the ranges 0..127 or 248..253.",
+                "default": true
+              },
+              "J1939NmNodeChannelRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the channels this node has access to.",
+                  "$data": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Logical node representing one function handled by J1939Nm.",
+            "required": [
+              "J1939NmNodeChannelRef",
+              "J1939NmNodeId",
+              "J1939NmNodeNameArbitraryAddressCapable",
+              "J1939NmNodeNameECUInstance",
+              "J1939NmNodeNameFunction",
+              "J1939NmNodeNameFunctionInstance",
+              "J1939NmNodeNameIdentityNumber",
+              "J1939NmNodeNameIndustryGroup",
+              "J1939NmNodeNameManufacturerCode",
+              "J1939NmNodeNameVehicleSystem",
+              "J1939NmNodeNameVehicleSystemInstance",
+              "J1939NmNodePreferredAddress",
+              "J1939NmNodeStartUpDelay"
+            ]
+          }
+        },
+        "J1939NmSharedAddressSpace": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939NmSharedChannelRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to a channel that belongs to the shared address space.",
+                  "$data": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmChannel"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Set of J1939NmChannels that share a common address space. Address claims will be routed between these channels.",
+            "required": [
+              "J1939NmSharedChannelRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR J1939Nm module.",
+      "required": [
+        "J1939NmChannel",
+        "J1939NmNode"
+      ]
+    },
+    "J1939NmGeneral": {
+      "type": "object",
+      "properties": {
+        "J1939NmBusOffDelayTickPeriod": {
+          "type": "number",
+          "description": "Duration of ticks that are used to time BusOff delays after conflicting address claims. This parameter must be synchronized with the main function period of the CAN State Manager.",
+          "minimum": 0,
+          "default": 0.02
+        },
+        "J1939NmMainFunctionPeriod": {
+          "type": "number",
+          "description": "Call cycle in seconds of J1939Nm_MainFunction.",
+          "minimum": 0,
+          "default": 0.01
+        },
+        "J1939NmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "J1939NmGatewaySupport": {
+          "type": "boolean",
+          "description": "Enables/disables support for claiming the addresses of routed messages."
+        },
+        "J1939NmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support.",
+          "default": false
+        },
+        "J1939NmUserCallout": {
+          "type": "string",
+          "description": "Pre-processor switch for enabling the <User_AddressClaimedIndication> and defining the name of the callout function."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the module.",
+      "required": [
+        "J1939NmDevErrorDetect",
+        "J1939NmGatewaySupport",
+        "J1939NmMainFunctionPeriod",
+        "J1939NmVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the J1939 Network Management module.",
+  "required": [
+    "J1939NmConfigSet",
+    "J1939NmGeneral"
+  ]
+}

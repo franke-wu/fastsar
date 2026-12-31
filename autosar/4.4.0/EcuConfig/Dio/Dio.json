@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DioConfig": {
+      "type": "object",
+      "properties": {
+        "DioPort": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DioPortId": {
+                "type": "integer",
+                "description": "Numeric identifier of the DIO port. Not all MCU ports may be used for DIO, thus there may be \"gaps\" in the list of all IDs. This value will be assigned to the DIO port symbolic name (i.e. the SHORT-NAME of the DioPort container).",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "DioPortEcucPartitionRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Maps the DIO ports to zero or multiple ECUC partitions. The ECUC partitions referenced are a subset of the ECUC partitions where the DIO driver is mapped to.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                  }
+                }
+              },
+              "DioChannel": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DioChannelId": {
+                      "type": "integer",
+                      "description": "Channel Id of the DIO channel. This value will be assigned to the symbolic names.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "DioChannelEcucPartitionRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Maps a DIO channel to zero or multiple ECUC partitions. The ECUC partitions referenced are a subset of the ECUC partitions where the related DIO port is mapped to.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of an individual DIO channel.",
+                  "required": [
+                    "DioChannelId"
+                  ]
+                }
+              },
+              "DioChannelGroup": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DioChannelGroupIdentification": {
+                      "type": "string",
+                      "description": "The DIO channel group is identified in DIO API by a pointer to a data structure (of type Dio_ChannelGroupType). That data structure contains the channel group information. This parameter contains the code fragment that has to be inserted in the API call of the calling module to get the address of the variable in memory which holds the channel group information. Example values are \"&MyDioGroup1\" or \"&MyDioGroupArray[0]\""
+                    },
+                    "DioPortMask": {
+                      "type": "integer",
+                      "description": "This shall be the mask which defines the positions of the channel group. The channels shall consist of adjoining bits in the same port. The data type depends on the port width.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "DioPortOffset": {
+                      "type": "integer",
+                      "description": "The position of the Channel Group on the port, counted from the LSB. This value can be derived from DioPortMask. calculationFormula = Position of the first bit of DioPortMask which is set to '1' counted from LSB",
+                      "minimum": 0,
+                      "maximum": 31
+                    },
+                    "DioChannelGroupEcucPartitionRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Maps a DIO channel group to zero or multiple ECUC partitions. The ECUC partitions referenced are a subset of the ECUC partitions where the related DIO port is mapped to.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Definition and configuration of DIO channel groups. A channel group represents several adjoining DIO channels represented by a logical group. Note that this container definition does not explicitly define a symbolic name parameter. Instead, the container's short name will be used in the Ecu Configuration Description to specify the symbolic name of the channel group.",
+                  "required": [
+                    "DioChannelGroupIdentification",
+                    "DioPortMask",
+                    "DioPortOffset"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of individual DIO ports, consisting of channels and possible channel groups. Note that this container definition does not explicitly define a symbolic name parameter. Instead, the container's short name will be used in the Ecu Configuration Description to specify the symbolic name of the port.",
+            "required": [
+              "DioPortId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR DIO module.",
+      "required": [
+        "DioPort"
+      ]
+    },
+    "DioGeneral": {
+      "type": "object",
+      "properties": {
+        "DioDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "DioFlipChannelApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Dio_FlipChannel() from the code."
+        },
+        "DioMaskedWritePortApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Dio_MaskedWritePort() from the code.",
+          "default": false
+        },
+        "DioVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Dio_ GetVersionInfo() from the code.",
+          "default": false
+        },
+        "DioEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the DIO driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "General DIO module configuration parameters.",
+      "required": [
+        "DioDevErrorDetect",
+        "DioFlipChannelApi",
+        "DioMaskedWritePortApi",
+        "DioVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Dio (Digital IO) module.",
+  "required": [
+    "DioConfig",
+    "DioGeneral"
+  ]
+}

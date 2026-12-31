@@ -1,0 +1,439 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrGeneral": {
+      "type": "object",
+      "properties": {
+        "FrBufferReconfig": {
+          "type": "boolean",
+          "description": "Enables or disables buffer reconfiguration at runtime."
+        },
+        "FrDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification"
+        },
+        "FrRxStringentCheck": {
+          "type": "boolean",
+          "description": "If stringent check is enabled (true), received frames are only",
+          "default": false
+        },
+        "FrRxStringentLengthCheck": {
+          "type": "boolean",
+          "description": "If stringent check is enabled (true), received frames are only",
+          "default": false
+        },
+        "FrVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables/disables the existence of the Fr_GetVersionInfo API."
+        },
+        "FrCtrlTestCount": {
+          "type": "integer",
+          "description": "Maxmimum number of iterations the FlexRay controller hardware test is performed during controller initialization.",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 1
+        },
+        "FrIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "FrNumCtrlSupported": {
+          "type": "integer",
+          "description": "Determines the maximum number of communication controllers that the driver supports.",
+          "minimum": 1,
+          "maximum": 256
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration (parameters) of the FlexRay Driver module.",
+      "required": [
+        "FrBufferReconfig",
+        "FrCtrlTestCount",
+        "FrDevErrorDetect",
+        "FrIndex",
+        "FrNumCtrlSupported",
+        "FrRxStringentCheck",
+        "FrRxStringentLengthCheck",
+        "FrVersionInfoApi"
+      ]
+    },
+    "FrMultipleConfiguration": {
+      "type": "object",
+      "properties": {
+        "FrController": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrCtrlIdx": {
+                "type": "integer",
+                "description": "Determines index of CC within Fr.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrPAllowPassiveToActive": {
+                "type": "integer",
+                "description": "Number of consecutive even/odd cycle pairs that must have valid clock correction terms before the CC will be allowed to transition from the POC:normal passive state to POC:normal active state. If set to zero, the CC is not allowed to transition from POC:normal passive to POC:normal active",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "FrPClusterDriftDamping": {
+                "type": "integer",
+                "description": "Local cluster drift damping factor used for rate correction [Microticks].",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "FrPDecodingCorrection": {
+                "type": "integer",
+                "description": "Value used by the receiver to calculate the difference between primary time reference point and secondary time reference point [Microticks].",
+                "minimum": 12,
+                "maximum": 143
+              },
+              "FrPDelayCompensationA": {
+                "type": "integer",
+                "description": "Value used to compensate for reception delays on the indicated channel. This covers assumed propagation delay up to cPropagationDelayMax for microticks in the range of 0.0125us to 0.05us [Microticks].",
+                "minimum": 0,
+                "maximum": 211
+              },
+              "FrPDelayCompensationB": {
+                "type": "integer",
+                "description": "Value used to compensate for reception delays on the indicated channel. This covers assumed propagation delay up to cPropagationDelayMax for microticks in the range of 0.0125us to 0.05us [Microticks].",
+                "minimum": 0,
+                "maximum": 211
+              },
+              "FrPKeySlotId": {
+                "type": "integer",
+                "description": "ID of the key slot, i.e., the slot used to transmit the startup frame, sync frame, or designated key slot frame. If this parameter is set to zero the node does not have a key slot.",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "FrPLatestTx": {
+                "type": "integer",
+                "description": "Number of the last minislot in which a frame transmission can start in the dynamic segment.",
+                "minimum": 0,
+                "maximum": 7988
+              },
+              "FrPMacroInitialOffsetA": {
+                "type": "integer",
+                "description": "Integer number of macroticks between the static slot boundary and the following macrotick boundary of the secondary time reference point based on the nominal macrotick duration [Macroticks].",
+                "minimum": 2,
+                "maximum": 68
+              },
+              "FrPMacroInitialOffsetB": {
+                "type": "integer",
+                "description": "Integer number of macroticks between the static slot boundary and the following macrotick boundary of the secondary time reference point based on the nominal macrotick duration [Macroticks].",
+                "minimum": 2,
+                "maximum": 68
+              },
+              "FrPMicroInitialOffsetA": {
+                "type": "integer",
+                "description": "Number of microticks between the secondary time reference point",
+                "minimum": 0,
+                "maximum": 239
+              },
+              "FrPMicroInitialOffsetB": {
+                "type": "integer",
+                "description": "Number of microticks between the secondary time reference point",
+                "minimum": 0,
+                "maximum": 239
+              },
+              "FrPMicroPerCycle": {
+                "type": "integer",
+                "description": "Nominal number of microticks in the communication cycle of the local node. If nodes have different microtick durations this number will differ from node to node [Microticks].",
+                "minimum": 640,
+                "maximum": 1280000
+              },
+              "FrPOffsetCorrectionOut": {
+                "type": "integer",
+                "description": "Magnitude of the maximum permissible offset correction value [Microticks]. Remark: Upper limit 15567 for FlexRay Protocol 2.1 Rev A compliance. Remark: Lower limit 15 for FlexRay Protocol 3.0 compliance.",
+                "minimum": 13,
+                "maximum": 16082
+              },
+              "FrPOffsetCorrectionStart": {
+                "type": "integer",
+                "description": "Start of the offset correction phase within the NIT, expressed as the number of macroticks from the start of cycle [Macroticks].",
+                "minimum": 7,
+                "maximum": 15999
+              },
+              "FrPPayloadLengthDynMax": {
+                "type": "integer",
+                "description": "Maximum payload length for dynamic frames [16 bit words].",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "FrPRateCorrectionOut": {
+                "type": "integer",
+                "description": "Magnitude of the maximum permissible rate correction value and the maximum drift offset between two nodes operating with unsynchronized clocks for one communication cycle [Microticks].",
+                "minimum": 2,
+                "maximum": 3846
+              },
+              "FrPSecondKeySlotId": {
+                "type": "integer",
+                "description": "ID of the second key slot, in which a second startup frame shall be sent when operating as a coldstart node in a TT-L or TT-D cluster. If this parameter is set to zero the node does not have a second key slot.",
+                "minimum": 0,
+                "maximum": 1023
+              },
+              "FrPWakeupPattern": {
+                "type": "integer",
+                "description": "Number of repetitions of the wakeup symbol that are combined to form a wakeup pattern when the node enters the POC:wakeup send state.",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "FrPdAcceptedStartupRange": {
+                "type": "integer",
+                "description": "Expanded range of measured clock deviation allowed for startup frames during integration [Microticks].",
+                "minimum": 0,
+                "maximum": 2743
+              },
+              "FrPdListenTimeout": {
+                "type": "integer",
+                "description": "Value for the startup listen timeout and wakeup listen timeout. Although this is a node local parameter, the real time equivalent of this value should be the same for all nodes in the cluster [Microticks].",
+                "minimum": 1284,
+                "maximum": 2567692
+              },
+              "FrPAllowHaltDueToClock": {
+                "type": "boolean",
+                "description": "Boolean flag that controls the transition to the POC:halt state due to a clock synchronization errors. If set to true, the CC is allowed to transition to POC:halt. If set to false, the CC will not transition to the POC:halt state but will enter or remain in the POC:normal passive state (self healing would still be possible)"
+              },
+              "FrPExternalSync": {
+                "type": "boolean",
+                "description": "Flag indicating whether the node is externally synchronized (operating as time gateway sink in an TT-E cluster) or locally synchronized."
+              },
+              "FrPFallBackInternal": {
+                "type": "boolean",
+                "description": "Flag indicating whether a time gateway sink node will switch to local clock operation when synchronization with the time gateway source node is lost (FrPFallBackInternal = true) or will instead go to POC:ready (FrPFallBackInternal =false)."
+              },
+              "FrPKeySlotOnlyEnabled": {
+                "type": "boolean",
+                "description": "Flag indicating whether or not the node shall enter key slot only mode following startup."
+              },
+              "FrPKeySlotUsedForStartup": {
+                "type": "boolean",
+                "description": "Flag indicating whether the key slot is used to transmit a startup frame."
+              },
+              "FrPKeySlotUsedForSync": {
+                "type": "boolean",
+                "description": "Flag indicating whether the key slot is used to transmit a sync frame."
+              },
+              "FrPNmVectorEarlyUpdate": {
+                "type": "boolean",
+                "description": "Flag indicating when the update of the Network Management Vector"
+              },
+              "FrPTwoKeySlotMode": {
+                "type": "boolean",
+                "description": "Flag indicating whether node operates as a coldstart node in a TT-E or TT-L cluster."
+              },
+              "FrPChannels": {
+                "type": "string",
+                "description": "Channels to which the node is connected.",
+                "enum": [
+                  "FR_CHANNEL_A",
+                  "FR_CHANNEL_AB",
+                  "FR_CHANNEL_B"
+                ]
+              },
+              "FrPSamplesPerMicrotick": {
+                "type": "string",
+                "description": "Number of samples per microtick. Remark: Allowed range N1SAMPLES, N2SAMPLES for FlexRay Protocol 3.0 compliance.",
+                "enum": [
+                  "N1SAMPLES",
+                  "N2SAMPLES",
+                  "N4SAMPLES"
+                ]
+              },
+              "FrPWakeupChannel": {
+                "type": "string",
+                "description": "Channel used by the node to send a wakeup pattern.",
+                "enum": [
+                  "FR_CHANNEL_A",
+                  "FR_CHANNEL_B"
+                ]
+              },
+              "FrPdMicrotick": {
+                "type": "string",
+                "description": "Duration of a microtick.",
+                "enum": [
+                  "T100NS",
+                  "T12_5NS",
+                  "T25NS",
+                  "T50NS"
+                ]
+              },
+              "FrAbsoluteTimer": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrAbsTimerIdx": {
+                      "type": "integer",
+                      "description": "Contains the index of an absolute timer contained in Fr on a certain FlexRay CC.",
+                      "minimum": 0,
+                      "maximum": 254
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Specifies the absolute timer configuration parameters of the Fr.",
+                  "required": [
+                    "FrAbsTimerIdx"
+                  ]
+                }
+              },
+              "FrControllerDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "FrDemCtrlTestResultRef": {
+                    "type": "string",
+                    "description": "Reference to DEM event Id that is reported for FlexRay"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+              },
+              "FrFifo": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrAdmitWithoutMessageId": {
+                      "type": "boolean",
+                      "description": "Determines whether or not frames received in the dynamic segment that don't contain a message ID will be admitted into the FIFO."
+                    },
+                    "FrBaseCycle": {
+                      "type": "integer",
+                      "description": "FIFO cycle counter acceptance criteria.",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "FrCycleRepetition": {
+                      "type": "integer",
+                      "description": "FIFO cylce counter acceptance criteria. Valid values are  1,2,4,5,8,10,16,20,32,40,50,64.",
+                      "minimum": 1,
+                      "maximum": 64
+                    },
+                    "FrFifoDepth": {
+                      "type": "integer",
+                      "description": "Fifo Depth.",
+                      "minimum": 1,
+                      "maximum": 2048
+                    },
+                    "FrMsgIdMask": {
+                      "type": "integer",
+                      "description": "FIFO message identifier acceptance criteria (Mask filter).",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrMsgIdMatch": {
+                      "type": "integer",
+                      "description": "FIFO message identifier acceptance criteria (Match filter).",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrChannels": {
+                      "type": "string",
+                      "description": "FIFO channel admittance criteria.",
+                      "enum": [
+                        "FR_CHANNEL_A",
+                        "FR_CHANNEL_AB",
+                        "FR_CHANNEL_B"
+                      ]
+                    },
+                    "FrRange": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "FrRangeMax": {
+                            "type": "integer",
+                            "description": "Last FrameId of this range that will be accepted by the FIFO.",
+                            "minimum": 0,
+                            "maximum": 2047
+                          },
+                          "FrRangeMin": {
+                            "type": "integer",
+                            "description": "First FrameId of this range that will be accepted by the FIFO.",
+                            "minimum": 0,
+                            "maximum": 2047
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "FIFO Frame Id range acceptance criteria.",
+                        "required": [
+                          "FrRangeMax",
+                          "FrRangeMin"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "One First In First Out (FIFO) queued receive structure, defining the admittance criteria to the FIFO, and mandating the ability to admit messages into the FIFO based on Message Id filtering criteria.",
+                  "required": [
+                    "FrAdmitWithoutMessageId",
+                    "FrBaseCycle",
+                    "FrChannels",
+                    "FrCycleRepetition",
+                    "FrFifoDepth",
+                    "FrMsgIdMask",
+                    "FrMsgIdMatch",
+                    "FrRange"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of the individual controller.",
+            "required": [
+              "FrAbsoluteTimer",
+              "FrCtrlIdx",
+              "FrPAllowHaltDueToClock",
+              "FrPAllowPassiveToActive",
+              "FrPChannels",
+              "FrPClusterDriftDamping",
+              "FrPDecodingCorrection",
+              "FrPDelayCompensationA",
+              "FrPDelayCompensationB",
+              "FrPExternalSync",
+              "FrPFallBackInternal",
+              "FrPKeySlotId",
+              "FrPKeySlotOnlyEnabled",
+              "FrPKeySlotUsedForStartup",
+              "FrPKeySlotUsedForSync",
+              "FrPLatestTx",
+              "FrPMacroInitialOffsetA",
+              "FrPMacroInitialOffsetB",
+              "FrPMicroInitialOffsetA",
+              "FrPMicroInitialOffsetB",
+              "FrPMicroPerCycle",
+              "FrPNmVectorEarlyUpdate",
+              "FrPOffsetCorrectionOut",
+              "FrPOffsetCorrectionStart",
+              "FrPPayloadLengthDynMax",
+              "FrPRateCorrectionOut",
+              "FrPSamplesPerMicrotick",
+              "FrPSecondKeySlotId",
+              "FrPTwoKeySlotMode",
+              "FrPWakeupChannel",
+              "FrPWakeupPattern",
+              "FrPdAcceptedStartupRange",
+              "FrPdListenTimeout",
+              "FrPdMicrotick"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the individual controllers.",
+      "required": [
+        "FrController"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Fr (FlexRay driver) module.",
+  "required": [
+    "FrGeneral",
+    "FrMultipleConfiguration"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "V2xBtpGeneral": {
+      "type": "object",
+      "properties": {
+        "V2xBtpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xBtpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the V2xBtp Module. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the Vehicle-2-X Basic Transport.",
+      "required": [
+        "V2xBtpDevErrorDetect",
+        "V2xBtpVersionInfoApi"
+      ]
+    },
+    "V2xBtpRxIndicationFunction": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "V2xBtpCddHeaderFile": {
+            "type": "string",
+            "description": "This parameter specifies the name of the header file containing the definition of the V2xBtpRxIndicationFunction module functions."
+          },
+          "V2xBtpDestinationPort": {
+            "type": "integer",
+            "description": "Destination port for the <User>_RxIndication function.",
+            "minimum": 0,
+            "maximum": 65535,
+            "default": 0
+          },
+          "V2xBtpRxIndicationFunctionName": {
+            "type": "string",
+            "description": "Name of the <User>_RxIndication callback function."
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the RxIndication functions for V2xBtp upper layers.",
+        "required": [
+          "V2xBtpCddHeaderFile",
+          "V2xBtpDestinationPort",
+          "V2xBtpRxIndicationFunctionName"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the V2xBtp (Vehicle-2-X Basic Transport) module.",
+  "required": [
+    "V2xBtpGeneral",
+    "V2xBtpRxIndicationFunction"
+  ]
+}

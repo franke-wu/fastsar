@@ -1,0 +1,550 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "J1939RmConfigSet": {
+      "type": "object",
+      "properties": {
+        "J1939RmChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939RmAckQueueSize": {
+                "type": "integer",
+                "description": "Number of transmitted Acknowledgement messages that can be stored.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939RmRequest2QueueSize": {
+                "type": "integer",
+                "description": "Number of transmitted Request2 messages that can be stored.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939RmRequestQueueSize": {
+                "type": "integer",
+                "description": "Number of transmitted Request messages that can be stored.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939RmRequestTimeoutMonitors": {
+                "type": "integer",
+                "description": "Number of transmitted requests that can be monitored for timeout.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "J1939RmComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Reference to the channel defined by the ComMChannel providing access to the unique channel index ComMChannelId.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "J1939RmAckmRxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939RmAckmRxPduId": {
+                    "type": "integer",
+                    "description": "The I-PDU identifier used for RxIndication from PduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939RmAckmRxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the I-PDU used to receive the Acknowledgement PG. This PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939RmAckmRxPduId",
+                  "J1939RmAckmRxPduRef"
+                ]
+              },
+              "J1939RmAckmTxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939RmAckmTxPduId": {
+                    "type": "integer",
+                    "description": "The I-PDU identifier used for TxConfirmation from PduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939RmAckmTxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the I-PDU used to transmit the Acknowledgement PG. This PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939RmAckmTxPduId",
+                  "J1939RmAckmTxPduRef"
+                ]
+              },
+              "J1939RmRqst2RxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939RmRqst2RxPduId": {
+                    "type": "integer",
+                    "description": "The I-PDU identifier used for RxIndication from PduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939RmRqst2RxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the I-PDU used to receive the Request2 PG. This PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939RmRqst2RxPduId",
+                  "J1939RmRqst2RxPduRef"
+                ]
+              },
+              "J1939RmRqst2TxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939RmRqst2TxPduId": {
+                    "type": "integer",
+                    "description": "The I-PDU identifier used for TxConfirmation from PduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939RmRqst2TxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the I-PDU used to transmit the Request2 PG. This PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939RmRqst2TxPduId",
+                  "J1939RmRqst2TxPduRef"
+                ]
+              },
+              "J1939RmRqstRxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939RmRqstRxPduId": {
+                    "type": "integer",
+                    "description": "The I-PDU identifier used for RxIndication from PduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939RmRqstRxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the I-PDU used to receive the Request PG. This PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939RmRqstRxPduId",
+                  "J1939RmRqstRxPduRef"
+                ]
+              },
+              "J1939RmRqstTxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939RmRqstTxPduId": {
+                    "type": "integer",
+                    "description": "The I-PDU identifier used for TxConfirmation from PduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939RmRqstTxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the I-PDU used to transmit the Request PG. This PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939RmRqstTxPduId",
+                  "J1939RmRqstTxPduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the parameters for a CAN channel supported by the J1939 Request Manager.",
+            "required": [
+              "J1939RmAckQueueSize",
+              "J1939RmComMNetworkHandleRef",
+              "J1939RmRequest2QueueSize",
+              "J1939RmRequestQueueSize",
+              "J1939RmRequestTimeoutMonitors"
+            ]
+          }
+        },
+        "J1939RmNode": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939RmNmNodeRef": {
+                "type": "string",
+                "description": "Reference to the corresponding J1939Nm node.",
+                "$data": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmNode",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/J1939Nm/J1939NmConfigSet/J1939NmNode"
+                }
+              },
+              "J1939RmNodeChannelRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the channels this node has access to.",
+                  "$data": "/AUTOSAR/EcucDefs/J1939Rm/J1939RmConfigSet/J1939RmChannel",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/J1939Rm/J1939RmConfigSet/J1939RmChannel"
+                  }
+                }
+              },
+              "J1939RmUser": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false,
+                  "description": "Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm.",
+                  "oneOf": [
+                    {
+                      "title": "J1939RmCddUser",
+                      "type": "object",
+                      "properties": {
+                        "J1939RmUserAckIndication": {
+                          "type": "boolean",
+                          "description": "Enable AckIndication for this module. In case of CDD, the name is <apiServicePrefix>_AckIndication. In case of RTE, the operation AckIndication of the required port J1939Rm_AckIndication_{user} is called."
+                        },
+                        "J1939RmUserRequestIndication": {
+                          "type": "boolean",
+                          "description": "Enable RequestIndication for this module. In case of J1939Nm or J1939Dcm, the name is fixed. In case of CDD, the name is <apiServicePrefix>_RequestIndication. In case of RTE, J1939Rm will call the operation RequestIndication of the required port J1939Rm_RequestIndication_{user}."
+                        },
+                        "J1939RmUserSendAck": {
+                          "type": "boolean",
+                          "description": "Enable the SendAck API for this module. In case of RTE, the operation SendAck of the provided port J1939Rm_SendAck_{user} is called."
+                        },
+                        "J1939RmUserSendRequest": {
+                          "type": "boolean",
+                          "description": "Enable the SendRequest API for this module. In case of RTE, the operation SendRequest of the provided port J1939Rm_SendRequest_{user} is called."
+                        },
+                        "J1939RmUserTimeoutSupervision": {
+                          "type": "boolean",
+                          "description": "Enable RequestTimeoutIndication and CancelRequestTimeout for this module. RequestTimeoutIndication: In case of CDD, the name is <apiServicePrefix>_RequestTimeoutIndication. In case of RTE, the operation RequestTimeoutIndication of the required port J1939Rm_RequestTimeoutIndication_{user} is called. CancelRequestTimeout: In case of RTE, the operation CancelRequestTimeout of the provided port J1939Rm_CancelRequestTimeout_{user} is called."
+                        },
+                        "J1939RmUserAckPGN": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "PGN supported to be acknowledged to this module. The PGNs supported by different modules should usually be disjunctive.",
+                            "minimum": 0,
+                            "maximum": 262143
+                          }
+                        },
+                        "J1939RmUserId": {
+                          "type": "integer",
+                          "description": "Identifier used by a module using J1939Rm. This parameter is only required when the module uses transmission of requests or acknowledgements.",
+                          "minimum": 0,
+                          "maximum": 254
+                        },
+                        "J1939RmUserRequestPGN": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "PGN supported to be requested from this module. The PGNs supported by different modules should usually be disjunctive.",
+                            "minimum": 0,
+                            "maximum": 262143
+                          }
+                        },
+                        "J1939RmUserCddRef": {
+                          "type": "string",
+                          "description": "Reference to the CDD module description.",
+                          "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "J1939Rm User representing a complex driver (CDD). CDDs may use all services provided by J1939Rm. Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm.",
+                      "required": [
+                        "J1939RmUserAckIndication",
+                        "J1939RmUserCddRef",
+                        "J1939RmUserRequestIndication",
+                        "J1939RmUserSendAck",
+                        "J1939RmUserSendRequest",
+                        "J1939RmUserTimeoutSupervision"
+                      ]
+                    },
+                    {
+                      "title": "J1939RmComUser",
+                      "type": "object",
+                      "properties": {
+                        "J1939RmComIPdu": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "J1939RmComIPduExtId1": {
+                                "type": "integer",
+                                "description": "First extended identifier byte of the COM I-PDU.",
+                                "minimum": 0,
+                                "maximum": 255
+                              },
+                              "J1939RmComIPduExtId2": {
+                                "type": "integer",
+                                "description": "Second extended identifier byte of the COM I-PDU.",
+                                "minimum": 0,
+                                "maximum": 255
+                              },
+                              "J1939RmComIPduExtId3": {
+                                "type": "integer",
+                                "description": "Third extended identifier byte of the COM I-PDU.",
+                                "minimum": 0,
+                                "maximum": 255
+                              },
+                              "J1939RmComIPduPGN": {
+                                "type": "integer",
+                                "description": "PGN of the COM I-PDU.",
+                                "minimum": 0,
+                                "maximum": 262143
+                              },
+                              "J1939RmComIPduRef": {
+                                "type": "string",
+                                "description": "Reference to the Pdu object representing the I-PDU.",
+                                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Contains the configuration of an I-PDU that is to be transmitted on request by COM.",
+                            "required": [
+                              "J1939RmComIPduPGN",
+                              "J1939RmComIPduRef"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "J1939Rm User representing AUTOSAR COM. Supports requests for COM I-PDUs. Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm."
+                    },
+                    {
+                      "title": "J1939RmDcmUser",
+                      "type": "object",
+                      "properties": {
+                        "J1939RmUserId": {
+                          "type": "integer",
+                          "description": "Identifier used by J1939Dcm when calling J1939Rm_SendAck.",
+                          "minimum": 0,
+                          "maximum": 254
+                        },
+                        "J1939RmUserRequestPGN": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "PGN of DMx PG supported by J1939Dcm.",
+                            "minimum": 0,
+                            "maximum": 262143
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "J1939Rm User representing the J1939Dcm. Requires request indication and transmission of acknowledgement. Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm.",
+                      "required": [
+                        "J1939RmUserId"
+                      ]
+                    },
+                    {
+                      "title": "J1939RmNmUser",
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "J1939Rm User representing the J1939Nm. Requires request indication. Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm."
+                    },
+                    {
+                      "title": "J1939RmRteUser",
+                      "type": "object",
+                      "properties": {
+                        "J1939RmUserAckIndication": {
+                          "type": "boolean",
+                          "description": "Enable AckIndication for this module. In case of CDD, the name is <apiServicePrefix>_AckIndication. In case of RTE, the operation AckIndication of the required port J1939Rm_AckIndication_{user} is called."
+                        },
+                        "J1939RmUserRequestIndication": {
+                          "type": "boolean",
+                          "description": "Enable RequestIndication for this module. In case of J1939Nm or J1939Dcm, the name is fixed. In case of CDD, the name is <apiServicePrefix>_RequestIndication. In case of RTE, J1939Rm will call the operation RequestIndication of the required port J1939Rm_RequestIndication_{user}."
+                        },
+                        "J1939RmUserSendAck": {
+                          "type": "boolean",
+                          "description": "Enable the SendAck API for this module. In case of RTE, the operation SendAck of the provided port J1939Rm_SendAck_{user} is called."
+                        },
+                        "J1939RmUserSendRequest": {
+                          "type": "boolean",
+                          "description": "Enable the SendRequest API for this module. In case of RTE, the operation SendRequest of the provided port J1939Rm_SendRequest_{user} is called."
+                        },
+                        "J1939RmUserTimeoutSupervision": {
+                          "type": "boolean",
+                          "description": "Enable RequestTimeoutIndication and CancelRequestTimeout for this module. RequestTimeoutIndication: In case of CDD, the name is <apiServicePrefix>_RequestTimeoutIndication. In case of RTE, the operation RequestTimeoutIndication of the required port J1939Rm_RequestTimeoutIndication_{user} is called. CancelRequestTimeout: In case of RTE, the operation CancelRequestTimeout of the provided port J1939Rm_CancelRequestTimeout_{user} is called."
+                        },
+                        "J1939RmUserAckPGN": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "PGN supported to be acknowledged to this module. The PGNs supported by different modules should usually be disjunctive.",
+                            "minimum": 0,
+                            "maximum": 262143
+                          }
+                        },
+                        "J1939RmUserId": {
+                          "type": "integer",
+                          "description": "Identifier used by a module using J1939Rm. This parameter is only required when the module uses transmission of requests or acknowledgements.",
+                          "minimum": 0,
+                          "maximum": 254
+                        },
+                        "J1939RmUserRequestPGN": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "PGN supported to be requested from this module. The PGNs supported by different modules should usually be disjunctive.",
+                            "minimum": 0,
+                            "maximum": 262143
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "J1939Rm User representing an application software component (SW-C). SW-Cs may use all services provided by the J1939Rm via service ports. Contains the configuration of a module that uses the request and acknowledgement interfaces of J1939Rm.",
+                      "required": [
+                        "J1939RmUserAckIndication",
+                        "J1939RmUserRequestIndication",
+                        "J1939RmUserSendAck",
+                        "J1939RmUserSendRequest",
+                        "J1939RmUserTimeoutSupervision"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the parameters for the support of a logical J1939 node (identified by an ECU address).",
+            "required": [
+              "J1939RmNmNodeRef",
+              "J1939RmNodeChannelRef",
+              "J1939RmUser"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR J1939Rm module.",
+      "required": [
+        "J1939RmChannel",
+        "J1939RmNode"
+      ]
+    },
+    "J1939RmGeneral": {
+      "type": "object",
+      "properties": {
+        "J1939RmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "J1939RmGatewaySupport": {
+          "type": "boolean",
+          "description": "Enables/disables support for routing Request and Acknowledgement messages."
+        },
+        "J1939RmSupportAckIndication": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of acknowledgement indications."
+        },
+        "J1939RmSupportAckTransmission": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of acknowledgement transmission."
+        },
+        "J1939RmSupportRequest2": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of the Request2 PG. Please note: Transfer is not supported."
+        },
+        "J1939RmSupportRequestIndication": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of request indications."
+        },
+        "J1939RmSupportRequestTransmission": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of request transmission."
+        },
+        "J1939RmSupportTimeoutSupervision": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of request timeout supervision."
+        },
+        "J1939RmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support.",
+          "default": false
+        },
+        "J1939RmMainFunctionPeriod": {
+          "type": "number",
+          "description": "Execution cycle of J1939Rm_MainFunction in seconds.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the module.",
+      "required": [
+        "J1939RmDevErrorDetect",
+        "J1939RmGatewaySupport",
+        "J1939RmMainFunctionPeriod",
+        "J1939RmSupportAckIndication",
+        "J1939RmSupportAckTransmission",
+        "J1939RmSupportRequest2",
+        "J1939RmSupportRequestIndication",
+        "J1939RmSupportRequestTransmission",
+        "J1939RmSupportTimeoutSupervision",
+        "J1939RmVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the J1939 Request Manager.",
+  "required": [
+    "J1939RmConfigSet",
+    "J1939RmGeneral"
+  ]
+}

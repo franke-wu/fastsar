@@ -1,0 +1,347 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FlsConfigSet": {
+      "type": "object",
+      "properties": {
+        "FlsAcErase": {
+          "type": "integer",
+          "description": "Address offset in RAM to which the erase flash access code shall be loaded. Tags: atp.Status=obsolete Used as function pointer to access the erase flash access code. This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcWrite": {
+          "type": "integer",
+          "description": "Address offset in RAM to which the write flash access code shall be loaded. Tags: atp.Status=obsolete Used as function pointer to access the write flash access code. This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxReadFastMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to read or compare in one cycle of the flash driver's job processing function in fast mode. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxReadNormalMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to read or compare in one cycle of the flash driver's job processing function in normal mode. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxWriteFastMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to write in one cycle of the flash driver's job processing function in fast mode. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxWriteNormalMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to write in one cycle of the flash driver's job processing function in normal mode. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsProtection": {
+          "type": "integer",
+          "description": "Erase/write protection settings. Only relevant if supported by hardware. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsDefaultMode": {
+          "type": "string",
+          "description": "This parameter is the default FLS device mode after initialization. Tags: atp.Status=obsolete Implementation Type: MemIf_ModeType. This element is obsolete and will be removed in a future revision.",
+          "enum": [
+            "MEMIF_MODE_FAST",
+            "MEMIF_MODE_SLOW"
+          ]
+        },
+        "FlsJobEndNotification": {
+          "type": "string",
+          "description": "Mapped to the job end notification routine provided by some upper layer module, typically the Fee module. Tags: atp.Status=obsolete"
+        },
+        "FlsJobErrorNotification": {
+          "type": "string",
+          "description": "Mapped to the job error notification routine provided by some upper layer module, typically the Fee module. Tags: atp.Status=obsolete"
+        },
+        "FlsExternalDriver": {
+          "type": "object",
+          "properties": {
+            "FlsSpiReference": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Reference to SPI sequence (required for external Flash drivers). Tags: atp.Status=obsolete",
+                "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence"
+                }
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container is present for external Flash drivers only. Internal Flash drivers do not use the parameter listed in this container, hence its multiplicity is 0 for internal drivers. Tags: atp.Status=obsolete",
+          "required": [
+            "FlsSpiReference"
+          ]
+        },
+        "FlsSectorList": {
+          "type": "object",
+          "properties": {
+            "FlsSector": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "FlsNumberOfSectors": {
+                    "type": "integer",
+                    "description": "Number of continuous sectors with identical values for FlsSectorSize and Tags: atp.Status=obsolete FlsPageSize. The parameter FlsSectorStartAddress denotes the start address of the first sector. This element is obsolete and will be removed in a future revision.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FlsPageSize": {
+                    "type": "integer",
+                    "description": "Size of one page of this sector. Tags: atp.Status=obsolete Implementation Type: Fls_LengthType. This element is obsolete and will be removed in a future revision.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsSectorSize": {
+                    "type": "integer",
+                    "description": "Size of this sector. Tags: atp.Status=obsolete Implementation Type: Fls_LengthType. This element is obsolete and will be removed in a future revision.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsSectorStartaddress": {
+                    "type": "integer",
+                    "description": "Start address of this sector. Tags: atp.Status=obsolete Implementation Type: Fls_AddressType. This element is obsolete and will be removed in a future revision.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration description of a flashable sector Tags: atp.Status=obsolete",
+                "required": [
+                  "FlsNumberOfSectors",
+                  "FlsPageSize",
+                  "FlsSectorSize",
+                  "FlsSectorStartaddress"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "List of flashable sectors and pages. Tags: atp.Status=obsolete",
+          "required": [
+            "FlsSector"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for runtime configuration parameters of the flash driver. Tags: atp.Status=obsolete Implementation Type: Fls_ConfigType. This element is obsolete and will be removed in a future revision.",
+      "required": [
+        "FlsAcErase",
+        "FlsAcWrite",
+        "FlsDefaultMode",
+        "FlsMaxReadFastMode",
+        "FlsMaxReadNormalMode",
+        "FlsMaxWriteFastMode",
+        "FlsMaxWriteNormalMode",
+        "FlsProtection",
+        "FlsSectorList"
+      ]
+    },
+    "FlsGeneral": {
+      "type": "object",
+      "properties": {
+        "FlsAcLoadOnJobStart": {
+          "type": "boolean",
+          "description": "The flash driver shall load the flash access code to RAM whenever an erase or write job is started and unload (overwrite) it after that job has been finished or canceled. Tags: atp.Status=obsolete true: Flash access code loaded on job start / unloaded on job end or error. false: Flash access code not loaded to / unloaded from RAM at all. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsBlankCheckApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable/disable the Fls_BlankCheck function. Tags: atp.Status=obsolete true: API supported / function provided. false: API not supported / function not provided This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsCancelApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_Cancel function. Tags: atp.Status=obsolete true: API supported / function provided. false: API not supported / function not provided This element is obsolete and will be removed in a future revision."
+        },
+        "FlsCompareApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_Compare function. Tags: atp.Status=obsolete true: API supported / function provided. false: API not supported / function not provided This element is obsolete and will be removed in a future revision."
+        },
+        "FlsDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. Tags: atp.Status=obsolete * true: detection and notification is enabled. * false: detection and notification is disabled. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsEraseVerificationEnabled": {
+          "type": "boolean",
+          "description": "Compile switch to enable erase verification. Tags: atp.Status=obsolete true: memory region is checked to be erased. false: memory region is not checked to be erased. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsGetJobResultApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_GetJobResult function. Tags: atp.Status=obsolete true: API supported / function provided. false: API not supported / function not provided This element is obsolete and will be removed in a future revision."
+        },
+        "FlsGetStatusApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_GetStatus function. Tags: atp.Status=obsolete true: API supported / function provided. false: API not supported / function not provided This element is obsolete and will be removed in a future revision."
+        },
+        "FlsSetModeApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_SetMode function. Tags: atp.Status=obsolete true: API supported / function provided. false: API not supported / function not provided This element is obsolete and will be removed in a future revision."
+        },
+        "FlsTimeoutSupervisionEnabled": {
+          "type": "boolean",
+          "description": "Compile switch to enable timeout supervision. Tags: atp.Status=obsolete true: timeout supervision for read/erase/write/compare jobs enabled. false: timeout supervision for read/erase/write/compare jobs disabled. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsUseInterrupts": {
+          "type": "boolean",
+          "description": "Job processing triggered by hardware interrupt. Tags: atp.Status=obsolete true: Job processing triggered by interrupt (hardware controlled). false: Job processing not triggered by interrupt (software controlled) or the underlying hardware does not support interrupt mode for flash operations. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information. Tags: atp.Status=obsolete true: Version info API enabled. false: Version info API disabled. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsWriteVerificationEnabled": {
+          "type": "boolean",
+          "description": "Compile switch to enable write verification. Tags: atp.Status=obsolete true: written data is compared directly after write. false: written date is not compared directly after write. This element is obsolete and will be removed in a future revision.",
+          "default": false
+        },
+        "FlsBaseAddress": {
+          "type": "integer",
+          "description": "The flash memory start address (see also SWS_Fls_00208 and SWS_Fls_00209). Tags: atp.Status=obsolete This parameter defines the lower boundary for read / write / erase and compare jobs. This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsDriverIndex": {
+          "type": "integer",
+          "description": "Index of the driver, used by FEE. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 254
+        },
+        "FlsTotalSize": {
+          "type": "integer",
+          "description": "The total amount of flash memory in bytes (see also SWS_Fls_00208 and SWS_Fls_00209). Tags: atp.Status=obsolete This parameter in conjunction with FLS_BASE_ADDRESS defines the upper boundary for read / write / erase and compare jobs. This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMainFunctionPeriod": {
+          "type": "number",
+          "description": "Cycle time of calls of the flash driver's main function (in seconds). Tags: atp.Status=obsolete",
+          "minimum": 0
+        },
+        "FlsEcucPartitionRef": {
+          "type": "string",
+          "description": "Maps the Flash driver to zero or one ECUC partition to make the driver API available in this partition. Tags: atp.Status=obsolete",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for general parameters of the flash driver. These parameters are always pre-compile. Tags: atp.Status=obsolete",
+      "required": [
+        "FlsAcLoadOnJobStart",
+        "FlsBaseAddress",
+        "FlsBlankCheckApi",
+        "FlsCancelApi",
+        "FlsCompareApi",
+        "FlsDevErrorDetect",
+        "FlsDriverIndex",
+        "FlsEraseVerificationEnabled",
+        "FlsGetJobResultApi",
+        "FlsGetStatusApi",
+        "FlsMainFunctionPeriod",
+        "FlsSetModeApi",
+        "FlsTimeoutSupervisionEnabled",
+        "FlsTotalSize",
+        "FlsUseInterrupts",
+        "FlsVersionInfoApi",
+        "FlsWriteVerificationEnabled"
+      ]
+    },
+    "FlsPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "FlsAcLocationErase": {
+          "type": "integer",
+          "description": "Position in RAM, to which the erase flash access code has to be loaded. Tags: atp.Status=obsolete Only relevant if the erase flash access code is not position independent. If this information is not provided it is assumed that the erase flash access code is position independent and that therefore the RAM position can be freely configured. This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcLocationWrite": {
+          "type": "integer",
+          "description": "Position in RAM, to which the write flash access code has to be loaded. Tags: atp.Status=obsolete Only relevant if the write flash access code is not position independent. If this information is not provided it is assumed that the write flash access code is position independent and that therefore the RAM position can be freely configured. This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcSizeErase": {
+          "type": "integer",
+          "description": "Number of bytes in RAM needed for the erase flash access code. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcSizeWrite": {
+          "type": "integer",
+          "description": "Number of bytes in RAM needed for the write flash access code. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsErasedValue": {
+          "type": "integer",
+          "description": "The contents of an erased flash memory cell. Tags: atp.Status=obsolete",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsSpecifiedEraseCycles": {
+          "type": "integer",
+          "description": "Number of erase cycles specified for the flash device (usually given in the device data sheet). Tags: atp.Status=obsolete If the number of specified erase cycles depends on the operating environment (temperature, voltage, ...) during reprogramming of the flash device, the minimum number for which a data retention of at least 15 years over the temperature range from -40°C .. +125°C can be guaranteed shall be given. Note: If there are different numbers of specified erase cycles for different flash sectors of the device this parameter has to be extended to a parameter list (similar to the sector list above). This element is obsolete and will be removed in a future revision.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsEraseTime": {
+          "type": "number",
+          "description": "Maximum time to erase one complete flash sector. Tags: atp.Status=obsolete",
+          "minimum": 0
+        },
+        "FlsWriteTime": {
+          "type": "number",
+          "description": "Maximum time to program one complete flash page. Tags: atp.Status=obsolete",
+          "minimum": 0
+        },
+        "FlsExpectedHwId": {
+          "type": "string",
+          "description": "Unique identifier of the hardware device that is expected by this driver (the device for which this driver has been implemented). Tags: atp.Status=obsolete Only relevant for external flash drivers. This element is obsolete and will be removed in a future revision."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container. Tags: atp.Status=obsolete Note that these parameters do not have any configuration class setting, since they are published information. This element is obsolete and will be removed in a future revision.",
+      "required": [
+        "FlsAcLocationErase",
+        "FlsAcLocationWrite",
+        "FlsAcSizeErase",
+        "FlsAcSizeWrite",
+        "FlsEraseTime",
+        "FlsErasedValue",
+        "FlsExpectedHwId",
+        "FlsSpecifiedEraseCycles",
+        "FlsWriteTime"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Fls (internal or external flash driver) module. Tags: atp.Status=obsolete Its multiplicity describes the number of flash drivers present, so there will be one container for each flash driver in the ECUC template. When no flash driver is present then the multiplicity is 0.",
+  "required": [
+    "FlsConfigSet",
+    "FlsGeneral",
+    "FlsPublishedInformation"
+  ]
+}

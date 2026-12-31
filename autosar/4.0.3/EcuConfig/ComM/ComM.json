@@ -1,0 +1,331 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ComMConfigSet": {
+      "type": "object",
+      "properties": {
+        "ComMPncEnabled": {
+          "type": "boolean",
+          "description": "Defines whether in this configuration set the partial networking is enabled.",
+          "default": false
+        },
+        "ComMChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ComMBusType": {
+                "type": "string",
+                "description": "Identifies the bus type of the channel.",
+                "enum": [
+                  "COMM_BUS_TYPE_CAN",
+                  "COMM_BUS_TYPE_ETH",
+                  "COMM_BUS_TYPE_FR",
+                  "COMM_BUS_TYPE_INTERNAL",
+                  "COMM_BUS_TYPE_LIN"
+                ]
+              },
+              "ComMPncGatewayType": {
+                "type": "string",
+                "description": "Identifies the Partial Network Gateway behaviour of a ComMChannel.",
+                "enum": [
+                  "COMM_GATEWAY_TYPE_ACTIVE",
+                  "COMM_GATEWAY_TYPE_PASSIVE"
+                ]
+              },
+              "ComMChannelId": {
+                "type": "integer",
+                "description": "Channel identification number of the corresponding channel.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "ComMFullCommRequestNotificationEnabled": {
+                "type": "boolean",
+                "description": "Defines if the optional SenderReceiver Port of Interface ComM_CurrentChannelRequest will be provided for this channel.",
+                "default": false
+              },
+              "ComMGlobalNvmBlockDescriptor": {
+                "type": "boolean",
+                "description": "If this parameter is set to \"true\", the NoWakeUp inhibition state of the channel shall be stored (in some implementation specific way) in the block pointed to by ComMGlobalNvmBlockDescriptor."
+              },
+              "ComMNoCom": {
+                "type": "boolean",
+                "description": "Not allowed to change state of ComM channel to COMM_SILENT_COMMUNICATION or COMM_FULL_COMMUNICATION.",
+                "default": false
+              },
+              "ComMNoWakeup": {
+                "type": "boolean",
+                "description": "Defines if an ECU is not allowed to wake-up the channel.",
+                "default": false
+              },
+              "ComMMainFunctionPeriod": {
+                "type": "number",
+                "description": "Specifies the period in seconds that the MainFunction has to be triggered with.",
+                "minimum": 0.001,
+                "maximum": 0.1,
+                "default": 0.02
+              },
+              "ComMNetworkManagement": {
+                "type": "object",
+                "properties": {
+                  "ComMNmLightTimeout": {
+                    "type": "number",
+                    "description": "Defines the timeout (in seconds) after COMM_FULL_COMMUNICATION sub-state COMM_FULL_COM_READY_SLEEP is left.",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "default": 10
+                  },
+                  "ComMNmVariant": {
+                    "type": "string",
+                    "description": "Defines the functionality of the networkmanagement.",
+                    "enum": [
+                      "FULL",
+                      "LIGHT",
+                      "NONE",
+                      "PASSIVE"
+                    ]
+                  },
+                  "ComMPncNmRequest": {
+                    "type": "boolean",
+                    "description": "If this parameter equals true then every time a FULL Communication is requested due to a change in the PNC state machine to PNC_REQUESTED Nm shall be called using the API Nm_NetworkRequest.",
+                    "default": false
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration parameters of the networkmanagement.",
+                "required": [
+                  "ComMNmVariant",
+                  "ComMPncNmRequest"
+                ]
+              },
+              "ComMUserPerChannel": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ComMUserChannel": {
+                      "type": "string",
+                      "description": "Reference to the ComMUser that corresponds to this channel user.",
+                      "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMUser"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains a list of identifiers that are needed to refer to a user in the system which is linked to a channel.",
+                  "required": [
+                    "ComMUserChannel"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) of the bus channel(s). The channel parameters shall be harmonized within the whole communication stack.",
+            "required": [
+              "ComMBusType",
+              "ComMChannelId",
+              "ComMFullCommRequestNotificationEnabled",
+              "ComMGlobalNvmBlockDescriptor",
+              "ComMMainFunctionPeriod",
+              "ComMNetworkManagement",
+              "ComMNoCom",
+              "ComMNoWakeup"
+            ]
+          }
+        },
+        "ComMPnc": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ComMPncId": {
+                "type": "integer",
+                "description": "Partial network cluster identification number.",
+                "minimum": 0,
+                "maximum": 47
+              },
+              "ComMChannelPerPnc": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the ComMChannel that is required for this PNC.",
+                  "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "ComMUserPerPnc": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the ComMUsers that correspond to this PNC.",
+                  "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMUser"
+                }
+              },
+              "ComMPncComSignal": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ComMPncComSignalDirection": {
+                      "type": "string",
+                      "description": "Indicates the communication direction of this PncComSignal.",
+                      "enum": [
+                        "RX",
+                        "TX"
+                      ]
+                    },
+                    "ComMPncComSignalKind": {
+                      "type": "string",
+                      "description": "Indicates whether this PncComSignal represents EIRA or ERA PNC information.",
+                      "enum": [
+                        "EIRA",
+                        "ERA"
+                      ]
+                    },
+                    "ComMPncComSignalChannelRef": {
+                      "type": "string",
+                      "description": "Reference to the ComMChannel which is used to determine whether this PncComSignal shall participate in the active or passive role (via the parameter ComMPncGatewayType of the ComMChannel).",
+                      "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    },
+                    "ComMPncComSignalRef": {
+                      "type": "string",
+                      "description": "Reference to the ComSignal which is used to transport the partial network channel request information."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Represents the PncComSignals which are used to communicate the EIRA and ERA status of this PNC.",
+                  "required": [
+                    "ComMPncComSignalDirection",
+                    "ComMPncComSignalKind",
+                    "ComMPncComSignalRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of the partial network cluster (PNC).",
+            "required": [
+              "ComMChannelPerPnc",
+              "ComMPncId"
+            ]
+          }
+        },
+        "ComMUser": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ComMUserIdentifier": {
+                "type": "integer",
+                "description": "An identifier that is needed to refer to a user in the system which is designated to request Communication Modes.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "ComMUserEcucPartitionRef": {
+                "type": "string",
+                "description": "Denotes in which \"EcucPartition\" the requester is executed. When the",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains a list of identifiers that are needed to refer to a user in the system which is designated to request Communication modes.",
+            "required": [
+              "ComMUserIdentifier"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is the base for a multiple configuration set.",
+      "required": [
+        "ComMChannel",
+        "ComMUser"
+      ]
+    },
+    "ComMGeneral": {
+      "type": "object",
+      "properties": {
+        "ComMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF.",
+          "default": false
+        },
+        "ComMDirectUserMapping": {
+          "type": "boolean",
+          "description": "If this parameter is set to true the configuration tool shall automatically create a ComMUser per ComMPnc and a ComMUser per ComMChannel.",
+          "default": false
+        },
+        "ComMModeLimitationEnabled": {
+          "type": "boolean",
+          "description": "true if mode limitation functionality shall be enabled.",
+          "default": false
+        },
+        "ComMPncGatewayEnabled": {
+          "type": "boolean",
+          "description": "Enables or disables support of Partial Network Gateway.",
+          "default": false
+        },
+        "ComMPncSupport": {
+          "type": "boolean",
+          "description": "Enables or disables support of partial networking.",
+          "default": false
+        },
+        "ComMSynchronousWakeUp": {
+          "type": "boolean",
+          "description": "Wake up of one channel shall lead to a wake up of all channels if true.",
+          "default": true
+        },
+        "ComMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the possibility to read the published information with the service ComM_GetPublishedInformation().",
+          "default": true
+        },
+        "ComMWakeupInhibitionEnabled": {
+          "type": "boolean",
+          "description": "true if wake up inhibition functionality enabled.",
+          "default": false
+        },
+        "ComMEcuGroupClassification": {
+          "type": "integer",
+          "description": "Defines whether a mode inhibition affects the ECU or not.",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 3
+        },
+        "ComMPncPrepareSleepTimer": {
+          "type": "number",
+          "description": "Time in seconds the PNC state machine shall wait in PNC_PREPARE_SLEEP.",
+          "minimum": 0,
+          "maximum": 63
+        },
+        "ComMTMinFullComModeDuration": {
+          "type": "number",
+          "description": "Minimum time duration in seconds, spent in the COMM_FULL_COMMUNICATION sub-state COMM_FULL_COM_NETWORK_REQUESTED.",
+          "minimum": 0.001,
+          "maximum": 65,
+          "default": 5
+        },
+        "ComMGlobalNvMBlockDescriptor": {
+          "type": "string",
+          "description": "Reference to NVRAM block containing the none volatile data. If this parameter is not configured it means that no NVRam is used at all."
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration parameters of the Communication Manager.",
+      "required": [
+        "ComMDevErrorDetect",
+        "ComMEcuGroupClassification",
+        "ComMModeLimitationEnabled",
+        "ComMPncSupport",
+        "ComMSynchronousWakeUp",
+        "ComMTMinFullComModeDuration",
+        "ComMVersionInfoApi",
+        "ComMWakeupInhibitionEnabled"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the ComM (Communications Manager) module.",
+  "required": [
+    "ComMConfigSet",
+    "ComMGeneral"
+  ]
+}

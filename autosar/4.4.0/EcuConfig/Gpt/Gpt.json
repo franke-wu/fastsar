@@ -1,0 +1,234 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "GptChannelConfigSet": {
+      "type": "object",
+      "properties": {
+        "GptChannelConfiguration": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "GptChannelId": {
+                "type": "integer",
+                "description": "Channel Id of the GPT channel. This value will be assigned to the symbolic name derived of the GptChannelConfiguration container short name.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "GptChannelTickValueMax": {
+                "type": "integer",
+                "description": "Maximum value in ticks, the timer channel is able to count. With the next tick, the timer rolls over to zero.",
+                "minimum": 0,
+                "maximum": 18446744073709552000
+              },
+              "GptChannelMode": {
+                "type": "string",
+                "description": "Specifies the behavior of the timer channel after the target time is reached.",
+                "enum": [
+                  "GPT_CH_MODE_CONTINUOUS",
+                  "GPT_CH_MODE_ONESHOT"
+                ]
+              },
+              "GptChannelTickFrequency": {
+                "type": "number",
+                "description": "Specifies the tick frequency of the timer channel in Hz.",
+                "minimum": 0
+              },
+              "GptEnableWakeup": {
+                "type": "boolean",
+                "description": "Enables wakeup capability of MCU for a channel."
+              },
+              "GptNotification": {
+                "type": "string",
+                "description": "Function pointer to callback function (for non-wakeup notification)"
+              },
+              "GptChannelClkSrcRef": {
+                "type": "string",
+                "description": "Reference to the GptClockReferencePoint from which the channel clock is derived.",
+                "$data": "/AUTOSAR/EcucDefs/Gpt/GptDriverConfiguration/GptClockReferencePoint",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Gpt/GptDriverConfiguration/GptClockReferencePoint"
+                }
+              },
+              "GptChannelEcucPartitionRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Maps a GPT channel to zero or multiple ECUC partitions to limit the access to this channel group. The ECUC partitions referenced are a subset of the ECUC partitions where the GPT driver is mapped to.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                  }
+                }
+              },
+              "GptWakeupConfiguration": {
+                "type": "object",
+                "properties": {
+                  "GptWakeupSourceRef": {
+                    "type": "string",
+                    "description": "In case the wakeup-capability is true this value is transmitted to the Ecu State Manager. Implementation Type: reference to EcuM_WakeupSourceType",
+                    "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Function pointer to callback function (for wakeup notification).",
+                "required": [
+                  "GptWakeupSourceRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an individual GPT channel.",
+            "required": [
+              "GptChannelClkSrcRef",
+              "GptChannelId",
+              "GptChannelMode",
+              "GptChannelTickFrequency",
+              "GptChannelTickValueMax",
+              "GptEnableWakeup"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is the base of a Configuration Set which contains the configured GPT channels. This way, different configuration sets can be defined for post-build process.",
+      "required": [
+        "GptChannelConfiguration"
+      ]
+    },
+    "GptConfigurationOfOptApiServices": {
+      "type": "object",
+      "properties": {
+        "GptDeinitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_DeInit() from the code."
+        },
+        "GptEnableDisableNotificationApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Gpt_EnableNotification() and Gpt_DisableNotification from the code."
+        },
+        "GptTimeElapsedApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_GetTimeElapsed() from the code"
+        },
+        "GptTimeRemainingApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_GetTimeRemaining() from the code."
+        },
+        "GptVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_GetVersionInfo() from the code.",
+          "default": false
+        },
+        "GptWakeupFunctionalityApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Gpt_SetMode(), Gpt_EnableWakeup() Gpt_DisableWakeup() and Gpt_CheckWakeup() from the code."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all configuration switches for configuring optional API services of the GPT driver.",
+      "required": [
+        "GptDeinitApi",
+        "GptEnableDisableNotificationApi",
+        "GptTimeElapsedApi",
+        "GptTimeRemainingApi",
+        "GptVersionInfoApi",
+        "GptWakeupFunctionalityApi"
+      ]
+    },
+    "GptDriverConfiguration": {
+      "type": "object",
+      "properties": {
+        "GptDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "GptPredefTimer100us32bitEnable": {
+          "type": "boolean",
+          "description": "Enables/disables the GPT Predef Timer 100µs32bit."
+        },
+        "GptReportWakeupSource": {
+          "type": "boolean",
+          "description": "Enables/Disables wakeup source reporting."
+        },
+        "GptPredefTimer1usEnablingGrade": {
+          "type": "string",
+          "description": "Specifies the grade of enabling the GPT Predef Timers with 1µs tick duration.",
+          "enum": [
+            "GPT_PREDEF_TIMER_1US_16BIT_ENABLED",
+            "GPT_PREDEF_TIMER_1US_16_24BIT_ENABLED",
+            "GPT_PREDEF_TIMER_1US_16_24_32BIT_ENABLED",
+            "GPT_PREDEF_TIMER_1US_DISABLED"
+          ]
+        },
+        "GptEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the GPT driver to zero or multiple ECUC partitions to make the driver API available in the according partition. Depending on the addressed timer resource the interfaces operate as follows: a) In case of partition local timer resources (n:1 mapping) the API operates as an independent instance in the according ECUC partition. b) In case of global timer resources (1:m mapping) the API operates on the global timer resource either by protected access to the resource or by implementing an according kernel.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "GptKernelEcucPartitionRef": {
+          "type": "string",
+          "description": "Maps the GPT kernel to zero or one ECUC partitions to assign the driver kernel to a certain core. The ECUC partition referenced is a subset of the ECUC partitions where the GPT driver is mapped to. Note: The kernel reference shall not be set in case the GPT driver is implemented without a kernel (refer to definition of GptEcucPartitionRef).",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        },
+        "GptClockReferencePoint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "GptClockReference": {
+                "type": "string",
+                "description": "Reference to a container of the type McuClockReferencePoint, to select an input clock. The configuration editor for the GPT module can support the integrator by only allowing a selection of those clock reference points that can be connected physically to the GPT hardware peripheral. The desired frequency (desired by GPT) has to be the same as the selected and provided frequency of the MCU configuration. This has to be checked automatically.",
+                "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains a parameter, which represents a reference to a container of the type McuClockReferencePoint (defined in module MCU). A container is needed to support multiple clock references (hardware dependent).",
+            "required": [
+              "GptClockReference"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the module-wide configuration (parameters) of the GPT Driver",
+      "required": [
+        "GptClockReferencePoint",
+        "GptDevErrorDetect",
+        "GptPredefTimer100us32bitEnable",
+        "GptPredefTimer1usEnablingGrade",
+        "GptReportWakeupSource"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Gpt (General Purpose Timer) module.",
+  "required": [
+    "GptChannelConfigSet",
+    "GptConfigurationOfOptApiServices",
+    "GptDriverConfiguration"
+  ]
+}

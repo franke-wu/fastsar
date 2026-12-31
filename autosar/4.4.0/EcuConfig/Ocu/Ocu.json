@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "OcuConfigSet": {
+      "type": "object",
+      "properties": {
+        "OcuCountdirection": {
+          "type": "string",
+          "description": "This parameter indicates the count direction for the whole OCU driver.",
+          "enum": [
+            "OCU_DOWNCOUNTING",
+            "OCU_UPCOUNTING"
+          ]
+        },
+        "OcuChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "OcuAssignedHardwareChannel": {
+                "type": "integer",
+                "description": "The physical hardware channel that is assigned to this logical channel.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "OcuChannelId": {
+                "type": "integer",
+                "description": "Channel Id of the OCU channel. This value will be assigned to the symbolic name derived from the OcuChannel container short name. It defines the assignment of the channel to the physical OCU hardware channel.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "OcuChannelTickDuration": {
+                "type": "integer",
+                "description": "Specifies the number of input clock edges (rising or falling edges) required to increase the channel counter by one (i.e. one counter tick). The value range depends on the used HW, not all values may be relevant",
+                "minimum": 1,
+                "maximum": 32768
+              },
+              "OcuDefaultThreshold": {
+                "type": "integer",
+                "description": "Value of comparison threshold used for Initialization.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "OcuHardwareTriggeredAdc": {
+                "type": "integer",
+                "description": "This parameter is used to allow the OCU channel to trigger an ADC channel upon compare match, if this is supported by hardware. The value of the parameter represents the ADC physical channel to trigger.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0
+              },
+              "OcuHardwareTriggeredDMA": {
+                "type": "integer",
+                "description": "This parameter is used to allow the OCU channel to trigger a DMA channel upon compare match, if this is supported by hardware. The value of the parameter represents the DMA physical channel to trigger.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0
+              },
+              "OcuMaxCounterValue": {
+                "type": "integer",
+                "description": "Maximum value in ticks, the counter of the OCU channel is able to count.",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "OcuNotification": {
+                "type": "string",
+                "description": "Definition of a function pointer to a Callback function."
+              },
+              "OcuOutputPinDefaultState": {
+                "type": "string",
+                "description": "The parameter OcuOutputPinDefaultState represents the state that a pin associated with a channel shall be set to after initialisation.",
+                "enum": [
+                  "OCU_HIGH",
+                  "OCU_LOW"
+                ]
+              },
+              "OcuOutputPinUsed": {
+                "type": "boolean",
+                "description": "Information about the usage of an output pin on this channel. True: the channel uses an output pin. False: the channel does not use an output pin."
+              },
+              "OcuChannelEcucPartitionRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Maps an OCU channel to zero or multiple ECUC partitions to limit the access to this channel. The ECUC partitions referenced are a subset of the ECUC partitions where the OCU driver is mapped to.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                  }
+                }
+              },
+              "OcuHWSpecificSettingsRef": {
+                "type": "string",
+                "description": "Reference to the OcuHWSpecificSettings used by the OcuChannel.",
+                "$data": "/AUTOSAR/EcucDefs/Ocu/OcuConfigSet/OcuHWSpecificSettings",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Ocu/OcuConfigSet/OcuHWSpecificSettings"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an individual OCU channel.",
+            "required": [
+              "OcuAssignedHardwareChannel",
+              "OcuChannelId",
+              "OcuChannelTickDuration",
+              "OcuDefaultThreshold",
+              "OcuMaxCounterValue",
+              "OcuOutputPinUsed"
+            ]
+          }
+        },
+        "OcuHWSpecificSettings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "OcuClockSource": {
+                "type": "string",
+                "description": "The OCU driver specific clock input for the unit can statically be configured to select different clock sources if provided by hardware. Enumeration literals are defined vendor specific.",
+                "enum": []
+              },
+              "OcuPrescale": {
+                "type": "string",
+                "description": "Optional OCU driver specific clock prescale factor, if supported by hardware. Implementation is defined vendor specific.",
+                "enum": []
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains Ocu-specific parameters for selecting the clock source and setting optional prescalers if supported by hardware. Implementation is defined vendor specific."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is the base of a Configuration Set, which contains the configured OCU channels. This way, different configuration sets can be defined for post-build process.",
+      "required": [
+        "OcuChannel"
+      ]
+    },
+    "OcuConfigurationOfOptionalApis": {
+      "type": "object",
+      "properties": {
+        "OcuDeInitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Ocu_DeInit() from the code."
+        },
+        "OcuGetCounterApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Ocu_GetCounter() from the code."
+        },
+        "OcuNotificationSupported": {
+          "type": "boolean",
+          "description": "Adds / removes the services Ocu_EnableNotification() and Ocu_DisableNotification() from the code."
+        },
+        "OcuSetAbsoluteThresholdApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Ocu_SetAbsoluteThreshold() from the code."
+        },
+        "OcuSetPinActionApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Ocu_SetPinAction() from the code."
+        },
+        "OcuSetPinStateApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Ocu_SetPinState() from the code."
+        },
+        "OcuSetRelativeThresholdApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Ocu_SetRelativeThreshold() from the code."
+        },
+        "OcuVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switch to indicate that the Ocu_GetVersionInfo() is supported.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of optional APIs.",
+      "required": [
+        "OcuDeInitApi",
+        "OcuGetCounterApi",
+        "OcuNotificationSupported",
+        "OcuSetAbsoluteThresholdApi",
+        "OcuSetPinActionApi",
+        "OcuSetPinStateApi",
+        "OcuSetRelativeThresholdApi",
+        "OcuVersionInfoApi"
+      ]
+    },
+    "OcuGeneral": {
+      "type": "object",
+      "properties": {
+        "OcuDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "OcuEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the OCU driver to zero or multiple ECUC partitions to make the driver API available in the according partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "OcuKernelEcucPartitionRef": {
+          "type": "string",
+          "description": "Maps the OCU kernel to zero or one ECUC partitions to assign the driver kernel to a certain core. The ECUC partition referenced is a subset of the ECUC partitions where the OCU driver is mapped to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the module-wide configuration parameters of the OCU Driver.",
+      "required": [
+        "OcuDevErrorDetect"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of Ocu (Output Compare Unit) module.",
+  "required": [
+    "OcuConfigSet",
+    "OcuConfigurationOfOptionalApis",
+    "OcuGeneral"
+  ]
+}

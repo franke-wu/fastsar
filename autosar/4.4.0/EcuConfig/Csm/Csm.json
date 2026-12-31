@@ -1,0 +1,2476 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CsmCallbacks": {
+      "type": "object",
+      "properties": {
+        "CsmCallback": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackFunc": {
+                "type": "string",
+                "description": "Callback function to be called if an asynchronous operation has finished. The corresponding job has to be configured to be processed asynchronously."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of a callback function",
+            "required": [
+              "CsmCallbackFunc"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for callback function configurations"
+    },
+    "CsmGeneral": {
+      "type": "object",
+      "properties": {
+        "CsmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "CsmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable availability of the API Csm_GetVersionInfo(). True: API Csm_GetVersionInfo() is available. False: API Csm_GetVersionInfo() is not available.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for common configuration options.",
+      "required": [
+        "CsmDevErrorDetect",
+        "CsmVersionInfoApi"
+      ]
+    },
+    "CsmInOutRedirections": {
+      "type": "object",
+      "properties": {
+        "CsmInOutRedirection": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmInputKeyElementId": {
+                "type": "integer",
+                "description": "Identifier of the key element used as input",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmOutputKeyElementId": {
+                "type": "integer",
+                "description": "Identifier of the key element used as output.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmSecondaryInputKeyElementId": {
+                "type": "integer",
+                "description": "Identifier of the key element used as secondary input.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmSecondaryOutputKeyElementId": {
+                "type": "integer",
+                "description": "Identifier of the key element used as secondary output.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmTertiaryInputKeyElementId": {
+                "type": "integer",
+                "description": "Identifier of the key element used as tertiary input.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmInputKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the key used as input.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "CsmOutputKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the key used as output.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "CsmSecondaryInputKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the key used as secondary input.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "CsmSecondaryOutputKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the key used as secondary output.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "CsmTertiaryInputKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the key used as tertiary input.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of a CSM redirection. A redirection let a CSM job use a specific key element as input or/and output."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration for CSM redirection configurations",
+      "required": [
+        "CsmInOutRedirection"
+      ]
+    },
+    "CsmJobs": {
+      "type": "object",
+      "properties": {
+        "CsmJob": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmJobId": {
+                "type": "integer",
+                "description": "Identifier of the CSM job. The set of actually configured identifiers shall be consecutive and gapless.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmJobPriority": {
+                "type": "integer",
+                "description": "Priority of the job. The higher the value, the higher the job's priority.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmJobInterfaceUsePort": {
+                "type": "string",
+                "description": "Does the job need RTE interfaces?",
+                "enum": [
+                  "CRYPTO_USE_FNC",
+                  "CRYPTO_USE_PORT",
+                  "CRYPTO_USE_PORT_OPTIMIZED"
+                ]
+              },
+              "CsmJobServiceInterfaceContextUsePort": {
+                "type": "string",
+                "description": "Does the job need RTE interfaces for context operations",
+                "enum": [
+                  "CRYPTO_USE_FNC",
+                  "CRYPTO_USE_PORT"
+                ]
+              },
+              "CsmProcessingMode": {
+                "type": "string",
+                "description": "Determines how the interface shall be used for that job. Synchronous processing returns with the result while asynchronous processing returns without processing the job. The caller will be notified by the corresponding callback.",
+                "enum": [
+                  "CRYPTO_PROCESSING_ASYNC",
+                  "CRYPTO_PROCESSING_SYNC"
+                ]
+              },
+              "CsmInOutRedirectionRef": {
+                "type": "string",
+                "description": "This parameter refers to the used redirection.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmInOutRedirections/CsmInOutRedirection",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmInOutRedirections/CsmInOutRedirection"
+                }
+              },
+              "CsmJobKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the key which shall be used for the CsmPrimitive. It's possible to use a CsmKey for different jobs",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "CsmJobPrimitiveCallbackRef": {
+                "type": "string",
+                "description": "This parameter refers to the used CsmCallback. The referred CsmCallback is called when the crypto job has been finished.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmCallbacks/CsmCallback",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmCallbacks/CsmCallback"
+                }
+              },
+              "CsmJobPrimitiveRef": {
+                "type": "string",
+                "description": "This parameter refers to the used CsmPrimitive. Different jobs may refer to one CsmPrimitive. The referred CsmPrimitive provides detailed information on the actual cryptographic routine.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmPrimitives",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmPrimitives"
+                }
+              },
+              "CsmJobQueueRef": {
+                "type": "string",
+                "description": "This parameter refers to the queue. The queue is used if the underlying crypto driver object is busy. The queue refers also to the channel which is used.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmQueues/CsmQueue",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmQueues/CsmQueue"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of CSM job. The container name serves as a symbolic name for the identifier of a job configuration.",
+            "required": [
+              "CsmJobId",
+              "CsmJobInterfaceUsePort",
+              "CsmJobKeyRef",
+              "CsmJobPrimitiveRef",
+              "CsmJobPriority",
+              "CsmJobQueueRef",
+              "CsmProcessingMode"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for configuration of CSM jobs.",
+      "required": [
+        "CsmJob"
+      ]
+    },
+    "CsmKeys": {
+      "type": "object",
+      "properties": {
+        "CsmKey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmKeyId": {
+                "type": "integer",
+                "description": "Identifier of the CsmKey. The set of actually configured identifiers shall be consecutive and gapless.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CsmKeyUsePort": {
+                "type": "boolean",
+                "description": "Does the key need RTE interfaces? True: RTE interfaces used for this key False: No RTE interfaces used for this key"
+              },
+              "CsmKeyRef": {
+                "type": "string",
+                "description": "This parameter refers to the used CryIfKey. The underlying CryIfKey refers to a specific CryptoKey in the Crypto Driver.",
+                "$data": "/AUTOSAR/EcucDefs/CryIf/CryIfKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/CryIf/CryIfKey"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of a CSM key. The container name serves as a symbolic name for the identifier of a key configuration.",
+            "required": [
+              "CsmKeyId",
+              "CsmKeyRef",
+              "CsmKeyUsePort"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for CSM key configurations."
+    },
+    "CsmMainFunction": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CsmMainFunctionPeriod": {
+            "type": "number",
+            "description": "Specifies the period of main function Csm_MainFunction in seconds.",
+            "minimum": 0
+          },
+          "CsmMainFunctionPartitionRef": {
+            "type": "string",
+            "description": "Reference to EcucPartition, where the according CsmMainFunction instance is assigned to.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Each element of this container defines one instance of Csm_MainFunction. For each partition, where the Csm module shall be instantiated, at least one MainFunction instance needs to be configured.",
+        "required": [
+          "CsmMainFunctionPartitionRef"
+        ]
+      }
+    },
+    "CsmPrimitives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CsmAEADDecrypt": {
+            "type": "object",
+            "properties": {
+              "CsmAEADDecryptConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmAEADDecryptAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_EEA3"
+                    ]
+                  },
+                  "CsmAEADDecryptAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_12ROUNDS",
+                      "CRYPTO_ALGOMODE_20ROUNDS",
+                      "CRYPTO_ALGOMODE_8ROUNDS",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GCM"
+                    ]
+                  },
+                  "CsmAEADDecryptAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Defines the secondary family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_POLY1305"
+                    ]
+                  },
+                  "CsmAEADDecryptAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the AEAD decryption key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADDecryptAssociatedDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input associated data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADDecryptCiphertextMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input ciphertext buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADDecryptPlaintextMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the output plaintext buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADDecryptTagLength": {
+                    "type": "integer",
+                    "description": "Size of the input tag buffer in BITS for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.\"",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADDecryptAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmAEADDecryptAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmAEADDecryptAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmAEADDecryptKeyRef": {
+                    "type": "string",
+                    "description": "This parameter refers to the key used for that decryption primitive.",
+                    "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                    }
+                  },
+                  "CsmAEADDecryptQueueRef": {
+                    "type": "string",
+                    "description": "This parameter refers to the queue used for that decryption primitive.",
+                    "$data": "/AUTOSAR/EcucDefs/Csm/CsmQueues/CsmQueue",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmQueues/CsmQueue"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM decryption interface. The container name serves as a symbolic name for the identifier of an decryption interface.",
+                "required": [
+                  "CsmAEADDecryptAlgorithmFamily",
+                  "CsmAEADDecryptAlgorithmKeyLength",
+                  "CsmAEADDecryptAlgorithmMode",
+                  "CsmAEADDecryptAlgorithmSecondaryFamily",
+                  "CsmAEADDecryptKeyRef",
+                  "CsmAEADDecryptQueueRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of AEAD decryption primitives",
+            "required": [
+              "CsmAEADDecryptConfig"
+            ]
+          },
+          "CsmAEADEncrypt": {
+            "type": "object",
+            "properties": {
+              "CsmAEADEncryptConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmAEADEncryptAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_EEA3"
+                    ]
+                  },
+                  "CsmAEADEncryptAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_12ROUNDS",
+                      "CRYPTO_ALGOMODE_20ROUNDS",
+                      "CRYPTO_ALGOMODE_8ROUNDS",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GCM"
+                    ]
+                  },
+                  "CsmAEADEncryptAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Defines the secondary family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_POLY1305"
+                    ]
+                  },
+                  "CsmAEADEncryptAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the AEAD encryption key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADEncryptAssociatedDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input associated data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADEncryptCiphertextMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the output ciphertext buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADEncryptPlaintextMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input plaintext buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADEncryptTagLength": {
+                    "type": "integer",
+                    "description": "Size of the output tag length buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmAEADEncryptAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmAEADEncryptAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmAEADEncryptAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmAEADEncryptKeyRef": {
+                    "type": "string",
+                    "description": "This parameter refers to the key used for that encryption primitive.",
+                    "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                    }
+                  },
+                  "CsmAEADEncryptQueueRef": {
+                    "type": "string",
+                    "description": "This parameter refers to the queue used for that encryption primitive.",
+                    "$data": "/AUTOSAR/EcucDefs/Csm/CsmQueues/CsmQueue",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmQueues/CsmQueue"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM encryption interface. The container name serves as a symbolic name for the identifier of an encryption interface.",
+                "required": [
+                  "CsmAEADEncryptAlgorithmFamily",
+                  "CsmAEADEncryptAlgorithmKeyLength",
+                  "CsmAEADEncryptAlgorithmMode",
+                  "CsmAEADEncryptAlgorithmSecondaryFamily",
+                  "CsmAEADEncryptKeyRef",
+                  "CsmAEADEncryptQueueRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of AEAD encryption primitives",
+            "required": [
+              "CsmAEADEncryptConfig"
+            ]
+          },
+          "CsmCustom": {
+            "type": "object",
+            "properties": {
+              "CsmCustomConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmCustomAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmCustomAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmCustomAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmCustomInputMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmCustomOutputMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmCustomSecondaryInputMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmCustomSecondaryOutputMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmCustomTargetKeyMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the Key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmCustomTertiaryInputMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmCustomAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmCustomAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmCustomAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for custom primitive configuration configuration parameters",
+                "required": [
+                  "CsmCustomAlgorithmFamily",
+                  "CsmCustomAlgorithmFamilyCustomRef",
+                  "CsmCustomAlgorithmMode",
+                  "CsmCustomAlgorithmModeCustomRef",
+                  "CsmCustomAlgorithmSecondaryFamily",
+                  "CsmCustomAlgorithmSecondaryFamilyCustomRef",
+                  "CsmCustomInputMaxLength",
+                  "CsmCustomOutputMaxLength",
+                  "CsmCustomSecondaryInputMaxLength",
+                  "CsmCustomSecondaryOutputMaxLength",
+                  "CsmCustomTargetKeyMaxLength",
+                  "CsmCustomTertiaryInputMaxLength"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of a CSM custom crypto primitive.",
+            "required": [
+              "CsmCustomConfig"
+            ]
+          },
+          "CsmDecrypt": {
+            "type": "object",
+            "properties": {
+              "CsmDecryptConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmDecryptAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_RSA"
+                    ]
+                  },
+                  "CsmDecryptAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_12ROUNDS",
+                      "CRYPTO_ALGOMODE_20ROUNDS",
+                      "CRYPTO_ALGOMODE_8ROUNDS",
+                      "CRYPTO_ALGOMODE_CBC",
+                      "CRYPTO_ALGOMODE_CFB",
+                      "CRYPTO_ALGOMODE_CTR",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_ECB",
+                      "CRYPTO_ALGOMODE_OFB",
+                      "CRYPTO_ALGOMODE_RSAES_OAEP",
+                      "CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5",
+                      "CRYPTO_ALGOMODE_XTS"
+                    ]
+                  },
+                  "CsmDecryptAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the secondary algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256"
+                    ]
+                  },
+                  "CsmDecryptAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the encryption key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmDecryptDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input ciphertext buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmDecryptResultMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmDecryptAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmDecryptAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmDecryptAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM decryption interface. The container name serves as a symbolic name for the identifier of an decryption interface.",
+                "required": [
+                  "CsmDecryptAlgorithmFamily",
+                  "CsmDecryptAlgorithmKeyLength",
+                  "CsmDecryptAlgorithmMode",
+                  "CsmDecryptAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of Decryption primitives",
+            "required": [
+              "CsmDecryptConfig"
+            ]
+          },
+          "CsmEncrypt": {
+            "type": "object",
+            "properties": {
+              "CsmEncryptConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmEncryptAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_RSA"
+                    ]
+                  },
+                  "CsmEncryptAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_12ROUNDS",
+                      "CRYPTO_ALGOMODE_20ROUNDS",
+                      "CRYPTO_ALGOMODE_8ROUNDS",
+                      "CRYPTO_ALGOMODE_CBC",
+                      "CRYPTO_ALGOMODE_CFB",
+                      "CRYPTO_ALGOMODE_CTR",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_ECB",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_OFB",
+                      "CRYPTO_ALGOMODE_RSAES_OAEP",
+                      "CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5",
+                      "CRYPTO_ALGOMODE_XTS"
+                    ]
+                  },
+                  "CsmEncryptAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256"
+                    ]
+                  },
+                  "CsmEncryptAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the encryption key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmEncryptDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input plaintext buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmEncryptResultMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmEncryptAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmEncryptAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmEncryptAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM encryption interface. The container name serves as a symbolic name for the identifier of an encryption interface.",
+                "required": [
+                  "CsmEncryptAlgorithmFamily",
+                  "CsmEncryptAlgorithmKeyLength",
+                  "CsmEncryptAlgorithmMode",
+                  "CsmEncryptAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of Encryption primitives",
+            "required": [
+              "CsmEncryptConfig"
+            ]
+          },
+          "CsmHash": {
+            "type": "object",
+            "properties": {
+              "CsmHashConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmHashAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SM3"
+                    ]
+                  },
+                  "CsmHashAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmHashAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmHashDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmHashResultLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmHashAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmHashAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmHashAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM hash. The container name serves as a symbolic name for the identifier of a key configuration.",
+                "required": [
+                  "CsmHashAlgorithmFamily",
+                  "CsmHashAlgorithmMode",
+                  "CsmHashAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for Hash Configurations",
+            "required": [
+              "CsmHashConfig"
+            ]
+          },
+          "CsmJobKeyDerive": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeyDeriveConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeyDeriveAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_HKDF",
+                      "CRYPTO_ALGOFAM_KDFX963",
+                      "CRYPTO_ALGOFAM_PBKDF2"
+                    ]
+                  },
+                  "CsmJobKeyDeriveAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CMAC",
+                      "CRYPTO_ALGOMODE_CTRDRBG",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GMAC",
+                      "CRYPTO_ALGOMODE_HMAC",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_SIPHASH_2_4",
+                      "CRYPTO_ALGOMODE_SIPHASH_4_8"
+                    ]
+                  },
+                  "CsmJobKeyDeriveAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256"
+                    ]
+                  },
+                  "CsmJobKeyDeriveAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeyDeriveAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeyDeriveAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM key derive operation. The container name serves as a symbolic name for the identifier of a key derive configuration.",
+                "required": [
+                  "CsmJobKeyDeriveAlgorithmFamily",
+                  "CsmJobKeyDeriveAlgorithmMode",
+                  "CsmJobKeyDeriveAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeyDerive primitives",
+            "required": [
+              "CsmJobKeyDeriveConfig"
+            ]
+          },
+          "CsmJobKeyExchangeCalcPubVal": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeyExchangeCalcPubValConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeyExchangeCalcPubValAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_DH",
+                      "CRYPTO_ALGOFAM_ECDH",
+                      "CRYPTO_ALGOFAM_RSA"
+                    ]
+                  },
+                  "CsmJobKeyExchangeCalcPubValAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeyExchangeCalcPubValAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_ECCANSI",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECCSEC",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_X25519"
+                    ]
+                  },
+                  "CsmJobKeyExchangeCalcPubValAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeyExchangeCalcPubValAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeyExchangeCalcPubValAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM JobKeyExchangeCalcPubVal. The container name serves as a symbolic name for the identifier of a key configuration.",
+                "required": [
+                  "CsmJobKeyExchangeCalcPubValAlgorithmFamily",
+                  "CsmJobKeyExchangeCalcPubValAlgorithmMode",
+                  "CsmJobKeyExchangeCalcPubValAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeyExchangeCalcPubVal primitives",
+            "required": [
+              "CsmJobKeyExchangeCalcPubValConfig"
+            ]
+          },
+          "CsmJobKeyExchangeCalcSecret": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeyExchangeCalcSecretConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeyExchangeCalcSecretAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_DH",
+                      "CRYPTO_ALGOFAM_ECDH",
+                      "CRYPTO_ALGOFAM_RSA"
+                    ]
+                  },
+                  "CsmJobKeyExchangeCalcSecretAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeyExchangeCalcSecretAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_ECCANSI",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECCSEC",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_X25519"
+                    ]
+                  },
+                  "CsmJobKeyExchangeCalcSecretAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeyExchangeCalcSecretAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeyExchangeCalcSecretAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM JobKeyExchangeCalcSecret. The container name serves as a symbolic name for the identifier of a JobKeyExchangeCalcSecret configuration.",
+                "required": [
+                  "CsmJobKeyExchangeCalcSecretAlgorithmFamily",
+                  "CsmJobKeyExchangeCalcSecretAlgorithmMode",
+                  "CsmJobKeyExchangeCalcSecretAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeyExchangeCalcSecret primitives",
+            "required": [
+              "CsmJobKeyExchangeCalcSecretConfig"
+            ]
+          },
+          "CsmJobKeyGenerate": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeyGenerateConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeyGenerateAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_ECCANSI",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECCSEC",
+                      "CRYPTO_ALGOFAM_ECDH",
+                      "CRYPTO_ALGOFAM_ED25519",
+                      "CRYPTO_ALGOFAM_X25519"
+                    ]
+                  },
+                  "CsmJobKeyGenerateAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeyGenerateAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeyGenerateAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeyGenerateAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeyGenerateAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM key generate operation. The container name serves as a symbolic name for the identifier of a key generate configuration.",
+                "required": [
+                  "CsmJobKeyGenerateAlgorithmFamily",
+                  "CsmJobKeyGenerateAlgorithmMode",
+                  "CsmJobKeyGenerateAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeyGenerate primitives",
+            "required": [
+              "CsmJobKeyGenerateConfig"
+            ]
+          },
+          "CsmJobKeySetInvalid": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeySetInvalidConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeySetInvalidAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeySetInvalidAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeySetInvalidAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the secondary algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeySetInvalidAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeySetInvalidAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeySetInvalidAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM key set invalid operation.",
+                "required": [
+                  "CsmJobKeySetInvalidAlgorithmFamily",
+                  "CsmJobKeySetInvalidAlgorithmMode",
+                  "CsmJobKeySetInvalidAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeySetInvalid primitives",
+            "required": [
+              "CsmJobKeySetInvalidConfig"
+            ]
+          },
+          "CsmJobKeySetValid": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeySetValidConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeySetValidAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeySetValidAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeySetValidAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the secondary algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeySetValidAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeySetValidAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeySetValidAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM key set valid operation. The container name serves as a symbolic name for the identifier of a key configuration.",
+                "required": [
+                  "CsmJobKeySetValidAlgorithmFamily",
+                  "CsmJobKeySetValidAlgorithmMode",
+                  "CsmJobKeySetValidAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeySetValid primitives",
+            "required": [
+              "CsmJobKeySetValidConfig"
+            ]
+          },
+          "CsmJobKeyUnwrap": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeyUnwrapConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeyUnwrapAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_CUSTOM"
+                    ]
+                  },
+                  "CsmJobKeyUnwrapAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_AESKEYWRAP",
+                      "CRYPTO_ALGOMODE_CUSTOM"
+                    ]
+                  },
+                  "CsmJobKeyUnwrapAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeyUnwrapAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the key encryption key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmJobKeyUnwrapAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeyUnwrapAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeyUnwrapAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM key unwrap operation. The container name serves as a symbolic name for the identifier of a key unwrap configuration.",
+                "required": [
+                  "CsmJobKeyUnwrapAlgorithmFamily",
+                  "CsmJobKeyUnwrapAlgorithmKeyLength",
+                  "CsmJobKeyUnwrapAlgorithmMode",
+                  "CsmJobKeyUnwrapAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeyUnWrap primitives",
+            "required": [
+              "CsmJobKeyUnwrapConfig"
+            ]
+          },
+          "CsmJobKeyWrap": {
+            "type": "object",
+            "properties": {
+              "CsmJobKeyWrapConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobKeyWrapAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_CUSTOM"
+                    ]
+                  },
+                  "CsmJobKeyWrapAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_AESKEYWRAP",
+                      "CRYPTO_ALGOMODE_CUSTOM"
+                    ]
+                  },
+                  "CsmJobKeyWrapAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmJobKeyWrapAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the key encryption key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmJobKeyWrapAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobKeyWrapAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobKeyWrapAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM key wrap operation. The container name serves as a symbolic name for the identifier of a key wrap configuration.",
+                "required": [
+                  "CsmJobKeyWrapAlgorithmFamily",
+                  "CsmJobKeyWrapAlgorithmKeyLength",
+                  "CsmJobKeyWrapAlgorithmMode",
+                  "CsmJobKeyWrapAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of KeyWrap primitives",
+            "required": [
+              "CsmJobKeyWrapConfig"
+            ]
+          },
+          "CsmJobRandomSeed": {
+            "type": "object",
+            "properties": {
+              "CsmJobRandomSeedConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmJobRandomSeedAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_DRBG",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_FIPS186",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_RNG",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SM3"
+                    ]
+                  },
+                  "CsmJobRandomSeedAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CMAC",
+                      "CRYPTO_ALGOMODE_CTRDRBG",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GMAC",
+                      "CRYPTO_ALGOMODE_HMAC",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_SIPHASH_2_4",
+                      "CRYPTO_ALGOMODE_SIPHASH_4_8"
+                    ]
+                  },
+                  "CsmJobRandomSeedAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256"
+                    ]
+                  },
+                  "CsmJobRandomSeedAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmJobRandomSeedAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmJobRandomSeedAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM random seed operation. The container name serves as a symbolic name for the identifier of a random seed configuration.",
+                "required": [
+                  "CsmJobRandomSeedAlgorithmFamily",
+                  "CsmJobRandomSeedAlgorithmMode",
+                  "CsmJobRandomSeedAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of RandomSeed primitives",
+            "required": [
+              "CsmJobRandomSeedConfig"
+            ]
+          },
+          "CsmMacGenerate": {
+            "type": "object",
+            "properties": {
+              "CsmMacGenerateConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmMacGenerateAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_EIA3",
+                      "CRYPTO_ALGOFAM_POLY1305",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_RNG",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SIPHASH",
+                      "CRYPTO_ALGOFAM_SM3"
+                    ]
+                  },
+                  "CsmMacGenerateAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CMAC",
+                      "CRYPTO_ALGOMODE_CTRDRBG",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GMAC",
+                      "CRYPTO_ALGOMODE_HMAC",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_SIPHASH_2_4",
+                      "CRYPTO_ALGOMODE_SIPHASH_4_8"
+                    ]
+                  },
+                  "CsmMacGenerateAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the secondary algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmMacGenerateAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the MAC key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmMacGenerateDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmMacGenerateResultLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmMacGenerateAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmMacGenerateAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmMacGenerateAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM mac generation interface. The container name serves as a symbolic name for the identifier of a MAC generation interface.",
+                "required": [
+                  "CsmMacGenerateAlgorithmFamily",
+                  "CsmMacGenerateAlgorithmKeyLength",
+                  "CsmMacGenerateAlgorithmMode",
+                  "CsmMacGenerateAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of MacGenerate primitives",
+            "required": [
+              "CsmMacGenerateConfig"
+            ]
+          },
+          "CsmMacVerify": {
+            "type": "object",
+            "properties": {
+              "CsmMacVerifyConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmMacVerifyAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_EIA3",
+                      "CRYPTO_ALGOFAM_POLY1305",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_RNG",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SIPHASH",
+                      "CRYPTO_ALGOFAM_SM3",
+                      "CRYPTO_ALGOMODE_CUSTOM"
+                    ]
+                  },
+                  "CsmMacVerifyAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CMAC",
+                      "CRYPTO_ALGOMODE_CTRDRBG",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GMAC",
+                      "CRYPTO_ALGOMODE_HMAC",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_SIPHASH_2_4",
+                      "CRYPTO_ALGOMODE_SIPHASH_4_8"
+                    ]
+                  },
+                  "CsmMacVerifyAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the secondary algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmMacVerifyAlgorithmKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the MAC key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmMacVerifyCompareLength": {
+                    "type": "integer",
+                    "description": "Size of the input MAC buffer in BITS for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmMacVerifyDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmMacVerifyAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmMacVerifyAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmMacVerifyAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM MAC verification interface. The container name serves as a symbolic name for the identifier of a MAC generation interface",
+                "required": [
+                  "CsmMacVerifyAlgorithmFamily",
+                  "CsmMacVerifyAlgorithmKeyLength",
+                  "CsmMacVerifyAlgorithmMode",
+                  "CsmMacVerifyAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of MacVerify primitives",
+            "required": [
+              "CsmMacVerifyConfig"
+            ]
+          },
+          "CsmRandomGenerate": {
+            "type": "object",
+            "properties": {
+              "CsmRandomGenerateConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmRandomGenerateAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_RNG",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SM3"
+                    ]
+                  },
+                  "CsmRandomGenerateAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CTRDRBG",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_GMAC",
+                      "CRYPTO_ALGOMODE_HMAC",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_SIPHASH_2_4",
+                      "CRYPTO_ALGOMODE_SIPHASH_4_8"
+                    ]
+                  },
+                  "CsmRandomGenerateAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET"
+                    ]
+                  },
+                  "CsmRandomGenerateResultLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmRandomGenerateAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmRandomGenerateAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmRandomGenerateAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM random generator. The container name serves as a symbolic name for the identifier of a random generator configuration.",
+                "required": [
+                  "CsmRandomGenerateAlgorithmFamily",
+                  "CsmRandomGenerateAlgorithmMode",
+                  "CsmRandomGenerateAlgorithmSecondaryFamily"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of RandomGenerate primitives",
+            "required": [
+              "CsmRandomGenerateConfig"
+            ]
+          },
+          "CsmSignatureGenerate": {
+            "type": "object",
+            "properties": {
+              "CsmSignatureGenerateConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmSignatureGenerateAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BRAINPOOL",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECDSA",
+                      "CRYPTO_ALGOFAM_ED25519",
+                      "CRYPTO_ALGOFAM_RSA",
+                      "CRYPTO_ALGOFAM_SM2"
+                    ]
+                  },
+                  "CsmSignatureGenerateAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5",
+                      "CRYPTO_ALGOMODE_RSASSA_PSS"
+                    ]
+                  },
+                  "CsmSignatureGenerateAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256"
+                    ]
+                  },
+                  "CsmSignatureGenerateDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmSignatureGenerateKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the signature generate key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmSignatureGenerateResultLength": {
+                    "type": "integer",
+                    "description": "Size of the result data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmSignatureGenerateAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmSignatureGenerateAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmSignatureGenerateAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM signature generation interface. The container name serves as a symbolic name for the identifier of signature generation interface.",
+                "required": [
+                  "CsmSignatureGenerateAlgorithmFamily",
+                  "CsmSignatureGenerateAlgorithmMode",
+                  "CsmSignatureGenerateAlgorithmSecondaryFamily",
+                  "CsmSignatureGenerateKeyLength"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of SignatureGenerate primitives",
+            "required": [
+              "CsmSignatureGenerateConfig"
+            ]
+          },
+          "CsmSignatureVerify": {
+            "type": "object",
+            "properties": {
+              "CsmSignatureVerifyConfig": {
+                "type": "object",
+                "properties": {
+                  "CsmSignatureVerifyAlgorithmFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BRAINPOOL",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECDSA",
+                      "CRYPTO_ALGOFAM_ED25519",
+                      "CRYPTO_ALGOFAM_RSA",
+                      "CRYPTO_ALGOFAM_SM2"
+                    ]
+                  },
+                  "CsmSignatureVerifyAlgorithmMode": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5",
+                      "CRYPTO_ALGOMODE_RSASSA_PSS"
+                    ]
+                  },
+                  "CsmSignatureVerifyAlgorithmSecondaryFamily": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service. This parameter defines the most significant part of the algorithm.",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256"
+                    ]
+                  },
+                  "CsmSignatureVerifyCompareLength": {
+                    "type": "integer",
+                    "description": "Size of the input signature buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmSignatureVerifyDataMaxLength": {
+                    "type": "integer",
+                    "description": "Size of the input data buffer for the synchronous RTE service interface if this primitive is referenced by a Csm job. It may also be possible that other BSW modules use the length parameter for buffer size calculation.",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmSignatureVerifyKeyLength": {
+                    "type": "integer",
+                    "description": "Size of the signature verify key in bytes",
+                    "minimum": 1,
+                    "maximum": 4294967295
+                  },
+                  "CsmSignatureVerifyAlgorithmFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  },
+                  "CsmSignatureVerifyAlgorithmModeCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  },
+                  "CsmSignatureVerifyAlgorithmSecondaryFamilyCustomRef": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family container in the Crypto Driver",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for configuration of a CSM signature verification interface. The container name serves as a symbolic name for the identifier of signature verification interface.",
+                "required": [
+                  "CsmSignatureVerifyAlgorithmFamily",
+                  "CsmSignatureVerifyAlgorithmMode",
+                  "CsmSignatureVerifyAlgorithmSecondaryFamily",
+                  "CsmSignatureVerifyKeyLength"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations of SignatureVerify primitives",
+            "required": [
+              "CsmSignatureVerifyConfig"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container for configuration of CsmPrimitives"
+      }
+    },
+    "CsmQueues": {
+      "type": "object",
+      "properties": {
+        "CsmQueue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmQueueSize": {
+                "type": "integer",
+                "description": "Size of the CsmQueue. If jobs cannot be processed by the underlying hardware since the hardware is busy, the jobs stay in the prioritized queue. If the queue is full, the next job will be rejected.",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "CsmChannelRef": {
+                "type": "string",
+                "description": "Refers to the underlying Crypto Interface channel.",
+                "$data": "/AUTOSAR/EcucDefs/CryIf/CryIfChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/CryIf/CryIfChannel"
+                }
+              },
+              "CsmQueueMainFunctionRef": {
+                "type": "string",
+                "description": "Reference to CsmMainFunction, where the according CsmQueue is assigned to.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmMainFunction",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmMainFunction"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of a CSM queue. A queue has two tasks: 1. queue jobs which cannot be processed since the underlying hardware is busy and 2. refer to channel which shall be used",
+            "required": [
+              "CsmChannelRef",
+              "CsmQueueMainFunctionRef",
+              "CsmQueueSize"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for CSM queue configurations",
+      "required": [
+        "CsmQueue"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Csm (CryptoServiceManager) module.",
+  "required": [
+    "CsmGeneral"
+  ]
+}

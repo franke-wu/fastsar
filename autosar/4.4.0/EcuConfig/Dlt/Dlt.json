@@ -1,0 +1,563 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DltConfigSet": {
+      "type": "object",
+      "properties": {
+        "DltLogLevelSetting": {
+          "type": "object",
+          "properties": {
+            "DltDefaultLogLevel": {
+              "type": "string",
+              "description": "This is the effective log level used in case no filter matches the given AppicationId and ContextId. This can be seen as a fall-through filter definition with wildcard for AppicationId and ContextId, which will be used, when no other filter matches.",
+              "enum": [
+                "DLT_LOG_DEBUG",
+                "DLT_LOG_ERROR",
+                "DLT_LOG_FATAL",
+                "DLT_LOG_INFO",
+                "DLT_LOG_OFF",
+                "DLT_LOG_VERBOSE",
+                "DLT_LOG_WARN"
+              ]
+            },
+            "DltLogLevelThreshold": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DltThreshold": {
+                    "type": "string",
+                    "description": "LogLevel Threshold",
+                    "enum": [
+                      "DLT_LOG_DEBUG",
+                      "DLT_LOG_ERROR",
+                      "DLT_LOG_FATAL",
+                      "DLT_LOG_INFO",
+                      "DLT_LOG_OFF",
+                      "DLT_LOG_VERBOSE",
+                      "DLT_LOG_WARN"
+                    ]
+                  },
+                  "DltLogLevelThresholdSwcContextRef": {
+                    "type": "string",
+                    "description": "Reference to an ApplicationId/ContextId pair to which a LogLevel threshold is assigned.",
+                    "$data": "/AUTOSAR/EcucDefs/Dlt/DltSwc/DltSwcContext",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dlt/DltSwc/DltSwcContext"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains a preconfiguration of ApplicationId / ContextId pairs and their assigned LogLevel threshold.",
+                "required": [
+                  "DltLogLevelThresholdSwcContextRef",
+                  "DltThreshold"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains settings for thresholds.",
+          "required": [
+            "DltDefaultLogLevel"
+          ]
+        },
+        "DltLogOutput": {
+          "type": "object",
+          "properties": {
+            "DltDefaultLogChannelRef": {
+              "type": "string",
+              "description": "Reference to the default log channel, which has to be used for a log/trace output, if no other match has been found.",
+              "$data": "/AUTOSAR/EcucDefs/Dlt/DltConfigSet/DltLogOutput/DltLogChannel",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dlt/DltConfigSet/DltLogOutput/DltLogChannel"
+              }
+            },
+            "DltLogChannel": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DltLogChannelBufferOverflowTimer": {
+                    "type": "number",
+                    "description": "Specifies the cycle time in seconds for resetting the buffer overflow flag in case a buffer overflow occurred.",
+                    "minimum": 0.001,
+                    "maximum": 1
+                  },
+                  "DltLogChannelTransmitCycle": {
+                    "type": "number",
+                    "description": "Specifies the cycle time in seconds of the transmit functionality of this log channel.",
+                    "minimum": 0.001,
+                    "maximum": 1
+                  },
+                  "DltLogChannelBufferSize": {
+                    "type": "integer",
+                    "description": "Buffer size in bytes for the LogChannel specific message buffer.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "DltLogChannelMaxMessageLength": {
+                    "type": "integer",
+                    "description": "The maximum length of a Dlt log or trace message.",
+                    "minimum": 8,
+                    "maximum": 65535
+                  },
+                  "DltLogChannelMaxNumOfRetries": {
+                    "type": "integer",
+                    "description": "The maximum amount of retries for sending a Dlt log or trace message.",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "default": 0
+                  },
+                  "DltLogChannelTrafficShapingBandwidth": {
+                    "type": "integer",
+                    "description": "Set the maximum possible bandwith in bit/s.",
+                    "minimum": 0,
+                    "maximum": 18446744073709552000
+                  },
+                  "DltLogChannelId": {
+                    "type": "string",
+                    "description": "This is the 4 ASCII character long name of the log channel as used in the Dlt control messages as parameter name Dlt_interface"
+                  },
+                  "DltLogChannelSegmentationSupported": {
+                    "type": "boolean",
+                    "description": "Segmentation will be used if a DLT message is larger than Pdu length."
+                  },
+                  "DltLogTraceStatusFlag": {
+                    "type": "boolean",
+                    "description": "Parameter to turn on/off tracing on this LogChannel completely."
+                  },
+                  "DltLogChannelThreshold": {
+                    "type": "string",
+                    "description": "LogLevel Threshold",
+                    "enum": [
+                      "DLT_LOG_DEBUG",
+                      "DLT_LOG_ERROR",
+                      "DLT_LOG_FATAL",
+                      "DLT_LOG_INFO",
+                      "DLT_LOG_OFF",
+                      "DLT_LOG_VERBOSE",
+                      "DLT_LOG_WARN"
+                    ]
+                  },
+                  "DltTxPdu": {
+                    "type": "object",
+                    "properties": {
+                      "DltTxPduId": {
+                        "type": "integer",
+                        "description": "The numerical value used as the ID of this I-PDU. This handle Id is used for the APIs calls Dlt_TxConfirmation, Dlt_TriggerTransmit, Dlt_TriggerIPDUSend or Dlt_TriggerIPDUSendWithMetaData, Dlt_CopyTxData and Dlt_TpTxConfirmation to transmit respectively confirm transmissions of I-PDUs.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "DltTxPduUsesTp": {
+                        "type": "boolean",
+                        "description": "If set to TRUE, the PDU is transmitted using the TP API. If FALSE, the IF API is used."
+                      },
+                      "DltTxPduRef": {
+                        "type": "string",
+                        "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Contains the configuration parameters of the AUTOSAR Dlt module's Tx Pdus.",
+                    "required": [
+                      "DltTxPduRef",
+                      "DltTxPduUsesTp"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains settings for log/trace message output",
+                "required": [
+                  "DltLogChannelBufferOverflowTimer",
+                  "DltLogChannelBufferSize",
+                  "DltLogChannelId",
+                  "DltLogChannelMaxMessageLength",
+                  "DltLogChannelMaxNumOfRetries",
+                  "DltLogChannelSegmentationSupported",
+                  "DltLogChannelThreshold",
+                  "DltLogChannelTransmitCycle",
+                  "DltLogTraceStatusFlag",
+                  "DltTxPdu"
+                ]
+              }
+            },
+            "DltLogChannelAssignment": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DltLogChannelAssignmentSwcContextRef": {
+                    "type": "string",
+                    "description": "Reference to an ApplicationId/ContextId pair that is assigned to a DltLogChannel.",
+                    "$data": "/AUTOSAR/EcucDefs/Dlt/DltSwc/DltSwcContext",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dlt/DltSwc/DltSwcContext"
+                    }
+                  },
+                  "DltLogChannelRef": {
+                    "type": "string",
+                    "description": "Reference to a DltLogChannel that is assigned to an ApplicationId / ContextId pair.",
+                    "$data": "/AUTOSAR/EcucDefs/Dlt/DltConfigSet/DltLogOutput/DltLogChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dlt/DltConfigSet/DltLogOutput/DltLogChannel"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains a preconfiguration of ApplicationId / ContextId pairs and their assigned log channel.",
+                "required": [
+                  "DltLogChannelAssignmentSwcContextRef",
+                  "DltLogChannelRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains settings for log/trace message output",
+          "required": [
+            "DltDefaultLogChannelRef",
+            "DltLogChannel"
+          ]
+        },
+        "DltProtocol": {
+          "type": "object",
+          "properties": {
+            "DltHeaderUseEcuId": {
+              "type": "boolean",
+              "description": "Corresponds to field WEID (With ECU ID). If set ECU ID shall be placed in the header, else not. If DltGeneralNvRAMSupport is enabled the value of the parameter defined here is also the initial value for the corresponding NvRam entry. If DltGeneralNvRAMSupport is not set, Link-Time or Post-Build configuration shall be used."
+            },
+            "DltHeaderUseSessionID": {
+              "type": "boolean",
+              "description": "Corresponds to field WSID (with Session ID). If set the Session ID shall be placed in the header, else not. If DltGeneralNvRAMSupport is enabled the value of the parameter defined here is also the initial value for the corresponding NvRam entry. If DltGeneralNvRAMSupport is not set, Link-Time or Post-Build configuration shall be used."
+            },
+            "DltHeaderUseTimestamp": {
+              "type": "boolean",
+              "description": "Corresponds to field WTMS (With Timestamp). If set the timestamp shall be placed in the header, else not. If DltGeneralNvRAMSupport is enabled the value of the parameter defined here is also the initial value for the corresponding NvRam entry. If DltGeneralNvRAMSupport is not set, Link-Time or Post-Build configuration shall be used."
+            },
+            "DltUseExtHeaderInNonVerbMode": {
+              "type": "boolean",
+              "description": "Non Verbose messages (opposed to verbose messages) do not need an extended header. If this flag is set to true the extended header shall also be used for non verbose messages. If DltGeneralNvRAMSupport is enabled the value of the parameter defined here is also the initial value for the corresponding NvRam entry. If DltGeneralNvRAMSupport is not set, Link-Time or Post-Build configuration shall be used."
+            },
+            "DltUseVerboseMode": {
+              "type": "boolean",
+              "description": "If this flag is set to TRUE, the payload shall be transmitted in verbose mode, else the payload shall be transmitted in none-verbose mode."
+            },
+            "DltEcuId": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false,
+              "description": "This is a choice container to choose between a EcuId value or a callout to get the EcuId.",
+              "oneOf": [
+                {
+                  "title": "DltEcuIdCalloutChoice",
+                  "type": "object",
+                  "properties": {
+                    "DltEcuIdCallout": {
+                      "type": "string",
+                      "description": "If this choice is used the EcuId shall be fetched by calling the here configured callout function."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "EcuId via user defined callout. This is a choice container to choose between a EcuId value or a callout to get the EcuId.",
+                  "required": [
+                    "DltEcuIdCallout"
+                  ]
+                },
+                {
+                  "title": "DltEcuIdValueChoice",
+                  "type": "object",
+                  "properties": {
+                    "DltEcuIdValue": {
+                      "type": "string",
+                      "description": "If this choice is used the EcuId shall be taken from the configured string. This is the name of the ECU for use within the Dlt protocol. If you want to use a number representation type this as character."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "EcuId value configuration This is a choice container to choose between a EcuId value or a callout to get the EcuId.",
+                  "required": [
+                    "DltEcuIdValue"
+                  ]
+                }
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "Configuration parameters for handling the specific protocol variants.",
+          "required": [
+            "DltEcuId",
+            "DltHeaderUseEcuId",
+            "DltHeaderUseSessionID",
+            "DltHeaderUseTimestamp",
+            "DltUseExtHeaderInNonVerbMode",
+            "DltUseVerboseMode"
+          ]
+        },
+        "DltRxPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DltRxPduId": {
+                "type": "integer",
+                "description": "The numerical value used as the ID of this I-PDU. The DltRxPduId is required by the API calls Dlt_RxIndication, Dlt_TpRxIndication, Dlt_StartOfReception and Dlt_CopyRxData to receive I-PDUs from the PduR.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "DltRxPduUsesTp": {
+                "type": "boolean",
+                "description": "If set to TRUE, the PDU is received using the TP API. If FALSE, the IF API is used."
+              },
+              "DltRxPduRef": {
+                "type": "string",
+                "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the Pdu IDs to be used for Dlt control messages reception.",
+            "required": [
+              "DltRxPduRef",
+              "DltRxPduUsesTp"
+            ]
+          }
+        },
+        "DltTraceStatusSetting": {
+          "type": "object",
+          "properties": {
+            "DltDefaultTraceStatus": {
+              "type": "boolean",
+              "description": "This is the effective trace status used in case no filter matches the given ApplicationId and ContextId. This can be seen as a fall-through filter definition with wildcard for ApplicationId and ContextId, which will be used, when no other filter matches."
+            },
+            "DltTraceStatusAssignment": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DltTraceStatus": {
+                    "type": "boolean",
+                    "description": "Trace status for the given ApplicationId/ContextId tuple."
+                  },
+                  "DltTraceStatusAssignmentSwcContextRef": {
+                    "type": "string",
+                    "description": "Reference to an ApplicationId/ContextId pair to which a DltTraceStatus is assigned.",
+                    "$data": "/AUTOSAR/EcucDefs/Dlt/DltSwc/DltSwcContext",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dlt/DltSwc/DltSwcContext"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains a preconfiguration of ApplicationId / ContextId pairs and their assigned trace status.",
+                "required": [
+                  "DltTraceStatus",
+                  "DltTraceStatusAssignmentSwcContextRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains settings for trace status",
+          "required": [
+            "DltDefaultTraceStatus"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container lists all the global Dlt functionalities that can be enabled or disabled at pre-compile time to optimize resource consumption.",
+      "required": [
+        "DltLogLevelSetting",
+        "DltLogOutput",
+        "DltProtocol",
+        "DltTraceStatusSetting"
+      ]
+    },
+    "DltGeneral": {
+      "type": "object",
+      "properties": {
+        "DltGeneralDevErrorDetect": {
+          "type": "boolean",
+          "description": "If the Default Error Tracer (Det) shall be used, this parameter shall be set to TRUE. Otherwise, it shall be set to FALSE."
+        },
+        "DltGeneralInjectionSupport": {
+          "type": "boolean",
+          "description": "Enables or disables the Dlt Injection feature.",
+          "default": false
+        },
+        "DltGeneralNvRAMSupport": {
+          "type": "boolean",
+          "description": "Enables or disables the Dlt NvRAM Support feature.",
+          "default": false
+        },
+        "DltGeneralRegisterContextNotification": {
+          "type": "boolean",
+          "description": "If this parameter is set to TRUE, a Dlt Control Message is sent every time a SWC registeres and/or de-registers at/from the Dlt Module. Else, this notification is not sent.",
+          "default": false
+        },
+        "DltGeneralRxDataPathSupport": {
+          "type": "boolean",
+          "description": "Enables or disables the Rx Data Path to control the Dlt module.",
+          "default": false
+        },
+        "DltGeneralTimeStampSupport": {
+          "type": "boolean",
+          "description": "If a Time Stamp shall be added to the Dlt messages, this configuration parameter shall be set to TRUE. Otherwise, it shall be set to FALSE.",
+          "default": false
+        },
+        "DltGeneralTrafficShapingSupport": {
+          "type": "boolean",
+          "description": "Enables or disables the TrafficShaping feature to limit the maximum bandwidth for Dlt messages. If enabled, the maximum bandwidth can be configured per LogChannel.",
+          "default": true
+        },
+        "DltGeneralVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling Version Info API support. * True: version information API activated * False: version information API deactivated"
+        },
+        "DltGeneralStartUpDelayTimer": {
+          "type": "number",
+          "description": "Configurable delay in s of starting the transmission of Log and Trace messages after the Dlt module has been initialized.",
+          "minimum": 0.001,
+          "maximum": 10
+        },
+        "DltMaxNumberOfChannels": {
+          "type": "integer",
+          "description": "Maximum number of log channels. This value is used to determine the size of arrays of log channel names in the DLT API.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "DltProtocolVersion": {
+          "type": "integer",
+          "description": "Selects the DLT protocol version to be used by Dlt module. Currently the versions 1 and 2 are supported.",
+          "minimum": 1,
+          "maximum": 255,
+          "default": 1
+        },
+        "DltGeneralGptChannelRef": {
+          "type": "string",
+          "description": "If TimeStampSupport is used the Dlt module shall fetch the time from the Gpt module by calling Gpt_GetTimeElapsed with the here referenced GptChannel. The tick duration can be deduced from the GptChannelTickFrequency parameter of the GptChannelConfiguration container. This is necessary to calculate the microsecond resolution timestamp output in the Dlt message. A GPT timer shall be used which starts with value 0 at ECU start-up according to the PRS Dlt Protocol Specification.",
+          "$data": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration"
+          }
+        },
+        "DltGeneralNvRamRef": {
+          "type": "string",
+          "description": "If the Dlt module shall be able to store modified parameters during runtime persistently, this reference shall be set and shall point to the NvmBlock.",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        },
+        "DltGeneralStbMTimeBaseRef": {
+          "type": "string",
+          "description": "If TimeStampSupport is used the Dlt module shall fetch the time from the StbM module by calling StbM_GetCurrentTime with the here referenced StbMSynchronizedTimeBase.",
+          "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container lists all the global Dlt functionalities that can be enabled or disabled at pre-compile time to optimize resource consumption.",
+      "required": [
+        "DltGeneralDevErrorDetect",
+        "DltGeneralInjectionSupport",
+        "DltGeneralNvRAMSupport",
+        "DltGeneralRegisterContextNotification",
+        "DltGeneralRxDataPathSupport",
+        "DltGeneralTimeStampSupport",
+        "DltGeneralTrafficShapingSupport",
+        "DltMaxNumberOfChannels"
+      ]
+    },
+    "DltSwc": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "DltSwcSessionId": {
+            "type": "integer",
+            "description": "An ECU wide unique ID to identify the port a SWC (instance) uses.",
+            "minimum": 0,
+            "maximum": 18446744073709552000
+          },
+          "MaxSwcLogMessageLength": {
+            "type": "integer",
+            "description": "Defines the maximum allowed length (uint16) for LogMessages. The upper limit for the range of this parameter is currently defined by the range of the data type. The actual upper limit for the range of this parameter is identical to the maximum length of all configured Dlt log or trace messages, which is known when all log or trace messages are configured.",
+            "minimum": 8,
+            "maximum": 65535
+          },
+          "MaxSwcTraceMessageLength": {
+            "type": "integer",
+            "description": "Defines the maximum allowed length (uint16) for TraceMessages. The upper limit for the range of this parameter is currently defined by the range of the data type. The actual upper limit for the range of this parameter is identical to the maximum length of all configured Dlt log or trace messages, which is known when all log or trace messages are configured.",
+            "minimum": 8,
+            "maximum": 65535
+          },
+          "DltSwcSupportLogLevelAndTraceStatusChangeNotification": {
+            "type": "boolean",
+            "description": "Flag indicating, whether Dlt has to provide a R-Port for the notification of the SWC about LogLevel or TraceStatus changes.",
+            "default": false
+          },
+          "DltSwcContext": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "DltSwcApplicationId": {
+                  "type": "integer",
+                  "description": "Abbreviation for the SWC (4 characters)",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "DltSwcContextId": {
+                  "type": "integer",
+                  "description": "Abbreviation for the ContextId (4 characters)",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration of ApplicationId / ContextId pairs which are supported by this SWC.",
+              "required": [
+                "DltSwcApplicationId",
+                "DltSwcContextId"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains necessary configuration parameters of the AUTOSAR Dlt module to interact with SWCs.",
+        "required": [
+          "DltSwcSessionId",
+          "DltSwcSupportLogLevelAndTraceStatusChangeNotification",
+          "MaxSwcLogMessageLength",
+          "MaxSwcTraceMessageLength"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Dlt (Log&Trace) module.",
+  "required": [
+    "DltConfigSet",
+    "DltGeneral"
+  ]
+}

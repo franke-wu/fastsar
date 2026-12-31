@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthTrcvConfigSet": {
+      "type": "object",
+      "properties": {
+        "EthTrcvConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthTrcvCtrlIdx": {
+                "type": "integer",
+                "description": "Specifies the controller used for MII access to the transceiver",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthTrcvIdx": {
+                "type": "integer",
+                "description": "Specifies the instance ID of the configured transceiver.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthTrcvMiiIdx": {
+                "type": "integer",
+                "description": "Specifies the transceiver index used for MII access to the transceiver",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthTrcvDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "ETHTRCV_E_ACCESS": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Transceiver access failed\" has occured."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of the individual transceiver",
+            "required": [
+              "EthTrcvCtrlIdx",
+              "EthTrcvIdx",
+              "EthTrcvMiiIdx"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "All underlying parameters may be part of a multiple configuration set.",
+      "required": [
+        "EthTrcvConfig"
+      ]
+    },
+    "EthTrcvGeneral": {
+      "type": "object",
+      "properties": {
+        "EthTrcvDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables / Disables development error detection"
+        },
+        "EthTrcvGetBaudRateApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthTrcv_GetBaudRate API"
+        },
+        "EthTrcvGetDuplexModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthTrcv_GetDuplexMode API"
+        },
+        "EthTrcvGetLinkStateApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthTrcv_GetLinkState API"
+        },
+        "EthTrcvGetTransceiverModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthTrcv_GetTransceiverMode API"
+        },
+        "EthTrcvSetTransceiverModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthTrcv_SetTransceiverMode API"
+        },
+        "EthTrcvStartAutoNegotiationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthTrcv_StartAutoNegotiation API"
+        },
+        "EthTrcvVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API"
+        },
+        "EthTrcvVersionInfoApiMacro": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API macro implementation"
+        },
+        "EthTrcvIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "EthTrcvMaxTrcvsSupported": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 1
+        },
+        "EthTrcvWaitCount": {
+          "type": "integer",
+          "description": "Wait count for transceiver state changes.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "default": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of Ethernet Transceiver Driver module",
+      "required": [
+        "EthTrcvDevErrorDetect",
+        "EthTrcvGetBaudRateApi",
+        "EthTrcvGetDuplexModeApi",
+        "EthTrcvGetLinkStateApi",
+        "EthTrcvGetTransceiverModeApi",
+        "EthTrcvIndex",
+        "EthTrcvMaxTrcvsSupported",
+        "EthTrcvSetTransceiverModeApi",
+        "EthTrcvStartAutoNegotiationApi",
+        "EthTrcvVersionInfoApi",
+        "EthTrcvVersionInfoApiMacro",
+        "EthTrcvWaitCount"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of Ethernet Transceiver Driver module",
+  "required": [
+    "EthTrcvConfigSet",
+    "EthTrcvGeneral"
+  ]
+}

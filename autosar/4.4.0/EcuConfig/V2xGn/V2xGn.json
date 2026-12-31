@@ -1,0 +1,338 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "V2xGnBeaconService": {
+      "type": "object",
+      "properties": {
+        "V2xGnItsGnBeaconServiceMaxJitter": {
+          "type": "number",
+          "description": "Maximum beacon jitter [s]. The Jitter is used for the beacon retransmission. The actual jitter value is a random number between 0 and V2xGnItsGnBeaconServiceMaxJitter. The function introduces a random component for the timer to avoid synchronization issues among GeoAdhoc routers.",
+          "minimum": 0.001,
+          "default": 0.75
+        },
+        "V2xGnItsGnBeaconServiceRetransmitTimer": {
+          "type": "number",
+          "description": "Duration of Beacon service retransmit timer [s].",
+          "minimum": 0.001,
+          "default": 3
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the GeoNetworking configuration parameters related to the beacon service.",
+      "required": [
+        "V2xGnItsGnBeaconServiceMaxJitter",
+        "V2xGnItsGnBeaconServiceRetransmitTimer"
+      ]
+    },
+    "V2xGnConfig": {
+      "type": "object",
+      "properties": {
+        "V2xGnEthIfRef": {
+          "type": "string",
+          "description": "This represents the reference to the Ethernet interface taken to transmit the V2X-Packets to.",
+          "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+          }
+        },
+        "V2xGnRxPdu": {
+          "type": "object",
+          "properties": {
+            "V2xGnRxPduId": {
+              "type": "integer",
+              "description": "PDU identifier used for RxIndication from LSduR. Tags: atp.Status=draft",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "V2xGnRxPduRef": {
+              "type": "string",
+              "description": "Reference to the global PDU. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents the received PDU. This PDU is usually linked to the EthIf via LSduR. It consumes meta data items of the types BROADCAST_8 and ETHERNET_MAC_64. Tags: atp.Status=draft",
+          "required": [
+            "V2xGnRxPduId",
+            "V2xGnRxPduRef"
+          ]
+        },
+        "V2xGnTxPdu": {
+          "type": "object",
+          "properties": {
+            "V2xGnTxPduId": {
+              "type": "integer",
+              "description": "PDU identifier used for TxConfirmation from LSduR. Tags: atp.Status=draft",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "V2xGnTxPduRef": {
+              "type": "string",
+              "description": "Reference to the global PDU. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents the transmitted PDU. This PDU is usually linked to the EthIf via LSduR. It produces meta data items of the type ETHERNET_MAC_64. Tags: atp.Status=draft",
+          "required": [
+            "V2xGnTxPduId",
+            "V2xGnTxPduRef"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the V2xGn module. Tags: atp.Status=draft",
+      "required": [
+        "V2xGnEthIfRef",
+        "V2xGnRxPdu",
+        "V2xGnTxPdu"
+      ]
+    },
+    "V2xGnGeneral": {
+      "type": "object",
+      "properties": {
+        "V2xGnDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xGnVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the V2xGn Module. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xGnItsGnLifetimeLocTE": {
+          "type": "number",
+          "description": "Location table maintenance: Lifetime of an entry in the location table in [s]",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 20
+        },
+        "V2xGnItsGnMinUpdateFrequencyEPV": {
+          "type": "number",
+          "description": "Minimum update frequency of ego position vector (EPV) in [s].",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "V2xGnMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function V2xGn_MainFunction in seconds. V2xGn does not require this information but the BSW scheduler.",
+          "minimum": 0,
+          "default": 0.001
+        },
+        "V2xGnItsGnLocalGnAddr": {
+          "type": "integer",
+          "description": "64bit GeoNetworking Address.",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 1
+        },
+        "V2xGnItsGnMaxGeoNetworkingHeaderSize": {
+          "type": "integer",
+          "description": "Maximum size of GeoNetworking header in [Byte].",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 88
+        },
+        "V2xGnItsGnMaxSduSize": {
+          "type": "integer",
+          "description": "Maximum size of GN-SDU in [Byte].",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 1398
+        },
+        "V2xGnItsGnPaiInterval": {
+          "type": "integer",
+          "description": "Distance related to the confidence interval for latitude and longitude [m]. Used to determine the PAI.",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 80
+        },
+        "V2xGnItsGnProtocolVersion": {
+          "type": "integer",
+          "description": "GeoNetworking protocol version as defined in Annex H of [14]",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 1
+        },
+        "V2xGnItsGnSnDecapResultHandling": {
+          "type": "string",
+          "description": "Indicates the handling of the V2xM_ReqDecap result code.",
+          "enum": [
+            "V2XGN_NON_STRICT_SEC_HANDLING",
+            "V2XGN_STRICT_SEC_HANDLING"
+          ]
+        },
+        "V2xGnItsGnStationType": {
+          "type": "string",
+          "description": "Station Type used in GeoNetworking protocol, RoadSideUnit (15) not supported by AUTOSAR.",
+          "enum": [
+            "V2XFAC_ST_BUS",
+            "V2XFAC_ST_CYCLIST",
+            "V2XFAC_ST_HEAVYTRUCK",
+            "V2XFAC_ST_LIGHTTRUCK",
+            "V2XFAC_ST_MOPED",
+            "V2XFAC_ST_MOTORCYCLE",
+            "V2XFAC_ST_PASSENGERCAR",
+            "V2XFAC_ST_PEDESTRIAN",
+            "V2XFAC_ST_SPECIALVEHICLES",
+            "V2XFAC_ST_TRAILER",
+            "V2XFAC_ST_TRAM",
+            "V2XFAC_ST_UNKNOWN"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container specifies the general configuration parameters of the V2xGn module.",
+      "required": [
+        "V2xGnDevErrorDetect",
+        "V2xGnItsGnLifetimeLocTE",
+        "V2xGnItsGnLocalGnAddr",
+        "V2xGnItsGnMaxGeoNetworkingHeaderSize",
+        "V2xGnItsGnMaxSduSize",
+        "V2xGnItsGnMinUpdateFrequencyEPV",
+        "V2xGnItsGnPaiInterval",
+        "V2xGnItsGnProtocolVersion",
+        "V2xGnItsGnSnDecapResultHandling",
+        "V2xGnItsGnStationType",
+        "V2xGnMainFunctionPeriod",
+        "V2xGnVersionInfoApi"
+      ]
+    },
+    "V2xGnPacketForwarding": {
+      "type": "object",
+      "properties": {
+        "V2xGnItsGnBcForwardingPacketBufferSize": {
+          "type": "integer",
+          "description": "Size of BC forwarding packet buffer [Byte].",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 1024000
+        },
+        "V2xGnItsGnCbfPacketBufferSize": {
+          "type": "integer",
+          "description": "Size of CBF packet buffer [Byte]",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 256000
+        },
+        "V2xGnItsGnDefaultHopLimit": {
+          "type": "integer",
+          "description": "Default hop limit indicating the maximum number of hops a packet travels.",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 10
+        },
+        "V2xGnItsGnDefaultMaxCommunicationRange": {
+          "type": "integer",
+          "description": "Default theoretical maximum communication range [m]",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 1000
+        },
+        "V2xGnItsGnDefaultTrafficClass": {
+          "type": "integer",
+          "description": "Forwarding: Default traffic class",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "V2xGnItsGnDplLength": {
+          "type": "integer",
+          "description": "Length of Duplicate Packet List (DPL) per source (clause A.2 of [18])",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 8
+        },
+        "V2xGnItsGnMaxGeoAreaSize": {
+          "type": "integer",
+          "description": "Maximum size of the geographical area for a GBC and GAC packet [km2]. If the geographical area size exceeds the maximum value, the GeoNetworking packet shall not be sent (source) and not be forwarded (forwarder).",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 80
+        },
+        "V2xGnItsGnMaxPacketDataRate": {
+          "type": "integer",
+          "description": "Maximum packet data rate for a GeoAdhoc router [Byte/s]. If the mean (EMA) packet data rate a of a GeoAdhoc router exceeds the value, packets from this GeoAdhoc router (source or sender) are not forwarded.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "default": 100000
+        },
+        "V2xGnItsGnCbfMaxTime": {
+          "type": "number",
+          "description": "Maximum duration a GeoNetworking packet shall be buffered in the CBF packet buffer [s]",
+          "minimum": 0,
+          "default": 0.001
+        },
+        "V2xGnItsGnCbfMinTime": {
+          "type": "number",
+          "description": "Minimum duration a GeoNetworking packet shall be buffered in the CBF packet buffer [s]",
+          "minimum": 0,
+          "default": 0.001
+        },
+        "V2xGnItsGnDefaultPacketLifetime": {
+          "type": "number",
+          "description": "Default packet lifetime [s].",
+          "minimum": 0,
+          "maximum": 6300,
+          "default": 60
+        },
+        "V2xGnItsGnMaxPacketDataRateEmaBeta": {
+          "type": "number",
+          "description": "Weight factor for the Exponential Moving Average of the packet data rate PDR in percent.",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.9
+        },
+        "V2xGnItsGnMaxPacketLifetime": {
+          "type": "number",
+          "description": "Upper limit of the maximum lifetime [s]",
+          "minimum": 0,
+          "maximum": 6300,
+          "default": 600
+        },
+        "V2xGnItsGnGeoAreaLineForwardingUsed": {
+          "type": "boolean",
+          "description": "Forwarding of GBC/GAC packet if GeoAdhoc router is located outside the destination GeoArea. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the GeoNetworking configuration parameters related to packet forwarding.",
+      "required": [
+        "V2xGnItsGnBcForwardingPacketBufferSize",
+        "V2xGnItsGnCbfMaxTime",
+        "V2xGnItsGnCbfMinTime",
+        "V2xGnItsGnCbfPacketBufferSize",
+        "V2xGnItsGnDefaultHopLimit",
+        "V2xGnItsGnDefaultMaxCommunicationRange",
+        "V2xGnItsGnDefaultPacketLifetime",
+        "V2xGnItsGnDefaultTrafficClass",
+        "V2xGnItsGnDplLength",
+        "V2xGnItsGnGeoAreaLineForwardingUsed",
+        "V2xGnItsGnMaxGeoAreaSize",
+        "V2xGnItsGnMaxPacketDataRate",
+        "V2xGnItsGnMaxPacketDataRateEmaBeta",
+        "V2xGnItsGnMaxPacketLifetime"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the V2xGn (Vehicle-2-X Geo Networking) module.",
+  "required": [
+    "V2xGnBeaconService",
+    "V2xGnConfig",
+    "V2xGnGeneral",
+    "V2xGnPacketForwarding"
+  ]
+}

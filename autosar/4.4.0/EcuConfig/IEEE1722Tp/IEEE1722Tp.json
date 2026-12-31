@@ -1,0 +1,997 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "IEEE1722TpConfig": {
+      "type": "object",
+      "properties": {
+        "IEEE1722TpLowerLayerPduPool": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IEEE1722TpLowerLayerRxPduPoolEntry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "IEEE1722TpLowerLayerRxPduId": {
+                      "type": "integer",
+                      "description": "Definition of the Handle Pdu Id used by the lower layer for Rx Pdu indication. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "IEEE1722TpLowerLayerRxPduRef": {
+                      "type": "string",
+                      "description": "Reference to the EcuC Pdu used for the transport of Rx Pdu from the lower layer. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines one entry in the IEEE1722TpLowerLayerPduPool for Rx direction to be used for the transport of Rx Pdus from the lower layer. Tags: atp.Status=draft This container is only required if at least one stream is consumed by the IEEE1722Tp module. Supported MetaData entry: * TIMETUPLE_TYPE_PTR",
+                  "required": [
+                    "IEEE1722TpLowerLayerRxPduId",
+                    "IEEE1722TpLowerLayerRxPduRef"
+                  ]
+                }
+              },
+              "IEEE1722TpLowerLayerTxPduPoolEntry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "IEEE1722TpLowerLayerTxPduId": {
+                      "type": "integer",
+                      "description": "Definition of the Handle Pdu Id used by the lower layer for Tx Pdu confirmation. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "IEEE1722TpLowerLayerTxPduRef": {
+                      "type": "string",
+                      "description": "Reference to the EcuC Pdu used for the transport of Tx Pdu to the lower layer. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines one entry in the IEEE1722TpLowerLayerPduPool for Tx direction to be used for the transport of Tx Pdus to the lower layer. Tags: atp.Status=draft This container is only required if at least one stream is produced by the IEEE1722Tp module. Supported MetaData entries: * LISTELEM_PTR * ETHERNET_MAC_64",
+                  "required": [
+                    "IEEE1722TpLowerLayerTxPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Each container defines one lower layer Pdu pool (either for Tx or Rx). Each Stream then may select over which Pdu pool their transport shall be done. Tags: atp.Status=draft"
+          }
+        },
+        "IEEE1722TpStream": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IEEE1722TpStreamIdMacAddress": {
+                "type": "string",
+                "description": "Definition of the MAC address part of the Stream Id. Tags: atp.Status=draft"
+              },
+              "IEEE1722TpStreamIdUniquePart": {
+                "type": "integer",
+                "description": "Definition of the unique ID part of the Stream Id. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "IEEE1722TpStreamIndex": {
+                "type": "integer",
+                "description": "Definition of the Handle Index to identify this stream for API access in the communication stack. Tags: atp.Status=draft This value is NOT related to the stream id combined out of IEEE1722TpStreamIdUniquePart and IEEE1722TpStreamIdMacAddress.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "IEEE1722TpStreamVersion": {
+                "type": "integer",
+                "description": "Definition of the stream version. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "IEEE1722TpStreamMaxTransitTime": {
+                "type": "number",
+                "description": "Definition of the max transit time for the stream. Tags: atp.Status=draft Value in seconds."
+              },
+              "IEEE1722TpEthIfClkUnitRef": {
+                "type": "string",
+                "description": "Reference to the EthIfClkUnit from which the current synchronized time could be retrieved (e.g. determine avtp timestamp for transmission). Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController/EthIfClkUnit",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController/EthIfClkUnit"
+                }
+              },
+              "IEEE1722TpStbMSynchronizedTimeBaseRef": {
+                "type": "string",
+                "description": "Reference to the StbMSynchronizedTimeBase from which the current synchronized time could be retrieved (e.g. determine avtp timestamp for transmission). Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+                }
+              },
+              "IEEE1722TpStreamLowerLayerPduPoolRef": {
+                "type": "string",
+                "description": "Reference to one Pdu collection for the transport towards/from the lower layer. Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/IEEE1722Tp/IEEE1722TpConfig/IEEE1722TpLowerLayerPduPool",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IEEE1722Tp/IEEE1722TpConfig/IEEE1722TpLowerLayerPduPool"
+                }
+              },
+              "IEEE1722TpStreamDirection": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "Choice of the IEEE1722 stream direction, either Tx or Rx is configurable. Tags: atp.Status=draft",
+                "oneOf": [
+                  {
+                    "title": "IEEE1722TpStreamRx",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpStreamRxQueue": {
+                        "type": "object",
+                        "properties": {
+                          "IEEE1722TpStreamRxQueueSize": {
+                            "type": "integer",
+                            "description": "Definition of the queue size for the stream Rx queue. The queue is configured in number of to be queued elements. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Definition of an IEEE1722Tp stream Rx queue. Tags: atp.Status=draft",
+                        "required": [
+                          "IEEE1722TpStreamRxQueueSize"
+                        ]
+                      },
+                      "IEEE1722TpUpperLayerRxPduPoolEntry": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "IEEE1722TpStreamRxPduId": {
+                              "type": "integer",
+                              "description": "Definition of the Handle Pdu Id used by the upper layer for Rx Pdu indication. Tags: atp.Status=draft This handle Id is only required if the stream is consumed by the IEEE1722Tp module.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "IEEE1722TpStreamRxPduRef": {
+                              "type": "string",
+                              "description": "Reference to the EcuC Pdu used for the transport of Rx stream Pdu to the upper layer. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container defines one entry in the IEEE1722TpUpperLayerRxPduPool for Rx direction to be used for the transport of Rx Pdus to the upper layer. Tags: atp.Status=draft This container is only required if the stream is consumed by the IEEE1722Tp module and is not an ACF stream. Supported MetaData entries: * IEEE1722TP_COMMON_STREAM_HEADER_PTR * IEEE1722TP_RX_IEC68133_IIDC_PTR * IEEE1722TP_RX_IEC68133_PTR * IEEE1722TP_RX_IEC68133_CIP_NO_SPH_PTR * IEEE1722TP_RX_IEC68133_CIP_WITH_SPH_PTR * IEEE1722TP_RX_AAF_PCM_PTR * IEEE1722TP_RX_AAF_AES3_PTR * IEEE1722TP_RX_RVF_PTR * IEEE1722TP_RX_CRF_PTR",
+                          "required": [
+                            "IEEE1722TpStreamRxPduId",
+                            "IEEE1722TpStreamRxPduRef"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container defines exclusive parameters for Tx direction. Tags: atp.Status=draft Choice of the IEEE1722 stream direction, either Tx or Rx is configurable. Tags: atp.Status=draft"
+                  },
+                  {
+                    "title": "IEEE1722TpStreamTx",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpStreamTxQueue": {
+                        "type": "object",
+                        "properties": {
+                          "IEEE1722TpStreamTxQueueSize": {
+                            "type": "integer",
+                            "description": "Definition of the queue size for the stream Tx queue. The queue is configured in number of to be queued elements. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Definition of an IEEE1722Tp stream Tx queue. Tags: atp.Status=draft",
+                        "required": [
+                          "IEEE1722TpStreamTxQueueSize"
+                        ]
+                      },
+                      "IEEE1722TpUpperLayerTxPduPoolEntry": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "IEEE1722TpStreamTxPduId": {
+                              "type": "integer",
+                              "description": "Definition of the Handle Pdu Id used by the upper layer for Tx Pdu confirmation. Tags: atp.Status=draft",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "IEEE1722TpStreamTxPduRef": {
+                              "type": "string",
+                              "description": "Reference to the EcuC Pdu used for the transport of Tx stream Pdu from the upper layer. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container defines one entry in the IEEE1722TpUpperLayerPduPool for Tx direction to be used for the transport of Tx Pdus from the upper layer. Tags: atp.Status=draft This container is only required if the stream is produced by the IEEE1722Tp module and is not an ACF stream. Supported MetaData entries: * IEEE1722TP_COMMON_STREAM_HEADER_PTR * IEEE1722TP_TX_IEC68133_IIDC_PTR * IEEE1722TP_TX_IEC68133_PTR * IEEE1722TP_TX_IEC68133_CIP_NO_SPH_PTR * IEEE1722TP_TX_IEC68133_CIP_WITH_SPH_PTR * IEEE1722TP_TX_AAF_PCM_PTR * IEEE1722TP_TX_AAF_AES3_PTR * IEEE1722TP_TX_RVF_PTR * IEEE1722TP_TX_CRF_PTR",
+                          "required": [
+                            "IEEE1722TpStreamTxPduRef"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container defines exclusive parameters for Tx direction. Tags: atp.Status=draft Choice of the IEEE1722 stream direction, either Tx or Rx is configurable. Tags: atp.Status=draft"
+                  }
+                ]
+              },
+              "IEEE1722TpStreamSubtype": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "Choice of the IEEE1722 stream subtype. Tags: atp.Status=draft",
+                "oneOf": [
+                  {
+                    "title": "IEEE1722TpStreamAAF",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpStreamAafAes3DataTypeH": {
+                        "type": "integer",
+                        "description": "Definition of the AAF AES3 aes3_data_type_h default value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 255,
+                        "default": 0
+                      },
+                      "IEEE1722TpStreamAafAes3DataTypeL": {
+                        "type": "integer",
+                        "description": "Definition of the AAF AES3 aes3_data_type_l default value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 255,
+                        "default": 0
+                      },
+                      "IEEE1722TpStreamAafAes3StreamsPerFrame": {
+                        "type": "integer",
+                        "description": "Definition of the AAF AES3 stream streams_per_frame. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 1023
+                      },
+                      "IEEE1722TpStreamAafEventDefault": {
+                        "type": "integer",
+                        "description": "Definition of the AAF stream event (evt) default value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 15,
+                        "default": 0
+                      },
+                      "IEEE1722TpStreamAafPcmBitDepth": {
+                        "type": "integer",
+                        "description": "Definition of the AAF PCM stream bit_depth. Tags: atp.Status=draft e.g. 16, 24, 32",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "IEEE1722TpStreamAafPcmChannelsPerFrame": {
+                        "type": "integer",
+                        "description": "Definition of the AAF PCM stream channels_per_frame. Tags: atp.Status=draft e.g. 1: mono, 2: stereo, 8: 7.1 multicannel",
+                        "minimum": 0,
+                        "maximum": 1023
+                      },
+                      "IEEE1722TpStreamAafAes3DataTypeRef": {
+                        "type": "string",
+                        "description": "Definition of the AAF AES3 stream aes3_data_type reference (aes3_dt_ref). Tags: atp.Status=draft",
+                        "enum": [
+                          "IEC61937",
+                          "PCM",
+                          "SMPTE338",
+                          "UNSPECIFIED",
+                          "VENDOR"
+                        ]
+                      },
+                      "IEEE1722TpStreamAafAes3NominalFrameRate": {
+                        "type": "string",
+                        "description": "Definition of the AAF AES3 stream nominal frame rate (nfr). Tags: atp.Status=draft",
+                        "enum": [
+                          "R_16kHz",
+                          "R_176_4kHz",
+                          "R_192kHz",
+                          "R_24kHz",
+                          "R_32kHz",
+                          "R_44_1kHz",
+                          "R_48kHz",
+                          "R_88_2kHz",
+                          "R_8kHz",
+                          "R_96kHz",
+                          "R_USER"
+                        ]
+                      },
+                      "IEEE1722TpStreamAafFormat": {
+                        "type": "string",
+                        "description": "Definition of the AAF stream format. Tags: atp.Status=draft",
+                        "enum": [
+                          "AES3_32BIT",
+                          "FLOAT_32BIT",
+                          "INT_16BIT",
+                          "INT_24BIT",
+                          "INT_32BIT",
+                          "USER"
+                        ]
+                      },
+                      "IEEE1722TpStreamAafPcmNominalSampleRate": {
+                        "type": "string",
+                        "description": "Definition of the AAF PCM stream nominal sample rate (nsr). Tags: atp.Status=draft",
+                        "enum": [
+                          "R_16kHz",
+                          "R_176_4kHz",
+                          "R_192kHz",
+                          "R_24kHz",
+                          "R_32kHz",
+                          "R_44_1kHz",
+                          "R_48kHz",
+                          "R_88_2kHz",
+                          "R_8kHz",
+                          "R_96kHz",
+                          "R_USER"
+                        ]
+                      },
+                      "IEEE1722TpStreamAafSparseTimestamp": {
+                        "type": "boolean",
+                        "description": "Defines the CRF stream sparce timestamp (sp). Tags: atp.Status=draft true = 1 false = 0"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of an IEEE1722 AVTP Audio Format (AAF) stream. Tags: atp.Status=draft Choice of the IEEE1722 stream subtype. Tags: atp.Status=draft",
+                    "required": [
+                      "IEEE1722TpStreamAafEventDefault",
+                      "IEEE1722TpStreamAafFormat",
+                      "IEEE1722TpStreamAafSparseTimestamp"
+                    ]
+                  },
+                  {
+                    "title": "IEEE1722TpStreamACF",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpAcfCollectionThreshold": {
+                        "type": "integer",
+                        "description": "Defines the size threshold in bytes which, when exceeded, triggers the sending of the ACF message. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "IEEE1722TpAcfCollectionTimeout": {
+                        "type": "number",
+                        "description": "Defines a timeout which, when exceeded, triggers the sending of the ACF message. Tags: atp.Status=draft Defined in seconds.",
+                        "minimum": 0,
+                        "maximum": 65.535
+                      },
+                      "IEEE1722TpStreamAcfHeaderType": {
+                        "type": "string",
+                        "description": "Definition of the ACF stream header format. Tags: atp.Status=draft Depending on this selection the AVTP stream data subtype will be defined.",
+                        "enum": [
+                          "NON_TIME_SYNCHRONOUS",
+                          "TIME_SYNCHRONOUS"
+                        ]
+                      },
+                      "IEEE1722TpStreamAcfMixedBusTypeCollection": {
+                        "type": "boolean",
+                        "description": "Defines if this ACF-stream is allowed to collect ACF-messages of different bus kinds (i.e. whether it is allowed to collect CAN and LIN ACF-messages in one ACF-stream message). Tags: atp.Status=draft For the ACF-stream producer this configures the collection behavior. For an ACF-stream consumer this configures that this ACF-stream was produced with this assumption. true = 1: mixed collection is allowed false = 0 : mixed collection is not allowed"
+                      },
+                      "IEEE1722TpStreamAcfPayload": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "Definition of an IEEE1722Tp AVTP Control Format (ACF) stream payload. Tags: atp.Status=draft",
+                          "oneOf": [
+                            {
+                              "title": "IEEE1722TpStreamAcfCan",
+                              "type": "object",
+                              "properties": {
+                                "IEEE1722TpStreamAcfBusId": {
+                                  "type": "integer",
+                                  "description": "Definition of the ACF stream bus_id. Tags: atp.Status=draft",
+                                  "minimum": 0,
+                                  "maximum": 31
+                                },
+                                "IEEE1722TpStreamAcfCanMessageType": {
+                                  "type": "string",
+                                  "description": "Definition of the ACF CAN stream message type. Tags: atp.Status=draft Depending on this selection the ACF stream acf_msg_type will be defined.",
+                                  "enum": [
+                                    "CAN",
+                                    "CAN_BRIEF"
+                                  ]
+                                },
+                                "IEEE1722TpStreamAcfCanPdu": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "IEEE1722TpStreamAcfCanExtendedFrameFormat": {
+                                        "type": "boolean",
+                                        "description": "Defines the ACF CAN stream extended_frame_format (eff). Tags: atp.Status=draft true = 1 false = 0"
+                                      },
+                                      "IEEE1722TpStreamAcfCanFDBitDataRateFormat": {
+                                        "type": "boolean",
+                                        "description": "Represents the CAN-FD Data-rate (FD) format (fdf) switch. This is used, when a PDU is produced by an upper layer and transferred as encapsulated ACF_CAN via an Ethernet network. Tags: atp.Status=draft"
+                                      },
+                                      "IEEE1722TpStreamAcfCanFDBitRateSwitch": {
+                                        "type": "boolean",
+                                        "description": "Represents the CAN-FD bit rate switch (brs). This is used, if a PDU is produced by an upper layer and transferred as encapsulated ACF_CAN via an Ethernet network. Tags: atp.Status=draft"
+                                      },
+                                      "IEEE1722TpStreamAcfCanId": {
+                                        "type": "integer",
+                                        "description": "Definition of the ACF stream CAN Id in case CAN Id is not taken from meta-data. Tags: atp.Status=draft",
+                                        "minimum": 0,
+                                        "maximum": 536870911
+                                      },
+                                      "IEEE1722TpStreamAcfTriggerMode": {
+                                        "type": "string",
+                                        "description": "Defines whether putting this Can/Lin Pdu to the ACF message Tags: atp.Status=draft * always or * never triggers immediate sending of the ACF message.",
+                                        "enum": [
+                                          "TRIGGER_ALWAYS",
+                                          "TRIGGER_NEVER"
+                                        ]
+                                      },
+                                      "IEEE1722TpStreamAcfCanPduFilter": {
+                                        "type": "object",
+                                        "properties": {
+                                          "IEEE1722TpStreamAcfCanIdMask": {
+                                            "type": "integer",
+                                            "description": "Identifier mask which denotes relevant bits in the CAN Identifier. This parameter defines a CAN Identifier range in an alternative way to IEEE1722TpStreamAcfCanIdRange. It identifies the bits of the configured CAN Identifier that must match the received CAN Identifier. Tags: atp.Status=draft Range: 11 bits for Standard CAN Identifier, 29 bits for Extended CAN Identifier.",
+                                            "minimum": 0,
+                                            "maximum": 536870911,
+                                            "default": 536870911
+                                          },
+                                          "IEEE1722TpStreamAcfCanIdRange": {
+                                            "type": "object",
+                                            "properties": {
+                                              "IEEE1722TpStreamAcfCanIdRangeLowerCanId": {
+                                                "type": "integer",
+                                                "description": "Lower CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids are mapped to one PduId.",
+                                                "minimum": 0,
+                                                "maximum": 536870911
+                                              },
+                                              "IEEE1722TpStreamAcfCanIdRangeUpperCanId": {
+                                                "type": "integer",
+                                                "description": "Upper CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids are mapped to one PduId.",
+                                                "minimum": 0,
+                                                "maximum": 536870911
+                                              }
+                                            },
+                                            "additionalProperties": false,
+                                            "description": "Identifier range definition. This parameter defines a CAN Identifier range in an alternative way to IEEE1722TpStreamAcfCanIdMask.",
+                                            "required": [
+                                              "IEEE1722TpStreamAcfCanIdRangeLowerCanId",
+                                              "IEEE1722TpStreamAcfCanIdRangeUpperCanId"
+                                            ]
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "description": "Optional definition of a Can Id filter. This specifically applies to the case where the Can Id is taken from the meta-data and only certain PDUs shall actually pass. Tags: atp.Status=draft If the definition is from Can network to stream, then this filter selects which PDUs shall be put to the stream. If the definition is from stream to Can network, then this filter selects which PDUs shall be put on the Can network."
+                                      },
+                                      "IEEE1722TpStreamAcfRxPdu": {
+                                        "type": "object",
+                                        "properties": {
+                                          "IEEE1722TpStreamAcfPduId": {
+                                            "type": "integer",
+                                            "description": "Definition of the Handle Pdu Id. Tags: atp.Status=draft",
+                                            "minimum": 0,
+                                            "maximum": 65535
+                                          },
+                                          "IEEE1722TpStreamAcfPduRef": {
+                                            "type": "string",
+                                            "description": "Reference to the EcuC Pdu. Tags: atp.Status=draft",
+                                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                                            "$reference": {
+                                              "type": "EcucReferenceDef",
+                                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                                            }
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "description": "This container defines the EcuC Rx Pdu used for the transport of the network specific payload (Can or Lin). Tags: atp.Status=draft Dependency: Either IEEE1722TpStreamAcfTxPdu or IEEE1722TpStreamAcfRxPdu shall be provided. Supported MetaData entries for CAN: * IEEE1722TP_COMMON_STREAM_HEADER_PTR * MESSAGE_TIMESTAMP_64 * MESSAGE_TIMESTAMP_VALID_8 * CAN_ID_32 * CAN_ID_PROPS_8 Supported MetaData entries for LIN: * IEEE1722TP_COMMON_STREAM_HEADER_PTR * MESSAGE_TIMESTAMP_64 * MESSAGE_TIMESTAMP_VALID_8 * LIN_NAD_8",
+                                        "required": [
+                                          "IEEE1722TpStreamAcfPduRef"
+                                        ]
+                                      },
+                                      "IEEE1722TpStreamAcfTxPdu": {
+                                        "type": "object",
+                                        "properties": {
+                                          "IEEE1722TpStreamAcfPduId": {
+                                            "type": "integer",
+                                            "description": "Definition of the Handle Pdu Id. Tags: atp.Status=draft",
+                                            "minimum": 0,
+                                            "maximum": 65535
+                                          },
+                                          "IEEE1722TpStreamAcfPduRef": {
+                                            "type": "string",
+                                            "description": "Reference to the EcuC Pdu. Tags: atp.Status=draft",
+                                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                                            "$reference": {
+                                              "type": "EcucReferenceDef",
+                                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                                            }
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "description": "This container defines the EcuC Tx Pdu used for the transport of the network specific payload (Can or Lin). Tags: atp.Status=draft Dependency: Either IEEE1722TpStreamAcfTxPdu or IEEE1722TpStreamAcfRxPdu shall be provided. Supported MetaData entries for CAN: * CAN_ID_32 * CAN_ID_PROPS_8 Supported MetaData entries for LIN: * LIN_NAD_8",
+                                        "required": [
+                                          "IEEE1722TpStreamAcfPduRef"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Definition of a CAN Pdu transported on this ACF stream. Identification can be done by either explicit CAN Id or via meta-data. Tags: atp.Status=draft",
+                                    "required": [
+                                      "IEEE1722TpStreamAcfTriggerMode"
+                                    ]
+                                  }
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Definition of an IEEE1722Tp AVTP Control Format (ACF) stream payload for CAN and CAN_BRIEF. Tags: atp.Status=draft Definition of an IEEE1722Tp AVTP Control Format (ACF) stream payload. Tags: atp.Status=draft",
+                              "required": [
+                                "IEEE1722TpStreamAcfBusId",
+                                "IEEE1722TpStreamAcfCanMessageType",
+                                "IEEE1722TpStreamAcfCanPdu"
+                              ]
+                            },
+                            {
+                              "title": "IEEE1722TpStreamAcfLin",
+                              "type": "object",
+                              "properties": {
+                                "IEEE1722TpStreamAcfBusId": {
+                                  "type": "integer",
+                                  "description": "Definition of the ACF stream bus_id. Tags: atp.Status=draft",
+                                  "minimum": 0,
+                                  "maximum": 31
+                                },
+                                "IEEE1722TpStreamAcfLinPdu": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "IEEE1722TpStreamAcfLinId": {
+                                        "type": "integer",
+                                        "description": "Definition of the ACF stream Lin Id. Tags: atp.Status=draft",
+                                        "minimum": 0,
+                                        "maximum": 63
+                                      },
+                                      "IEEE1722TpStreamAcfTriggerMode": {
+                                        "type": "string",
+                                        "description": "Defines whether putting this Can/Lin Pdu to the ACF message Tags: atp.Status=draft * always or * never triggers immediate sending of the ACF message.",
+                                        "enum": [
+                                          "TRIGGER_ALWAYS",
+                                          "TRIGGER_NEVER"
+                                        ]
+                                      },
+                                      "IEEE1722TpStreamAcfRxPdu": {
+                                        "type": "object",
+                                        "properties": {
+                                          "IEEE1722TpStreamAcfPduId": {
+                                            "type": "integer",
+                                            "description": "Definition of the Handle Pdu Id. Tags: atp.Status=draft",
+                                            "minimum": 0,
+                                            "maximum": 65535
+                                          },
+                                          "IEEE1722TpStreamAcfPduRef": {
+                                            "type": "string",
+                                            "description": "Reference to the EcuC Pdu. Tags: atp.Status=draft",
+                                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                                            "$reference": {
+                                              "type": "EcucReferenceDef",
+                                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                                            }
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "description": "This container defines the EcuC Rx Pdu used for the transport of the network specific payload (Can or Lin). Tags: atp.Status=draft Dependency: Either IEEE1722TpStreamAcfTxPdu or IEEE1722TpStreamAcfRxPdu shall be provided. Supported MetaData entries for CAN: * IEEE1722TP_COMMON_STREAM_HEADER_PTR * MESSAGE_TIMESTAMP_64 * MESSAGE_TIMESTAMP_VALID_8 * CAN_ID_32 * CAN_ID_PROPS_8 Supported MetaData entries for LIN: * IEEE1722TP_COMMON_STREAM_HEADER_PTR * MESSAGE_TIMESTAMP_64 * MESSAGE_TIMESTAMP_VALID_8 * LIN_NAD_8",
+                                        "required": [
+                                          "IEEE1722TpStreamAcfPduRef"
+                                        ]
+                                      },
+                                      "IEEE1722TpStreamAcfTxPdu": {
+                                        "type": "object",
+                                        "properties": {
+                                          "IEEE1722TpStreamAcfPduId": {
+                                            "type": "integer",
+                                            "description": "Definition of the Handle Pdu Id. Tags: atp.Status=draft",
+                                            "minimum": 0,
+                                            "maximum": 65535
+                                          },
+                                          "IEEE1722TpStreamAcfPduRef": {
+                                            "type": "string",
+                                            "description": "Reference to the EcuC Pdu. Tags: atp.Status=draft",
+                                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                                            "$reference": {
+                                              "type": "EcucReferenceDef",
+                                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                                            }
+                                          }
+                                        },
+                                        "additionalProperties": false,
+                                        "description": "This container defines the EcuC Tx Pdu used for the transport of the network specific payload (Can or Lin). Tags: atp.Status=draft Dependency: Either IEEE1722TpStreamAcfTxPdu or IEEE1722TpStreamAcfRxPdu shall be provided. Supported MetaData entries for CAN: * CAN_ID_32 * CAN_ID_PROPS_8 Supported MetaData entries for LIN: * LIN_NAD_8",
+                                        "required": [
+                                          "IEEE1722TpStreamAcfPduRef"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Definition of a LIN Pdu transported on this ACF stream. Identification can be done by either explicit LIN Id or via meta-data. Tags: atp.Status=draft",
+                                    "required": [
+                                      "IEEE1722TpStreamAcfLinId",
+                                      "IEEE1722TpStreamAcfTriggerMode"
+                                    ]
+                                  }
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Definition of an IEEE1722Tp AVTP Control Format (ACF) stream payload for LIN. Tags: atp.Status=draft ACF message type = 0x03. Definition of an IEEE1722Tp AVTP Control Format (ACF) stream payload. Tags: atp.Status=draft",
+                              "required": [
+                                "IEEE1722TpStreamAcfBusId",
+                                "IEEE1722TpStreamAcfLinPdu"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of an IEEE1722 AVTP Control Format (ACF) stream. Tags: atp.Status=draft Choice of the IEEE1722 stream subtype. Tags: atp.Status=draft",
+                    "required": [
+                      "IEEE1722TpStreamAcfHeaderType",
+                      "IEEE1722TpStreamAcfMixedBusTypeCollection",
+                      "IEEE1722TpStreamAcfPayload"
+                    ]
+                  },
+                  {
+                    "title": "IEEE1722TpStreamCRF",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpStreamCrfBaseFrequency": {
+                        "type": "integer",
+                        "description": "Definition of the CRF stream base frequency. This is defined in Hz. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 536870911
+                      },
+                      "IEEE1722TpStreamCrfTimestampInterval": {
+                        "type": "integer",
+                        "description": "Definition of the CRF stream timestamp interval. This is defined as multiple of base frequency. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "IEEE1722TpStreamCrfFrameSync": {
+                        "type": "boolean",
+                        "description": "Defines the CRF stream frame sync (fs). Tags: atp.Status=draft true = 1 false = 0"
+                      },
+                      "IEEE1722TpStreamCrfPull": {
+                        "type": "string",
+                        "description": "Definition of the CRF stream pull value. Tags: atp.Status=draft",
+                        "enum": [
+                          "PULL_1_0",
+                          "PULL_1_001",
+                          "PULL_1_1_001",
+                          "PULL_1_8",
+                          "PULL_24_25",
+                          "PULL_25_24"
+                        ]
+                      },
+                      "IEEE1722TpStreamCrfType": {
+                        "type": "string",
+                        "description": "Definition of the CRF stream type. Tags: atp.Status=draft",
+                        "enum": [
+                          "AUDIO_SAMPLE",
+                          "MACHINE_CYCLE",
+                          "USER",
+                          "VIDEO_FRAME",
+                          "VIDEO_LINE"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of an IEEE1722 Clock Reference Format (CRF) stream. Tags: atp.Status=draft Choice of the IEEE1722 stream subtype. Tags: atp.Status=draft",
+                    "required": [
+                      "IEEE1722TpStreamCrfBaseFrequency",
+                      "IEEE1722TpStreamCrfFrameSync",
+                      "IEEE1722TpStreamCrfPull",
+                      "IEEE1722TpStreamCrfTimestampInterval",
+                      "IEEE1722TpStreamCrfType"
+                    ]
+                  },
+                  {
+                    "title": "IEEE1722TpStreamIIDC",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpStreamIidcChannel": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC channel. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 31
+                      },
+                      "IEEE1722TpStreamIidcDataBlockSize": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC data block size (DBS). Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "IEEE1722TpStreamIidcFractionNumber": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC fractionNumber (FN). Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "IEEE1722TpStreamIidcStreamFormat": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC stream format (FMT). Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 63
+                      },
+                      "IEEE1722TpStreamIidcSy": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC sy. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 15
+                      },
+                      "IEEE1722TpStreamIidcTag": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC tag. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "IEEE1722TpStreamIidcTCode": {
+                        "type": "integer",
+                        "description": "Definition of the IIDC tcode. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 31
+                      },
+                      "IEEE1722TpStreamIidcSourcePacketHeader": {
+                        "type": "boolean",
+                        "description": "Defines the IIDC source packet header (SPH). Tags: atp.Status=draft true = 1 false = 0"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of an IEEE1722 61883_IIDC (IEC 61883/IIDC over AVTP) stream. Tags: atp.Status=draft Choice of the IEEE1722 stream subtype. Tags: atp.Status=draft",
+                    "required": [
+                      "IEEE1722TpStreamIidcChannel",
+                      "IEEE1722TpStreamIidcDataBlockSize",
+                      "IEEE1722TpStreamIidcFractionNumber",
+                      "IEEE1722TpStreamIidcSourcePacketHeader",
+                      "IEEE1722TpStreamIidcStreamFormat",
+                      "IEEE1722TpStreamIidcSy",
+                      "IEEE1722TpStreamIidcTCode",
+                      "IEEE1722TpStreamIidcTag"
+                    ]
+                  },
+                  {
+                    "title": "IEEE1722TpStreamRVF",
+                    "type": "object",
+                    "properties": {
+                      "IEEE1722TpStreamRvfActivePixels": {
+                        "type": "integer",
+                        "description": "Definition of the RVF stream active_pixels. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "IEEE1722TpStreamRvfEventDefault": {
+                        "type": "integer",
+                        "description": "Definition of the RVF stream event (evt) default value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 15,
+                        "default": 0
+                      },
+                      "IEEE1722TpStreamRvfTotalLines": {
+                        "type": "integer",
+                        "description": "Definition of the RVF stream total_lines. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "IEEE1722TpStreamRvfColorSpace": {
+                        "type": "string",
+                        "description": "Definition of the RVF stream colorspace. Tags: atp.Status=draft",
+                        "enum": [
+                          "BT_Rec_601",
+                          "BT_Rec_709",
+                          "Grayscale",
+                          "ITU_BT_2020",
+                          "User",
+                          "XYZ",
+                          "YCM",
+                          "YCbCr",
+                          "YCgCo",
+                          "sRGB"
+                        ]
+                      },
+                      "IEEE1722TpStreamRvfFrameRate": {
+                        "type": "string",
+                        "description": "Definition of the RVF stream frame_rate. Tags: atp.Status=draft",
+                        "enum": [
+                          "FR_1",
+                          "FR_10",
+                          "FR_100",
+                          "FR_120",
+                          "FR_15",
+                          "FR_150",
+                          "FR_2",
+                          "FR_20",
+                          "FR_200",
+                          "FR_24",
+                          "FR_240",
+                          "FR_25",
+                          "FR_30",
+                          "FR_300",
+                          "FR_48",
+                          "FR_5",
+                          "FR_50",
+                          "FR_60",
+                          "FR_72",
+                          "FR_85",
+                          "FR_User"
+                        ]
+                      },
+                      "IEEE1722TpStreamRvfPixelDepth": {
+                        "type": "string",
+                        "description": "Definition of the RVF stream pixel_depth. Tags: atp.Status=draft",
+                        "enum": [
+                          "PD_10",
+                          "PD_12",
+                          "PD_16",
+                          "PD_8",
+                          "User"
+                        ]
+                      },
+                      "IEEE1722TpStreamRvfPixelFormat": {
+                        "type": "string",
+                        "description": "Definition of the RVF stream pixel_format. Tags: atp.Status=draft",
+                        "enum": [
+                          "PF_4_1_1",
+                          "PF_4_2_0",
+                          "PF_4_2_2",
+                          "PF_4_2_2_4",
+                          "PF_4_4_4",
+                          "PF_4_4_4_4",
+                          "PF_Bayer_bggr",
+                          "PF_Bayer_gbrg",
+                          "PF_Bayer_grbg",
+                          "PF_Bayer_rggb",
+                          "PF_Monochrome",
+                          "PF_User"
+                        ]
+                      },
+                      "IEEE1722TpStreamRvfInterlaced": {
+                        "type": "boolean",
+                        "description": "Defines the RVF stream interlaced (i). Tags: atp.Status=draft true = 1 false = 0"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of an IEEE1722 Raw Video Format (RVF) stream. Tags: atp.Status=draft Choice of the IEEE1722 stream subtype. Tags: atp.Status=draft",
+                    "required": [
+                      "IEEE1722TpStreamRvfActivePixels",
+                      "IEEE1722TpStreamRvfColorSpace",
+                      "IEEE1722TpStreamRvfEventDefault",
+                      "IEEE1722TpStreamRvfFrameRate",
+                      "IEEE1722TpStreamRvfInterlaced",
+                      "IEEE1722TpStreamRvfPixelDepth",
+                      "IEEE1722TpStreamRvfPixelFormat",
+                      "IEEE1722TpStreamRvfTotalLines"
+                    ]
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Definition of an IEEE1722Tp stream. Tags: atp.Status=draft",
+            "required": [
+              "IEEE1722TpEthIfClkUnitRef",
+              "IEEE1722TpStbMSynchronizedTimeBaseRef",
+              "IEEE1722TpStreamDirection",
+              "IEEE1722TpStreamIdUniquePart",
+              "IEEE1722TpStreamIndex",
+              "IEEE1722TpStreamLowerLayerPduPoolRef",
+              "IEEE1722TpStreamMaxTransitTime",
+              "IEEE1722TpStreamSubtype",
+              "IEEE1722TpStreamVersion"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR IEEE1722Tp module. Tags: atp.Status=draft",
+      "required": [
+        "IEEE1722TpLowerLayerPduPool",
+        "IEEE1722TpStream"
+      ]
+    },
+    "IEEE1722TpGeneral": {
+      "type": "object",
+      "properties": {
+        "IEEE1722TpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. Tags: atp.Status=draft * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "IEEE1722TpVersionInfoApi": {
+          "type": "boolean",
+          "description": "If true the IEEE1722Tp_GetVersionInfo API is available. Tags: atp.Status=draft",
+          "default": false
+        },
+        "IEEE1722TpMainFunctionRx": {
+          "type": "object",
+          "properties": {
+            "IEEE1722TpMainFunctionRxPeriod": {
+              "type": "number",
+              "description": "Specifies the period of the Rx main function IEEE1722Tp_MainFunctionRx in seconds. Tags: atp.Status=draft",
+              "minimum": 0
+            },
+            "IEEE1722TpMainFunctionRxPartitionRef": {
+              "type": "string",
+              "description": "Reference to EcucPartition, where the IEEE1722Tp_MainFunctionRx is assigned to. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Defines the IEEE1722TpMainFunctionRx. Tags: atp.Status=draft",
+          "required": [
+            "IEEE1722TpMainFunctionRxPeriod"
+          ]
+        },
+        "IEEE1722TpMainFunctionTx": {
+          "type": "object",
+          "properties": {
+            "IEEE1722TpMainFunctionTxPeriod": {
+              "type": "number",
+              "description": "Specifies the period of the Tx main function IEEE1722Tp_MainFunctionTx in seconds. Tags: atp.Status=draft",
+              "minimum": 0
+            },
+            "IEEE1722TpMainFunctionTxPartitionRef": {
+              "type": "string",
+              "description": "Reference to EcucPartition, where the IEEE1722Tp_MainFunctionTx is assigned to. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Defines the IEEE1722TpMainFunctionTx. Tags: atp.Status=draft",
+          "required": [
+            "IEEE1722TpMainFunctionTxPeriod"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Specifies the general configuration parameters of the IEEE1722Tp. Tags: atp.Status=draft",
+      "required": [
+        "IEEE1722TpDevErrorDetect",
+        "IEEE1722TpMainFunctionRx",
+        "IEEE1722TpMainFunctionTx",
+        "IEEE1722TpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the IEEE1722Tp module. Tags: atp.Status=draft",
+  "required": [
+    "IEEE1722TpConfig",
+    "IEEE1722TpGeneral"
+  ]
+}

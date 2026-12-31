@@ -1,0 +1,771 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthIfConfigSet": {
+      "type": "object",
+      "properties": {
+        "EthIfController": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfCtrlIdx": {
+                "type": "integer",
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet Communication Controllers. Upper layer BSW modules and the EthIf itself use this index to identify a Ethernet CC.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthIfCtrlMtu": {
+                "type": "integer",
+                "description": "Specifies the maximum transmission unit (MTU) of the EthIfCtrl in [bytes]. Note: In case a VLAN tag is used for the EthIfCtrl, the frame length of the Ethernet frame will increase by 4 bytes.",
+                "minimum": 64,
+                "maximum": 9000
+              },
+              "EthIfMaxTxBufsTotal": {
+                "type": "integer",
+                "description": "Limits the total number of transmit buffers.",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "EthIfVlanId": {
+                "type": "integer",
+                "description": "A virtual-LAN is identified by this attribute according to IEEE 802.1Q.",
+                "minimum": 0,
+                "maximum": 4095
+              },
+              "EthIfMacSecSupport": {
+                "type": "string",
+                "description": "MACsec support of the ethernet interface controller. Tags: atp.Status=draft",
+                "enum": [
+                  "HW_MACSEC",
+                  "NO_MACSEC",
+                  "SW_MACSEC"
+                ]
+              },
+              "EthIfEthTrcvRef": {
+                "type": "string",
+                "description": "Reference to an Ethernet transceiver, which is handled by the Ethernet Interface.",
+                "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfTransceiver",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfTransceiver"
+                }
+              },
+              "EthIfPaeInstanceRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to MkaPaeInstance Tags: atp.Status=draft",
+                  "$data": "/AUTOSAR/EcucDefs/Mka/MkaPaeInstance",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Mka/MkaPaeInstance"
+                  }
+                }
+              },
+              "EthIfPhysControllerRef": {
+                "type": "string",
+                "description": "Reference to a physical Ethernet controller, which is handled by the Ethernet Interface.",
+                "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController"
+                }
+              },
+              "EthIfSwitchRefOrPortGroupRef": {
+                "type": "string",
+                "description": "The choice reference allows to configure that the EthIfController either references an EthIfSwitch or an EthIfSwitchPortGroup. In case EhIfSwitchPortGroups are controlled by the BswM (e,g, according particular PNC requests), then EthIfSwitchPortGroupRefSemantics shall have the value ETHIF_SWITCH_PORT_GROUP_LINK_INFO. In case EhIfSwitchPortGroups are controlled by the EhtIfController, then EthIfSwitchPortGroupRefSemantics shall have the value ETHIF_SWITCH_PORT_GROUP_CONTROL."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of EthIfController.",
+            "required": [
+              "EthIfCtrlIdx",
+              "EthIfCtrlMtu",
+              "EthIfMaxTxBufsTotal",
+              "EthIfPhysControllerRef"
+            ]
+          }
+        },
+        "EthIfFrameConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfFrameType": {
+                "type": "integer",
+                "description": "Selects the Ethernet frame type. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "EthIfFrameRxPool": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthIfFrameRxControllerRef": {
+                      "type": "string",
+                      "description": "Optional reference to an EthIfController. If this reference is defined then only messages to/from that EthIfController are assigned to the Pdu. Tags: atp.Status=draft With this setup it is possible to define VLAN specific PDUs for dedicated EtherTypes.",
+                      "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+                      }
+                    },
+                    "EthIfFrameRxPdu": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthIfFrameRxPduId": {
+                            "type": "integer",
+                            "description": "PDU ID used by the upper layer module to indicated completed asynchronous reception of the corresponding Ethernet frame. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "EthIfFrameRxPduRef": {
+                            "type": "string",
+                            "description": "Reference to the global PDU representing the Ethernet frame to the upper layer module. Tags: atp.Status=draft",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "PDU in the EthIfFrameRxPool to be used for the transport of a the corresponding Ethernet frame. Tags: atp.Status=draft Supported MetaDataItemTypes: * TIMETUPLE_TYPE_PTR * ETHERNET_MAC_64 * BROADCAST_8",
+                        "required": [
+                          "EthIfFrameRxPduId",
+                          "EthIfFrameRxPduRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Pool of Rx PDUs for the upper layer modules. Tags: atp.Status=draft Several container instances can be defined for different EthIfControllers."
+                }
+              },
+              "EthIfFrameTxPool": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthIfFrameTxPriority": {
+                      "type": "integer",
+                      "description": "Definition of a fixed VLAN priority of the pool. Tags: atp.Status=draft This priority shall only be configured if the EthIfController referenced by this EthIfFrameTxPool has a EthIfVlanId. If this parameter is configured, the TxPdus of this pool shall not use MetaDataItems of type PRIORITY_8.",
+                      "minimum": 0,
+                      "maximum": 7
+                    },
+                    "EthIfFrameTxControllerRef": {
+                      "type": "string",
+                      "description": "Optional reference to an EthIfController. If this reference is defined then only messages to/from that EthIfController are assigned to the Pdu. Tags: atp.Status=draft With this setup it is possible to define VLAN specific PDUs for dedicated EtherTypes.",
+                      "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+                      }
+                    },
+                    "EthIfFrameTxPdu": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthIfFrameTxPduId": {
+                            "type": "integer",
+                            "description": "PDU ID used by the upper layer module to transmit the corresponding Ethernet frame. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "EthIfFrameTxPduRef": {
+                            "type": "string",
+                            "description": "Reference to the global PDU representing the Ethernet frame to the upper layer module. Tags: atp.Status=draft",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "PDU in the EthIfFrameTxPool to be used for the transport of the corresponding Ethernet frame. Tags: atp.Status=draft Supported MetaDataItemTypes: * ETHERNET_MAC_64 * TIMETUPLE_TYPE_PTR * LISTELEM_PTR * PRIORITY_8",
+                        "required": [
+                          "EthIfFrameTxPduId",
+                          "EthIfFrameTxPduRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Pool of Tx PDUs for the upper layer modules. Tags: atp.Status=draft Several container instances can be defined for different EthIfControllers or with different EthIfFrameTxPriority."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an Ethernet frame. Tags: atp.Status=draft",
+            "required": [
+              "EthIfFrameType"
+            ]
+          }
+        },
+        "EthIfPhysController": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfPhysControllerIdx": {
+                "type": "integer",
+                "description": "This parameter provides a zero-based consecutive index of the physical Ethernet controllers. Upper layer BSW modules and the Ethernet Interface itself use this index to identify a physical Ethernet controller.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthIfCanXLCtrlRef": {
+                "type": "string",
+                "description": "Reference to a physical CAN XL controller which is handled by a specific CAN XL driver.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController"
+                }
+              },
+              "EthIfCV2xCtrlRef": {
+                "type": "string",
+                "description": "Reference to physical Cellular V2X controller, which is handled by a specific Cellular V2X controller driver Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/CV2x/CV2xConfigSet/CV2xCtrlConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/CV2x/CV2xConfigSet/CV2xCtrlConfig"
+                }
+              },
+              "EthIfEthCtrlRef": {
+                "type": "string",
+                "description": "Reference to a physical Ethernet controller, which is handled by a specific Ethernet controller driver.",
+                "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig"
+                }
+              },
+              "EthIfWEthCtrlRef": {
+                "type": "string",
+                "description": "Reference to a physical Wireless Ethernet controller, which is handled by a specific Wireless Ethernet controller driver.",
+                "$data": "/AUTOSAR/EcucDefs/WEth/WEthConfigSet/WEthCtrlConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/WEth/WEthConfigSet/WEthCtrlConfig"
+                }
+              },
+              "EthIfClkUnit": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthIfClkUnitIdx": {
+                      "type": "integer",
+                      "description": "Zero-based consecutive index of the HW clock units in the Ethernet Controller. Upper layer BSW modules and the Eth itself use this index to identify a clock in the Ethernet Controller. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "EthIfClkUnitRef": {
+                      "type": "string",
+                      "description": "Reference to a HW clock unit which is provided by the Ethernet controller for ingress/egrees timestamping of frames and optionally to follow PTP time. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthClkUnit",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthClkUnit"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration of a HW clock unit in an Ethernet Controller. Tags: atp.Status=draft",
+                  "required": [
+                    "EthIfClkUnitIdx",
+                    "EthIfClkUnitRef"
+                  ]
+                }
+              },
+              "EthIfPhysCtrlRxMainFunctionIngressQueueProcessing": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthIfPhysCtrlRxIndicationIterations": {
+                      "type": "integer",
+                      "description": "Max number of Ethernet frames polled per main function invocation.",
+                      "minimum": 0,
+                      "maximum": 18446744073709552000
+                    },
+                    "EthIfPhysCtrlRxMainFunctionPeriod": {
+                      "type": "number",
+                      "description": "Specifies the period of main function in seconds."
+                    },
+                    "EthIfCanXLCtrlRxIngressFifoRef": {
+                      "type": "string",
+                      "description": "Reference to the reception FIFO.",
+                      "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController/CanXLController/CanXLEthIngressFifo",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController/CanXLController/CanXLEthIngressFifo"
+                      }
+                    },
+                    "EthIfPhysCtrlRxIngressFifoRef": {
+                      "type": "string",
+                      "description": "Reference to the reception FIFO. Tags: atp.Status=obsolete",
+                      "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressFifo",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressFifo"
+                      }
+                    },
+                    "EthIfPhysCtrlRxIngressQueueRef": {
+                      "type": "string",
+                      "description": "Reference to the ingress Queue. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigIngress/EthCtrlConfigIngressQueue"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The function checks for new received Ethernet frames at the related Ethernet controller and the related ingress queue referenced via EthIfPhysCtrlRxIngressQueueRef, or at the related CanXL controller and the related ingress FIFO referenced via EthIfCanXLCtrlRxIngressFifoRef. Tags: atp.Status=draft In case of Ethernet controller calling Eth_Receive() with the respective QueueIdx. In case of CanXL controller calling CanXL_Receive() with the respective FifoIdx.",
+                  "required": [
+                    "EthIfPhysCtrlRxIndicationIterations",
+                    "EthIfPhysCtrlRxMainFunctionPeriod"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of EthIfPhysController. The usage of EthIfEthCtrlRef, EthIfCanXLCtrlRef, and EthIfWEthCtrlRef and EthIfCV2xCtrlRef is exclusive OR.",
+            "required": [
+              "EthIfPhysControllerIdx"
+            ]
+          }
+        },
+        "EthIfRxIndicationConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfRxIndicationFunction": {
+                "type": "string",
+                "description": "Specifies receive indication callback function."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of receive callback functions.",
+            "required": [
+              "EthIfRxIndicationFunction"
+            ]
+          }
+        },
+        "EthIfSwitch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfSwitchIdx": {
+                "type": "integer",
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet Interface Switches. Upper layer BSW modules and the EthIf itself use this index to identify a Ethernet Switch.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthIfSwitchRef": {
+                "type": "string",
+                "description": "Reference to a Ethernet Switch, which is handled by a specific Ethernet Switch driver.",
+                "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of EthIfSwitches.",
+            "required": [
+              "EthIfSwitchIdx",
+              "EthIfSwitchRef"
+            ]
+          }
+        },
+        "EthIfSwitchPortGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfSwitchPortGroupIdx": {
+                "type": "integer",
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet Switch Port Groups. Upper layer BSW modules and the EthIf itself use this index to identify an Ethernet Switch Port Group.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthIfSwitchPortGroupRefSemantics": {
+                "type": "string",
+                "description": "Defines how the EthIfSwitchRefOrPortGroupRef refering to a EthIfSwitchPortGroup shall be interpreted.",
+                "enum": [
+                  "ETHIF_SWITCH_PORT_GROUP_CONTROL",
+                  "ETHIF_SWITCH_PORT_GROUP_LINK_INFO"
+                ]
+              },
+              "EthIfPortRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to an Ethernet Switch Port.",
+                  "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of EthIfSwitchPortGroups. If EthIfSwitchPortGroups are controlled by PNC one EthIfSwitchPortGroup per PNC shall exist. The host port shall be part of all EthIfSwitchPortGroups. The up link port of a master switch and the up link port of the slave switch shall be part of all EthIfSwitchPortGroups that contain EthSwtPorts belonging to the slave switch.",
+            "required": [
+              "EthIfPortRef",
+              "EthIfSwitchPortGroupIdx"
+            ]
+          }
+        },
+        "EthIfTransceiver": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfQualifiedUnexpectedLinkDownTime": {
+                "type": "number",
+                "description": "Specifies the time in seconds an unexpected link down is qualified. This parameter is only used for those Ethernet channels where the ECU act as a passive communication slave (referenced EthTrcv set EthTrcvActAsSlavePassiveEnabled = TRUE). The value shall be a multiple integral of EthIf_MainFunctionState.",
+                "minimum": 0
+              },
+              "EthIfTransceiverIdx": {
+                "type": "integer",
+                "description": "This parameter provides a zero-based consecutive index of the Ethernet transceivers. Upper layer BSW modules and the Ethernet Interface itself use this index to identify an Ethernet tranceiver.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthIfCanXLTrcvRef": {
+                "type": "string",
+                "description": "Reference to a CAN XL transceiver, which is handled by a specific CAN XL transceiver driver.",
+                "$data": "/AUTOSAR/EcucDefs/CanTrcv/CanTrcvConfigSet/CanTrcvChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/CanTrcv/CanTrcvConfigSet/CanTrcvChannel"
+                }
+              },
+              "EthIfEthTrcvRef": {
+                "type": "string",
+                "description": "Reference to an Ethernet transceiver, which is handled by a specific Ethernet transceiver driver.",
+                "$data": "/AUTOSAR/EcucDefs/EthTrcv/EthTrcvConfigSet/EthTrcvConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EthTrcv/EthTrcvConfigSet/EthTrcvConfig"
+                }
+              },
+              "EthIfWEthTrcvRef": {
+                "type": "string",
+                "description": "Reference to an Wireless Ethernet transceiver, which is handled by a specific Wireless Ethernet transceiver driver.",
+                "$data": "/AUTOSAR/EcucDefs/WEthTrcv/WEthTrcvConfigSet/WEthTrcvConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/WEthTrcv/WEthTrcvConfigSet/WEthTrcvConfig"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of EthIfTransceiver. The usage of EthIfEthTrcvRef, EthIfCanXLTrcvRef, and EthIfWEthTrcvRef is exclusive OR.",
+            "required": [
+              "EthIfTransceiverIdx"
+            ]
+          }
+        },
+        "EthIfTrcvLinkStateChgConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfTrcvLinkStateChgFunction": {
+                "type": "string",
+                "description": "Specifies link state change callback function"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Specifies link state change callback function",
+            "required": [
+              "EthIfTrcvLinkStateChgFunction"
+            ]
+          }
+        },
+        "EthIfTxConfirmationConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfTxConfirmationFunction": {
+                "type": "string",
+                "description": "Specifies transmit indication callback function"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of transmit indication callback functions.",
+            "required": [
+              "EthIfTxConfirmationFunction"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Collecting container for all parameters with post-build configuration classes.",
+      "required": [
+        "EthIfController",
+        "EthIfFrameConfig",
+        "EthIfPhysController",
+        "EthIfRxIndicationConfig",
+        "EthIfTrcvLinkStateChgConfig"
+      ]
+    },
+    "EthIfGeneral": {
+      "type": "object",
+      "properties": {
+        "EthIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EthIfEnableCV2xApi": {
+          "type": "boolean",
+          "description": "Enables / Disables API's for CV2x Tags: atp.Status=draft",
+          "default": false
+        },
+        "EthIfEnableRxInterrupt": {
+          "type": "boolean",
+          "description": "Enables / Disables receive interrupt."
+        },
+        "EthIfEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: Tags: atp.Status=draft - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "EthIfEnableSignalQualityApi": {
+          "type": "boolean",
+          "description": "Enable/disable the APIs read and clear the signal quality."
+        },
+        "EthIfEnableTxInterrupt": {
+          "type": "boolean",
+          "description": "Enables / Disables the transmit interrupt."
+        },
+        "EthIfEnableWEthApi": {
+          "type": "boolean",
+          "description": "Enables / Disables API's for WEth / WEthTrcv",
+          "default": false
+        },
+        "EthIfGetAndResetMeasurementDataApi": {
+          "type": "boolean",
+          "description": "Enables / Disables the Get and Reset Measurement Data API",
+          "default": false
+        },
+        "EthIfGetBaudRate": {
+          "type": "boolean",
+          "description": "Enables / Disables GetBaudRate API."
+        },
+        "EthIfGetCounterState": {
+          "type": "boolean",
+          "description": "Enables / Disables GetCounterState API."
+        },
+        "EthIfGetCtrlIdxList": {
+          "type": "boolean",
+          "description": "Enables / Disables GetCtrlIdxList API.",
+          "default": false
+        },
+        "EthIfGetPortMacAddrVlanApi": {
+          "type": "boolean",
+          "description": "Enables / Disables the GetPortMacAddrVlan API."
+        },
+        "EthIfGetVlanIdSupport": {
+          "type": "boolean",
+          "description": "Enables / Disables GetVlanId API.",
+          "default": false
+        },
+        "EthIfGlobalTimeSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the Global Time APIs used amongst others by Global Time Synchronization over Ethernet."
+        },
+        "EthIfPhcSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the PTP HW Clock (PHC). Tags: atp.Status=draft"
+        },
+        "EthIfSetForwardingModeApi": {
+          "type": "boolean",
+          "description": "Enables /disables EthIf_SetForwardingMode API.",
+          "default": false
+        },
+        "EthIfStartAutoNegotiation": {
+          "type": "boolean",
+          "description": "Enables / Disables StartAutoNegotiation API."
+        },
+        "EthIfSwitchManagementSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the Switch management APIs to support a Switch-port specific communication attribute access."
+        },
+        "EthIfVerifyConfigApi": {
+          "type": "boolean",
+          "description": "Enables /disables EthIf_VerifyConfig API.",
+          "default": false
+        },
+        "EthIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API",
+          "default": false
+        },
+        "EthIfVersionInfoApiMacro": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API macro implementation.",
+          "default": false
+        },
+        "EthIfWakeUpSupport": {
+          "type": "boolean",
+          "description": "Configures if wake-up handling is supported or not: TRUE: wake-up handling is supported FALSE: wake-up handling is not supported This configuration parameter also enables particular other the API at Pre-Compile-Time, e.g. EthIf_CheckWakeup.",
+          "default": false
+        },
+        "EthIfFwSupport": {
+          "type": "string",
+          "description": "Enables / Disables the Firewall usage. Tags: atp.Status=draft",
+          "enum": [
+            "FIREWALL_WITHOUT_PERSTREAMFILTERING",
+            "FIREWALL_WITH_PERSTREAMFILTERING",
+            "NO_FIREWALL"
+          ]
+        },
+        "EthIfMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function EthIf_MainFunctionRx and EthIf_MainFunctionTx in seconds. Ethernet Interface does not require this information but the BSW scheduler.",
+          "minimum": 0
+        },
+        "EthIfMainFunctionStatePeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function EthIf_MainFunctionState in seconds. Ethernet Interface does not require this information but the BSW scheduler.",
+          "minimum": 0
+        },
+        "EthIfPortStartupActiveTime": {
+          "type": "number",
+          "description": "Denote the time delay after the mode \"ETH_MODE_ACTIVE\" of all EthIfSwitchPorts are requested via EthIf_StartAllPorts. This is only used for ports in EthIfSwtPortGroups which are not referenced by any EthIfController.",
+          "minimum": 0.001,
+          "maximum": 65.535
+        },
+        "EthIfSignalQualityCheckPeriod": {
+          "type": "number",
+          "description": "Specifies the period in units of seconds in which the signal quality it polled in the context of EthIf_MainfunctionState. The value shall be an integral multiple of EthIfMainFunctionStatePeriod."
+        },
+        "EthIfSwitchOffPortTimeDelay": {
+          "type": "number",
+          "description": "Denote the time delay after the mode \"ETH_MODE_DOWN\" of a EthIfSwitchPortGroup will be executed. This is only used for EthIfSwtPortGroups which are not referenced by any EthIfController. The time delay shall be greater than the UdpNm timings, because UdpNm shall finish its shutdown handling. (Repeat Message State, Prepare Bus-Sleep state, Bus-Sleep state).",
+          "minimum": 0.001,
+          "maximum": 65.535
+        },
+        "EthIfMaxTrcvsTotal": {
+          "type": "integer",
+          "description": "Limits the total number of transceivers.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "EthIfRxIndicationIterations": {
+          "type": "integer",
+          "description": "Maximum number of Ethernet frames per Ethernet controller polled from the Ethernet driver within EthIf_MainFunctionRx.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EthIfTrcvLinkStateChgMainReload": {
+          "type": "integer",
+          "description": "Specifies the frequency of transceiver link state change checks in each period of main function EthIf_MainFunctionTx.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "EthIfPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        },
+        "EthIfSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_ETH_DROP_INV_VLAN": {
+              "type": "string",
+              "description": "An Ethernet datagram was dropped due to an invalid CrtlIdx/VLAN. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_ETH_DROP_MAC_COLLISION": {
+              "type": "string",
+              "description": "An Ethernet datagram was dropped because local MAC was same as source MAC in an incoming frame. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_ETH_DROP_UNKNOWN_ETHERTYPE": {
+              "type": "string",
+              "description": "An Ethernet datagram was dropped due to an unknown Ethertype. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_ETH_DROP_VLAN_DOUBLE_TAG": {
+              "type": "string",
+              "description": "An Ethernet datagram was dropped due to double VLAN tag. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the EthIf module shall report to the IdsM in case the coresponding security related event occurs (and if EthIfEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events. Tags: atp.Status=draft"
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the Ethernet Interface.",
+      "required": [
+        "EthIfDevErrorDetect",
+        "EthIfEnableRxInterrupt",
+        "EthIfEnableSecurityEventReporting",
+        "EthIfEnableSignalQualityApi",
+        "EthIfEnableTxInterrupt",
+        "EthIfFwSupport",
+        "EthIfGetAndResetMeasurementDataApi",
+        "EthIfGetBaudRate",
+        "EthIfGetCounterState",
+        "EthIfGetCtrlIdxList",
+        "EthIfGetVlanIdSupport",
+        "EthIfGlobalTimeSupport",
+        "EthIfMainFunctionPeriod",
+        "EthIfMaxTrcvsTotal",
+        "EthIfPhcSupport",
+        "EthIfSetForwardingModeApi",
+        "EthIfStartAutoNegotiation",
+        "EthIfSwitchManagementSupport",
+        "EthIfTrcvLinkStateChgMainReload",
+        "EthIfVerifyConfigApi",
+        "EthIfVersionInfoApi",
+        "EthIfVersionInfoApiMacro",
+        "EthIfWakeUpSupport"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the EthIf (Ethernet Interface) module.",
+  "required": [
+    "EthIfConfigSet",
+    "EthIfGeneral"
+  ]
+}

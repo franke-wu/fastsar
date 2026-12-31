@@ -1,0 +1,1013 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanConfigSet": {
+      "type": "object",
+      "properties": {
+        "CanController": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanBusoffProcessing": {
+                "type": "string",
+                "description": "Enables / disables API Can_MainFunction_BusOff() for handling busoff events in polling mode.",
+                "enum": [
+                  "INTERRUPT",
+                  "POLLING"
+                ]
+              },
+              "CanRxProcessing": {
+                "type": "string",
+                "description": "Enables / disables API Can_MainFunction_Read() for handling PDU reception events in polling mode.",
+                "enum": [
+                  "INTERRUPT",
+                  "MIXED",
+                  "POLLING"
+                ]
+              },
+              "CanTxProcessing": {
+                "type": "string",
+                "description": "Enables / disables API Can_MainFunction_Write() for handling PDU transmission events in polling mode.",
+                "enum": [
+                  "INTERRUPT",
+                  "MIXED",
+                  "POLLING"
+                ]
+              },
+              "CanWakeupProcessing": {
+                "type": "string",
+                "description": "Enables / disables API Can_MainFunction_Wakeup() for handling wakeup events in polling mode.",
+                "enum": [
+                  "INTERRUPT",
+                  "POLLING"
+                ]
+              },
+              "CanControllerActivation": {
+                "type": "boolean",
+                "description": "Defines if a CAN controller is used in the configuration."
+              },
+              "CanHwPnSupport": {
+                "type": "boolean",
+                "description": "Indicates whether the HW supports the selective wakeup function. TRUE = Selective wakeup feature is supported by the CAN controller. FALSE = Selective wakeup functionality is not available in the CAN controller.",
+                "default": false
+              },
+              "CanWakeupSupport": {
+                "type": "boolean",
+                "description": "CAN driver support for wakeup over CAN Bus."
+              },
+              "CanControllerBaseAddress": {
+                "type": "integer",
+                "description": "Specifies the CAN controller base address.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CanControllerId": {
+                "type": "integer",
+                "description": "This parameter provides the controller ID which is unique in a given CAN Driver. The value for this parameter starts with 0 and continue without any gaps.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanControllerDefaultBaudrate": {
+                "type": "string",
+                "description": "Reference to baudrate configuration container configured for the Can Controller.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController/CanControllerBaudrateConfig",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController/CanControllerBaudrateConfig"
+                }
+              },
+              "CanControllerEcucPartitionRef": {
+                "type": "string",
+                "description": "Maps the CAN controller to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the CAN driver is mapped to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              },
+              "CanCpuClockRef": {
+                "type": "string",
+                "description": "Reference to the CPU clock configuration, which is set in the MCU driver configuration",
+                "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"
+                }
+              },
+              "CanWakeupSourceRef": {
+                "type": "string",
+                "description": "This parameter contains a reference to the Wakeup Source for this controller as defined in the ECU State Manager. Implementation Type: reference to EcuM_WakeupSourceType",
+                "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+                }
+              },
+              "CanControllerBaudrateConfig": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanControllerBaudRate": {
+                      "type": "number",
+                      "description": "Specifies the baudrate of the controller in kbps.",
+                      "minimum": 0,
+                      "maximum": 2000
+                    },
+                    "CanControllerBaudRateConfigID": {
+                      "type": "integer",
+                      "description": "This ID is used by SetBaudrate API and uniquely identifies a specific baud rate configuration within a controller configuration.",
+                      "minimum": 0,
+                      "maximum": 65535,
+                      "default": 0
+                    },
+                    "CanControllerPropSeg": {
+                      "type": "integer",
+                      "description": "Specifies propagation delay in time quantas.",
+                      "minimum": 0,
+                      "maximum": 384
+                    },
+                    "CanControllerSeg1": {
+                      "type": "integer",
+                      "description": "Specifies phase segment 1 in time quantas.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "CanControllerSeg2": {
+                      "type": "integer",
+                      "description": "Specifies phase segment 2 in time quantas.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "CanControllerSyncJumpWidth": {
+                      "type": "integer",
+                      "description": "Specifies the synchronization jump width for the controller in time quantas.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "CanControllerFdBaudrateConfig": {
+                      "type": "object",
+                      "properties": {
+                        "CanControllerFdBaudRate": {
+                          "type": "number",
+                          "description": "Specifies the data segment baud rate of the controller in kbps.",
+                          "minimum": 0,
+                          "maximum": 16000
+                        },
+                        "CanControllerPropSeg": {
+                          "type": "integer",
+                          "description": "Specifies propagation delay in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanControllerSeg1": {
+                          "type": "integer",
+                          "description": "Specifies phase segment 1 in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanControllerSeg2": {
+                          "type": "integer",
+                          "description": "Specifies phase segment 2 in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanControllerSspOffset": {
+                          "type": "integer",
+                          "description": "Specifies the Transmitter Delay Compensation Offset in minimum time quanta (see [17]). Transmitter Delay Compensation Offset is used to adjust the position of the Secondary Sample Point (SSP), relative to the beginning of the received bit. If this parameter is configured, the Transmitter Delay Compensation is done by measurement of the CAN controller. If not specified, Transmitter Delay Compensation is disabled. Note: MTQ == Minimum Time Quanta in seconds == 1/(frequency of the CAN controller clock) Secondary Sample Point Offset in seconds = CanControllerSspOffset * MTQ Example: CAN controller clock frequency = 20MHz => MTQ = 1/20 * 10^(-6) s = 0,05 us = 50ns Baud rate = 1MBit/s => BitTime = 1/(1 * 10^6) s/Bit = 1 * 10^(-6) = 1us/Bit SSP = 75% => SSP in seconds = 0,75 * 1us = 750 ns CanControllerSspOffset in MTQ = 750ns / 50ns = 15 Note: Please consider the minimum range (0..63) stated in [17] and the range definition (0..127) used as per [19].",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanControllerSyncJumpWidth": {
+                          "type": "integer",
+                          "description": "Specifies the synchronization jump width for the controller in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanControllerTxBitRateSwitch": {
+                          "type": "boolean",
+                          "description": "Specifies if the bit rate switching shall be used for transmissions. If FALSE: CAN FD frames shall be sent without bit rate switching.",
+                          "default": true
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This optional container contains bit timing related configuration parameters of the CAN controller(s) for payload and CRC of a CAN FD frame. If this container exists the controller supports CAN FD frames.",
+                      "required": [
+                        "CanControllerFdBaudRate",
+                        "CanControllerPropSeg",
+                        "CanControllerSeg1",
+                        "CanControllerSeg2",
+                        "CanControllerSyncJumpWidth",
+                        "CanControllerTxBitRateSwitch"
+                      ]
+                    },
+                    "CanXLBaudrateConfig": {
+                      "type": "object",
+                      "properties": {
+                        "CanXLBaudRate": {
+                          "type": "number",
+                          "description": "Specifies the data segment baud rate of the controller in kbps. Note: The CAN XL baudrate should be at least twice the nominal bitrate so that an error flag can safely destroy a CAN XL frame.",
+                          "minimum": 0,
+                          "maximum": 20000
+                        },
+                        "CanXLErrorSignaling": {
+                          "type": "boolean",
+                          "description": "Specifies if error signaling shall be enabled."
+                        },
+                        "CanXLTrcvPwmMode": {
+                          "type": "boolean",
+                          "description": "Specifies if the transceiver shall be set to the PWM mode."
+                        },
+                        "CanXLPropSeg": {
+                          "type": "integer",
+                          "description": "Specifies propagation delay in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLPwmL": {
+                          "type": "integer",
+                          "description": "Specifies the PWM long phase length.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLPwmO": {
+                          "type": "integer",
+                          "description": "Specifies the PWM time offset.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLPwmS": {
+                          "type": "integer",
+                          "description": "Specifies the PWM short phase length.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLSeg1": {
+                          "type": "integer",
+                          "description": "Specifies phase segment 1 in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLSeg2": {
+                          "type": "integer",
+                          "description": "Specifies phase segment 2 in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLSspOffset": {
+                          "type": "integer",
+                          "description": "Specifies the Transmitter Delay Compensation Offset in minimum time quanta. If this parameter is configured, the Transmitter Delay Compensation is done by measurement of the CAN controller. If not specified, Transmitter Delay Compensation is disabled. See ECUC_Can_00494 for details.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLSyncJumpWidth": {
+                          "type": "integer",
+                          "description": "Specifies the synchronization jump width for the controller in time quantas.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container is specified in the SWS CAN XL Driver and contains bit timing related configuration parameters of the CAN controller(s) for payload and CRC of a CAN XL frame.",
+                      "required": [
+                        "CanXLBaudRate",
+                        "CanXLErrorSignaling",
+                        "CanXLPropSeg",
+                        "CanXLPwmL",
+                        "CanXLPwmO",
+                        "CanXLPwmS",
+                        "CanXLSeg1",
+                        "CanXLSeg2",
+                        "CanXLSyncJumpWidth",
+                        "CanXLTrcvPwmMode"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains bit timing related configuration parameters of the CAN controller(s).",
+                  "required": [
+                    "CanControllerBaudRate",
+                    "CanControllerBaudRateConfigID",
+                    "CanControllerPropSeg",
+                    "CanControllerSeg1",
+                    "CanControllerSeg2",
+                    "CanControllerSyncJumpWidth"
+                  ]
+                }
+              },
+              "CanPartialNetwork": {
+                "type": "object",
+                "properties": {
+                  "CanPnEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether the selective wake-up function is enabled or disabled in HW. TRUE = Selective wakeup feature is enabled in the controller hardware FALSE = Selective wakeup feature is disabled in the controller hardware",
+                    "default": false
+                  },
+                  "CanPnFrameCanId": {
+                    "type": "integer",
+                    "description": "CAN ID of the Wake-up Frame (WUF).",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "CanPnFrameCanIdMask": {
+                    "type": "integer",
+                    "description": "ID Mask for the selective activation of the CAN controller. It is used to enableFrame Wake-up (WUF) on a group of IDs.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "CanPnFrameDlc": {
+                    "type": "integer",
+                    "description": "Data Length of the Wake-up Frame (WUF).",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "CanPnFrameDataMaskSpec": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "CanPnFrameDataMask": {
+                          "type": "integer",
+                          "description": "Defines the n byte (Byte0 = LSB) of the data payload mask to be used on the received payload in order to determine if the controller must be woken up by the received Wake-up Frame (WUF).",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanPnFrameDataMaskIndex": {
+                          "type": "integer",
+                          "description": "Holds the position n in frame of the mask-part",
+                          "minimum": 0,
+                          "maximum": 7
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Defines data payload mask to be used on the received payload in order to determine if the controller must be woken up by the received Wake-up Frame (WUF).",
+                      "required": [
+                        "CanPnFrameDataMask",
+                        "CanPnFrameDataMaskIndex"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container gives CAN Controller driver information about the configuration of Partial Networking functionality.",
+                "required": [
+                  "CanPnEnabled",
+                  "CanPnFrameCanId",
+                  "CanPnFrameCanIdMask",
+                  "CanPnFrameDlc"
+                ]
+              },
+              "CanTTController": {
+                "type": "object",
+                "properties": {
+                  "CanTTControllerApplWatchdogLimit": {
+                    "type": "integer",
+                    "description": "Defines the maximum time period (unit is 256 times NTU) after which the application has to serve the watchdog.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "CanTTControllerCycleCountMax": {
+                    "type": "integer",
+                    "description": "Defines the value for cycle_count_max. Allowed values: 0x00: 1 basic cycle 0x01: 2 basic cycles 0x03: 4 basic cycles 0x07: 8 basic cycles 0x0F: 16 basic cycles 0x1F: 32 basic cycles 0x3F: 64 basic cycles",
+                    "minimum": 0,
+                    "maximum": 63
+                  },
+                  "CanTTControllerExpectedTxTrigger": {
+                    "type": "integer",
+                    "description": "Number of expected_tx_trigger.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "CanTTControllerInitialRefOffset": {
+                    "type": "integer",
+                    "description": "Defines the initial value for ref trigger offset.",
+                    "minimum": 0,
+                    "maximum": 127
+                  },
+                  "CanTTControllerInterruptEnable": {
+                    "type": "integer",
+                    "description": "Enables/disables the respective interrupts. Bit Position set to 1: Enable respective interrupt. Bit Position set to 0: Disable respective interrupt. Bit Position / Interrupt Source: 10: Application Watchdog. 9: Watch Trigger reached. 8: Initialization Watch Trigger reached. 7: Change of Error Level. 6: Tx Overflow. 5: Tx Underflow. 4: Global Time Error. 3: Gap. 2: Start of Cycle. 1: Time Discontinuity. 0: Master State Change. Bit position \"1: Time Discontinuity\" and \"4: Global Time Error\" shall only be configurable if parameter CanTTControllerLevel2 equals TRUE.",
+                    "minimum": 0,
+                    "maximum": 1023
+                  },
+                  "CanTTControllerTimeMasterPriority": {
+                    "type": "integer",
+                    "description": "Defines the time master priority.",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "CanTTControllerTxEnableWindowLength": {
+                    "type": "integer",
+                    "description": "Length of the tx enable window given in CAN bit times. Definition parameter \"CanTTControllerTxEnableWindowlength\" is used such that: Length of enable window = CanTTControllerTxEnableWindowLength + 1",
+                    "minimum": 1,
+                    "maximum": 16
+                  },
+                  "CanTTControllerWatchTriggerGapTimeMark": {
+                    "type": "integer",
+                    "description": "watch trigger time mark after a gap",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanTTControllerWatchTriggerTimeMark": {
+                    "type": "integer",
+                    "description": "watch trigger time mark",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanTTControllerExternalClockSynchronisation": {
+                    "type": "boolean",
+                    "description": "Enables/disables the external clock synchronization. TRUE: External clock synchronization enabled. FALSE: External clock synchronization disabled. This parameter shall only be configurable if parameter CanTTControllerLevel2 equals TRUE."
+                  },
+                  "CanTTControllerGlobalTimeFiltering": {
+                    "type": "boolean",
+                    "description": "Enables/disables the global time filtering. TRUE: Global time filtering enabled. FALSE: Global time filtering disabled. This parameter shall only be configurable if parameter CanTTControllerLevel2 equals TRUE."
+                  },
+                  "CanTTControllerLevel2": {
+                    "type": "boolean",
+                    "description": "Defines whether Level 2 or Level 1 is used. TRUE: Level 2. FALSE: Level 1. If this parameter is set to FALSE then all parameters with dependency to CanTTControllerLevel2 need not be configured."
+                  },
+                  "CanTTControllerTimeMaster": {
+                    "type": "boolean",
+                    "description": "Defines whether the controller acts as a potential time master. TRUE: Potential time master. FALSE: Time slave."
+                  },
+                  "CanTTControllerTURRestore": {
+                    "type": "boolean",
+                    "description": "Enables/disables the TUR restore. Note that the value configured for TUR can be derived from the value configured for NTU and the local oscillator preriod. TRUE: TUR restore enabled. FALSE: TUR restore disabled. This parameter shall only be configurable if parameter CanTTControllerLevel2 equals TRUE."
+                  },
+                  "CanTTControllerNTUConfig": {
+                    "type": "number",
+                    "description": "Defines the config value for NTU (network time unit). Value given in microseconds. The value configured shall be greater than 0. Together with the local oscillator period, the TUR (time unit ratio) can be derived from the NTU. This parameter shall only be configurable if parameter CanTTControllerLevel2 equals TRUE.",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "CanTTControllerSyncDeviation": {
+                    "type": "number",
+                    "description": "Defines the maximum synchronization deviation: Given as a percentage value of the NTU (network time unit). The value configured shall be greater than 0. This parameter shall only be configurable if parameter CanTTControllerLevel2 equals TRUE.",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "CanTTControllerOperationMode": {
+                    "type": "string",
+                    "description": "Defines the operation mode.",
+                    "enum": [
+                      "CAN_TT_EVENT_SYNC_TIME_TRIGGERED",
+                      "CAN_TT_EVENT_TRIGGERED",
+                      "CAN_TT_TIME_TRIGGERED"
+                    ]
+                  },
+                  "CanTTIRQProcessing": {
+                    "type": "string",
+                    "description": "Enables / disables API Can_MainFunction_BusOff() for handling busoff events in polling mode.",
+                    "enum": [
+                      "INTERRUPT",
+                      "POLLING"
+                    ]
+                  },
+                  "CanTTControllerEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Maps the Time triggered CAN controller to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the CAN driver is mapped to.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "CanTTController is specified in the SWS TTCAN and contains the configuration parameters of the TTCAN controller(s) (which are needed in addition to the configuration parameters of the CAN controller(s)). This container is only included and valid if TTCAN is supported by the controller, enabled (see CanSupportTTCANRef, ECUC_Can_00430), and used.",
+                "required": [
+                  "CanTTControllerApplWatchdogLimit",
+                  "CanTTControllerCycleCountMax",
+                  "CanTTControllerExpectedTxTrigger",
+                  "CanTTControllerExternalClockSynchronisation",
+                  "CanTTControllerGlobalTimeFiltering",
+                  "CanTTControllerInitialRefOffset",
+                  "CanTTControllerInterruptEnable",
+                  "CanTTControllerLevel2",
+                  "CanTTControllerNTUConfig",
+                  "CanTTControllerOperationMode",
+                  "CanTTControllerSyncDeviation",
+                  "CanTTControllerTURRestore",
+                  "CanTTControllerTimeMaster",
+                  "CanTTControllerTimeMasterPriority",
+                  "CanTTControllerTxEnableWindowLength",
+                  "CanTTControllerWatchTriggerGapTimeMark",
+                  "CanTTControllerWatchTriggerTimeMark",
+                  "CanTTIRQProcessing"
+                ]
+              },
+              "CanXLController": {
+                "type": "object",
+                "properties": {
+                  "CanXLCtrlEthDefaultPriority": {
+                    "type": "integer",
+                    "description": "Defines the default CAN XL Priority ID to be used for outgoing tunneled Ethernet frames.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanXLEthDefaultQueue": {
+                    "type": "integer",
+                    "description": "Defines the default CAN XL Queue to be used for outgoing tunneled Ethernet frames.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "CanXLEthPhysAddress": {
+                    "type": "string",
+                    "description": "Specifies the unique 48-bit physical address (MAC address) of the controller in network byte order."
+                  },
+                  "CanXLEthEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Maps the Ethernet Interface access to the CAN XL controller to zero or one ECUC partitions.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "CanXLEthEgressFifo": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "CanXLEthEgressFifoCanXLPriority": {
+                          "type": "integer",
+                          "description": "Defines the CAN XL Priority ID to be used for outgoing tunneled Ethernet frames using this FIFO.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "CanXLEthEgressFifoCanXLQueue": {
+                          "type": "integer",
+                          "description": "Defines the CAN XL Queue to be used for outgoing tunneled Ethernet frames using this FIFO.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLEthEgressFifoIdx": {
+                          "type": "integer",
+                          "description": "Egress Fifo index.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a Fifo at the egress side.",
+                      "required": [
+                        "CanXLEthEgressFifoCanXLPriority",
+                        "CanXLEthEgressFifoCanXLQueue",
+                        "CanXLEthEgressFifoIdx"
+                      ]
+                    }
+                  },
+                  "CanXLEthIngressFifo": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "CanXLEthIngressFifoCanXLQueue": {
+                          "type": "integer",
+                          "description": "Defines the CAN XL Queue to be used for incoming tunneled Ethernet frames using this FIFO.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLEthIngressFifoIdx": {
+                          "type": "integer",
+                          "description": "Ingress Fifo index.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanXLEthIngressFifoVcid": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Configures a VCID to be accepted by this FIFO. If not present, all VCIDs shall be accepted.",
+                            "minimum": 0,
+                            "maximum": 255
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a Fifo at the ingress side.",
+                      "required": [
+                        "CanXLEthIngressFifoCanXLQueue",
+                        "CanXLEthIngressFifoIdx"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container is specified in the SWS CAN XL Driver and represents a CAN XL channel. If this container is present, the CAN driver will provide the extended CanXL API."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration parameters of the CAN controller(s).",
+            "required": [
+              "CanBusoffProcessing",
+              "CanControllerActivation",
+              "CanControllerBaseAddress",
+              "CanControllerBaudrateConfig",
+              "CanControllerDefaultBaudrate",
+              "CanControllerId",
+              "CanCpuClockRef",
+              "CanHwPnSupport",
+              "CanRxProcessing",
+              "CanTxProcessing",
+              "CanWakeupProcessing",
+              "CanWakeupSupport"
+            ]
+          }
+        },
+        "CanHardwareObject": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanFdPaddingValue": {
+                "type": "integer",
+                "description": "Specifies the value which is used to pad unspecified data in CAN FD frames > 8 bytes for transmission. This is necessary due to the discrete possible values of the DLC if > 8 bytes. If the length of a PDU which was requested to be sent does not match the allowed DLC values, the remaining bytes up to the next possible value shall be padded with this value.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0
+              },
+              "CanHwObjectCount": {
+                "type": "integer",
+                "description": "Number of hardware objects used to implement one HOH. In case of a HRH this parameter defines the number of elements in the hardware FIFO or the number of shadow buffers, in case of a HTH it defines the number of hardware objects used for multiplexed transmission or for a hardware FIFO used by a FullCAN HTH.",
+                "minimum": 1,
+                "maximum": 65535,
+                "default": 1
+              },
+              "CanObjectId": {
+                "type": "integer",
+                "description": "Holds the handle ID of HRH or HTH. The value of this parameter is unique in a given CAN Driver, and it should start with 0 and continue without any gaps. The HRH and HTH Ids share a common ID range. Example: HRH0-0, HRH1-1, HTH0-2, HTH1-3",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "CanHandleType": {
+                "type": "string",
+                "description": "Specifies the type (Full-CAN or Basic-CAN) of a hardware object.",
+                "enum": [
+                  "BASIC",
+                  "FULL"
+                ]
+              },
+              "CanIdType": {
+                "type": "string",
+                "description": "Specifies whether the IdValue is of type standard identifier, extended identifier or mixed mode. ImplementationType: Can_IdType",
+                "enum": [
+                  "EXTENDED",
+                  "MIXED",
+                  "STANDARD"
+                ]
+              },
+              "CanObjectPayloadLength": {
+                "type": "string",
+                "description": "Specifies the maximum L-PDU payload length in bytes the hardware object can store. If the parameter is not provided, Can driver configuration generators have to assume the maximum length of the underlying CAN derivate, e.g. 8 bytes for CAN, 64 bytes for CAN-FD.",
+                "enum": [
+                  "CAN_OBJECT_PL_12",
+                  "CAN_OBJECT_PL_16",
+                  "CAN_OBJECT_PL_20",
+                  "CAN_OBJECT_PL_24",
+                  "CAN_OBJECT_PL_32",
+                  "CAN_OBJECT_PL_48",
+                  "CAN_OBJECT_PL_64",
+                  "CAN_OBJECT_PL_8"
+                ]
+              },
+              "CanObjectType": {
+                "type": "string",
+                "description": "Specifies if the HardwareObject is used as Transmit or as Receive object",
+                "enum": [
+                  "RECEIVE",
+                  "TRANSMIT"
+                ]
+              },
+              "CanHardwareObjectUsesPolling": {
+                "type": "boolean",
+                "description": "Enables polling of this hardware object.",
+                "default": false
+              },
+              "CanTriggerTransmitEnable": {
+                "type": "boolean",
+                "description": "This parameter defines if or if not Can supports the trigger-transmit API for this handle.",
+                "default": false
+              },
+              "CanControllerRef": {
+                "type": "string",
+                "description": "Reference to CAN Controller to which the HOH is associated to.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController"
+                }
+              },
+              "CanMainFunctionRWPeriodRef": {
+                "type": "string",
+                "description": "Reference to CanMainFunctionPeriod. If configured, this hardware object will be polled.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanGeneral/CanMainFunctionRWPeriods",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Can/CanGeneral/CanMainFunctionRWPeriods"
+                }
+              },
+              "CanHwFilter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanHwFilterCode": {
+                      "type": "integer",
+                      "description": "Specifies (together with the filter mask) the identifiers range that passes the hardware filter.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "CanHwFilterMask": {
+                      "type": "integer",
+                      "description": "Describes a mask for hardware-based filtering of CAN identifiers. The CAN identifiers of incoming messages are masked with the appropriate CanFilterMaskValue. Bits holding a 0 mean don't care, i.e. do not compare the message's identifier in the respective bit position. The mask shall be build by filling with leading 0. In case of CanIdType EXTENDED or MIXED a 29 bit mask shall be build. In case of CanIdType STANDARD a 11 bit mask shall be build",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container is only valid for HRHs and contains the configuration (parameters) of one hardware filter.",
+                  "required": [
+                    "CanHwFilterCode",
+                    "CanHwFilterMask"
+                  ]
+                }
+              },
+              "CanTTHardwareObjectTrigger": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanTTHardwareObjectBaseCycle": {
+                      "type": "integer",
+                      "description": "Defines the cycle_offset. CanTTHardwareObjectBaseCycle must be not greater than cycle_count_max.",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "CanTTHardwareObjectCycleRepetition": {
+                      "type": "integer",
+                      "description": "Defines the repeat_factor. CanTTHardwareObjectCycleRepetition shall be a power of two (2), greater than cycle_offset but not greater than cycle_count_max + 1.",
+                      "minimum": 1,
+                      "maximum": 64
+                    },
+                    "CanTTHardwareObjectTimeMark": {
+                      "type": "integer",
+                      "description": "Defines the point in time, when the trigger will be activated. Value is given in cycle time.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanTTHardwareObjectTriggerId": {
+                      "type": "integer",
+                      "description": "Sequential number which allows separation of different TTCAN triggers configured for one and the same hardware object.",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "CanTTHardwareObjectTriggerType": {
+                      "type": "string",
+                      "description": "Defines the type of the trigger associated with the hardware object. This parameter depends on plain CAN parameter CAN_OBJECT_TYPE. If CAN_OBJECT_TYPE equals RECEIVE than this parameter is fixed to CAN_TT_RX_TRIGGER. If CAN_OBJECT_TYPE equals TRANSMIT than one of the following literals is configurable: CAN_TT_TX_REF_TRIGGER, CAN_TT_TX_REF_TRIGGER_GAP, CAN_TT_TX_TRIGGER_MERGED, CAN_TT_TX_TRIGGER_SINGLE, CAN_TT_TX_TRIGGER_EXCLUSIVE.",
+                      "enum": [
+                        "CAN_TT_RX_TRIGGER",
+                        "CAN_TT_TX_REF_TRIGGER",
+                        "CAN_TT_TX_REF_TRIGGER_GAP",
+                        "CAN_TT_TX_TRIGGER_EXCLUSIVE",
+                        "CAN_TT_TX_TRIGGER_MERGED",
+                        "CAN_TT_TX_TRIGGER_SINGLE"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "CanTTHardwareObjectTrigger is specified in the SWS TTCAN and contains the configuration (parameters) of TTCAN triggers for Hardware Objects, which are additional to the configuration (parameters) of CAN Hardware Objects. This container is only included and valid if TTCAN is supported by the controller and, enabled (see CanSupportTTCANRef, ECUC_Can_00430), and used.",
+                  "required": [
+                    "CanTTHardwareObjectBaseCycle",
+                    "CanTTHardwareObjectCycleRepetition",
+                    "CanTTHardwareObjectTimeMark",
+                    "CanTTHardwareObjectTriggerId",
+                    "CanTTHardwareObjectTriggerType"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) of CAN Hardware Objects.",
+            "required": [
+              "CanControllerRef",
+              "CanHandleType",
+              "CanHwObjectCount",
+              "CanIdType",
+              "CanObjectId",
+              "CanObjectType"
+            ]
+          }
+        },
+        "CanXLHardwareObject": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanObjectType": {
+                "type": "string",
+                "description": "Specifies if the HardwareObject is used as Transmit or as Receive object",
+                "enum": [
+                  "RECEIVE",
+                  "TRANSMIT"
+                ]
+              },
+              "CanXLObjectId": {
+                "type": "integer",
+                "description": "Holds the handle ID of CAN XL HRH or HTH.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "CanControllerRef": {
+                "type": "string",
+                "description": "Reference to CAN Controller to which the HOH is associated to.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanController"
+                }
+              },
+              "CanMainFunctionRWPeriodRef": {
+                "type": "string",
+                "description": "Reference to CanMainFunctionPeriod. If configured, this hardware object will be polled.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanGeneral/CanMainFunctionRWPeriods",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Can/CanGeneral/CanMainFunctionRWPeriods"
+                }
+              },
+              "CanXLHwFilter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false,
+                  "description": "This container is only valid for CAN XL HRHs and contains the configuration (parameters) of one hardware filter. This container is intentionally left empty, because the parameters are very hardware specific and shall be filled in by the VSMD."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container is specified in the SWS CAN XL Driver and contains the configuration (parameters) of CAN XL Hardware Objects.",
+            "required": [
+              "CanControllerRef",
+              "CanObjectType",
+              "CanXLObjectId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Can module.",
+      "required": [
+        "CanController"
+      ]
+    },
+    "CanGeneral": {
+      "type": "object",
+      "properties": {
+        "CanDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "CanEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: Tags: atp.Status=draft - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "CanGlobalTimeSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the Global Time APIs used when hardware timestamping is supported by CAN controller. Tags: atp.Status=draft"
+        },
+        "CanMultiplexedTransmission": {
+          "type": "boolean",
+          "description": "Specifies if multiplexed transmission shall be supported.ON or OFF"
+        },
+        "CanSetBaudrateApi": {
+          "type": "boolean",
+          "description": "The support of the Can_SetBaudrate API is optional. If this parameter is set to true the Can_SetBaudrate API shall be supported. Otherwise the API is not supported.",
+          "default": false
+        },
+        "CanVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the Can_GetVersionInfo() API ON or OFF.",
+          "default": false
+        },
+        "CanIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "CanLPduReceiveCalloutFunction": {
+          "type": "string",
+          "description": "This parameter defines the existence and the name of a callout function that is called after a successful reception of a received CAN Rx L-PDU. If this parameter is omitted no callout shall take place."
+        },
+        "CanMainFunctionBusoffPeriod": {
+          "type": "number",
+          "description": "This parameter describes the period for cyclic call to Can_MainFunction_Busoff. Unit is seconds.",
+          "minimum": 0
+        },
+        "CanMainFunctionModePeriod": {
+          "type": "number",
+          "description": "This parameter describes the period for cyclic call to Can_MainFunction_Mode. Unit is seconds.",
+          "minimum": 0
+        },
+        "CanMainFunctionWakeupPeriod": {
+          "type": "number",
+          "description": "This parameter describes the period for cyclic call to Can_MainFunction_Wakeup. Unit is seconds.",
+          "minimum": 0
+        },
+        "CanTimeoutDuration": {
+          "type": "number",
+          "description": "Specifies the maximum time for blocking function until a timeout is detected. Unit is seconds.",
+          "minimum": 0.000001,
+          "maximum": 65.535
+        },
+        "CanEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the CAN driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "CanOsCounterRef": {
+          "type": "string",
+          "description": "This parameter contains a reference to the OsCounter, which is used by the CAN driver.",
+          "$data": "/AUTOSAR/EcucDefs/Os/OsCounter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Os/OsCounter"
+          }
+        },
+        "CanSupportTTCANRef": {
+          "type": "string",
+          "description": "The parameter refers to CanIfSupportTTCAN parameter in the CAN Interface Module configuration. The CanIfSupportTTCAN parameter defines whether TTCAN is supported.",
+          "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfPrivateCfg",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/CanIf/CanIfPrivateCfg"
+          }
+        },
+        "CanMainFunctionRWPeriods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanMainFunctionPeriod": {
+                "type": "number",
+                "description": "This parameter describes the period for cyclic call to Can_MainFunction_Read or Can_MainFunction_Write depending on the referring item. Unit is seconds. Different poll-cycles will be configurable if more than one CanMainFunctionPeriod is configured. In this case multiple Can_MainFunction_Read() or Can_MainFunction_Write() will be provided by the CAN Driver module.",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the parameter for configuring the period for cyclic call to Can_MainFunction_Read or Can_MainFunction_Write depending on the referring item.",
+            "required": [
+              "CanMainFunctionPeriod"
+            ]
+          }
+        },
+        "CanXLGeneral": {
+          "type": "object",
+          "properties": {
+            "CanXLEthGlobalTimeSupport": {
+              "type": "boolean",
+              "description": "Enables/Disables the Global Time APIs for the Ethernet Interface used when hardware timestamping is supported by CAN controller."
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container is specified in the SWS CAN XL Driver and contains global parameters of the CAN XL Driver.",
+          "required": [
+            "CanXLEthGlobalTimeSupport"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the parameters related each CAN Driver Unit.",
+      "required": [
+        "CanDevErrorDetect",
+        "CanEnableSecurityEventReporting",
+        "CanGlobalTimeSupport",
+        "CanIndex",
+        "CanMainFunctionModePeriod",
+        "CanMultiplexedTransmission",
+        "CanSupportTTCANRef",
+        "CanTimeoutDuration",
+        "CanVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "This container holds the configuration of a single CAN Driver.",
+  "required": [
+    "CanConfigSet",
+    "CanGeneral"
+  ]
+}

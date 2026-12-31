@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LdComConfig": {
+      "type": "object",
+      "properties": {
+        "LdComIPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LdComApiType": {
+                "type": "string",
+                "description": "Defines if this I-PDU is a normal I-PDU that shall be sent unfragmented or if this is a large I-PDU that shall be sent via the Transport Protocol of the underlying bus. This setting is used by RTE to invoke the proper API.",
+                "enum": [
+                  "LDCOM_IF",
+                  "LDCOM_TP"
+                ]
+              },
+              "LdComIPduDirection": {
+                "type": "string",
+                "description": "The direction defines if this IPdu, and therefore the contributing signal, shall be sent or received.",
+                "enum": [
+                  "LDCOM_RECEIVE",
+                  "LDCOM_SEND"
+                ]
+              },
+              "LdComHandleId": {
+                "type": "integer",
+                "description": "This is the ID used by the LdCom users (e.g. RTE) to invoke LdCom. A corresponding shortName is created, which is used for the invocations of the users (e.g. RTE). The same ID is used for invocations by PduR.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LdComPduRef": {
+                "type": "string",
+                "description": "Reference to the global Pdu.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              },
+              "LdComSystemTemplateSignalRef": {
+                "type": "string",
+                "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template).",
+                "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters of the LdCom's signal (IPdu) inside LdCom.",
+            "required": [
+              "LdComApiType",
+              "LdComHandleId",
+              "LdComIPduDirection",
+              "LdComPduRef"
+            ]
+          }
+        },
+        "LdComUserModule": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LdComUserModuleCnfRef": {
+                "type": "string",
+                "description": "Reference to the LdCom user module configuration. Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters of the LdCom user modules. Tags: atp.Status=draft",
+            "required": [
+              "LdComUserModuleCnfRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR LdCom module."
+    },
+    "LdComGeneral": {
+      "type": "object",
+      "properties": {
+        "LdComDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "LdComVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API (LdCom_GetVersionInfo). * True: version information API activated * False: version information API deactivated",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the LdCom module.",
+      "required": [
+        "LdComDevErrorDetect",
+        "LdComVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the AUTOSAR LdCom module.",
+  "required": [
+    "LdComConfig",
+    "LdComGeneral"
+  ]
+}

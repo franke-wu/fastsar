@@ -1,0 +1,613 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CryptoDriverObjects": {
+      "type": "object",
+      "properties": {
+        "CryptoDriverObject": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CryptoDriverObjectId": {
+                "type": "integer",
+                "description": "Identifier of the Crypto Driver Object. The Crypto Driver Object offers different crypto primitives.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CryptoQueueSize": {
+                "type": "integer",
+                "description": "Size of the queue in the Crypto Driver. Defines the maximum number of jobs in the Crypto Driver Object queue. If it is set to 0, queueing is disabled in the Crypto Driver Object.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CryptoDefaultRandomKeyRef": {
+                "type": "string",
+                "description": "This is a reference to the CryptoKey that is used by the CryptoDefaultRandomPrimitiveRef. The key contains key elements that are necessary to seed the random number generator. This element shall only be set if the primitive referenced by CryptoDefaultRandomPrimitiveRef requires a seed value.",
+                "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey"
+                }
+              },
+              "CryptoDefaultRandomPrimitiveRef": {
+                "type": "string",
+                "description": "This is a reference to a primitive that configures a default random number generator. If a crypto driver object needs to perform a crypto primitive that requires a random number generator, but the configuration of this primitive does not provide parameter for a random number generator, then this default random number generator shall be used (i.e. the elements of algorithm family, secondary algorithm family and algorithm mode do not provide this information). Example: The crypto driver shall generate a signature based on elliptic curve but the primitive for signature generation lacks information about a random number generator.",
+                "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitive",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitive"
+                }
+              },
+              "CryptoDriverObjectEcucPartitionRef": {
+                "type": "string",
+                "description": "Maps a crypto driver object to zero or one ECUC partition. The ECUC partition referenced is a subset of the ECUC partitions where the Crypto driver is mapped to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              },
+              "CryptoPrimitiveRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Refers to primitive in the CRYPTO. The CryptoPrimitive is a pre-configured container of the crypto service that shall be used.",
+                  "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitive",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitive"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a CryptoDriverObject",
+            "required": [
+              "CryptoDriverObjectId",
+              "CryptoPrimitiveRef",
+              "CryptoQueueSize"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for CRYPTO Objects"
+    },
+    "CryptoGeneral": {
+      "type": "object",
+      "properties": {
+        "CryptoDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. true: detection and notification is enabled. false: detection and notification is disabled",
+          "default": false
+        },
+        "CryptoVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable availability of the API Crypto_GetVersionInfo(). True: API Crypto_GetVersionInfo() is available False: API Crypto_GetVersionInfo() is not available.",
+          "default": false
+        },
+        "CryptoInstanceId": {
+          "type": "integer",
+          "description": "Instance ID of the crypto driver. This ID is used to discern several crypto drivers in case more than one driver is used in the same ECU.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "CryptoMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function Crypto_MainFunction in seconds.",
+          "minimum": 0
+        },
+        "CryptoEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the Crypto driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for common configuration options",
+      "required": [
+        "CryptoDevErrorDetect",
+        "CryptoInstanceId",
+        "CryptoVersionInfoApi"
+      ]
+    },
+    "CryptoKeyElements": {
+      "type": "object",
+      "properties": {
+        "CryptoKeyElement": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CryptoKeyElementAllowPartialAccess": {
+                "type": "boolean",
+                "description": "Enable or disable writing and reading the key element with data smaller than the size of the element. True: enable partial access of the key element False: disable partial access of the key element",
+                "default": false
+              },
+              "CryptoKeyElementPersist": {
+                "type": "boolean",
+                "description": "Enable or disable persisting of the key element in non-volatile storage. True: enable persisting of the key element. False: disable persisting of the key element.",
+                "default": false
+              },
+              "CryptoKeyElementFormat": {
+                "type": "string",
+                "description": "Defines the format for the key element. This is the format used to provide or extract the key data from the driver.",
+                "enum": [
+                  "CRYPTO_KE_FORMAT_BIN_IDENT_PRIVATEKEY_PKCS8",
+                  "CRYPTO_KE_FORMAT_BIN_IDENT_PUBLICKEY",
+                  "CRYPTO_KE_FORMAT_BIN_OCTET",
+                  "CRYPTO_KE_FORMAT_BIN_RSA_PRIVATEKEY",
+                  "CRYPTO_KE_FORMAT_BIN_RSA_PUBLICKEY",
+                  "CRYPTO_KE_FORMAT_BIN_SHEKEYS"
+                ]
+              },
+              "CryptoKeyElementReadAccess": {
+                "type": "string",
+                "description": "Define the reading access rights of the key element through external API. CRYPTO_RA_DENIED = key element cannot be read from outside the Crypto Driver CRYPTO_RA INTERNAL_COPY = key element can be copied to another key element in the same crypto driver. CRYPTO_RA_ALLOWED = key element can be read as plaintext CRYPTO_RA_ENCRYPTED = key element can be read encrypted. E.g. SHE Ram-Key export.",
+                "enum": [
+                  "CRYPTO_RA_ALLOWED",
+                  "CRYPTO_RA_DENIED",
+                  "CRYPTO_RA_ENCRYPTED",
+                  "CRYPTO_RA_INTERNAL_COPY"
+                ]
+              },
+              "CryptoKeyElementWriteAccess": {
+                "type": "string",
+                "description": "Define the writing access rights of the key element through external API. CRYPTO_WA_DENIED = key element can not be written from outside the Crypto Driver CRYPTO_WA INTERNAL_COPY = key element can be filled with another key element in the same crypto driver. CRYPTO_WA_ALLOWED = key element can be rwritten as plaintext CRYPTO_WA_ENCRYPTED = key element can be written encrypted. E.g. SHE load key.",
+                "enum": [
+                  "CRYPTO_WA_ALLOWED",
+                  "CRYPTO_WA_DENIED",
+                  "CRYPTO_WA_ENCRYPTED",
+                  "CRYPTO_WA_INTERNAL_COPY"
+                ]
+              },
+              "CryptoKeyElementId": {
+                "type": "integer",
+                "description": "Identifier of the CRYPTO key element",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CryptoKeyElementSize": {
+                "type": "integer",
+                "description": "Maximum Size size of a CRYPTO key element in bytes",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "CryptoKeyElementInitValue": {
+                "type": "string",
+                "description": "Value which will be used to fill the key element during startup (i) for all non-persistent key elements, and (ii) for those persistent key elements that have never been written."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a CryptoKeyElement",
+            "required": [
+              "CryptoKeyElementAllowPartialAccess",
+              "CryptoKeyElementFormat",
+              "CryptoKeyElementId",
+              "CryptoKeyElementPersist",
+              "CryptoKeyElementReadAccess",
+              "CryptoKeyElementSize",
+              "CryptoKeyElementWriteAccess"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for Crypto key elements",
+      "required": [
+        "CryptoKeyElement"
+      ]
+    },
+    "CryptoKeyTypes": {
+      "type": "object",
+      "properties": {
+        "CryptoKeyType": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CryptoKeyElementRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Refers to a pointer in the CRYPTOCrypto Key Element, which holds the data of the crypto key element.",
+                  "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoKeyElements/CryptoKeyElement",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoKeyElements/CryptoKeyElement"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a CryptoKeyType",
+            "required": [
+              "CryptoKeyElementRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for CRYPTO key types",
+      "required": [
+        "CryptoKeyType"
+      ]
+    },
+    "CryptoKeys": {
+      "type": "object",
+      "properties": {
+        "CryptoKey": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CryptoKeyId": {
+                "type": "integer",
+                "description": "Identifier of the CRYPTO Key",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CryptoKeyNvBlockRef": {
+                "type": "string",
+                "description": "Reference to the NV block where the persistent key elements of this key shall be stored to.",
+                "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoNvStorage/CryptoNvBlock",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoNvStorage/CryptoNvBlock"
+                }
+              },
+              "CryptoKeyTypeRef": {
+                "type": "string",
+                "description": "Refers to a pointer in the CRYPTOto a CryptoKeyType. The CryptoKeyType provides the information which key elements are contained in a CryptoKey.",
+                "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoKeyTypes/CryptoKeyType",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoKeyTypes/CryptoKeyType"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a CryptoKey",
+            "required": [
+              "CryptoKeyId",
+              "CryptoKeyTypeRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for CRYPTO keys",
+      "required": [
+        "CryptoKey"
+      ]
+    },
+    "CryptoNvStorage": {
+      "type": "object",
+      "properties": {
+        "CryptoNvBlock": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CryptoNvBlockFailedRetries": {
+                "type": "integer",
+                "description": "Number of retries to request an NVM service operation.",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "CryptoNvBlockProcessing": {
+                "type": "string",
+                "description": "Selects the operation mode when an NV block shall be updated.",
+                "enum": [
+                  "CRYPTO_NV_BLOCK_DEFERRED",
+                  "CRYPTO_NV_BLOCK_IMMEDIATE"
+                ]
+              },
+              "CryptoNvBlockDescriptorRef": {
+                "type": "string",
+                "description": "Reference to an NvM block descriptor",
+                "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container to configure key storage in NVM",
+            "required": [
+              "CryptoNvBlockDescriptorRef",
+              "CryptoNvBlockProcessing"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container of NV block storage. Contains a collection of all NV storage blocks used for key storage.",
+      "required": [
+        "CryptoNvBlock"
+      ]
+    },
+    "CryptoPrimitives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CryptoPrimitive": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "CryptoPrimitiveAlgorithmFamily": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Determines the algorithm family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_BRAINPOOL",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_DH",
+                      "CRYPTO_ALGOFAM_DRBG",
+                      "CRYPTO_ALGOFAM_ECCANSI",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECCSEC",
+                      "CRYPTO_ALGOFAM_ECDH",
+                      "CRYPTO_ALGOFAM_ECDSA",
+                      "CRYPTO_ALGOFAM_ED25519",
+                      "CRYPTO_ALGOFAM_EEA3",
+                      "CRYPTO_ALGOFAM_EIA3",
+                      "CRYPTO_ALGOFAM_FIPS186",
+                      "CRYPTO_ALGOFAM_HKDF",
+                      "CRYPTO_ALGOFAM_KDFX963",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_PADDING_ONEWITHZEROS",
+                      "CRYPTO_ALGOFAM_PADDING_PKCS7",
+                      "CRYPTO_ALGOFAM_PBKDF2",
+                      "CRYPTO_ALGOFAM_POLY1305",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_RNG",
+                      "CRYPTO_ALGOFAM_RSA",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SIPHASH",
+                      "CRYPTO_ALGOFAM_SM2",
+                      "CRYPTO_ALGOFAM_SM3",
+                      "CRYPTO_ALGOFAM_X25519"
+                    ]
+                  }
+                },
+                "CryptoPrimitiveAlgorithmMode": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Determines the algorithm mode used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOMODE_12ROUNDS",
+                      "CRYPTO_ALGOMODE_20ROUNDS",
+                      "CRYPTO_ALGOMODE_8ROUNDS",
+                      "CRYPTO_ALGOMODE_AESKEYWRAP",
+                      "CRYPTO_ALGOMODE_CBC",
+                      "CRYPTO_ALGOMODE_CFB",
+                      "CRYPTO_ALGOMODE_CMAC",
+                      "CRYPTO_ALGOMODE_CTR",
+                      "CRYPTO_ALGOMODE_CTRDRBG",
+                      "CRYPTO_ALGOMODE_CUSTOM",
+                      "CRYPTO_ALGOMODE_ECB",
+                      "CRYPTO_ALGOMODE_GCM",
+                      "CRYPTO_ALGOMODE_GMAC",
+                      "CRYPTO_ALGOMODE_HMAC",
+                      "CRYPTO_ALGOMODE_NOT_SET",
+                      "CRYPTO_ALGOMODE_OFB",
+                      "CRYPTO_ALGOMODE_PXXXR",
+                      "CRYPTO_ALGOMODE_RSAES_OAEP",
+                      "CRYPTO_ALGOMODE_RSAES_PKCS1_v1_5",
+                      "CRYPTO_ALGOMODE_RSASSA_PKCS1_v1_5",
+                      "CRYPTO_ALGOMODE_RSASSA_PSS",
+                      "CRYPTO_ALGOMODE_SIPHASH_2_4",
+                      "CRYPTO_ALGOMODE_SIPHASH_4_8",
+                      "CRYPTO_ALGOMODE_XTS"
+                    ]
+                  }
+                },
+                "CryptoPrimitiveAlgorithmSecondaryFamily": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Determines the algorithm secondary family used for the crypto service",
+                    "enum": [
+                      "CRYPTO_ALGOFAM_3DES",
+                      "CRYPTO_ALGOFAM_AES",
+                      "CRYPTO_ALGOFAM_BLAKE_1_256",
+                      "CRYPTO_ALGOFAM_BLAKE_1_512",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_256",
+                      "CRYPTO_ALGOFAM_BLAKE_2s_512",
+                      "CRYPTO_ALGOFAM_BRAINPOOL",
+                      "CRYPTO_ALGOFAM_CHACHA",
+                      "CRYPTO_ALGOFAM_CUSTOM",
+                      "CRYPTO_ALGOFAM_DRBG",
+                      "CRYPTO_ALGOFAM_ECCANSI",
+                      "CRYPTO_ALGOFAM_ECCNIST",
+                      "CRYPTO_ALGOFAM_ECCSEC",
+                      "CRYPTO_ALGOFAM_ED25519",
+                      "CRYPTO_ALGOFAM_FIPS186",
+                      "CRYPTO_ALGOFAM_NOT_SET",
+                      "CRYPTO_ALGOFAM_PADDING_ONEWITHZEROS",
+                      "CRYPTO_ALGOFAM_PADDING_PKCS7",
+                      "CRYPTO_ALGOFAM_POLY1305",
+                      "CRYPTO_ALGOFAM_RIPEMD160",
+                      "CRYPTO_ALGOFAM_RNG",
+                      "CRYPTO_ALGOFAM_RSA",
+                      "CRYPTO_ALGOFAM_SHA1",
+                      "CRYPTO_ALGOFAM_SHA2_224",
+                      "CRYPTO_ALGOFAM_SHA2_256",
+                      "CRYPTO_ALGOFAM_SHA2_384",
+                      "CRYPTO_ALGOFAM_SHA2_512",
+                      "CRYPTO_ALGOFAM_SHA2_512_224",
+                      "CRYPTO_ALGOFAM_SHA2_512_256",
+                      "CRYPTO_ALGOFAM_SHA3_224",
+                      "CRYPTO_ALGOFAM_SHA3_256",
+                      "CRYPTO_ALGOFAM_SHA3_384",
+                      "CRYPTO_ALGOFAM_SHA3_512",
+                      "CRYPTO_ALGOFAM_SHAKE128",
+                      "CRYPTO_ALGOFAM_SHAKE256",
+                      "CRYPTO_ALGOFAM_SIPHASH",
+                      "CRYPTO_ALGOFAM_X25519"
+                    ]
+                  }
+                },
+                "CryptoPrimitiveService": {
+                  "type": "string",
+                  "description": "Determines the crypto service used for defining the capabilities",
+                  "enum": [
+                    "CRYPTO_AEADDECRYPT",
+                    "CRYPTO_AEADENCRYPT",
+                    "CRYPTO_DECRYPT",
+                    "CRYPTO_ENCRYPT",
+                    "CRYPTO_HASH",
+                    "CRYPTO_KEYDERIVE",
+                    "CRYPTO_KEYEXCHANGECALCPUBVAL",
+                    "CRYPTO_KEYEXCHANGECALCSECRET",
+                    "CRYPTO_KEYGENERATE",
+                    "CRYPTO_KEYSETINVALID",
+                    "CRYPTO_KEYSETVALID",
+                    "CRYPTO_KEYUNWRAP",
+                    "CRYPTO_KEYWRAP",
+                    "CRYPTO_MACGENERATE",
+                    "CRYPTO_MACVERIFY",
+                    "CRYPTO_RANDOMGENERATE",
+                    "CRYPTO_RANDOMSEED",
+                    "CRYPTO_SIGNATUREGENERATE",
+                    "CRYPTO_SIGNATUREVERIFY",
+                    "CUSTOM_SERVICE"
+                  ]
+                },
+                "CryptoPrimitiveSupportContext": {
+                  "type": "boolean",
+                  "description": "Configures if the crypto primitive supports to store or restore context data of the workspace. Since this option is vulnerable to security, it shall only set to TRUE if absolutely needed.",
+                  "default": false
+                },
+                "CryptoPrimitiveAlgorithmFamilyCustomRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                },
+                "CryptoPrimitiveAlgorithmModeCustomRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm mode custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmModeCustom"
+                    }
+                  }
+                },
+                "CryptoPrimitiveAlgorithmSecondaryFamilyCustomRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a customer specific algorithm family custom container",
+                    "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoPrimitives/CryptoPrimitiveAlgorithmFamilyCustom"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Configuration of a CryptoPrimitive",
+              "required": [
+                "CryptoPrimitiveAlgorithmFamily",
+                "CryptoPrimitiveAlgorithmMode",
+                "CryptoPrimitiveAlgorithmSecondaryFamily",
+                "CryptoPrimitiveService"
+              ]
+            }
+          },
+          "CryptoPrimitiveAlgorithmFamilyCustom": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "CryptoPrimitiveAlgorithmFamilyCustomId": {
+                  "type": "integer",
+                  "description": "The custom value of this algorithm family",
+                  "minimum": 128,
+                  "maximum": 254
+                }
+              },
+              "additionalProperties": false,
+              "description": "Container of custom algorithm family values. The container name serves as a symbolic name for the identifier of the custom algorithm family type.",
+              "required": [
+                "CryptoPrimitiveAlgorithmFamilyCustomId"
+              ]
+            }
+          },
+          "CryptoPrimitiveAlgorithmModeCustom": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "CryptoPrimitiveAlgorithmModeCustomId": {
+                  "type": "integer",
+                  "description": "The custom value of this algorithm mode",
+                  "minimum": 128,
+                  "maximum": 254
+                }
+              },
+              "additionalProperties": false,
+              "description": "Container of custom algorithm family values. The container name serves as a symbolic name for the identifier of the custom algorithm family type.",
+              "required": [
+                "CryptoPrimitiveAlgorithmModeCustomId"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container for CRYPTO primitives"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Crypto (CryptoDriver) module",
+  "required": [
+    "CryptoDriverObjects",
+    "CryptoGeneral"
+  ]
+}

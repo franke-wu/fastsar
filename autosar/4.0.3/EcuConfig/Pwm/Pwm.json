@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "PwmChannelConfigSet": {
+      "type": "object",
+      "properties": {
+        "PwmChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PwmChannelClass": {
+                "type": "string",
+                "description": "Class of PWM Channel.",
+                "enum": [
+                  "PWM_FIXED_PERIOD",
+                  "PWM_FIXED_PERIOD_SHIFTED",
+                  "PWM_VARIABLE_PERIOD"
+                ]
+              },
+              "PwmIdleState": {
+                "type": "string",
+                "description": "The parameter PWM_IDLE_STATE represents the output state of the PWM after the signal is stopped (e.g. call of Pwm_SetOutputToIdle).",
+                "enum": [
+                  "PWM_HIGH",
+                  "PWM_LOW"
+                ]
+              },
+              "PwmPolarity": {
+                "type": "string",
+                "description": "Defines the starting polarity of each PWM channel.",
+                "enum": [
+                  "PWM_HIGH",
+                  "PWM_LOW"
+                ]
+              },
+              "PwmChannelId": {
+                "type": "integer",
+                "description": "Channel Id of the PWM channel. This value will be assigned to the symbolic name derived of the PwmChannel container short name.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "PwmDutycycleDefault": {
+                "type": "integer",
+                "description": "Value of duty cycle used for Initialization",
+                "minimum": 0,
+                "maximum": 32768
+              },
+              "PwmNotification": {
+                "type": "string",
+                "description": "Definition of the Callback function."
+              },
+              "PwmPeriodDefault": {
+                "type": "number",
+                "description": "Value of period used for Initialization.(in seconds).",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an individual PWM channel.",
+            "required": [
+              "PwmChannelId",
+              "PwmDutycycleDefault",
+              "PwmIdleState",
+              "PwmPeriodDefault",
+              "PwmPolarity"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Multiple Configuration Set Container",
+      "required": [
+        "PwmChannel"
+      ]
+    },
+    "PwmConfigurationOfOptApiServices": {
+      "type": "object",
+      "properties": {
+        "PwmDeInitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Pwm_DeInit() from the code."
+        },
+        "PwmGetOutputState": {
+          "type": "boolean"
+        },
+        "PwmSetDutyCycle": {
+          "type": "boolean"
+        },
+        "PwmSetOutputToIdle": {
+          "type": "boolean"
+        },
+        "PwmSetPeriodAndDuty": {
+          "type": "boolean"
+        },
+        "PwmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switch to indicate that the Pwm_ GetVersionInfo is supported"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "PwmDeInitApi",
+        "PwmGetOutputState",
+        "PwmSetDutyCycle",
+        "PwmSetOutputToIdle",
+        "PwmSetPeriodAndDuty",
+        "PwmVersionInfoApi"
+      ]
+    },
+    "PwmGeneral": {
+      "type": "object",
+      "properties": {
+        "PwmDevErorDetect": {
+          "type": "boolean",
+          "description": "Switch for enabling the development error detection."
+        },
+        "PwmDutycycleUpdatedEndperiod": {
+          "type": "boolean",
+          "description": "Switch for enabling the update of the duty cycle parameter at the end of the current period."
+        },
+        "PwmNotificationSupported": {
+          "type": "boolean",
+          "description": "Switch to indicate that the notifications are supported"
+        },
+        "PwmPeriodUpdatedEndperiod": {
+          "type": "boolean",
+          "description": "Switch for enabling the update of the period parameter at the end of the current period."
+        },
+        "PwmIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "PwmDevErorDetect",
+        "PwmDutycycleUpdatedEndperiod",
+        "PwmIndex",
+        "PwmNotificationSupported",
+        "PwmPeriodUpdatedEndperiod"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of Pwm (Pulse Width Modulation) module.",
+  "required": [
+    "PwmChannelConfigSet",
+    "PwmConfigurationOfOptApiServices",
+    "PwmGeneral"
+  ]
+}

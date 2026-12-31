@@ -1,0 +1,676 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CddComStackContribution": {
+      "type": "object",
+      "properties": {
+        "CddComIfUpperLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddComIfUpperLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddComIfHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddComIfPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddComIfPduRef"
+                ]
+              }
+            },
+            "CddComIfUpperLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddComIfHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddComIfPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddComIfPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the UpperLayer of the Com Interface module."
+        },
+        "CddComMLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddComMLowerLayerChannel": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddComMLowerLayerChannelRef": {
+                    "type": "string",
+                    "description": "Unique handle to identify one certain network. Reference to one of the network handles configured for the ComM.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the network specific parameters.",
+                "required": [
+                  "CddComMLowerLayerChannelRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the LowerLayer of the Communication Manager module.",
+          "required": [
+            "CddComMLowerLayerChannel"
+          ]
+        },
+        "CddGenericNmLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddGenericNmLowerLayerChannel": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddGenericNmComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "NM Channel specific configuration parameters.",
+                "required": [
+                  "CddGenericNmComMNetworkHandleRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the LowerLayer of the Generic NM module.",
+          "required": [
+            "CddGenericNmLowerLayerChannel"
+          ]
+        },
+        "CddJ1939RmContribution": {
+          "type": "object",
+          "properties": {
+            "CddJ1939RmAckIndication": {
+              "type": "boolean",
+              "description": "Defines whether the <User>_AckIndication callback function is implemented."
+            },
+            "CddJ1939RmRequestIndication": {
+              "type": "boolean",
+              "description": "Defines whether the <User>_RequestIndication callback function is implemented."
+            },
+            "CddJ1939RmRequestTimeoutIndication": {
+              "type": "boolean",
+              "description": "Defines whether the <User>_RequestTimeoutIndication callback function is implemented."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contribution of J1939Rm module",
+          "required": [
+            "CddJ1939RmAckIndication",
+            "CddJ1939RmRequestIndication",
+            "CddJ1939RmRequestTimeoutIndication"
+          ]
+        },
+        "CddLSduRLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddLSduRLowerLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddLSduRLowerLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddLSduRLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between a lower layer CDD and the L-Sdu Router. Tags: atp.Status=draft",
+                "required": [
+                  "CddLSduRLowerLayerPduRef"
+                ]
+              }
+            },
+            "CddLSduRLowerLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddLSduRLowerLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddLSduRLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between a lower layer CDD and the L-Sdu Router. Tags: atp.Status=draft",
+                "required": [
+                  "CddLSduRLowerLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the LowerLayer of the L-Sdu Router module. Tags: atp.Status=draft"
+        },
+        "CddLSduRUpperLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddLSduRUpperLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddLSduRUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddLSduRUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between an upper layer CDD and the L-Sdu Router. Tags: atp.Status=draft",
+                "required": [
+                  "CddLSduRUpperLayerPduRef"
+                ]
+              }
+            },
+            "CddLSduRUpperLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddLSduRUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddLSduRUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between an upper layer CDD and the L-Sdu Router. Tags: atp.Status=draft",
+                "required": [
+                  "CddLSduRUpperLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the UpperLayer of the L-Sdu Router module. Tags: atp.Status=draft"
+        },
+        "CddPduRLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddPduRLowerLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRApiType": {
+                    "type": "string",
+                    "description": "This parameter configures the type of the CDD interface (IF/TP)",
+                    "enum": [
+                      "IF",
+                      "TP"
+                    ]
+                  },
+                  "CddPduRLowerLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRLowerLayerPduRef"
+                ]
+              }
+            },
+            "CddPduRLowerLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRApiType": {
+                    "type": "string",
+                    "description": "This parameter configures the type of the CDD interface (IF/TP)",
+                    "enum": [
+                      "IF",
+                      "TP"
+                    ]
+                  },
+                  "CddPduRLowerLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRLowerLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the LowerLayer of the Pdu Router module."
+        },
+        "CddPduRUpperLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddPduRUpperLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRApiType": {
+                    "type": "string",
+                    "description": "This parameter configures the type of the CDD interface (IF/TP)",
+                    "enum": [
+                      "IF",
+                      "TP"
+                    ]
+                  },
+                  "CddPduRUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRUpperLayerPduRef"
+                ]
+              }
+            },
+            "CddPduRUpperLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRApiType": {
+                    "type": "string",
+                    "description": "This parameter configures the type of the CDD interface (IF/TP)",
+                    "enum": [
+                      "IF",
+                      "TP"
+                    ]
+                  },
+                  "CddPduRUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRUpperLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the UpperLayer of the Pdu Router module."
+        },
+        "CddSoAdUpperLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddSoAdUpperLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRApiType": {
+                    "type": "string",
+                    "description": "This parameter configures the type of the CDD interface (IF/TP)",
+                    "enum": [
+                      "IF",
+                      "TP"
+                    ]
+                  },
+                  "CddSoAdUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddSoAdUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddSoAdUpperLayerHandleId",
+                  "CddSoAdUpperLayerPduRef"
+                ]
+              }
+            },
+            "CddSoAdUpperLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRApiType": {
+                    "type": "string",
+                    "description": "This parameter configures the type of the CDD interface (IF/TP)",
+                    "enum": [
+                      "IF",
+                      "TP"
+                    ]
+                  },
+                  "CddSoAdUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddSoAdUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddSoAdUpperLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Driver that serves as the UpperLayer of the SoAd module."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contribution of COM Stack modules."
+    },
+    "CddEcucPartitionInteraction": {
+      "type": "object",
+      "properties": {
+        "CddPartitionStoppedFunctionName": {
+          "type": "string",
+          "description": "Function name to be called when the partition which is triggering the Complex Driver is stopped."
+        },
+        "CddEcucPartitionRef": {
+          "type": "string",
+          "description": "Reference to the \"EcucPartition\" which executes the software which triggers the CDD.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This optional container holds the partition interaction configuration.",
+      "required": [
+        "CddEcucPartitionRef",
+        "CddPartitionStoppedFunctionName"
+      ]
+    },
+    "CddGeneral": {
+      "type": "object",
+      "properties": {
+        "CddInstanceId": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "CddModuleId": {
+          "type": "integer",
+          "description": "Specifies the ModuleId of this module.",
+          "minimum": 255,
+          "maximum": 4095,
+          "default": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the module.",
+      "required": [
+        "CddInstanceId"
+      ]
+    },
+    "CddGlobalTimeContribution": {
+      "type": "object",
+      "properties": {
+        "CddGlobalTimeDomain": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CddGlobalTimeDomainId": {
+                "type": "integer",
+                "description": "The global time domain ID.",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "CddSynSynchronizedTimeBaseRef": {
+                "type": "string",
+                "description": "Mandatory reference to the required synchronized time-base.",
+                "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+                }
+              },
+              "CddGlobalTimeMaster": {
+                "type": "object",
+                "properties": {
+                  "CddGlobalTimeTxPeriod": {
+                    "type": "number",
+                    "description": "This represents configuration of the TX period. Unit: seconds",
+                    "minimum": 0
+                  },
+                  "CddGlobalTimeMasterPdu": {
+                    "type": "object",
+                    "properties": {
+                      "CddGlobalTimeMasterPduRef": {
+                        "type": "string",
+                        "description": "This represents the reference to the Pdu taken to transmit the global time information. The global time master of a global time domain is the sender of this Pdu.",
+                        "$data": "/AUTOSAR/EcucDefs/Cdd/CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerTxPdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Cdd/CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerTxPdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container encloses the configuration of the PDU that is supposed to contain the global time information. Please note that the configuration of CddGlobalTimeMasterPdu is optional and shall only be used for Complex Drivers that are using Pdus for carrying timeSync information.",
+                    "required": [
+                      "CddGlobalTimeMasterPduRef"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of the global time master. Each global time domain is required to have exactly one global time master. This master may or may not exist on the configured ECU.",
+                "required": [
+                  "CddGlobalTimeTxPeriod"
+                ]
+              },
+              "CddGlobalTimeSlave": {
+                "type": "object",
+                "properties": {
+                  "CddGlobalTimeSlavePdu": {
+                    "type": "object",
+                    "properties": {
+                      "CddGlobalTimeSlavePduRef": {
+                        "type": "string",
+                        "description": "This represents the reference to the Pdu taken to transmit the global time information. All the time slaves are supposed to receive the Pdu.",
+                        "$data": "/AUTOSAR/EcucDefs/Cdd/CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerRxPdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Cdd/CddComStackContribution/CddComIfUpperLayerContribution/CddComIfUpperLayerRxPdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container encloses the configuration of the PDU that is supposed to contain the global time information. Please note that the configuration of CddGlobalTimeSlavePdu is optional and shall only be used for Complex Drivers that are using Pdus for carrying timeSync information.",
+                    "required": [
+                      "CddGlobalTimeSlavePduRef"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of a global time slave. Each global time domain is required to have at least one time slave. The configured ECU may or may not represent a time slave."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This represents the existence of a CDD global time domain. The CddGlobalTimeContribution can administrate several global time domains at the same time that in itself form a hierarchy of domains and sub-domains.",
+            "required": [
+              "CddGlobalTimeDomainId",
+              "CddSynSynchronizedTimeBaseRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contribution of Global Time modules.",
+      "required": [
+        "CddGlobalTimeDomain"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The CDD module describes the minimal requirements that are necessary for the configuration of a CDD with respect to the surrounding standardized BSW modules."
+}

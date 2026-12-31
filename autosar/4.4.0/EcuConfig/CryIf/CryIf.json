@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CryIfChannel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CryIfChannelId": {
+            "type": "integer",
+            "description": "Identifier of the crypto channel. Specifies to which crypto channel the CSM queue is connected to.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "CryIfDriverObjectRef": {
+            "type": "string",
+            "description": "This parameter refers to a Crypto Driver Object. Specifies to which Crypto Driver Object the crypto channel is connected to",
+            "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoDriverObjects/CryptoDriverObject",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoDriverObjects/CryptoDriverObject"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container for incorporation of CryIfChannel.",
+        "required": [
+          "CryIfChannelId",
+          "CryIfDriverObjectRef"
+        ]
+      }
+    },
+    "CryIfGeneral": {
+      "type": "object",
+      "properties": {
+        "CryIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. true: detection and notification is enabled. false: detection and notification is disabled.",
+          "default": false
+        },
+        "CryIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable availability of the API CryIf_GetVersionInfo(). True: API CryIf_GetVersionInfo() is available False: API CryIf_GetVersionInfo() is not available.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of CryIfGeneral.",
+      "required": [
+        "CryIfDevErrorDetect",
+        "CryIfVersionInfoApi"
+      ]
+    },
+    "CryIfKey": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CryIfKeyId": {
+            "type": "integer",
+            "description": "Identifier of the CryIf key. Specifies to which CryIf key the CSM key is mapped to.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "CryIfKeyRef": {
+            "type": "string",
+            "description": "This parameter refers to the crypto driver key. Specifies to which crypto driver key the CryIf key is mapped to.",
+            "$data": "/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Crypto/CryptoKeys/CryptoKey"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container for incorporation of CryIfKey.",
+        "required": [
+          "CryIfKeyId",
+          "CryIfKeyRef"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Crypto Interface.",
+  "required": [
+    "CryIfGeneral"
+  ]
+}

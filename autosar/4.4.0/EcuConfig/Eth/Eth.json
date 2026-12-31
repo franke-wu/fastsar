@@ -1,0 +1,1041 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthConfigSet": {
+      "type": "object",
+      "properties": {
+        "EthCtrlConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthCtrEgressHardwareSupportedDataTransferThreshold": {
+                "type": "integer",
+                "description": "EthCtrEgressHardwareSupportedDataTransferThreshold define a threshold in bytes, if data, which is requested to be transmitted, shall be transferred with an hardware supported instruction (e.g. DMA) or via CPU copying process. Tags: atp.Status=draft If given data length for transmission exceeds the configured threshold, then the Eth driver shall initiate a hardware supported data transfer from the given source address(es) to the used egress queue entry (e.g. via DMA instruction). Otherwise the Eth driver shall perform a CPU driven copy of data to the used egress queue entry to the corresponding egress queue (e.g. via DMA instruction).",
+                "minimum": 0,
+                "maximum": 65535,
+                "default": 0
+              },
+              "EthCtrlIdx": {
+                "type": "integer",
+                "description": "Specifies the instance ID of the configured controller.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthCtrlInterPacketGap": {
+                "type": "integer",
+                "description": "This parameter defines the transmit Inter-Packet Gap (IPG) (also called interframe gap (IFG)) between transmitted Ethernet packets in \"byte times\". This parameter can only exist if the hardware and driver support setting the IPG.",
+                "minimum": 0,
+                "maximum": 10000,
+                "default": 12
+              },
+              "EthCtrlConfigSwBufferHandling": {
+                "type": "boolean",
+                "description": "Enables / Disables SW buffer management"
+              },
+              "EthCtrlEnableEgressHardwareSupportedDataTransfer": {
+                "type": "boolean",
+                "description": "Eth driver shall use hardware supported data transfer form the upper layers to the corresponding egress queue (e.g. via DMA instruction) Tags: atp.Status=draft true: hardware supported data transfer is enabled false: hardware supported data transfer is disabled",
+                "default": false
+              },
+              "EthCtrlEnableMii": {
+                "type": "boolean",
+                "description": "Enables / Disables Media Independent Interface (MII) for transceiver access. Note: In case a MACPHY (external Ethernet controller) is use this parameter has to be enabled to ensure the existence of Eth_WriteMii and Eth_ReadMii. Within the function call of Eth_WriteMii and Eth_ReadMii, the register access is transformed to an SPI command."
+              },
+              "EthCtrlEnableMmd": {
+                "type": "boolean",
+                "description": "Enables/Disables Clause 45 Media Independent Interface (MII) for transceiver access",
+                "default": false
+              },
+              "EthCtrlEnableRxInterrupt": {
+                "type": "boolean",
+                "description": "Enables / Disables receive interrupt. Note: If this parameter is set to TRUE, then all ingress queues are handled in interrupt mode. If specific ingress queue need to be handled in interrupt mode, then this global parameter need to be set to FALSE and the specific ingress queue parameter EthCtrlEnableIngressQueueInterrupt need to be set to TRUE."
+              },
+              "EthCtrlEnableSpiInterface": {
+                "type": "boolean",
+                "description": "This optional parameter enables the processing of control data and Ethernet frames over the SPI interface specific for MACPHY device. The use of this parameter implies the respect of the SPI protocol described in TC6 [26].",
+                "default": false
+              },
+              "EthCtrlEnableTxInterrupt": {
+                "type": "boolean",
+                "description": "Enables / Disables transmit interrupt"
+              },
+              "EthCtrlFramePreemptionEnable": {
+                "type": "boolean",
+                "description": "Configures whether frame preemption for this Ethernet controller is enabled. Tags: atp.Status=draft If this parameter is set to TRUE and the Ethernet controller hardware supports frame preemption, then frame preemption for this Ethernet controller is enabled.",
+                "default": false
+              },
+              "EthCtrlMacLayerSpeed": {
+                "type": "string",
+                "description": "Defines the baud rate of the MAC layer.",
+                "enum": [
+                  "ETH_MAC_LAYER_SPEED_100M",
+                  "ETH_MAC_LAYER_SPEED_10G",
+                  "ETH_MAC_LAYER_SPEED_10M",
+                  "ETH_MAC_LAYER_SPEED_1G",
+                  "ETH_MAC_LAYER_SPEED_2500M",
+                  "ETH_MAC_LAYER_SPEED_5G"
+                ]
+              },
+              "EthCtrlMacLayerSubType": {
+                "type": "string",
+                "description": "Defines the MAC layer subtype of a switch port",
+                "enum": [
+                  "REDUCED",
+                  "REVERSED",
+                  "SERIAL",
+                  "STANDARD",
+                  "UNIVERSAL_SERIAL"
+                ]
+              },
+              "EthCtrlMacLayerType": {
+                "type": "string",
+                "description": "Defines the physical MAC/PHY Ethernet Interface type of the ethernet controller.",
+                "enum": [
+                  "ETH_MAC_LAYER_TYPE_XGMII",
+                  "ETH_MAC_LAYER_TYPE_XMII",
+                  "ETH_MAC_LAYER_TYPE_XXGMII"
+                ]
+              },
+              "EthCtrlPhyAddress": {
+                "type": "string",
+                "description": "Specifies the unique 48-bit physical address (MAC address) of the controller in network byte order."
+              },
+              "EthCtrlEcucPartitionRef": {
+                "type": "string",
+                "description": "Maps the Ethernet controller to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the Ethernet driver is mapped to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              },
+              "EthClkUnit": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthClkUnitCrossTimestampingSupport": {
+                      "type": "string",
+                      "description": "Defines the type of cross-timestamping between 2 HW clocks in the Ethernet Controller. Tags: atp.Status=draft",
+                      "enum": [
+                        "HW_XTIMESTAMPING",
+                        "NO_XTIMESTAMPING",
+                        "SW_XTIMESTAMPING"
+                      ]
+                    },
+                    "EthClkUnitIdx": {
+                      "type": "integer",
+                      "description": "Zero-based consecutive index of the HW clock units in the Ethernet Controller. Upper layer BSW modules and the Eth itself use this index to identify a clock in the Ethernet Controller. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "EthClkUnitTimePhcRef": {
+                      "type": "string",
+                      "description": "Reference to a HW clock in the Ethernet controller, which can be configured as PTP hardware clock (PHC). Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk"
+                      }
+                    },
+                    "EthClkUnitTimeStampingRef": {
+                      "type": "string",
+                      "description": "Reference to a HW clock in the Ethernet controller, which is used by the Ethernet Controller for ingress/egrees timestamping of frames. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration of HW clock unit in the Ethernet Controller, which encapsulates a HW clock for ingress/egress timestamping and optionally an adjustable HW clock to follow the PTP time. Tags: atp.Status=draft",
+                  "required": [
+                    "EthClkUnitCrossTimestampingSupport",
+                    "EthClkUnitIdx",
+                    "EthClkUnitTimeStampingRef"
+                  ]
+                }
+              },
+              "EthCtrlClk": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthCtrlClkAdjustmentEnable": {
+                      "type": "boolean",
+                      "description": "Defines whether clock adjustment is enabled for this EthCtrlClk. Tags: atp.Status=draft",
+                      "default": false
+                    },
+                    "EthCtrlClkIdx": {
+                      "type": "integer",
+                      "description": "Zero-based consecutive index of the HW clocks in the Ethernet Controller. Upper layer BSW modules and the Eth itself use this index to identify a clock in the Ethernet Controller. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration of a HW clock in the Ethernet Controller. Tags: atp.Status=draft Please note: It is recommended to always use the same hardware clock tree of the used platform for Ethernet hardware clocks which refer to the same EthClkUnit, otherwise cross-timestamping is needed.",
+                  "required": [
+                    "EthCtrlClkAdjustmentEnable",
+                    "EthCtrlClkIdx"
+                  ]
+                }
+              },
+              "EthCtrlConfigEgress": {
+                "type": "object",
+                "properties": {
+                  "EthCtrlConfigEgressLastSchedulerRef": {
+                    "type": "string",
+                    "description": "Reference to the scheduler which is the last in the egress structure.",
+                    "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigScheduler"
+                    }
+                  },
+                  "EthCtrlConfigEgressFifo": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthCtrlConfigEgressFifoBufLenByte": {
+                          "type": "integer",
+                          "description": "Length of Fifo elements in bytes. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigEgressFifoBufTotal": {
+                          "type": "integer",
+                          "description": "Fifo buffer count. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigEgressFifoIdx": {
+                          "type": "integer",
+                          "description": "Egress Fifo index. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "EthCtrlConfigEgressFifoPriorityAssignment": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Message egress prority assignment. Tags: atp.Status=obsolete",
+                            "minimum": 0,
+                            "maximum": 7
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a Fifo at the egress side. Tags: atp.Status=obsolete",
+                      "required": [
+                        "EthCtrlConfigEgressFifoBufLenByte",
+                        "EthCtrlConfigEgressFifoBufTotal",
+                        "EthCtrlConfigEgressFifoIdx"
+                      ]
+                    }
+                  },
+                  "EthCtrlConfigEgressQueue": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthCtrlConfigEgressQueueBufLenByte": {
+                          "type": "integer",
+                          "description": "Defines the length of one queue element in bytes. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigEgressQueueBufTotal": {
+                          "type": "integer",
+                          "description": "Defines the count of queue elements for one queue. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigEgressQueueIdx": {
+                          "type": "integer",
+                          "description": "Defines the queue index. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "EthCtrlConfigEgressQueueSortingType": {
+                          "type": "object",
+                          "properties": {
+                            "EthCtrlConfigEgressQueueSortingEntry": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "EthCtrlConfigEgressQueueSortingKey": {
+                                    "type": "integer",
+                                    "description": "Defines the value the masked filtered field has to match. Tags: atp.Status=draft",
+                                    "minimum": 0,
+                                    "maximum": 18446744073709552000
+                                  },
+                                  "EthCtrlConfigEgressQueueSortingMask": {
+                                    "type": "integer",
+                                    "description": "Defines the mask for matching the filtered field. Tags: atp.Status=draft",
+                                    "minimum": 0,
+                                    "maximum": 18446744073709552000
+                                  },
+                                  "EthCtrlConfigEgressQueueSortingOffset": {
+                                    "type": "integer",
+                                    "description": "Defines the offset of the filtered field in bytes, where 0 denotes the position of the destination MAC address. Tags: atp.Status=draft",
+                                    "minimum": 0,
+                                    "maximum": 47
+                                  },
+                                  "EthCtrlConfigEgressQueueSortingSize": {
+                                    "type": "string",
+                                    "description": "Defines the size of the filtered field. Tags: atp.Status=draft",
+                                    "enum": [
+                                      "UINT16",
+                                      "UINT32",
+                                      "UINT64",
+                                      "UINT8"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Defines a field of the sorting filter. Tags: atp.Status=draft",
+                                "required": [
+                                  "EthCtrlConfigEgressQueueSortingKey",
+                                  "EthCtrlConfigEgressQueueSortingMask",
+                                  "EthCtrlConfigEgressQueueSortingOffset",
+                                  "EthCtrlConfigEgressQueueSortingSize"
+                                ]
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines the sorting filter for the queue. Optional if only one queue is available. Tags: atp.Status=draft",
+                          "required": [
+                            "EthCtrlConfigEgressQueueSortingEntry"
+                          ]
+                        },
+                        "EthCtrlConfigEgressQueueTransmissionSelection": {
+                          "type": "object",
+                          "properties": {
+                            "EthCtrlConfigEgressQueueTransmissionSelectionAlgorithm": {
+                              "type": "string",
+                              "description": "Represents the transmission selection of a queue at the egress side. Tags: atp.Status=draft",
+                              "enum": [
+                                "ETH_TRANSMISSION_SELECTION_ATS",
+                                "ETH_TRANSMISSION_SELECTION_CBS",
+                                "ETH_TRANSMISSION_SELECTION_ETS",
+                                "ETH_TRANSMISSION_SELECTION_UNSHAPED"
+                              ]
+                            },
+                            "EthCtrlConfigEgressQueueTransmissionSelectionCBSConfig": {
+                              "type": "object",
+                              "properties": {
+                                "EthCtrlConfigEgressQueueCreditBasedShaperMaxCredit": {
+                                  "type": "integer",
+                                  "description": "Defines the maximum amount of credits that can be accumulated for a queue. Tags: atp.Status=draft",
+                                  "minimum": 0,
+                                  "maximum": 18446744073709552000
+                                },
+                                "EthCtrlConfigEgressQueueCreditBasedShaperMinCredit": {
+                                  "type": "integer",
+                                  "description": "Defines the minimum amount of credits that can be accumulated for a queue. Tags: atp.Status=draft",
+                                  "minimum": 0,
+                                  "maximum": 18446744073709552000
+                                },
+                                "EthCtrlConfigEgressQueueCreditBasedShaperSendSlope": {
+                                  "type": "integer",
+                                  "description": "Defines the send slope of queue at egress side. Tags: atp.Status=draft",
+                                  "minimum": 0,
+                                  "maximum": 18446744073709552000
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Represents the configuration of a credit based shaper transmission selection algorithm for an queue at the egress side. Tags: atp.Status=draft This configuration is used if the EthCtrlConfigEgressQueueTransmissionSelectionAlgorithm is set to ETH_TRANSMISSION_SELECTION_CBS."
+                            },
+                            "EthCtrlConfigEgressQueueTransmissionSelectionETS": {
+                              "type": "object",
+                              "properties": {
+                                "EthCtrlETSConfigAvailableBandwidthInPercent": {
+                                  "type": "integer",
+                                  "description": "Represents the configuration of an enhanced transmission selection algorithm for one egress queue, where the available bandwidth is configured in percent. The percent value represents the available bandwidth for emission opportunities to transmit Ethernet frames calculated in bits. Tags: atp.Status=draft The resolution is 1%.",
+                                  "minimum": 0,
+                                  "maximum": 100,
+                                  "default": 30
+                                },
+                                "EthCtrlETSConfigAvailableBandwidthInWeightValue": {
+                                  "type": "integer",
+                                  "description": "Represents the configuration of an enhanced transmission selection algorithm of an egress queue, where the available bandwidth is configured as weight value. The weight value represents the number of emission opportunities to transmit Ethernet frames. Tags: atp.Status=draft",
+                                  "minimum": 1,
+                                  "maximum": 255,
+                                  "default": 1
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Represents the configuration of an enhanced transmission selection algorithm of an egress queue. This configuration is used if the EthCtrlConfigEgressQueueTransmissionSelection is set to ETH_SCHEDULER_ENHANCED_TRAFFIC_SHAPER. The subordinated configuration parameters allow to configure the ETS in different variants to support commonly used scheduler algorithms (e.g. weighted round robin). Tags: atp.Status=draft"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Represents the transmission selection of a queue at the egress side. Tags: atp.Status=draft",
+                          "required": [
+                            "EthCtrlConfigEgressQueueTransmissionSelectionAlgorithm"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a queue at the egress side. Tags: atp.Status=draft",
+                      "required": [
+                        "EthCtrlConfigEgressQueueBufLenByte",
+                        "EthCtrlConfigEgressQueueBufTotal",
+                        "EthCtrlConfigEgressQueueIdx",
+                        "EthCtrlConfigEgressQueueTransmissionSelection"
+                      ]
+                    }
+                  },
+                  "EthCtrlConfigScheduler": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthCtrlConfigSchedulerAlgorithm": {
+                          "type": "string",
+                          "description": "Defines the scheduler algorithm.",
+                          "enum": [
+                            "ETH_SCHEDULER_ENHANCED_TRAFFIC_SHAPER",
+                            "ETH_SCHEDULER_STRICT_PRIORITY"
+                          ]
+                        },
+                        "EthCtrlConfigSchedulerPredecessor": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthCtrlConfigSchedulerPredecessorOrder": {
+                                "type": "integer",
+                                "description": "Defines the order of the scheduler predecessors.",
+                                "minimum": 0,
+                                "maximum": 18446744073709552000
+                              },
+                              "EthCtrlConfigSchedulerPredecessorRef": {
+                                "type": "string",
+                                "description": "Choice reference to the scheduler predecessor."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Defines an ordered list of predecessors for this scheduler.",
+                            "required": [
+                              "EthCtrlConfigSchedulerPredecessorOrder",
+                              "EthCtrlConfigSchedulerPredecessorRef"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a Scheduler on the egress side.",
+                      "required": [
+                        "EthCtrlConfigSchedulerAlgorithm",
+                        "EthCtrlConfigSchedulerPredecessor"
+                      ]
+                    }
+                  },
+                  "EthCtrlConfigShaper": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthCtrlConfigShaperIdleSlope": {
+                          "type": "integer",
+                          "description": "Defines the increase of credit in bits per second for the AVB shaper. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 18446744073709552000
+                        },
+                        "EthCtrlConfigShaperMaxCredit": {
+                          "type": "integer",
+                          "description": "Maximum amount of credits that can be accumulated for a queue. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 18446744073709552000
+                        },
+                        "EthCtrlConfigShaperMinCredit": {
+                          "type": "integer",
+                          "description": "Minimum amount of credits in bytes that can be accumulated for a queue. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 18446744073709552000
+                        },
+                        "EthCtrlConfigShaperPredecessorFifoRef": {
+                          "type": "string",
+                          "description": "Reference to the fifo which is the predecessor for this shaper. Tags: atp.Status=obsolete",
+                          "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressFifo",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlConfigEgress/EthCtrlConfigEgressFifo"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a Shaper an the egress side. Tags: atp.Status=obsolete",
+                      "required": [
+                        "EthCtrlConfigShaperMaxCredit",
+                        "EthCtrlConfigShaperMinCredit",
+                        "EthCtrlConfigShaperPredecessorFifoRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of one Ethernet controler egress behavior.",
+                "required": [
+                  "EthCtrlConfigEgressLastSchedulerRef",
+                  "EthCtrlConfigEgressQueue",
+                  "EthCtrlConfigScheduler"
+                ]
+              },
+              "EthCtrlConfigIngress": {
+                "type": "object",
+                "properties": {
+                  "EthCtrlConfigIngressFifo": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthCtrlConfigIngressFifoBufLenByte": {
+                          "type": "integer",
+                          "description": "Length of Fifo elements in bytes. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigIngressFifoBufTotal": {
+                          "type": "integer",
+                          "description": "Fifo buffer count. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigIngressFifoIdx": {
+                          "type": "integer",
+                          "description": "Ingress Fifo index. Tags: atp.Status=obsolete",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "EthCtrlConfigIngressFifoPriorityAssignment": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Message ingress prority assignment. Tags: atp.Status=obsolete",
+                            "minimum": 0,
+                            "maximum": 7
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a Fifo at the ingress side. Tags: atp.Status=obsolete",
+                      "required": [
+                        "EthCtrlConfigIngressFifoBufLenByte",
+                        "EthCtrlConfigIngressFifoBufTotal",
+                        "EthCtrlConfigIngressFifoIdx"
+                      ]
+                    }
+                  },
+                  "EthCtrlConfigIngressQueue": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthCtrlConfigIngressQueueBufLenByte": {
+                          "type": "integer",
+                          "description": "Defines the length of one queue element in bytes. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigIngressQueueBufTotal": {
+                          "type": "integer",
+                          "description": "Defines the count of queue elements for one queue. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "EthCtrlConfigIngressQueueIdx": {
+                          "type": "integer",
+                          "description": "Defines the queue index. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "EthCtrlConfigIngressQueueHandlerFunction": {
+                          "type": "string",
+                          "description": "Specifies ingress queue handler function. Tags: atp.Status=draft"
+                        },
+                        "EthCtrlConfigIngressQueueOverwriteEnabled": {
+                          "type": "boolean",
+                          "description": "Defines the handling if all ingress queue elements are occupied and the Ethernet controller needs to enqueue a further Ethernet frame. Tags: atp.Status=draft FALSE: Overwrite of the eldest available (i.e. not locked by a reception process) ingress queue element disabled. Enqueueing of further Ethernet frames is rejected. TRUE: Overwrite of the eldest available (i.e. not locked by an repetion process) ingress queue element enabled.",
+                          "default": false
+                        },
+                        "EthCtrlEnableIngressQueueInterrupt": {
+                          "type": "boolean",
+                          "description": "Enables / Disables receive interrupt of this specific queue. Tags: atp.Status=draft Please note: This would enable an interrupt for this specific ingress queue upon reception of an Ethernet frame. Some ingress queue may be handled interrupt mode and some in polling mode. Therefore the global parameter EthCtrlEnableRxInterrupt, where all ingress queues are handled in interrupt mode, need to be set to FALSE."
+                        },
+                        "EthCtrlConfigIngressQueueSortingType": {
+                          "type": "object",
+                          "properties": {
+                            "EthCtrlIngressQueueSortingEtherTypeAssignment": {
+                              "type": "integer",
+                              "description": "Defines that the EtherType shall be used to assign frames to this ingress queue. Tags: atp.Status=draft",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "EthCtrlIngressQueueSortingVlanIdAssignment": {
+                              "type": "integer",
+                              "description": "Defines that the VLAN ID shall be used to assign frames to this ingress queue. Tags: atp.Status=draft",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "EthCtrlIngressQueueSortingVlanPriorityAssignment": {
+                              "type": "array",
+                              "items": {
+                                "type": "integer",
+                                "description": "Defines that the VLAN priority shall be used to assign frames to this ingress queue. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 7
+                              }
+                            },
+                            "EthCtrlIngressQueueSortingMacDestinationAssignment": {
+                              "type": "string",
+                              "description": "Defines that the Destination MAC Address shall be used to assign frames to this ingress queue. Tags: atp.Status=draft"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines one out of 4 possible sorting criteria for this ingress queue. Tags: atp.Status=draft"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Represents a queue at the ingress side. Tags: atp.Status=draft",
+                      "required": [
+                        "EthCtrlConfigIngressQueueBufLenByte",
+                        "EthCtrlConfigIngressQueueBufTotal",
+                        "EthCtrlConfigIngressQueueIdx",
+                        "EthCtrlConfigIngressQueueOverwriteEnabled",
+                        "EthCtrlEnableIngressQueueInterrupt"
+                      ]
+                    }
+                  },
+                  "EthCtrlConfigIngressQueueSortingPriority": {
+                    "type": "object",
+                    "properties": {
+                      "SortingPriorityEtherTypeAssignment": {
+                        "type": "integer",
+                        "description": "Defines the sorting priority for EtherType assignment. Tags: atp.Status=draft 0 has the highest priority.",
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "SortingPriorityMacDestinationAssignment": {
+                        "type": "integer",
+                        "description": "Defines the sorting priority for MAC destination assignment. Tags: atp.Status=draft 0 has the highest priority.",
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "SortingPriorityVlanIdAssignment": {
+                        "type": "integer",
+                        "description": "Defines the sorting priority for VLAN ID assignment. Tags: atp.Status=draft 0 has the highest priority.",
+                        "minimum": 0,
+                        "maximum": 3
+                      },
+                      "SortingPriorityVlanPriorityAssignment": {
+                        "type": "integer",
+                        "description": "Defines the sorting priority for VLAN priority assignment. Tags: atp.Status=draft 0 has the highest priority.",
+                        "minimum": 0,
+                        "maximum": 3
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Defines the sorting priority of Ethernet frame attributes (priority, MacDstAddr, VlanId). Tags: atp.Status=draft If an Ethernet frame is received and several ingress queues of the same EthCtrl have different EthCtrlConfigIngressQueueSortingTypes configured, then the Ethernet frames shall be sorted regarding the EthCtrlConfigIngressQueueSortingType set to the highest priority. If no matching queue was found, proceed in decending order with the next sorting EthCtrlConfigIngressQueueSortingType. If Ethernet frame could not be sorted in any ingress queue, then drop this Ethernet frame.",
+                    "required": [
+                      "SortingPriorityEtherTypeAssignment",
+                      "SortingPriorityMacDestinationAssignment",
+                      "SortingPriorityVlanIdAssignment",
+                      "SortingPriorityVlanPriorityAssignment"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of one Ethernet controler ingress behavior."
+              },
+              "EthCtrlConfigSpiConfiguration": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthCtrlConfigSpiChunkPayloadSize": {
+                      "type": "integer",
+                      "description": "Configures the size of the payload chunks which will be transferred over the SPI interface. Tags: atp.Status=draft Note: The chunk is the basic element for data transaction over the SPI which can be a section of an Ethernet frame or management command. The configured value has to be a multiple of 8.",
+                      "minimum": 8,
+                      "maximum": 64,
+                      "default": 64
+                    },
+                    "EthCtrlConfigSpiCommRetries": {
+                      "type": "integer",
+                      "description": "Indicates the maximum number of communication retries in case of a failed SPI communication (applies both to timed out communication and to errors/NACK in the response data). If configured value is '0', no retry is allowed (communication is expected to succeed at first try). Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "EthCtrlConfigSpiTransmitCreditThreshold": {
+                      "type": "integer",
+                      "description": "Configures the minimum of available transmit credit before the writing IRQn is asserted. Tags: atp.Status=draft As per OA TC6, this information is notified by the TXC field. 0 = 1 credit 1 = 4 credits 2 = 8 credits 3 = 16 credits",
+                      "minimum": 0,
+                      "maximum": 3,
+                      "default": 0
+                    },
+                    "EthCtrlConfigSpiCommTimeout": {
+                      "type": "number",
+                      "description": "Indicates the maximum time allowed to the Ethernet controller for replying (either positively or negatively) to a SPI command. Timeout is configured in seconds. Timeout value of '0' means that no specific timeout is to be used by Ethernet controller and the communication is executed at the best of the SPI HW capacity. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 0.1
+                    },
+                    "EthCtrlConfigSpiEnableControlDataProtection": {
+                      "type": "boolean",
+                      "description": "Enables the control data protection. Tags: atp.Status=draft When set, all control data written to and read from the MACPHY will be transferred with its complement for detection of bit errors as defined in OA TC6 [26]. FALSE: Control data read/write protection is disabled (unprotected). TRUE: Control data read/write rotection is enabled (protected).",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiEnableRxCSAlign": {
+                      "type": "boolean",
+                      "description": "Configures the CSn Align Receive frame. Tags: atp.Status=draft TRUE: all received Ethernet frames data shall start at the beginning of the first receive data chunk payload following CSn assertion FALSE: received frames may begin within any receive data chunk of the transaction when this bit is clear.",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiEnableRxCutThrough": {
+                      "type": "boolean",
+                      "description": "When supported by the HW, enables the cut through mode of frame from the network to the SPI host. Tags: atp.Status=draft",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiEnableRxZeroAlign": {
+                      "type": "boolean",
+                      "description": "Configures the zero-align receive frame. Tags: atp.Status=draft TRUE: all received Ethernet frames data shall be aligned to start at the beginning of any receive data chunk payload. FALSE: Received frames may begin anywhere within the receive data chunk payload.",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiEnableTransmitDataHdrSequence": {
+                      "type": "boolean",
+                      "description": "When supported by the HW, enables the transmit data sequence monitoring. Tags: atp.Status=draft FALSE: transmit data header sequence bit monitoring disabled. TRUE: transmit data header sequence bit monitoring enabled.",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiEnableTxChecksum": {
+                      "type": "boolean",
+                      "description": "When supported by the HW, enables the transmit frame check sequence validation. Tags: atp.Status=draft * TRUE: the final 4 octets of all Ethernet frames received will be validated as an Ethernet FCS. * FALSE : validation deactivated. Note: additionnally the MAC must be configured to expect the SPI host to pad frames to the minimum frame size and append the FCS to the frame. The MAC should also be configured to pass the FCS to the SPI host with the received FCS for validation.",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiEnableTxCutThrough": {
+                      "type": "boolean",
+                      "description": "When supported by the HW, enables the cut through mode of frame from SPI host to the network. Tags: atp.Status=draft",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiSelectTimeStamp": {
+                      "type": "boolean",
+                      "description": "When timestamp supported by the HW, selects size and format of the timestamps. Tags: atp.Status=draft FALSE: 32-bits timestamps TRUE: 64-bit timestamps",
+                      "default": false
+                    },
+                    "EthCtrlConfigSpiSequence": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthCtrlConfigSpiAccessSynchronous": {
+                            "type": "boolean",
+                            "description": "This parameter is used to define whether the access to the Spi sequence is synchronous or asynchronous. Tags: atp.Status=draft true: SPI access is synchronous. false: SPI access is asynchronous.",
+                            "default": false
+                          },
+                          "EthCtrlConfigSpiSequenceName": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to a Spi sequence configuration container. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence"
+                              }
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Container gives Ethernet controller driver information about one SPI sequence. One SPI sequence used by Ethernet controller driver is in exclusive use for it. No other driver is allowed to access this sequence. Ethernet controller driver may use one sequence to access n Ethernet controller hardwares chips of the same type or n sequences are used to access one single Ethernet controller hardware chip. If a Ethernet controller hardware has no SPI interface, there is no instance of this container. Tags: atp.Status=draft"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "SPI Interface configuration of one Ethernet controller (MACPHY use). Tags: atp.Status=draft Configured only if EthCtrlEnableSpiInterface is set to TRUE.",
+                  "required": [
+                    "EthCtrlConfigSpiChunkPayloadSize",
+                    "EthCtrlConfigSpiCommRetries",
+                    "EthCtrlConfigSpiCommTimeout",
+                    "EthCtrlConfigSpiEnableControlDataProtection",
+                    "EthCtrlConfigSpiEnableRxCSAlign",
+                    "EthCtrlConfigSpiEnableRxZeroAlign",
+                    "EthCtrlConfigSpiTransmitCreditThreshold"
+                  ]
+                }
+              },
+              "EthCtrlPulsePerSecondConfig": {
+                "type": "object",
+                "properties": {
+                  "EthCtrlPulsePerSecondDutyCycle": {
+                    "type": "integer",
+                    "description": "Configuration how long each Pulse shall be defined in percent. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "EthCtrlPulsePerSecondFrequency": {
+                    "type": "integer",
+                    "description": "Configuration how many Pulse per Second pulses shall be created per second. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "EthCtrlPulsePerSecondStartEnum": {
+                    "type": "string",
+                    "description": "Defines whether the pulse starts with a rising or a falling edge. Tags: atp.Status=draft",
+                    "enum": [
+                      "FALLING_EDGE",
+                      "RISING_EDGE"
+                    ]
+                  },
+                  "EthCtrlPulsePerSecondClockRef": {
+                    "type": "string",
+                    "description": "Reference to a HW clock in the Ethernet controller, which is taken as the source for the PPS (Pulse Per Second). Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig/EthCtrlClk"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration of a HW Pulse per Second (PPS) feature. If not defined the PPS feature is not used. Tags: atp.Status=draft",
+                "required": [
+                  "EthCtrlPulsePerSecondDutyCycle",
+                  "EthCtrlPulsePerSecondFrequency",
+                  "EthCtrlPulsePerSecondStartEnum"
+                ]
+              },
+              "EthDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "ETH_E_ACCESS": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Controller access failed\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_ALIGNMENT": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Alignment Error\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_CRC": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"CRC Failure\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_LATECOLLISION": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Late Collisions\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_MULTIPLECOLLISION": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Multiple Collisions\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_OVERSIZEFRAME": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Oversized Frame\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_RX_FRAMES_LOST": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"receive frames lost\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_SINGLECOLLISION": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Single Collisions\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "ETH_E_UNDERSIZEFRAME": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Undersized Frame\" has occured.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of the individual controller",
+            "required": [
+              "EthCtrEgressHardwareSupportedDataTransferThreshold",
+              "EthCtrlConfigEgress",
+              "EthCtrlConfigIngress",
+              "EthCtrlConfigSwBufferHandling",
+              "EthCtrlEnableEgressHardwareSupportedDataTransfer",
+              "EthCtrlEnableMii",
+              "EthCtrlEnableMmd",
+              "EthCtrlEnableRxInterrupt",
+              "EthCtrlEnableTxInterrupt",
+              "EthCtrlFramePreemptionEnable",
+              "EthCtrlIdx",
+              "EthCtrlMacLayerType"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Eth module.",
+      "required": [
+        "EthCtrlConfig"
+      ]
+    },
+    "EthGeneral": {
+      "type": "object",
+      "properties": {
+        "EthDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EthGetCounterValuesApi": {
+          "type": "boolean",
+          "description": "Enables / Disables Eth_GetCounterValues API."
+        },
+        "EthGetRxStatsApi": {
+          "type": "boolean",
+          "description": "Enables/Disables Eth_GetRxStats API.",
+          "default": false
+        },
+        "EthGetTxErrorCounterValuesApi": {
+          "type": "boolean",
+          "description": "Enables/Disables Eth_GetTxErrorCounterValues API.",
+          "default": false
+        },
+        "EthGetTxStatsApi": {
+          "type": "boolean",
+          "description": "Enables/Disables Eth_GetTxStats API.",
+          "default": false
+        },
+        "EthGlobalTimeSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the GlobalTime APIs used amongst others by Global Time Synchronization over Ethernet."
+        },
+        "EthPhcSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the PTP HW Clock (PHC). Tags: atp.Status=draft"
+        },
+        "EthVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API",
+          "default": false
+        },
+        "EthIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "EthMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function Eth_MainFunction in seconds. Ethernet driver does not require this information but the BSW scheduler.",
+          "minimum": 0
+        },
+        "EthEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the Ethernet driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "EthCtrlOffloading": {
+          "type": "object",
+          "properties": {
+            "EthCtrlEnableOffloadChecksumICMP": {
+              "type": "boolean",
+              "description": "Enables / Disables hardware offloading for ICMP checksums."
+            },
+            "EthCtrlEnableOffloadChecksumIPv4": {
+              "type": "boolean",
+              "description": "Enables / Disables hardware offloading for IPv4 checksums."
+            },
+            "EthCtrlEnableOffloadChecksumTCP": {
+              "type": "boolean",
+              "description": "Enables / Disables hardware offloading for TCP checksums."
+            },
+            "EthCtrlEnableOffloadChecksumUDP": {
+              "type": "boolean",
+              "description": "Enables / Disables hardware offloading for UDP checksums."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Configuration of hardware offloading features.",
+          "required": [
+            "EthCtrlEnableOffloadChecksumICMP",
+            "EthCtrlEnableOffloadChecksumIPv4",
+            "EthCtrlEnableOffloadChecksumTCP",
+            "EthCtrlEnableOffloadChecksumUDP"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of Ethernet Driver module",
+      "required": [
+        "EthCtrlOffloading",
+        "EthDevErrorDetect",
+        "EthGetCounterValuesApi",
+        "EthGetRxStatsApi",
+        "EthGetTxErrorCounterValuesApi",
+        "EthGetTxStatsApi",
+        "EthGlobalTimeSupport",
+        "EthIndex",
+        "EthMainFunctionPeriod",
+        "EthPhcSupport",
+        "EthVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Eth (Ethernet Driver) module.",
+  "required": [
+    "EthConfigSet",
+    "EthGeneral"
+  ]
+}

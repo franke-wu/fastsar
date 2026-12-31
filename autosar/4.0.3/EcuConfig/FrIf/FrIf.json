@@ -1,0 +1,888 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrIfConfig": {
+      "type": "object",
+      "properties": {
+        "FrIfCluster": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrIfClstIdx": {
+                "type": "integer",
+                "description": "This parameter provides a zero-based consecutive index of the FlexRay Clusters. Upper layer BSW modules and the FrIf itself use this index to identify a FlexRay Cluster.",
+                "minimum": 0,
+                "maximum": 63
+              },
+              "FrIfGColdStartAttempts": {
+                "type": "integer",
+                "description": "Maximum number of times a node in the cluster is permitted to attempt to start the cluster by initiating schedule synchronization",
+                "minimum": 2,
+                "maximum": 31
+              },
+              "FrIfGCycleCountMax": {
+                "type": "integer",
+                "description": "Maximum cycle counter value in a given cluster.",
+                "minimum": 7,
+                "maximum": 63
+              },
+              "FrIfGListenNoise": {
+                "type": "integer",
+                "description": "Upper limit for the start up listen timeout and wake up listen timeout in the presence of noise. It is used as a multiplier of the node",
+                "minimum": 2,
+                "maximum": 16
+              },
+              "FrIfGMacroPerCycle": {
+                "type": "integer",
+                "description": "Number of macroticks in a communication cycle.",
+                "minimum": 8,
+                "maximum": 16000
+              },
+              "FrIfGMaxWithoutClockCorrectFatal": {
+                "type": "integer",
+                "description": "Threshold used for testing the vClockCorrectionFailed counter. Defines the number of consecutive even/odd Cycle pairs with missing clock correction terms that will cause the protocol to transition from the POC:normal active or POC:normal passive state into the POC:halt state. [Even/odd cycle pairs].",
+                "minimum": 1,
+                "maximum": 15
+              },
+              "FrIfGMaxWithoutClockCorrectPassive": {
+                "type": "integer",
+                "description": "Threshold used for testing the vClockCorrectionFailed counter. Defines the number of consecutive even/odd Cycle pairs with missing clock correction terms that will cause the protocol to transition from the POC:normal active state to the POC:normal passive state. [Even/Odd cycle pairs]",
+                "minimum": 1,
+                "maximum": 15
+              },
+              "FrIfGNetworkManagementVectorLength": {
+                "type": "integer",
+                "description": "Length of the Network Management vector in a cluster [bytes]",
+                "minimum": 0,
+                "maximum": 12
+              },
+              "FrIfGNumberOfMinislots": {
+                "type": "integer",
+                "description": "Number of minislots in the dynamic segment",
+                "minimum": 0,
+                "maximum": 7988
+              },
+              "FrIfGNumberOfStaticSlots": {
+                "type": "integer",
+                "description": "Number of static slots in the static segment",
+                "minimum": 2,
+                "maximum": 1023
+              },
+              "FrIfGPayloadLengthStatic": {
+                "type": "integer",
+                "description": "Payload length of a static frame [16 bit words]",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "FrIfGSyncFrameIDCountMax": {
+                "type": "integer",
+                "description": "Maximum number of distinct syncframe identifiers present in a  given cluster. This parameter maps to FlexRay Protocol 2.1 Rev. A parameter gSyncNodeMax.",
+                "minimum": 2,
+                "maximum": 15
+              },
+              "FrIfGdActionPointOffset": {
+                "type": "integer",
+                "description": "Number of macroticks the action point is offset from the beginning of a static slot.",
+                "minimum": 1,
+                "maximum": 63
+              },
+              "FrIfGdCasRxLowMax": {
+                "type": "integer",
+                "description": "Upper limit of the CAS acceptance windows [gdBit]",
+                "minimum": 28,
+                "maximum": 254
+              },
+              "FrIfGdDynamicSlotIdlePhase": {
+                "type": "integer",
+                "description": "Duration of the idle phase within a dynamic slot [Minislots].",
+                "minimum": 0,
+                "maximum": 2
+              },
+              "FrIfGdIgnoreAfterTx": {
+                "type": "integer",
+                "description": "Duration for which the bitstrobing is paused after transmission [gdBit].",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "FrIfGdMiniSlotActionPointOffset": {
+                "type": "integer",
+                "description": "Number of Macroticks the Minislot action point is offset from the beginning of a Minislot [Macroticks].",
+                "minimum": 1,
+                "maximum": 31
+              },
+              "FrIfGdMinislot": {
+                "type": "integer",
+                "description": "Duration of a minislot [Macroticks]",
+                "minimum": 2,
+                "maximum": 63
+              },
+              "FrIfGdNit": {
+                "type": "integer",
+                "description": "Duration of the Network Idle Time [Macroticks]",
+                "minimum": 2,
+                "maximum": 15978
+              },
+              "FrIfGdStaticSlot": {
+                "type": "integer",
+                "description": "Duration of a static slot [Macroticks].",
+                "minimum": 3,
+                "maximum": 664
+              },
+              "FrIfGdSymbolWindow": {
+                "type": "integer",
+                "description": "Duration of the symbol window [Macroticks].",
+                "minimum": 0,
+                "maximum": 162
+              },
+              "FrIfGdSymbolWindowActionPointOffset": {
+                "type": "integer",
+                "description": "Number of macroticks the action point offset is from the beginning of the symbol window [Macroticks].",
+                "minimum": 1,
+                "maximum": 63
+              },
+              "FrIfGdTSSTransmitter": {
+                "type": "integer",
+                "description": "Number of bits in the Transmission Start Sequence [gdBits].",
+                "minimum": 1,
+                "maximum": 15
+              },
+              "FrIfGdWakeupRxIdle": {
+                "type": "integer",
+                "description": "Number of bits used by the node to test the duration of the 'idle' or HIGH phase of a received wakeup [gdBit]. Remarks: This parameter maps to FlexRay Protocol 2.1 Rev. A parameter gdWakeupSymbolRxIdle. Lower limit 14 for FlexRay Protocol 2.1 Rev. A compliance.",
+                "minimum": 8,
+                "maximum": 59
+              },
+              "FrIfGdWakeupRxLow": {
+                "type": "integer",
+                "description": "Number of bits used by the node to test the duration of the LOW phase of a received wakeup [gdBit].",
+                "minimum": 8,
+                "maximum": 59
+              },
+              "FrIfGdWakeupRxWindow": {
+                "type": "integer",
+                "description": "The size of the window used to detect wakeups [gdBit].",
+                "minimum": 76,
+                "maximum": 485
+              },
+              "FrIfGdWakeupTxActive": {
+                "type": "integer",
+                "description": "Number of bits used by the node to transmit the LOW phase of awakeup symbol and  the HIGH and LOW phases of a WUDOP [gdBit].",
+                "minimum": 15,
+                "maximum": 60
+              },
+              "FrIfGdWakeupTxIdle": {
+                "type": "integer",
+                "description": "Number of bits used by the node to transmit the 'idle' part of a",
+                "minimum": 45,
+                "maximum": 180
+              },
+              "FrIfMaxIsrDelay": {
+                "type": "integer",
+                "description": "The maximum delay in macroticks the FrIf_JoblistExec_<cluster>() function is processed after the absolute timer interrupt was triggered.",
+                "minimum": 0,
+                "maximum": 10240000
+              },
+              "FrIfSafetyMargin": {
+                "type": "integer",
+                "description": "Additional timespan in macroticks which takes jitter into account to be able to set the JobListPointer to the next possible job which can be executed in case the FlexRay Job List Execution Function has be resynchronized.",
+                "minimum": 0,
+                "maximum": 10240000
+              },
+              "FrIfDetectNITError": {
+                "type": "boolean",
+                "description": "Indicates whether NIT error status of each cluster shall be detected or not."
+              },
+              "FrIfGChannels": {
+                "type": "string",
+                "description": "The channels that are used by the cluster.",
+                "enum": [
+                  "FR_CHANNEL_A",
+                  "FR_CHANNEL_AB",
+                  "FR_CHANNEL_B"
+                ]
+              },
+              "FrIfGdBit": {
+                "type": "string",
+                "description": "Nominal bit time in seconds",
+                "enum": [
+                  "T100NS",
+                  "T200NS",
+                  "T400NS"
+                ]
+              },
+              "FrIfGdSampleClockPeriod": {
+                "type": "string",
+                "description": "Sample clock period",
+                "enum": [
+                  "T12_5NS",
+                  "T25NS",
+                  "T50NS"
+                ]
+              },
+              "FrIfGdCycle": {
+                "type": "number",
+                "description": "Length of the cycle, expressed in [s]",
+                "minimum": 2.4e-05,
+                "maximum": 0.016
+              },
+              "FrIfGdMacrotick": {
+                "type": "number",
+                "description": "Duration of the cluster wide nominal macrotick, expressed in s",
+                "minimum": 1e-06,
+                "maximum": 6e-06
+              },
+              "FrIfMainFunctionPeriod": {
+                "type": "number",
+                "description": "The execution cycle of the FrIf_MainFunction_<cluster>() in seconds. The FrIf does not require this information but the BSW scheduler, which invokes the cluster main functions, needs it in order to plan its tasks.",
+                "minimum": 0
+              },
+              "FrIfClusterDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "FRIF_E_ACS_CH_A": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when an error in ACS on channel A was detected. If the reference is not configured the error shall not be reported (neither to DET nor to DEM)."
+                  },
+                  "FRIF_E_ACS_CH_B": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when an error in ACS on channel B was detected. If the reference is not configured the error shall not be reported (neither to DET nor to DEM)."
+                  },
+                  "FRIF_E_NIT_CH_A": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when an error in NIT on channel A was detected. If the reference is not configured the error shall not be reported (neither to DET nor to DEM)."
+                  },
+                  "FRIF_E_NIT_CH_B": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when an error in NIT on channel B was detected. If the reference is not configured the error shall not be reported (neither to DET nor to DEM)."
+                  },
+                  "FRIF_E_SW_CH_A": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when an error in SW on channel A was detected. If the reference is not configured the error shall not be reported (neither to DET nor to DEM)."
+                  },
+                  "FRIF_E_SW_CH_B": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when an error in SW on channel B was detected. If the reference is not configured the error shall not be reported (neither to DET nor to DEM)."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+              },
+              "FrIfController": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrIfCtrlIdx": {
+                      "type": "integer",
+                      "description": "This parameter provides a zero-based consecutive index of the FlexRay Communication Controllers. Upper layer BSW modules and the FrIf itself use this index to identify a FlexRay CC.",
+                      "minimum": 0,
+                      "maximum": 31
+                    },
+                    "FrIfFrCtrlRef": {
+                      "type": "string",
+                      "description": "Reference to a Controller, which is handled by a specific Driver. This reference is unique for the ECU."
+                    },
+                    "FrIfFrameTriggering": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "FrIfAllowDynamicLSduLength": {
+                            "type": "boolean",
+                            "description": "Allows L-PDU length reduction ('FrIfLSduLength' defines max. length) and indicates that the related CC buffer has to be reconfigured for the actual length and Header-CRC before transmission of the L-PDU."
+                          },
+                          "FrIfAlwaysTransmit": {
+                            "type": "boolean",
+                            "description": "Defines wether the driver's API function Fr_TransmitTxLPdu() shall always be called for this L-PDU."
+                          },
+                          "FrIfPayloadPreamble": {
+                            "type": "boolean",
+                            "description": "Switching the Payload Preamble bit."
+                          },
+                          "FrIfBaseCycle": {
+                            "type": "integer",
+                            "description": "This parameter contains the FlexRay Base Cycle used to transmit this FlexRay Frame.",
+                            "minimum": 0,
+                            "maximum": 63
+                          },
+                          "FrIfCycleRepetition": {
+                            "type": "integer",
+                            "description": "This parameter contains the FlexRay Cycle Repetition used to transmit this FlexRay Frame..",
+                            "minimum": 1,
+                            "maximum": 64
+                          },
+                          "FrIfLSduLength": {
+                            "type": "integer",
+                            "description": "The payload length of the Frame is given here. This parameter is required for validation if configured PDUs and update information fits into the Frame at configuration time [bytes].",
+                            "minimum": 0,
+                            "maximum": 254
+                          },
+                          "FrIfMessageId": {
+                            "type": "integer",
+                            "description": "The first two bytes of the payload segment of the FlexRay frame format for frames transmitted in the",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "FrIfSlotId": {
+                            "type": "integer",
+                            "description": "This parameter contains the FlexRay Slot ID used to transmit this FlexRay Frame.",
+                            "minimum": 1,
+                            "maximum": 2047
+                          },
+                          "FrIfChannel": {
+                            "type": "string",
+                            "description": "This parameter contains the FlexRay Channel used to transmit this FlexRay Frame.",
+                            "enum": [
+                              "FRIF_CHANNEL_A",
+                              "FRIF_CHANNEL_AB",
+                              "FRIF_CHANNEL_B"
+                            ]
+                          },
+                          "FrIfFrameStructureRef": {
+                            "type": "string",
+                            "description": "Reference to the Construction Plan of the FlexRay Frame.",
+                            "$data": "/AUTOSAR/EcucDefs/FrIf/FrIfConfig/FrIfFrameStructure"
+                          },
+                          "FrIfFrameTriggeringDemEventParameterRefs": {
+                            "type": "object",
+                            "properties": {
+                              "FrIfDemFTSlotStatusRef": {
+                                "type": "string",
+                                "description": "Reference to DEM event Id that is reported when FlexRay driver module detects slot errors. If this parameter is not configured, no event reporting happens."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "A Frame triggering contains the communication parameters of the FlexRay Frame as well as a reference to the Frame Construction Plan.",
+                        "required": [
+                          "FrIfAllowDynamicLSduLength",
+                          "FrIfAlwaysTransmit",
+                          "FrIfBaseCycle",
+                          "FrIfChannel",
+                          "FrIfCycleRepetition",
+                          "FrIfFrameStructureRef",
+                          "FrIfLSduLength",
+                          "FrIfPayloadPreamble",
+                          "FrIfSlotId"
+                        ]
+                      }
+                    },
+                    "FrIfLPdu": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "FrIfLPduIdx": {
+                            "type": "integer",
+                            "description": "This parameter identifies the L-PDU in the interaction between FlexRay Interface and FlexRay Driver.",
+                            "minimum": 0,
+                            "maximum": 4095
+                          },
+                          "FrIfReconfigurable": {
+                            "type": "boolean",
+                            "description": "This parameter specifies that this LPdu is reconfigurable using FrIf_ReconfigLPdu. This means that this LPdu can be assigned to a different FrameTriggering at runtime. However, this reconfiguration is limited by hardware constraints. The direction of the LPdu cannot be reconfigured."
+                          },
+                          "FrIfVBTriggeringRef": {
+                            "type": "string",
+                            "description": "Reference to the assigned Frame triggering.",
+                            "$data": "/AUTOSAR/EcucDefs/FrIf/FrIfConfig/FrIfCluster/FrIfController/FrIfFrameTriggering"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Reference to a L-PDU index",
+                        "required": [
+                          "FrIfLPduIdx",
+                          "FrIfReconfigurable",
+                          "FrIfVBTriggeringRef"
+                        ]
+                      }
+                    },
+                    "FrIfTransceiver": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "FrIfClusterChannel": {
+                            "type": "string",
+                            "description": "This parameter identifies to which one of the two Channels (A, B, A and B) of the Cluster the Transceiver is connected. FrIfClusterChannel shall map to Fr_ChannelType: FRIF_CHANNEL_A == FR_CHANNEL_A FRIF_CHANNEL_B == FR_CHANNEL_B FR_CHANNEL_AB shall not be used.",
+                            "enum": [
+                              "FRIF_CHANNEL_A",
+                              "FRIF_CHANNEL_B"
+                            ]
+                          },
+                          "FrIfFrTrcvChannelRef": {
+                            "type": "string",
+                            "description": "Reference to a Transceiver Driver Channel. This reference is unique for the ECU."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Up to two FlexRay Transceivers may connect a Controller to a Cluster. This container realizes a Controller-Transceiver assignment.",
+                        "required": [
+                          "FrIfClusterChannel",
+                          "FrIfFrTrcvChannelRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration of FlexRay CC.",
+                  "required": [
+                    "FrIfCtrlIdx",
+                    "FrIfFrCtrlRef",
+                    "FrIfFrameTriggering",
+                    "FrIfLPdu",
+                    "FrIfTransceiver"
+                  ]
+                }
+              },
+              "FrIfJobList": {
+                "type": "object",
+                "properties": {
+                  "FrIfAbsTimerRef": {
+                    "type": "string",
+                    "description": "Reference to the absolute timer to be used to trigger the interrupt whose ISR contains the FrIf_JobListExec_<ClstIdx>() function."
+                  },
+                  "FrIfJob": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "FrIfCycle": {
+                          "type": "integer",
+                          "description": "The FlexRay Cycle in which the communication operation will execute this job",
+                          "minimum": 0,
+                          "maximum": 63
+                        },
+                        "FrIfMacrotick": {
+                          "type": "integer",
+                          "description": "Macrotick offset in the Cycle [Macrotick]",
+                          "minimum": 0,
+                          "maximum": 10240000
+                        },
+                        "FrIfCommunicationOperation": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "FrIfCommunicationAction": {
+                                "type": "string",
+                                "description": "The action to be performed in the FlexRay Operation",
+                                "enum": [
+                                  "DECOUPLED_TRANSMISSION",
+                                  "FREE_OP_A",
+                                  "FREE_OP_B",
+                                  "PREPARE_LPDU",
+                                  "RECEIVE_AND_INDICATE",
+                                  "RECEIVE_AND_STORE",
+                                  "RX_INDICATION",
+                                  "TX_CONFIRMATION"
+                                ]
+                              },
+                              "FrIfCommunicationOperationIdx": {
+                                "type": "integer",
+                                "description": "For each FlexRay Communication Job, this index spans a range of zero-based consecutive values and thus defines the order of the FlexRay Communication Operation in the respective FlexRay Communication Job.",
+                                "minimum": 0,
+                                "maximum": 255
+                              },
+                              "FrIfRxComOpMaxLoop": {
+                                "type": "integer",
+                                "description": "Defines the maximum number of loops for the receive RECEIVE_AND_INDICATE (Use case: emptying a FIFO).",
+                                "minimum": 1,
+                                "maximum": 512
+                              },
+                              "FrIfLPduIdxRef": {
+                                "type": "string",
+                                "description": "Reference to a L-PDu index",
+                                "$data": "/AUTOSAR/EcucDefs/FrIf/FrIfConfig/FrIfCluster/FrIfController/FrIfLPdu"
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "A separate operation which is part of a FlexRay Job and defines what type of action is executed.",
+                            "required": [
+                              "FrIfCommunicationAction",
+                              "FrIfCommunicationOperationIdx",
+                              "FrIfLPduIdxRef",
+                              "FrIfRxComOpMaxLoop"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "A job may contain more than one operation that are executed at a specific point in time.",
+                      "required": [
+                        "FrIfCommunicationOperation",
+                        "FrIfCycle",
+                        "FrIfMacrotick"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies a list of all FlexRay Jobs of the Cluster to be performed by FrIf_JobListExec_<ClstIdx>().",
+                "required": [
+                  "FrIfAbsTimerRef",
+                  "FrIfJob"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies a FrIf Cluster and all related data which is required to enable communication of the Cluster. A Cluster may consist of more than one Controller.",
+            "required": [
+              "FrIfClstIdx",
+              "FrIfController",
+              "FrIfDetectNITError",
+              "FrIfGChannels",
+              "FrIfGColdStartAttempts",
+              "FrIfGCycleCountMax",
+              "FrIfGListenNoise",
+              "FrIfGMacroPerCycle",
+              "FrIfGMaxWithoutClockCorrectFatal",
+              "FrIfGMaxWithoutClockCorrectPassive",
+              "FrIfGNetworkManagementVectorLength",
+              "FrIfGNumberOfMinislots",
+              "FrIfGNumberOfStaticSlots",
+              "FrIfGPayloadLengthStatic",
+              "FrIfGSyncFrameIDCountMax",
+              "FrIfGdActionPointOffset",
+              "FrIfGdBit",
+              "FrIfGdCasRxLowMax",
+              "FrIfGdCycle",
+              "FrIfGdDynamicSlotIdlePhase",
+              "FrIfGdIgnoreAfterTx",
+              "FrIfGdMacrotick",
+              "FrIfGdMiniSlotActionPointOffset",
+              "FrIfGdMinislot",
+              "FrIfGdNit",
+              "FrIfGdSampleClockPeriod",
+              "FrIfGdStaticSlot",
+              "FrIfGdSymbolWindow",
+              "FrIfGdSymbolWindowActionPointOffset",
+              "FrIfGdTSSTransmitter",
+              "FrIfGdWakeupRxIdle",
+              "FrIfGdWakeupRxLow",
+              "FrIfGdWakeupRxWindow",
+              "FrIfGdWakeupTxActive",
+              "FrIfGdWakeupTxIdle",
+              "FrIfJobList",
+              "FrIfMainFunctionPeriod",
+              "FrIfMaxIsrDelay",
+              "FrIfSafetyMargin"
+            ]
+          }
+        },
+        "FrIfFrameStructure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrIfByteOrder": {
+                "type": "string",
+                "description": "This parameter defines the ByteOrder of all Pdus that are mapped into the Frame.",
+                "enum": [
+                  "BIG_ENDIAN",
+                  "LITTLE_ENDIAN"
+                ]
+              },
+              "FrIfPdusInFrame": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrIfPduOffset": {
+                      "type": "integer",
+                      "description": "The value specifies the offset of the PDU within the Frame [bytes].",
+                      "minimum": 0,
+                      "maximum": 253
+                    },
+                    "FrIfPduUpdateBitOffset": {
+                      "type": "integer",
+                      "description": "This value specifies where the PDU's Update-Bit is stored in the Frame (bit location of PDU's Update-Bit in the FlexRay Frame).",
+                      "minimum": 0,
+                      "maximum": 2031
+                    },
+                    "FrIfPduRef": {
+                      "type": "string",
+                      "description": "This is the reference to the local definition of a PDU.",
+                      "$data": "/AUTOSAR/EcucDefs/FrIf/FrIfConfig/FrIfPdu"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container holds all the information about a PDU in a FlexRay Frame.",
+                  "required": [
+                    "FrIfPduOffset",
+                    "FrIfPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "The Frame structure specifies a Construction Plan how a Frame is assembled with PDUs and their respective Update-Bits.",
+            "required": [
+              "FrIfByteOrder",
+              "FrIfPdusInFrame"
+            ]
+          }
+        },
+        "FrIfPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrIfPduDirection": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "A PDU is either transmit or receive",
+                "oneOf": [
+                  {
+                    "title": "FrIfRxPdu",
+                    "type": "object",
+                    "properties": {
+                      "FrIfRxIndicationName": {
+                        "type": "string",
+                        "description": "This parameter defines the name of the <User_RxIndication>. This parameter depends on the parameter FRIF_USERRXINDICATION_UL. If FRIF_USERRXINDICATION_UL equals FR_TP, FR_NM, PDUR or XCP, the name of the <User_RxIndication> is fixed. If FRIF_USERRXINDICATION_UL equals CDD, the name of the <User_RxIndication> is selectable."
+                      },
+                      "FrIfUserRxIndicationUL": {
+                        "type": "string",
+                        "description": "This parameter defines the upper layer (UL) module to which the indication of the successfully received FRIFRXPDU has to be routed via <User_RxIndication>. This <User_RxIndication> has to be invoked when the indication of the configured FRIFRXPDU will be received by a Rx indication event from the FR Driver module. If no upper layer (UL) module is configured, no <User_RxIndication> has to be called in case of a Rx indication event of the FRIFRXPDU from the FR Driver module.",
+                        "enum": [
+                          "CDD",
+                          "FR_NM",
+                          "FR_TP",
+                          "PDUR",
+                          "XCP"
+                        ]
+                      },
+                      "FrIfRxPduRef": {
+                        "type": "string",
+                        "description": "Reference to the external PDU definition.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Receive PDU",
+                    "required": [
+                      "FrIfRxPduRef",
+                      "FrIfUserRxIndicationUL"
+                    ]
+                  },
+                  {
+                    "title": "FrIfTxPdu",
+                    "type": "object",
+                    "properties": {
+                      "FrIfConfirm": {
+                        "type": "boolean",
+                        "description": "Defines whether the transmission of a PDU should be checked and confirmed to the PDU owning BSW module."
+                      },
+                      "FrIfImmediate": {
+                        "type": "boolean",
+                        "description": "Defines whether the PDU is transmitted immediate or decoupled."
+                      },
+                      "FrIfNoneMode": {
+                        "type": "boolean",
+                        "description": "Using the \"None-Mode\" which means that there is no API FrIf_Transmit call of the upper layer for this PDU.",
+                        "default": false
+                      },
+                      "FrIfCounterLimit": {
+                        "type": "integer",
+                        "description": "This value states the maximum number of indication of ready PDU data to the FrIf (i.e. maximum number of invocations of FrIf_Transmit) without an intermediate transmission of the PDU.",
+                        "minimum": 1,
+                        "maximum": 255
+                      },
+                      "FrIfTxPduId": {
+                        "type": "integer",
+                        "description": "The global PDU identifier, which has to be used by the upper layer BSW module. The identifier has to be zero based and consecutive.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FrIfTxConfirmationName": {
+                        "type": "string",
+                        "description": "This parameter defines the name of the <User_TxConfirmation>. This parameter depends on the parameter FrIfUserTxUL. If FrIfUserTxUL equals FR_TP, FR_NM, PDUR or XCP, the name of the <User_TxConfirmation> is fixed. If FrIfUserTxUL equals CDD, the name of the <User_TxConfirmation> is selectable."
+                      },
+                      "FrIfUserTriggerTransmitName": {
+                        "type": "string",
+                        "description": "This parameter defines the name of the <User_TriggerTransmit>. This parameter depends on the parameter FrIfUserTxUL. If FrIfUserTxUL equals FR_TP, FR_NM, PDUR or XCP, the name of the <User_TriggerTransmit> is fixed. If FrIfUserTxUL equals CDD, the name of the <User_TriggerTransmit> is selectable."
+                      },
+                      "FrIfUserTxUL": {
+                        "type": "string",
+                        "description": "This parameter defines the upper layer (UL) module to which the trigger of the to be transmitted FRIFTXPDUID (via the <User_TriggerTransmit>) or the confirmation of the successfully transmitted FRIFTXPDUID has to be routed (via the <User_TxConfirmation>).",
+                        "enum": [
+                          "CDD",
+                          "FR_NM",
+                          "FR_TP",
+                          "PDUR",
+                          "XCP"
+                        ]
+                      },
+                      "FrIfTxPduRef": {
+                        "type": "string",
+                        "description": "Reference to the external PDU definition.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container specifies transmission PDUs.",
+                    "required": [
+                      "FrIfConfirm",
+                      "FrIfCounterLimit",
+                      "FrIfImmediate",
+                      "FrIfTxPduId",
+                      "FrIfTxPduRef",
+                      "FrIfUserTxUL"
+                    ]
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains PDU information. A PDU may be either a transmission PDU or a reception PDU.",
+            "required": [
+              "FrIfPduDirection"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the FlexRay Interface. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exist once per configuration set.",
+      "required": [
+        "FrIfCluster",
+        "FrIfFrameStructure",
+        "FrIfPdu"
+      ]
+    },
+    "FrIfGeneral": {
+      "type": "object",
+      "properties": {
+        "FrIfAbsTimerIdx": {
+          "type": "integer",
+          "description": "Maximum number of supported absolut timers.",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "FrIfNumClstSupported": {
+          "type": "integer",
+          "description": "Maximum number of FlexRay Clusters that the FlexRay Interface supports.",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "FrIfNumCtrlSupported": {
+          "type": "integer",
+          "description": "Maximum number of FlexRay CCs that the FlexRay Interface supports",
+          "minimum": 1,
+          "maximum": 15
+        },
+        "FrIfUnusedBitValue": {
+          "type": "integer",
+          "description": "Set unused bits to a defined value.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "FrIfAllSlotsSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable/disable of switching from key-slot / single-slot mode to all slot mode."
+        },
+        "FrIfCancelTransmitSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to request the cancellation of the I-PDU transmission to FrDrv."
+        },
+        "FrIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification on or off"
+        },
+        "FrIfDisableLPduSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to disables the hardware resource of a LPdu for transmission/reception."
+        },
+        "FrIfDisableTransceiverBranchSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to disable branches of an active star."
+        },
+        "FrIfEnableTransceiverBranchSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable branches of an active star."
+        },
+        "FrIfGetClockCorrectionSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable/disable of polling the FlexRay Driver to getting CC clock correction values."
+        },
+        "FrIfGetGetChannelStatusSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable/disable of polling the FlexRay Driver to getting error information about the FlexRay communications bus."
+        },
+        "FrIfGetNmVectorSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to request the FlexRay hardware NMVector."
+        },
+        "FrIfGetNumOfStartupFramesSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable/disable of polling the FlexRay Driver for the actual number of received startup frames on the bus."
+        },
+        "FrIfGetSyncFrameListSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable/disable of polling the FlexRay Driver to getting a list of actual received sync frames."
+        },
+        "FrIfGetTransceiverErrorSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to get the FlexRay Transceiver errors by calling the FlexRay Transceiver module."
+        },
+        "FrIfGetWakeupRxStatusSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to get the wakeup received information from the FlexRay controller."
+        },
+        "FrIfReadCCConfigApi": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable the optional FrIf_ReadCCConfig API."
+        },
+        "FrIfReconfigLPduSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable FrIf support to enable/disable the reconfiguration of a given LPdu according to the parameters (FrameId, Channel, CycleRepetition, CycleOffset, PayloadLength, HeaderCRC) at runtime."
+        },
+        "FrIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables/disables the existence of the FrIf_GetVersionInfo() API service"
+        },
+        "FrIfPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the FlexRay Interface.",
+      "required": [
+        "FrIfAbsTimerIdx",
+        "FrIfAllSlotsSupport",
+        "FrIfCancelTransmitSupport",
+        "FrIfDevErrorDetect",
+        "FrIfDisableLPduSupport",
+        "FrIfDisableTransceiverBranchSupport",
+        "FrIfEnableTransceiverBranchSupport",
+        "FrIfGetClockCorrectionSupport",
+        "FrIfGetGetChannelStatusSupport",
+        "FrIfGetNmVectorSupport",
+        "FrIfGetNumOfStartupFramesSupport",
+        "FrIfGetSyncFrameListSupport",
+        "FrIfGetTransceiverErrorSupport",
+        "FrIfGetWakeupRxStatusSupport",
+        "FrIfNumClstSupported",
+        "FrIfNumCtrlSupported",
+        "FrIfReadCCConfigApi",
+        "FrIfReconfigLPduSupport",
+        "FrIfVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the FrIf (FlexRay Interface) module.",
+  "required": [
+    "FrIfConfig",
+    "FrIfGeneral"
+  ]
+}

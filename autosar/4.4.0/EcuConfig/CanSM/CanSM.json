@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanSMConfiguration": {
+      "type": "object",
+      "properties": {
+        "CanSMModeRequestRepetitionMax": {
+          "type": "integer",
+          "description": "Specifies the maximal amount of mode request repetitions without a respective mode indication from the CanIf module until the CanSM module reports a Development Error to the Det and tries to go back to no communication.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "CanSMModeRequestRepetitionTime": {
+          "type": "number",
+          "description": "Specifies in which time duration the CanSM module shall repeat mode change requests by using the API of the CanIf module.",
+          "minimum": 0,
+          "maximum": 65.535
+        },
+        "CanSMManagerNetwork": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanSMBorCounterL1ToL2": {
+                "type": "integer",
+                "description": "This threshold defines the count of bus-offs until the bus-off recovery switches from level 1 (short recovery time) to level 2 (long recovery time).",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanSMBorTimeL1": {
+                "type": "number",
+                "description": "This time parameter defines in seconds the duration of the bus-off recovery time in level 1 (short recovery time).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "CanSMBorTimeL2": {
+                "type": "number",
+                "description": "This time parameter defines in seconds the duration of the bus-off recovery time in level 2 (long recovery time).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "CanSMBorTimeTxEnsured": {
+                "type": "number",
+                "description": "This parameter defines in seconds the duration of the bus-off event check. This check assesses, if the recovery has been successful after the recovery reenables the transmit path. If a new bus-off occurs during this time period, the CanSM assesses this bus-off as sequential bus-off without successful recovery. Because a bus-off only can be detected, when PDUs are transmitted, the time has to be great enough to ensure that PDUs are transmitted again (e. g. time period of the fastest cyclic transmitted PDU of the COM module, ComTxModeTimePeriod).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "CanSMBorTxConfirmationPolling": {
+                "type": "boolean",
+                "description": "This parameter shall configure, if the CanSM polls the CanIf_GetTxConfirmationState API to decide the bus-off state to be recovered instead of using the CanSMBorTimeTxEnsured parameter for this decision."
+              },
+              "CanSMEnableBusOffDelay": {
+                "type": "boolean",
+                "description": "This parameter defines if the <User_GetBusOffDelay> shall be called for this network.",
+                "default": false
+              },
+              "CanSMComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Unique handle to identify one certain CAN network. Reference to one of the network handles configured for the ComM.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "CanSMTransceiverId": {
+                "type": "string",
+                "description": "ID of the CAN transceiver assigned to the configured network handle. Reference to one of the transceivers managed by the CanIf module.",
+                "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfTrcvDrvCfg/CanIfTrcvCfg",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/CanIf/CanIfTrcvDrvCfg/CanIfTrcvCfg"
+                }
+              },
+              "CanSMController": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanSMControllerId": {
+                      "type": "string",
+                      "description": "Unique handle to identify one certain CAN controller. Reference to one of the CAN controllers managed by the CanIf module.",
+                      "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the controller IDs assigned to a CAN network.",
+                  "required": [
+                    "CanSMControllerId"
+                  ]
+                }
+              },
+              "CanSMDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "CANSM_E_BUS_OFF": {
+                    "type": "string",
+                    "description": "Reference to configured DEM event to report bus off errors for this CAN network.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "CANSM_E_MODE_REQUEST_TIMEOUT": {
+                    "type": "string",
+                    "description": "Reference to configured DEM event to report bus off errors for this CAN network.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the CAN network specific parameters of each CAN network",
+            "required": [
+              "CanSMBorCounterL1ToL2",
+              "CanSMBorTimeL1",
+              "CanSMBorTimeL2",
+              "CanSMBorTimeTxEnsured",
+              "CanSMBorTxConfirmationPolling",
+              "CanSMComMNetworkHandleRef",
+              "CanSMController"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global parameters of the CanSM and sub containers, which are for the CAN network specific configuration.",
+      "required": [
+        "CanSMManagerNetwork",
+        "CanSMModeRequestRepetitionMax",
+        "CanSMModeRequestRepetitionTime"
+      ]
+    },
+    "CanSMGeneral": {
+      "type": "object",
+      "properties": {
+        "CanSMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "CanSMPncSupport": {
+          "type": "boolean",
+          "description": "Enables or disables support of partial networking. False: Partial Networking is disabled True: Partial Networking is enabled",
+          "default": false
+        },
+        "CanSMSetBaudrateApi": {
+          "type": "boolean",
+          "description": "The support of the Can_SetBaudrate API is optional. If this parameter is set to true the Can_SetBaudrate API shall be supported. Otherwise the API is not supported.",
+          "default": false
+        },
+        "CanSMTxOfflineActiveSupport": {
+          "type": "boolean",
+          "description": "Determines whether the ECU passive feature is supported by CanSM. True: Enabled False: Disabled"
+        },
+        "CanSMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API (CanSM_GetVersionInfo). true: version information API activated false: version information API deactivated",
+          "default": false
+        },
+        "CanSMGetBusOffDelayFunction": {
+          "type": "string",
+          "description": "This parameter configures the name of the <User_GetBusOffDelay> callout function, which is used by CanSM to acquire an additional L1/L2 delay time. This function is only called for channels where CanSMEnableBusOffDelay is enabled."
+        },
+        "CanSMGetBusOffDelayHeader": {
+          "type": "string",
+          "description": "This parameter configures the header file containing the prototype of the <User_GetBusOffDelay> callout function."
+        },
+        "CanSMMainFunctionTimePeriod": {
+          "type": "number",
+          "description": "This parameter defines the cycle time of the function CanSM_MainFunction in seconds",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for general pre-compile parameters of the CanSM module",
+      "required": [
+        "CanSMDevErrorDetect",
+        "CanSMMainFunctionTimePeriod",
+        "CanSMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CanSM module",
+  "required": [
+    "CanSMConfiguration",
+    "CanSMGeneral"
+  ]
+}

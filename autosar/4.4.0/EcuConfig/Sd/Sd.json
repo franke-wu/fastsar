@@ -1,0 +1,1004 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SdConfig": {
+      "type": "object",
+      "properties": {
+        "SdAclCheckBlockDescriptorRef": {
+          "type": "string",
+          "description": "Reference to the Nvm block description in the Nvm module configuration in which the Acl will be stored. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        },
+        "SdCapabilityRecordMatchCallout": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SdCapabilityRecordMatchCalloutName": {
+                "type": "string",
+                "description": "Function name (i.e., C-identifier) of the SdCapabilityRecordMatchCallout."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Callout that is invoked by the Sd implementation to determine whether the configuration options contained in the entries of a received SD message match the capability record elements configured in SdServerCapabilityRecord or SdClientCapabilityRecord.",
+            "required": [
+              "SdCapabilityRecordMatchCalloutName"
+            ]
+          }
+        },
+        "SdInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SdInstanceHostname": {
+                "type": "string",
+                "description": "Configuration parameter to specify the Hostname."
+              },
+              "SdInstanceLocalAdressCheckLength": {
+                "type": "integer",
+                "description": "This item describes on how many bits of the addresses shall be compared to determine, if a remote address is acceptable to be used. This shall support IPv4 (0..32) and IPv6 (0..128). If this item is not present, the security checks use the configured netmask instead. \"0\" meaning not to check at all. For example \"8\" means that the first 8 bits of a remote address must be equal to the local address to be considered acceptable.",
+                "minimum": 0,
+                "maximum": 128
+              },
+              "SdClientService": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SdClientServiceAutoRequire": {
+                      "type": "boolean",
+                      "description": "If existing and set to true, this Service will be set to \"required\" on start.",
+                      "default": false
+                    },
+                    "SdClientServiceHandleId": {
+                      "type": "integer",
+                      "description": "The HandleId by which the BswM can identify this Client Service Instance.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "SdClientServiceId": {
+                      "type": "integer",
+                      "description": "Id to identify the service. This is unique for the service interface.",
+                      "minimum": 0,
+                      "maximum": 65534
+                    },
+                    "SdClientServiceInstanceId": {
+                      "type": "integer",
+                      "description": "Configuration parameter to specify Instance Id of the service as used in SD entries.",
+                      "minimum": 0,
+                      "maximum": 65534
+                    },
+                    "SdClientServiceMajorVersion": {
+                      "type": "integer",
+                      "description": "Major version number of the Service as used in the SD entries.",
+                      "minimum": 0,
+                      "maximum": 254
+                    },
+                    "SdClientServiceMinorVersion": {
+                      "type": "integer",
+                      "description": "Minor version number of the Service as used in the SD Service Entries. If configured to 0xffffffff (any), SD will accept all Minor Versions.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "SdMaxNumOfIpAddressesInAcl": {
+                      "type": "integer",
+                      "description": "The maximum number of IP addresses to be saved in the ACL.",
+                      "minimum": 1,
+                      "maximum": 255
+                    },
+                    "SdVersionDrivenFindBehavior": {
+                      "type": "string",
+                      "description": "Defined the possible acceptance kinds for required service instances. Tags: atp.Status=draft",
+                      "enum": [
+                        "EXACT_OR_ANY_MINOR_VERSION",
+                        "MINIMUM_MINOR_VERSION"
+                      ]
+                    },
+                    "SdClientCapabilityRecordMatchCalloutRef": {
+                      "type": "string",
+                      "description": "Reference to a SdCapabilityRecordMatchCallout, The referenced SdCapabilityRecordMatchCallout is invoked to determine whether the configuration options contained in the entries of a received SD message match the client's configured SdClientCapabilityRecord elements.",
+                      "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdCapabilityRecordMatchCallout",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdCapabilityRecordMatchCallout"
+                      }
+                    },
+                    "SdClientServiceMulticastRef": {
+                      "type": "string",
+                      "description": "Reference to the SoAdSocketConnection representing the data path (UDP) for communication with the server. This element is also used to set the remote address of the server. This is used, if a ClientService subscribes with a Consumed Eventgroup multicast endpoint. This is an alternative to subscribe with a Consumed Eventgroup unicast endpoint (see SdClientServiceUdpRef). Please note: usage of this reference is mutually exclusive to SdClientServiceUdpRef.",
+                      "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                      }
+                    },
+                    "SdClientServiceTcpRef": {
+                      "type": "string",
+                      "description": "Reference to the SoAdSocketConnection representing the data path (TCP) for communication with methods. This element is also used to set the remote address of the server and to open the TCP connection.",
+                      "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                      }
+                    },
+                    "SdClientServiceTimerRef": {
+                      "type": "string",
+                      "description": "The reference of the SdClientTimer container for this service.",
+                      "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdClientTimer",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdClientTimer"
+                      }
+                    },
+                    "SdClientServiceUdpRef": {
+                      "type": "string",
+                      "description": "Reference to the SoAdSocketConnection representing the data path (UDP) for communication with methods. This element is also used to set the remote address of the server. This is used, if a ClientService subscribes with a Consumed Eventgroup unicast endpoint. This is an alternative to subscribe with a Consumed Eventgroup multicast endpoint. (see SdClientServiceMulticastRef). Please note: usage of this reference is mutually exclusive to SdClientServiceMulticastRef.",
+                      "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                      }
+                    },
+                    "SdServiceGroupRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference to the SdServiceGroupS this SdClientService belongs to.",
+                        "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdServiceGroup",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdServiceGroup"
+                        }
+                      }
+                    },
+                    "SdBlocklistedVersions": {
+                      "type": "object",
+                      "properties": {
+                        "SdBlocklistedMinorVersions": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Blocklisted MinorVersions. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Collection of blocklisted versions. Tags: atp.Status=draft"
+                    },
+                    "SdClientCapabilityRecord": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SdClientServiceCapabilityRecordKey": {
+                            "type": "string",
+                            "description": "Defines a CapabilityRecord key."
+                          },
+                          "SdClientServiceCapabilityRecordValue": {
+                            "type": "string",
+                            "description": "Defines the corresponding CapabilityRecord value."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Sd uses capability records to store arbitrary name/value pairs conveying additional information about the named service. The following use cases are supported: 1) Key present, with no value (e.g. \"passreq\" -- password required for this service) 2) Key present, with empty value (e.g. \"PlugIns=\" server supports plugins, but none are presently installed) 3) Key present, with non-empty value (e.g. \"PlugIns=JPEG,MPEG2,MPEG4\")",
+                        "required": [
+                          "SdClientServiceCapabilityRecordKey"
+                        ]
+                      }
+                    },
+                    "SdClientServiceAllowedProvider": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SdIpAddress": {
+                            "type": "string",
+                            "description": "This parameter defines the IP Address of the remote communication partner. Tags: atp.Status=draft"
+                          },
+                          "SdIpAddressType": {
+                            "type": "string",
+                            "description": "This parameter defines the IP version that is used for communication with the remote communication partner. Tags: atp.Status=draft",
+                            "enum": [
+                              "SD_AF_INET",
+                              "SD_AF_INET6"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The container defines the allowed providers for this ClientService. Tags: atp.Status=draft",
+                        "required": [
+                          "SdIpAddress",
+                          "SdIpAddressType"
+                        ]
+                      }
+                    },
+                    "SdConsumedEventGroup": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SdConsumedEventGroupAutoRequire": {
+                            "type": "boolean",
+                            "description": "If existing and set to true, this EventGroup will be set to \"required\" on start.",
+                            "default": false
+                          },
+                          "SdConsumedEventGroupHandleId": {
+                            "type": "integer",
+                            "description": "The HandleId by which the BswM can identify this EventGroup.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "SdConsumedEventGroupId": {
+                            "type": "integer",
+                            "description": "The Eventgroup Id of this eventGroup as a unique identifier of the eventgroup in this service. This identifier is used for EventGroup entries as well. Please note, that the Eventgroup ID 0x0000 is reserved.",
+                            "minimum": 0,
+                            "maximum": 65534
+                          },
+                          "SdConsumedEventGroupMulticastActivationRef": {
+                            "type": "string",
+                            "description": "The reference of a Routing Group in order to activate and setup the Socket Connection for Multicast Events of this EventGroup. The Multicast address from the received Multicast Option is setup by SoAd_RequestIpAddrAssignment. The local address is the same as for the unicast events; thus, it was sent in the UDP Endpoint option of the Subscribe EventGroup entry. This is usually equal to the SdConsumedEventGroupUdpActivationRef.",
+                            "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                            }
+                          },
+                          "SdConsumedEventGroupMulticastGroupRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to the SoAdSocketConnectionGroup representing the multicast data path (UDP).",
+                              "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                              }
+                            }
+                          },
+                          "SdConsumedEventGroupTcpActivationRef": {
+                            "type": "string",
+                            "description": "The reference of the Routing Group for activation of the data path for receiving TCP events. This element is also being used for getting the IP address and port number for building the TCP endpoint option for the Subscribe EventGroup entry. If no TCP methods are used in the service, this element is also being used for setting the remote address (TCP Endpoint option referenced by the Offer Service entry) and opening the TCP connection to the server before sending the Subscribe EventGroup entry. If multiple EventGroups of the same Service Instance are subscribed the TCP connection will be shared and must be opened only once.",
+                            "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                            }
+                          },
+                          "SdConsumedEventGroupTimerRef": {
+                            "type": "string",
+                            "description": "The reference of the SdClientTimer container for this eventGroup.",
+                            "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdClientTimer",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdClientTimer"
+                            }
+                          },
+                          "SdConsumedEventGroupUdpActivationRef": {
+                            "type": "string",
+                            "description": "The reference of the Routing Group for activation of the data path for receiving UDP events. This element is also being used for getting the IP address and port number for building the UDP Endpoint option or Consumed Multicast option for the Subscribe EventGroup entry. If no UDP methods are used in the service, this element is also being used for setting the remote address (UDP Endpoint option referenced by the Offer Service entry). If multiple EventGroups of the same Service Instance are subscribed the UDP Socket Connection will be shared and must be set only once.",
+                            "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "A Service may have event groups which can be consumed. A service consumer has to subscribe to the corresponding event-group. After the subscription the event consumer takes the role of a server and the event provider that of a client.",
+                        "required": [
+                          "SdConsumedEventGroupAutoRequire",
+                          "SdConsumedEventGroupHandleId",
+                          "SdConsumedEventGroupId",
+                          "SdConsumedEventGroupTimerRef"
+                        ]
+                      }
+                    },
+                    "SdConsumedMethods": {
+                      "type": "object",
+                      "properties": {
+                        "SdClientServiceActivationRef": {
+                          "type": "string",
+                          "description": "Reference to a SoAdRoutingGroupRef to activate/deactivate the data path for the methods.",
+                          "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Container element for representing the data path for accessing the server methods.",
+                      "required": [
+                        "SdClientServiceActivationRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container specifies all parameters used by Client services.",
+                  "required": [
+                    "SdClientServiceAutoRequire",
+                    "SdClientServiceHandleId",
+                    "SdClientServiceId",
+                    "SdClientServiceInstanceId",
+                    "SdClientServiceMajorVersion",
+                    "SdClientServiceMinorVersion",
+                    "SdClientServiceTimerRef"
+                  ]
+                }
+              },
+              "SdClientTimer": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SdClientTimerInitialFindDelayMax": {
+                      "type": "number",
+                      "description": "Max value in [s] to delay randomly the transmission of a find message. This parameter is mandatory for ClientService.",
+                      "minimum": 0
+                    },
+                    "SdClientTimerInitialFindDelayMin": {
+                      "type": "number",
+                      "description": "Min value in [s] to delay randomly the transmission of a find message. This parameter is mandatory for ClientService.",
+                      "minimum": 0
+                    },
+                    "SdClientTimerInitialFindRepetitionsBaseDelay": {
+                      "type": "number",
+                      "description": "The base delay in [s] for find repetitions. Successive finds have an exponential back off delay (1x base delay, 2x base delay, 4x base delay, ...). This parameter is mandatory for ClientService.",
+                      "minimum": 0
+                    },
+                    "SdClientTimerRequestResponseMaxDelay": {
+                      "type": "number",
+                      "description": "Maximum allowable response delay to entries received by multicast in seconds. This parameter is mandatory for ConsumedEventGroups.",
+                      "minimum": 0
+                    },
+                    "SdClientTimerRequestResponseMinDelay": {
+                      "type": "number",
+                      "description": "Minimum allowable response delay to the find message in seconds. This parameter is mandatory for ConsumedEventGroups.",
+                      "minimum": 0
+                    },
+                    "SdSubscribeEventgroupRetryDelay": {
+                      "type": "number",
+                      "description": "Time in seconds when a subscription to an event group shall be retriggered, if no SubscribeEventGroupAck or SubscribeEventGroupNack was received.",
+                      "minimum": 0.001,
+                      "maximum": 50,
+                      "default": 0.01
+                    },
+                    "SdClientTimerInitialFindRepetitionsMax": {
+                      "type": "integer",
+                      "description": "Configuration for the maximum number of find repetitions. This parameter is mandatory for ClientService.",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "SdClientTimerTTL": {
+                      "type": "integer",
+                      "description": "Time to live for find and subscribe messages. Note! The TTL value for find messages shall be ignored by the server service and the configuration is only kept for backward compatibility",
+                      "minimum": 1,
+                      "maximum": 16777215
+                    },
+                    "SdSubscribeEventgroupRetryMax": {
+                      "type": "integer",
+                      "description": "Maximum count of retry a subscription, if a subscription to an event group is not acknowledged by SubscribeEventGroupAck or SubscribeEventGroupNack. 0x0=no retry, 0xFF=retry forever (as long as the event group is requested)",
+                      "minimum": 0,
+                      "maximum": 255,
+                      "default": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container specifies all timers used by the Service Discovery module for Client Services.",
+                  "required": [
+                    "SdClientTimerTTL"
+                  ]
+                }
+              },
+              "SdInstanceDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "SD_E_MALFORMED_MSG": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the SD Instance received malformed messsage.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "SD_E_OUT_OF_RES": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the SD Instance does not have enough resources to handle client.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "SD_E_SUBSCR_NACK_RECV": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when receiving SubscribeEventgroupNack entry.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+              },
+              "SdInstanceMulticastRxPdu": {
+                "type": "object",
+                "properties": {
+                  "SdRxPduId": {
+                    "type": "integer",
+                    "description": "ID of the PDU that will be received via the API Sd_SoAdIfRxIndication().",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "SdRxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the received PDU.",
+                "required": [
+                  "SdRxPduId",
+                  "SdRxPduRef"
+                ]
+              },
+              "SdInstanceTxPdu": {
+                "type": "object",
+                "properties": {
+                  "SdTxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the transmitted PDU.",
+                "required": [
+                  "SdTxPduRef"
+                ]
+              },
+              "SdInstanceUnicastRxPdu": {
+                "type": "object",
+                "properties": {
+                  "SdRxPduId": {
+                    "type": "integer",
+                    "description": "ID of the PDU that will be received via the API Sd_SoAdIfRxIndication().",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "SdRxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the received PDU.",
+                "required": [
+                  "SdRxPduId",
+                  "SdRxPduRef"
+                ]
+              },
+              "SdServerService": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SdMaxNumOfIpAddressesInAcl": {
+                      "type": "integer",
+                      "description": "The maximum number of IP addresses to be saved in the ACL.",
+                      "minimum": 1,
+                      "maximum": 255
+                    },
+                    "SdServerServiceHandleId": {
+                      "type": "integer",
+                      "description": "The HandleId by which the BswM can identify this Server Service Instance.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "SdServerServiceId": {
+                      "type": "integer",
+                      "description": "Id to identify the service. This is unique for the service interface.",
+                      "minimum": 0,
+                      "maximum": 65534
+                    },
+                    "SdServerServiceInstanceId": {
+                      "type": "integer",
+                      "description": "Configuration parameter to specify Instance Id of the Service implemented by the Server Service.",
+                      "minimum": 0,
+                      "maximum": 65534
+                    },
+                    "SdServerServiceLoadBalancingPriority": {
+                      "type": "integer",
+                      "description": "Defines the value to be used for load balancing priority in the service offer. Lower value means higher priority.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "SdServerServiceLoadBalancingWeight": {
+                      "type": "integer",
+                      "description": "Defines the value to be used for load balancing weight in the service offer. Higher value means higher probability to be chosen.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "SdServerServiceMajorVersion": {
+                      "type": "integer",
+                      "description": "Major version number of the Service as used in SD Entries.",
+                      "minimum": 0,
+                      "maximum": 254
+                    },
+                    "SdServerServiceMinorVersion": {
+                      "type": "integer",
+                      "description": "Minor version number of the Service as used e.g. in Offer Service entries.",
+                      "minimum": 0,
+                      "maximum": 4294967294
+                    },
+                    "SdServerServiceAutoAvailable": {
+                      "type": "boolean",
+                      "description": "If existing and set to true, this Service will be set to \"Available\" on start.",
+                      "default": false
+                    },
+                    "SdServerCapabilityRecordMatchCalloutRef": {
+                      "type": "string",
+                      "description": "Reference to a SdCapabilityRecordMatchCallout, The referenced SdCapabilityRecordMatchCallout is invoked to determine whether the configuration options contained in the entries of a received SD message match the server's configured SdServerCapabilityRecord elements.",
+                      "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdCapabilityRecordMatchCallout",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdCapabilityRecordMatchCallout"
+                      }
+                    },
+                    "SdServerServiceTcpRef": {
+                      "type": "string",
+                      "description": "Reference to SoAdSocketConnectionGroup used for methods. This is used to access the local IP address and port for building the endpoint option for offers of this service.",
+                      "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                      }
+                    },
+                    "SdServerServiceTimerRef": {
+                      "type": "string",
+                      "description": "The reference of the SdServerTimer container for this service.",
+                      "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdServerTimer",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdServerTimer"
+                      }
+                    },
+                    "SdServerServiceUdpRef": {
+                      "type": "string",
+                      "description": "Reference to SoAdSocketConnectionGroup used for methods. This is used to access the local IP address and port for building the endpoint option for offers of this service.",
+                      "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+                      }
+                    },
+                    "SdServiceGroupRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference to the SdServiceGroupS this SdServerService belongs to.",
+                        "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdServiceGroup",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdServiceGroup"
+                        }
+                      }
+                    },
+                    "SdEventHandler": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SdEventHandlerEventGroupId": {
+                            "type": "integer",
+                            "description": "The EventGroup Id of this EventGroup as a unique identifier of the EventGroup in this service. This identifier is used for EventGroup entries as well. Please note, that the Eventgroup ID 0x0000 is reserved.",
+                            "minimum": 0,
+                            "maximum": 65534
+                          },
+                          "SdEventHandlerHandleId": {
+                            "type": "integer",
+                            "description": "The HandleId by which the BswM can identify this EventGroup.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "SdEventHandlerMulticastThreshold": {
+                            "type": "integer",
+                            "description": "Specifies the number of subscribed clients with different endpoint information (see SWS_SD_00754) that triggers the Server to change the transmission of events via the Eventhandler Multicast connection. If configured to 0 only Consumed Evengroup unicast connections and Consumed Eventgroup multicast connections will be used. If configured to 1 the first client and all further subscribed clients will be served via the Eventhandler Multicast connection as configured in SdMulticastEventSoConRef. If configured to n up to n-1 clients with different endpoint information will be served via Consumed Evengroup unicast connections and Consumed Eventgroup multicast connections. As soon as the number of subscribed clients with different endpoint information reaches n, then all subscribed clients are served via the Eventhandler Multicast connection as configured in SdMulticastEventSoConRef. This does not influence the handling of initial events.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "SdEventHandlerTimerRef": {
+                            "type": "string",
+                            "description": "The reference of the SdServerTimer container for this EventGroup.",
+                            "$data": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdServerTimer",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Sd/SdConfig/SdInstance/SdServerTimer"
+                            }
+                          },
+                          "SdEventHandlerMulticast": {
+                            "type": "object",
+                            "properties": {
+                              "SdEventActivationRef": {
+                                "type": "string",
+                                "description": "Reference to a SoAdRoutingGroup for activation of the data path for a subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp",
+                                "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                                }
+                              },
+                              "SdMulticastEventSoConRef": {
+                                "type": "string",
+                                "description": "Reference to the SoAdSocketConnection representing the Eventhandler Multicast data path (UDP).",
+                                "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection"
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "The subcontainer including the Routing Group for Activation of Events sent over Multicast. The activation ref is also being used for identification of the related Socket Connection in order to find the Multicast Address used in the Multicast Option referenced by the Subscribe EventGroup Ack entry.",
+                            "required": [
+                              "SdMulticastEventSoConRef"
+                            ]
+                          },
+                          "SdEventHandlerTcp": {
+                            "type": "object",
+                            "properties": {
+                              "SdEventActivationRef": {
+                                "type": "string",
+                                "description": "Reference to a SoAdRoutingGroup for activation of the data path for a subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp",
+                                "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                                }
+                              },
+                              "SdEventTriggeringRef": {
+                                "type": "string",
+                                "description": "Reference to a SoAdRoutingGroup that is used for triggered transmit. Triggering is needed to sent out initial events on the server side after a client got subscribed.",
+                                "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "The subcontainer including the Routing Groups for Activation and Trigger Transmit for Events sent over TCP. The activation ref (or triggering ref if no activation ref exists) is also being used for identification of the related socket connections in order to find the related client by iterating the SdEventHandlerTcp elements (remote address statically configured or automatically set by opening TCP connection before subscription)."
+                          },
+                          "SdEventHandlerUdp": {
+                            "type": "object",
+                            "properties": {
+                              "SdEventActivationRef": {
+                                "type": "string",
+                                "description": "Reference to a SoAdRoutingGroup for activation of the data path for a subscribed client (start sending events after subscribe). This is usually equal to the SdEventActivationRef referenced by SdEventHandlerUdp",
+                                "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                                }
+                              },
+                              "SdEventTriggeringRef": {
+                                "type": "string",
+                                "description": "Reference to a SoAdRoutingGroup that is used for triggered transmit. Triggering is needed to sent out initial events on the server side after a client got subscribed.",
+                                "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "The subcontainer including the Routing Groups for Activation and Trigger Transmit for Events sent over UDP. The activation ref (or triggering ref if no activation ref exists) is also being used for identification of the related socket connections in order to set the remote address (either unicast address or multicast address) of the client or find the related client by iterating the SdEventHandlerUdp elements (remote address statically configured or automatically set by method call before subscription)."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Container Element for representing an EventGroup as part of the Service Instance.",
+                        "required": [
+                          "SdEventHandlerEventGroupId",
+                          "SdEventHandlerHandleId",
+                          "SdEventHandlerMulticastThreshold"
+                        ]
+                      }
+                    },
+                    "SdProvidedMethods": {
+                      "type": "object",
+                      "properties": {
+                        "SdServerServiceActivationRef": {
+                          "type": "string",
+                          "description": "Reference to a SoAdRoutingGroup to activated and deactivate the data path for methods of the service.",
+                          "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdRoutingGroup"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Container element for representing the needed elements of the data path for the methods provided by the service.",
+                      "required": [
+                        "SdServerServiceActivationRef"
+                      ]
+                    },
+                    "SdServerCapabilityRecord": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SdServerCapabilityRecordKey": {
+                            "type": "string",
+                            "description": "Defines a CapabilityRecord key."
+                          },
+                          "SdServerCapabilityRecordValue": {
+                            "type": "string",
+                            "description": "Defines the corresponding CapabilityRecord value."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Sd uses capability records to store arbitrary name/value pairs conveying additional information about the named service. The following use cases are supported: 1) Key present, with no value (e.g. \"passreq\" -- password required for this service) 2) Key present, with empty value (e.g. \"PlugIns=\" server supports plugins, but none are presently installed) 3) Key present, with non-empty value (e.g. \"PlugIns=JPEG,MPEG2,MPEG4\")",
+                        "required": [
+                          "SdServerCapabilityRecordKey"
+                        ]
+                      }
+                    },
+                    "SdServerServiceAllowedConsumers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "SdIpAddress": {
+                            "type": "string",
+                            "description": "This parameter defines the IP Address of the remote communication partner. Tags: atp.Status=draft"
+                          },
+                          "SdIpAddressType": {
+                            "type": "string",
+                            "description": "This parameter defines the IP version that is used for communication with the remote communication partner. Tags: atp.Status=draft",
+                            "enum": [
+                              "SD_AF_INET",
+                              "SD_AF_INET6"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container defines a list of consumers that are allowed to access this SdServerService. Tags: atp.Status=draft",
+                        "required": [
+                          "SdIpAddress",
+                          "SdIpAddressType"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container specifies all parameters used by Server services.",
+                  "required": [
+                    "SdServerServiceAutoAvailable",
+                    "SdServerServiceHandleId",
+                    "SdServerServiceId",
+                    "SdServerServiceInstanceId",
+                    "SdServerServiceMajorVersion",
+                    "SdServerServiceMinorVersion",
+                    "SdServerServiceTimerRef"
+                  ]
+                }
+              },
+              "SdServerTimer": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SdServerTimerInitialOfferDelayMax": {
+                      "type": "number",
+                      "description": "Max value in [s] to delay randomly the first offer. This parameter is mandatory for ServerService.",
+                      "minimum": 0
+                    },
+                    "SdServerTimerInitialOfferDelayMin": {
+                      "type": "number",
+                      "description": "Min value in [s] to delay randomly the first offer. This parameter is mandatory for ServerService.",
+                      "minimum": 0
+                    },
+                    "SdServerTimerInitialOfferRepetitionBaseDelay": {
+                      "type": "number",
+                      "description": "The base delay in [s] for offer repetitions. Successive offers have an exponential back off delay (1x base delay, 2x base delay, 4x base delay, ...). This parameter is mandatory for ServerService.",
+                      "minimum": 0
+                    },
+                    "SdServerTimerOfferCyclicDelay": {
+                      "type": "number",
+                      "description": "Interval between cyclic offers in the main phase. This parameter is mandatory for ServerService.",
+                      "minimum": 0
+                    },
+                    "SdServerTimerRequestResponseMaxDelay": {
+                      "type": "number",
+                      "description": "Maximum allowable response delay to entries received by multicast in seconds.",
+                      "minimum": 0
+                    },
+                    "SdServerTimerRequestResponseMinDelay": {
+                      "type": "number",
+                      "description": "Minimum allowable response delay to entries received by multicast in seconds.",
+                      "minimum": 0
+                    },
+                    "SdServerTimerInitialOfferRepetitionsMax": {
+                      "type": "integer",
+                      "description": "Configure the maximum amount of offer repetition. This parameter is mandatory for ServerService.",
+                      "minimum": 0,
+                      "maximum": 10
+                    },
+                    "SdServerTimerTTL": {
+                      "type": "integer",
+                      "description": "Time to live for offer service.",
+                      "minimum": 1,
+                      "maximum": 16777215
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container specifies all timers used by the Service Discovery module for Server Services.",
+                  "required": [
+                    "SdServerTimerRequestResponseMaxDelay",
+                    "SdServerTimerRequestResponseMinDelay",
+                    "SdServerTimerTTL"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container represents an instance of the SD; i.e. the SD configuration for a certain link.",
+            "required": [
+              "SdInstanceMulticastRxPdu",
+              "SdInstanceTxPdu",
+              "SdInstanceUnicastRxPdu"
+            ]
+          }
+        },
+        "SdServiceGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SdServiceGroupHandleId": {
+                "type": "integer",
+                "description": "The numerical value used as the ID of this SdServiceGroup. The SdServiceHandleId is required by the API calls to start and stop SdServiceGroupS.",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters of the AUTOSAR SD module's SdServiceGroupS.",
+            "required": [
+              "SdServiceGroupHandleId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Service Discovery module."
+    },
+    "SdGeneral": {
+      "type": "object",
+      "properties": {
+        "SdDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "SdEnableAclPolicyCheck": {
+          "type": "boolean",
+          "description": "Switches the Sd AclPolicy check: Tags: atp.Status=draft * true: feature is enabled. * false: feature is disabled.",
+          "default": false
+        },
+        "SdEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: * true: reporting is enabled. * false: reporting is disabled.",
+          "default": false
+        },
+        "SdSetRemAddrOfClientRxMulticastSoCon": {
+          "type": "boolean",
+          "description": "If SdSetRemAddrOfClientRxMulticastSoCon is set to TRUE, the Service Discovery module shall choose an multicast socket connection which match to the received Endpoint option of the corresponding OfferService. If no particular socket connection exist, then an unused socket connection with its remote address set to wildcard shall be used and the remote address shall be updated accordingly. If SdSetRemAddrOfClientRxMulticastSoCon is set to FALSE, the Service Discovery shall choose an unused socket connection with its remote address set to wildcard and skip to update the remote address, i.e. the wildcard for the remote address is kept. Note: setting SdSetRemAddrOfClientRxMulticastSoCon to FALSE supports the re-use of a multicast socket connection for multiple ClientServices which are located on the same ECU and subscribed to ServerServices which are located on different ECUs. The configuration of the ECU where the ClientServices are located, could be simplified by only configuring one socket connection within the multicast socket connection group.",
+          "default": true
+        },
+        "SdSubscribeEventgroupRetryEnable": {
+          "type": "boolean",
+          "description": "Switch to enable or disable the retry functionality to subscribe to Eventgroups of ServerServices with TTL set to 0xFFFFFF.",
+          "default": false
+        },
+        "SdVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables and disables the version info API.",
+          "default": false
+        },
+        "SdMainFunctionCycleTime": {
+          "type": "number",
+          "description": "This parameter defines the cycle time in seconds of the periodic calling of Sd main function.",
+          "minimum": 0
+        },
+        "SdSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_SOME_IP_ACL_CHECK_FAILED_EVENT_SUBSCRIPTION": {
+              "type": "string",
+              "description": "ACL check for a subscribe event group request failed. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_SOME_IP_ACL_CHECK_FAILED_METHOD_REQUEST": {
+              "type": "string",
+              "description": "ACL check for a method request failed. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_SOME_IP_ACL_CHECK_FAILED_OFFER": {
+              "type": "string",
+              "description": "ACL check for a service offer failed. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_SOME_IP_SD_DUPLICATE_OFFER": {
+              "type": "string",
+              "description": "SD rejected Offer for a ServiceInstance which is already offered by a different endpoint and TTL still valid. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the SD module shall report to the IdsM in case the coresponding security related event occurs (and if SdEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container lists the general configuration parameters for the Service Discovery module.",
+      "required": [
+        "SdDevErrorDetect",
+        "SdEnableAclPolicyCheck",
+        "SdEnableSecurityEventReporting",
+        "SdMainFunctionCycleTime",
+        "SdSecurityEventRefs",
+        "SdSetRemAddrOfClientRxMulticastSoCon",
+        "SdSubscribeEventgroupRetryEnable",
+        "SdVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Service Discovery module.",
+  "required": [
+    "SdConfig",
+    "SdGeneral"
+  ]
+}

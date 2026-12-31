@@ -1,0 +1,1842 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "RteBswGeneral": {
+      "type": "object",
+      "properties": {
+        "RteSchMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables the generation of the SchM_GetVersionInfo() API.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration parameters of the Bsw Scheduler section.",
+      "required": [
+        "RteSchMVersionInfoApi"
+      ]
+    },
+    "RteBswModuleInstance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteBswImplementationRef": {
+            "type": "string",
+            "description": "Reference to the BswImplementation for which the Rte /SchM is configured.",
+            "$data": "BSW-IMPLEMENTATION"
+          },
+          "RteBswModuleConfigurationRef": {
+            "type": "string",
+            "description": "Reference to the ECU Configuration Values provided for this BswImplementation.",
+            "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+          },
+          "RteBswEventToIsrMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswPositionInIsr": {
+                  "type": "integer",
+                  "description": "Each BswSchedulableEntity activation mapped to an OsIsr has a specific position within the ISR2 execution.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "RteBswIsrEventRef": {
+                  "type": "string",
+                  "description": "Reference to the BswEvent.",
+                  "$data": "BSW-EVENT"
+                },
+                "RteBswMappedToIsrRef": {
+                  "type": "string",
+                  "description": "Reference to the OsISR the BswModuleEntity activated by the RteBswEventRef is mapped to.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsIsr",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsIsr"
+                  }
+                },
+                "RteBswRipsFillRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started."
+                  }
+                },
+                "RteBswRipsFlushRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Flush Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly after the ExecutableEntity has terminated."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Maps a BswModuleEntity onto an OsIsr based on the activating BswEvent.",
+              "required": [
+                "RteBswIsrEventRef",
+                "RteBswMappedToIsrRef",
+                "RteBswPositionInIsr"
+              ]
+            }
+          },
+          "RteBswEventToTaskMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswActivationOffset": {
+                  "type": "number",
+                  "description": "Activation offset in seconds.",
+                  "minimum": 0
+                },
+                "RteBswEventPeriod": {
+                  "type": "number",
+                  "description": "This parameter is used to override the value attribute \"Period\" on the associated BswTimingEvent."
+                },
+                "RteBswEventIsMappedToTask": {
+                  "type": "boolean",
+                  "description": "Defines whether mapping of the BswEvent to an OsTask within this RteBswEventToTaskMapping container is intentionally not mapped. false: The RteBswMappedToTaskRef parameter within RteBswEventToTaskMapping is not applicable and shall not be provided. true: The RteBswMappedToTaskRef parameter within RteBswEventToTaskMapping is applicable and shall be provided.",
+                  "default": false
+                },
+                "RteBswPositionInTask": {
+                  "type": "integer",
+                  "description": "Each BswSchedulableEntity activation mapped to an OsTask has a specific position within the task execution. For periodic activation this is the order of execution. For event driver activation this is the order of evaluation which actual BswSchedulableEntity has to be executed. In case of direct or trusted function calls this parameter is necessary to provide an ordering of events when several ExecutableEntities are invoked by the same RTE API.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "RteBswServerNumberOfRequestProcessing": {
+                  "type": "integer",
+                  "description": "Specifies the maximum number of queued requests that can be handled within one OsTask execution.",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "RteBswServerQueueLength": {
+                  "type": "integer",
+                  "description": "Specifies the length of the queue for the server call serialization.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "RteOsSchedulePoint": {
+                  "type": "string",
+                  "description": "Introduce a schedule point by explicitly calling Os Schedule service after the execution of the ExecutableEntity. The Rte generator is allowed to optimize several consecutive calls to Os schedule into one single call if the ExecutableEntity executions in between have been skipped. The absence of this parameter is interpreted as \"NONE\". It shall be considered an invalid configuration if the task is preemptable and the value of this parameter is not set to \"NONE\" or the parameter is absent.",
+                  "enum": [
+                    "CONDITIONAL",
+                    "NONE",
+                    "UNCONDITIONAL"
+                  ]
+                },
+                "RteBswEventPredecessorSyncPointRef": {
+                  "type": "string",
+                  "description": "The RteBswEventPredecessorSyncPointRef is necessary to provide a cross core synchronization in case of BswEvents triggered by the same event source but mapped to tasks belonging to different partitions on different cores. The synchronization point must be reached by all referencing BswEvents before the execution in all related tasks is continued. In case of RteBswEventPredecessorSyncPointRef the BswModuleEntity activated by the mapped BswEvent is executed after the synchronization point is passed.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint"
+                  }
+                },
+                "RteBswEventSuccessorSyncPointRef": {
+                  "type": "string",
+                  "description": "The RteBswEventSuccessorSyncPointRef is necessary to provide a cross core synchronization in case of BswEvents triggered by the same event source but mapped to tasks belonging to different partitions on different cores. The synchronization point must be reached by all referencing BswEvents before the execution in all related tasks is continued. In case of RteBswEventSuccessorSyncPointRef the BswModuleEntity activated by the mapped BswEvent is executed before the synchronization point is entered.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint"
+                  }
+                },
+                "RteBswMappedToTaskRef": {
+                  "type": "string",
+                  "description": "Reference to the OsTask the BswSchedulableEntity activated by the RteBswEventRef is mapped to. If no reference to the OsTask is specified the BswSchedulableEntity activated by this BswEvent is executed in the context of the caller.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                  }
+                },
+                "RteBswUsedOsAlarmRef": {
+                  "type": "string",
+                  "description": "If an OsAlarm is used to activate the OsTask this BswEvent is mapped to it shall be referenced here.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsAlarm",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsAlarm"
+                  }
+                },
+                "RteBswUsedOsEventRef": {
+                  "type": "string",
+                  "description": "If an OsEvent is used to activate the OsTask this BswEvent is mapped to it shall be referenced here.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsEvent",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsEvent"
+                  }
+                },
+                "RteBswUsedOsSchTblExpiryPointRef": {
+                  "type": "string",
+                  "description": "If an OsScheduleTableExpiryPoint is used to activate the OsTask this BswEvent is mapped to it shall be referenced here.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable/OsScheduleTableExpiryPoint",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsScheduleTable/OsScheduleTableExpiryPoint"
+                  }
+                },
+                "RteBswEventRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to the BswEvent.",
+                    "$data": "BSW-EVENT"
+                  }
+                },
+                "RteRipsFillRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started."
+                  }
+                },
+                "RteRipsFlushRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Flush Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly after the ExecutableEntity has terminated."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Maps a BswModuleEntity onto an OsTask based on the activating BswEvent. A BswModuleEntity can be activated by more than one BswEvent and thus be mapped to more than one OsTask. In the case of a BswSchedulableEntity executed via a direct or trusted function call this RteBswEventToTaskMapping is still specified but no RteBswMappedToTaskRef element is included. The RteBswPositionInTask parameter is necessary to provide an ordering of events invoked by the same RTE API.",
+              "required": [
+                "RteBswEventRef"
+              ]
+            }
+          },
+          "RteBswExclusiveAreaImpl": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteExclusiveAreaImplMechanism": {
+                  "type": "string",
+                  "description": "To be used implementation mechanism for the specified ExclusiveArea.",
+                  "enum": [
+                    "ALL_INTERRUPT_BLOCKING",
+                    "NONE",
+                    "OS_INTERRUPT_BLOCKING",
+                    "OS_RESOURCE",
+                    "OS_SPINLOCK",
+                    "RTE_PLUGIN"
+                  ]
+                },
+                "RteBswExclusiveAreaOsResourceRef": {
+                  "type": "string",
+                  "description": "Optional reference to an OsResource in case RteExclusiveAreaImplMechanism is configured to OS_RESOURCE for this ExclusiveArea.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsResource",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsResource"
+                  }
+                },
+                "RteBswExclusiveAreaOsSpinlockRef": {
+                  "type": "string",
+                  "description": "Optional reference to an OsSpinlock in case RteExclusiveAreaImplMechanism is configured to OS_SPINLOCK for this ExclusiveArea.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsSpinlock",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsSpinlock"
+                  }
+                },
+                "RteBswExclusiveAreaRef": {
+                  "type": "string",
+                  "description": "Reference to the ExclusiveArea for which the implementation mechanism shall be specified.",
+                  "$data": "EXCLUSIVE-AREA"
+                },
+                "RteBswExclusiveAreaResponsibleRipsPluginRef": {
+                  "type": "string",
+                  "description": "Optional reference to the configuration container of the RTE Implementation Plug-in implementing the ExclusiveArea. It's required in case RteExclusiveAreaImplMechanism is configured to RTE_PLUGIN for this ExclusiveArea."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Represents one ExclusiveArea of one BswImplementation. Used to specify the implementation means of this ExclusiveArea.",
+              "required": [
+                "RteBswExclusiveAreaRef",
+                "RteExclusiveAreaImplMechanism"
+              ]
+            }
+          },
+          "RteBswExternalTriggerConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswTriggerSourceQueueLength": {
+                  "type": "integer",
+                  "description": "Length of trigger queue on the trigger source side. The queue is implemented by the RTE. A value greater or equal to 1 requests an queued behavior. Setting the value of RteTriggerSourceQueueLength to 0 requests an none queued implementation of the trigger communication. If there is no RteBswTriggerSourceQueueLength configured for a Trigger Emitter the default value of 0 applies as well.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 0
+                },
+                "RteBswTriggerSourceRef": {
+                  "type": "string",
+                  "description": "Reference to a Trigger instance in the role releasedTrigger of the related BSW Module instance. The referenced Trigger has to belong to the same BSW Module instance as the RteBswModuleInstance owning this parameter configures.",
+                  "$data": "TRIGGER"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the configuration of Inter Basic Software Module Entity Triggering",
+              "required": [
+                "RteBswTriggerSourceQueueLength",
+                "RteBswTriggerSourceRef"
+              ]
+            }
+          },
+          "RteBswInternalTriggerConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswTriggerSourceQueueLength": {
+                  "type": "integer",
+                  "description": "Length of trigger queue on the trigger source side. The queue is implemented by the RTE. A value greater or equal to 1 requests an queued behavior. Setting the value of RteTriggerSourceQueueLength to 0 requests an none queued implementation of the trigger communication. If there is no RteBswTriggerSourceQueueLength configured for a Trigger Emitter the default value of 0 applies as well.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 0
+                },
+                "RteBswTriggerSourceRef": {
+                  "type": "string",
+                  "description": "Reference to a BswInternalTriggeringPoint of the related BSW Module instance. The referenced BswInternalTriggeringPoint has to belong to the same BSW Module instance as the RteBswModuleInstance owning this parameter configures.",
+                  "$data": "BSW-INTERNAL-TRIGGERING-POINT"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the configuration of internal Basic Software Module Entity Triggering",
+              "required": [
+                "RteBswTriggerSourceQueueLength",
+                "RteBswTriggerSourceRef"
+              ]
+            }
+          },
+          "RteBswModeMachineInstanceConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswModeMachineQueueLength": {
+                  "type": "integer",
+                  "description": "Length of mode machine instance queue on the trigger source side. If there is no RteBswModeMachineQueueLength configured for a mode machine instance the value given in the BswModeSenderPolicy.queueLength applies.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 1
+                },
+                "RteBswModeManagerRef": {
+                  "type": "string",
+                  "description": "Reference to a ModeDeclarationGroupPrototype of the related BSW Module instance. The referenced ModeDeclarationGroupPrototype has to belong to the same BSW Module instance as the RteBswModuleInstance owning this parameter configures.",
+                  "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                },
+                "RteModeMachineInstanceResponsibleRipsPluginRef": {
+                  "type": "string",
+                  "description": "Optional reference to the configuration container of the RTE Implementation Plug-in implementing the protection of the mode machine instance."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the configuration of Basic Software Scheduler assigned (SWS_Rte_07534) mode machine instances.",
+              "required": [
+                "RteBswModeMachineQueueLength",
+                "RteBswModeManagerRef"
+              ]
+            }
+          },
+          "RteBswRequiredClientServerConnection": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswProvidedClientServerEntryModInstRef": {
+                  "type": "string",
+                  "description": "Reference to the RteBswModuleInstance configuration container which identifies the instance of the BSW Module. Used with the RteBswProvidedClientServerEntryRef to unambiguously identify the BswModuleClientServerEntry instance.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance"
+                  }
+                },
+                "RteBswProvidedClientServerEntryRef": {
+                  "type": "string",
+                  "description": "Reference the providedClientServerEntry for this connection.",
+                  "$data": "BSW-MODULE-CLIENT-SERVER-ENTRY"
+                },
+                "RteBswRequiredClientServerEntryRef": {
+                  "type": "string",
+                  "description": "Reference the requiredClientServerEntry for this connection.",
+                  "$data": "BSW-MODULE-CLIENT-SERVER-ENTRY"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the connection between one requiredClientServerEntry and one providedClientServerEntry of a BswModuleDescription. This container shall be provided on the client side of the connection.",
+              "required": [
+                "RteBswProvidedClientServerEntryModInstRef",
+                "RteBswProvidedClientServerEntryRef",
+                "RteBswRequiredClientServerEntryRef"
+              ]
+            }
+          },
+          "RteBswRequiredModeGroupConnection": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswProvidedModeGroupRef": {
+                  "type": "string",
+                  "description": "References the providedModeGroupPrototype to which this requiredModeGroup shall be connected.",
+                  "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                },
+                "RteBswRequiredModeGroupRef": {
+                  "type": "string",
+                  "description": "References requiredModeGroupPrototype which shall be connected to the providedModeGroupPrototype.",
+                  "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                },
+                "RteModeDeclarationMappingSetRef": {
+                  "type": "string",
+                  "description": "This defines the effective ModeDeclarationMappingSet in the case that the provided ModeDeclarationGroupPrototype and the required ModeDeclarationGroupPrototype are not compatible.",
+                  "$data": "MODE-DECLARATION-MAPPING-SET"
+                },
+                "RteBswProvidedModeGrpModInstRef": {
+                  "type": "string",
+                  "description": "Reference to the RteBswModuleInstance configuration container which identifies the instance of the BSW Module. Used with the RteBswProvidedModeGroupRef to unambiguously identify the ModeDeclarationGroupPrototype instance.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the connection between one requiredModeGroup of this BSW Module instance and one providedModeGroup instance.",
+              "required": [
+                "RteBswProvidedModeGroupRef",
+                "RteBswProvidedModeGrpModInstRef",
+                "RteBswRequiredModeGroupRef"
+              ]
+            }
+          },
+          "RteBswRequiredSenderReceiverConnection": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswProvidedDataModInstRef": {
+                  "type": "string",
+                  "description": "Reference to the RteBswModuleInstance configuration container which identifies the instance of the BSW Module. Used with the RteBswProvidedVariableDataPrototypeRef to unambiguously identify the VariableDataPrototype instance.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance"
+                  }
+                },
+                "RteBswProvidedVariableDataPrototypeRef": {
+                  "type": "string",
+                  "description": "Reference the providedData for this connection.",
+                  "$data": "VARIABLE-DATA-PROTOTYPE"
+                },
+                "RteBswRequiredVariableDataPrototypeRef": {
+                  "type": "string",
+                  "description": "Reference the requiredData for this connection.",
+                  "$data": "VARIABLE-DATA-PROTOTYPE"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the connection between one requiredData and one providedData of a BswModuleDescription. This container shall be provided on the receiver side of the connection.",
+              "required": [
+                "RteBswProvidedDataModInstRef",
+                "RteBswProvidedVariableDataPrototypeRef",
+                "RteBswRequiredVariableDataPrototypeRef"
+              ]
+            }
+          },
+          "RteBswRequiredTriggerConnection": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteBswReleasedTriggerModInstRef": {
+                  "type": "string",
+                  "description": "Reference to the RteBswModuleInstance configuration container which identifies the instance of the BSW Module. Used with the RteBswReleasedTriggerRef to unambiguously identify the Trigger instance.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance"
+                  }
+                },
+                "RteBswReleasedTriggerRef": {
+                  "type": "string",
+                  "description": "References the releasedTrigger to which this requiredTrigger shall be connected.",
+                  "$data": "TRIGGER"
+                },
+                "RteBswRequiredTriggerRef": {
+                  "type": "string",
+                  "description": "References one requiredTrigger which shall be connected to the releasedTrigger.",
+                  "$data": "TRIGGER"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the connection between one requiredTrigger of this BSW Module instance and one releasedTrigger instance.",
+              "required": [
+                "RteBswReleasedTriggerModInstRef",
+                "RteBswReleasedTriggerRef",
+                "RteBswRequiredTriggerRef"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Represents one instance of a Bsw-Module configured on one ECU.",
+        "required": [
+          "RteBswImplementationRef"
+        ]
+      }
+    },
+    "RteComUser": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteComUserEcucPartitionRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference(s) to the EcucPartitions for which this RteComUser instance is applicable. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              }
+            }
+          },
+          "ComUserModuleCnf": {
+            "type": "object",
+            "properties": {
+              "ComUserHeaderInclude": {
+                "type": "string",
+                "description": "Defines the header file where the Com user provides the function declarations for configured callbacks."
+              },
+              "ComUserCallback": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ComUserCallbackName": {
+                      "type": "string",
+                      "description": "The name of the callback function to be called."
+                    },
+                    "ComUserCallbackType": {
+                      "type": "string",
+                      "description": "The type of the Com callback",
+                      "enum": [
+                        "COM_RX_ACK",
+                        "COM_RX_INV",
+                        "COM_RX_TOUT",
+                        "COM_TX_ACK",
+                        "COM_TX_ERR",
+                        "COM_TX_TOUT"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines a Com callback function for signals and signal groups.",
+                  "required": [
+                    "ComUserCallbackName",
+                    "ComUserCallbackType"
+                  ]
+                }
+              },
+              "ComUserSignal": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ComUserCbkHandleId": {
+                      "type": "integer",
+                      "description": "The numerical value used as the Com user callback handle Id. This ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "ComUserCallbackRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference(s) to all callback(s) of this signal or signal group.",
+                        "$data": "/AUTOSAR/EcucDefs/Rte/RteComUser/ComUserModuleCnf/ComUserCallback",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteComUser/ComUserModuleCnf/ComUserCallback"
+                        }
+                      }
+                    },
+                    "ComUserSystemTemplateSystemSignalRef": {
+                      "type": "string",
+                      "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template) which this ComUserSignal (or ComUserGroupSignal) represents.",
+                      "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Contains the configuration parameters of a signal inside a Com user module. Please note that it is valid to define ComUserSignal without any callback function."
+                }
+              },
+              "ComUserSignalGroup": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ComUserCbkHandleId": {
+                      "type": "integer",
+                      "description": "The numerical value used as the Com user callback handle Id. This ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "ComUserCallbackRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference(s) to all callback(s) of this signal or signal group.",
+                        "$data": "/AUTOSAR/EcucDefs/Rte/RteComUser/ComUserModuleCnf/ComUserCallback",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteComUser/ComUserModuleCnf/ComUserCallback"
+                        }
+                      }
+                    },
+                    "ComUserSystemTemplateSignalGroupRef": {
+                      "type": "string",
+                      "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignalGroup (SystemTemplate) which this ComUserSignalGroup represents.",
+                      "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Contains the configuration parameters of a signal group inside a Com user module. Please note that it is valid to define ComUserSignalGroup without any callback function."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters of the Com user module."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines a ComUser instance in the Rte. Tags: atp.Status=draft One ComUser instance can either server for ComSignals and ComSignalGroups on multiple EcucPartitons or exactly one EcucPartiton. How many ComUser instances an Rte requires is vendor specific."
+      }
+    },
+    "RteDistributedSharedModeQueue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteDSMQModeMachineInstanceRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to the mode machine instances which participate in this distributed shared mode queue."
+            }
+          },
+          "RteDSMQOsTaskRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to the DSMQ transition OsTasks which are used to exclusively schedule on-entry ExecutableEntitys, on-transition ExecutableEntitys, on-exit ExecutableEntitys, and ModeSwitchAck ExecutableEntity activated by mode machine instances of this distributed shared mode queue.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+              }
+            }
+          },
+          "RteDSMQResponsibleRipsPluginRef": {
+            "type": "string",
+            "description": "Optional reference to the configuration container of the RTE Implementation Plug-in implementing the protection of all mode machine instances assigned to this distributed shared mode queue."
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container holds the configuration of a distributed shared mode queue.",
+        "required": [
+          "RteDSMQModeMachineInstanceRef",
+          "RteDSMQOsTaskRef"
+        ]
+      }
+    },
+    "RteExclusiveAccessOptimization": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteAccessingEntityRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to executable entities (e.g. NvM main function) that access the CommunicationGraph with non-modeled standardized interfaces.",
+              "$data": "EXECUTABLE-ENTITY"
+            }
+          },
+          "RteSoftwareComponentReadRef": {
+            "type": "object",
+            "properties": {
+              "ValueIref": {
+                "type": "object",
+                "properties": {
+                  "ContextElementRef": {
+                    "type": "array",
+                    "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "TargetRef": {
+                    "type": "string",
+                    "description": "Target element of the instance reference."
+                  }
+                },
+                "required": [
+                  "TargetRef"
+                ]
+              }
+            },
+            "required": [
+              "ValueIref"
+            ],
+            "description": "Reference to the read variableAccess role.",
+            "$instanceRef": {
+              "destinationContext": [
+                "ROOT-SW-COMPOSITION-PROTOTYPE",
+                "SW-COMPONENT-PROTOTYPE"
+              ],
+              "destinationType": "VARIABLE-ACCESS"
+            }
+          },
+          "RteSoftwareComponentWriteRef": {
+            "type": "object",
+            "properties": {
+              "ValueIref": {
+                "type": "object",
+                "properties": {
+                  "ContextElementRef": {
+                    "type": "array",
+                    "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "TargetRef": {
+                    "type": "string",
+                    "description": "Target element of the instance reference."
+                  }
+                },
+                "required": [
+                  "TargetRef"
+                ]
+              }
+            },
+            "required": [
+              "ValueIref"
+            ],
+            "description": "Reference to the VariableAccess in the dataSendPoint role of the writing software-component.",
+            "$instanceRef": {
+              "destinationContext": [
+                "ROOT-SW-COMPOSITION-PROTOTYPE",
+                "SW-COMPONENT-PROTOTYPE"
+              ],
+              "destinationType": "VARIABLE-ACCESS"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of the optimized access behavior to be generated. In other words, access shall be mutually exclusive. How this is realized e.g. non preemptive task mapping, exclusive areas, mode management, exclusive access during ECU startup and shutdown or scheduling in exclusive time slots is up to the ECU integrator."
+      }
+    },
+    "RteGeneration": {
+      "type": "object",
+      "properties": {
+        "RteBypassSupport": {
+          "type": "string",
+          "description": "General switch to enable and select the bypass support method.",
+          "enum": [
+            "COMPONENT_WRAPPER",
+            "EXTENDED_BUFFER_ACCESS",
+            "NONE"
+          ]
+        },
+        "RteCalibrationSupport": {
+          "type": "string",
+          "description": "The RTE generator shall have the option to switch off support for calibration for generated RTE code. This option shall influence complete RTE code at once.",
+          "enum": [
+            "DOUBLE_POINTERED",
+            "INITIALIZED_RAM",
+            "NONE",
+            "SINGLE_POINTERED"
+          ]
+        },
+        "RteGenerationMode": {
+          "type": "string",
+          "description": "Switch between the two available generation modes of the RTE generator.",
+          "enum": [
+            "COMPATIBILITY_MODE",
+            "VENDOR_MODE"
+          ]
+        },
+        "RteOptimizationMode": {
+          "type": "string",
+          "description": "Switch between the two available optimization modes of the RTE generator.",
+          "enum": [
+            "MEMORY",
+            "RUNTIME"
+          ]
+        },
+        "RteCodeVendorId": {
+          "type": "integer",
+          "description": "Holds the vendor ID of the generated Rte code.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "RteToolChainSignificantCharacters": {
+          "type": "integer",
+          "description": "If present, the RTE generator shall provide the list of C RTE identifiers whose name is not unique when only the first RteToolChainSignificantCharacters characters are considered.",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 31
+        },
+        "RteDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "RteDevErrorDetectUninit": {
+          "type": "boolean",
+          "description": "The Rte shall detect if it is started when its APIs are called, and the BSW Scheduler shall check if it is initialized when its APIs are called.",
+          "default": false
+        },
+        "RteInExclusiveAreaCheckEnabled": {
+          "type": "boolean",
+          "description": "Enables the check for RTE_E_IN_EXCLUSIVE_AREA (for blocking APIs).",
+          "default": true
+        },
+        "RteMeasurementSupport": {
+          "type": "boolean",
+          "description": "The RTE generator shall have the option to switch off support for measurement for generated RTE code. This option shall influence complete RTE code at once.",
+          "default": false
+        },
+        "RteValueRangeCheckEnabled": {
+          "type": "boolean",
+          "description": "If set to true the RTE generator shall enable the value range checking for the specified VariableDataPrototypes.",
+          "default": false
+        },
+        "RteVfbTraceAnonymousClientEnabled": {
+          "type": "boolean",
+          "description": "The RTE generator shall globally enable VFB trace functions without client prefix when RteVfbTraceAnonymousClientEnabled is set to \"true\".",
+          "default": false
+        },
+        "RteVfbTraceEnabled": {
+          "type": "boolean",
+          "description": "The RTE generator shall globally enable VFB tracing when RteVfbTrace is set to \"true\".",
+          "default": false
+        },
+        "RteVfbTraceClient": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "RteVfbTraceClientPosition": {
+                "type": "integer",
+                "description": "Defines the position within all trace clients at which to call the trace functions of this trace client. The bigger the number the later the start trace functions and the sooner the stop trace functions will be called.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "RteVfbTraceFunction": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "The RTE generator shall enable VFB tracing for a given hook function when its name starts with the string configured here. Example: If Rte_Dbg_WriteHook_i2 is configured, Rte_Dbg_WriteHook_i1_p1_a_Start will be enabled."
+                }
+              },
+              "RteVfbTraceHooksRef": {
+                "type": "string",
+                "description": "Reference to the container in the VFB Trace client's configuration to which the RTE shall add the descriptions of the trace hooks created for this client."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The RTE shall add the VFB Trace client with the ShortName of this container as the client's prefix."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the parameters for the configuration of the RTE Generation.",
+      "required": [
+        "RteBypassSupport",
+        "RteCalibrationSupport",
+        "RteCodeVendorId",
+        "RteDevErrorDetect",
+        "RteDevErrorDetectUninit",
+        "RteGenerationMode",
+        "RteInExclusiveAreaCheckEnabled",
+        "RteMeasurementSupport",
+        "RteOptimizationMode",
+        "RteValueRangeCheckEnabled",
+        "RteVfbTraceAnonymousClientEnabled",
+        "RteVfbTraceEnabled"
+      ]
+    },
+    "RteImplicitCommunication": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteCoherentAccess": {
+            "type": "boolean",
+            "description": "If set to true the referenced VariableAccess'es of this RteImplicitCommunication container are in one CoherencyGroup. Data values for Coherent Implicit Read Access'es are read before the first reading RunnbaleEntity starts and are stable during the execution of all the reading RunnableEntitys; except Coherent Implicit Write Access'es belongs to the same Coherency Group. Data values written by Coherent Implicit Write Access'es are available for readers not belonging to the Coherency Group after the last writing RunnableEntity has terminated. Please note that a Coherent Implicit Data Access can be defined for VariableAccess'es to same and different data element. Nevertheless all Coherent Implicit Data Access'es of one Coherency Group have to be executed in the same task.",
+            "default": false
+          },
+          "RteImmediateBufferUpdate": {
+            "type": "boolean",
+            "description": "If set to true the RTE will perform preemption area specific buffer update immediately before (for VariableAccess in the role dataReadAccess) resp. after (for VariableAccess in the role dataWriteAccess) Runnable execution.",
+            "default": false
+          },
+          "RteSoftwareComponentInstanceRef": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ValueIref": {
+                  "type": "object",
+                  "properties": {
+                    "ContextElementRef": {
+                      "type": "array",
+                      "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "TargetRef": {
+                      "type": "string",
+                      "description": "Target element of the instance reference."
+                    }
+                  },
+                  "required": [
+                    "TargetRef"
+                  ]
+                }
+              },
+              "required": [
+                "ValueIref"
+              ],
+              "description": "Reference to a SwComponentPrototype. This denotes the instances of the VariableAccess belonging to the RteImplicitCommunication.",
+              "$instanceRef": {
+                "destinationContext": [
+                  "ROOT-SW-COMPOSITION-PROTOTYPE"
+                ],
+                "destinationType": "SW-COMPONENT-PROTOTYPE"
+              }
+            }
+          },
+          "RteVariableReadAccessRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to the VariableAccess in the dataReadAccess role.",
+              "$data": "VARIABLE-ACCESS"
+            }
+          },
+          "RteVariableWriteAccessRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to the VariableAccess in the dataWriteAccess role.",
+              "$data": "VARIABLE-ACCESS"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of the Implicit Communication behavior to be generated.",
+        "required": [
+          "RteCoherentAccess",
+          "RteImmediateBufferUpdate",
+          "RteSoftwareComponentInstanceRef"
+        ]
+      }
+    },
+    "RteInitializationBehavior": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteInitializationStrategy": {
+            "type": "string",
+            "description": "Definition of the initialization strategy applicable for the SectionInitializationPolicys selected by RteSectionInitializationPolicy.",
+            "enum": [
+              "RTE_INITIALIZATION_STRATEGY_AT_DATA_DECLARATION",
+              "RTE_INITIALIZATION_STRATEGY_NONE"
+            ]
+          },
+          "RteSectionInitializationPolicy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This parameter describes the SectionInitializationPolicys for which a particular RTE initialization strategy applies. The SectionInitializationPolicy describes the intended initialization of MemorySections. The values are defined according to AUTOSAR Methodology defined \"SectionInitializationPolicyType\": * '''INIT''': To be used for data that are initialized by every reset to the specified value (initValue). * '''CLEARED''': To be used for data that are initialized by every reset to zero. * '''POWER-ON-CLEARED''': To be used for data that are initialized by \"Power On\" to zero. Note: there might be several resets between power on resets."
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Specifies the initialization strategy for variables allocated by RTE with the purpose to implement VariableDataPrototypes. The container defines a set of RteSectionInitializationPolicys and one RteInitializationStrategy which is applicable for this set.",
+        "required": [
+          "RteInitializationStrategy",
+          "RteSectionInitializationPolicy"
+        ]
+      }
+    },
+    "RteInitializationRunnableBatch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "This container corresponds to an Rte_Init_<shortName of this container> function invoking the mapped RunnableEntities."
+      }
+    },
+    "RteLdComUser": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteLdComUserEcucPartitionRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference(s) to the EcucPartitions for which this RteLdComUser instance is applicable. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              }
+            }
+          },
+          "LdComUserModuleCnf": {
+            "type": "object",
+            "properties": {
+              "LdComUserHeaderInclude": {
+                "type": "string",
+                "description": "Defines the header file where the LdLom user provides the function declarations for configured callbacks."
+              },
+              "LdComUserCallback": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LdComUserCallbackName": {
+                      "type": "string",
+                      "description": "The name of the callback function to be called."
+                    },
+                    "LdComUserCallbackType": {
+                      "type": "string",
+                      "description": "The type of the LdCom callback",
+                      "enum": [
+                        "LDCOM_RX_INDICATION",
+                        "LDCOM_RX_START_OF_RECEPTION",
+                        "LDCOM_TP_COPY_RX_DATA",
+                        "LDCOM_TP_COPY_TX_DATA",
+                        "LDCOM_TP_RX_INDICATION",
+                        "LDCOM_TP_TX_CONFIRMATION",
+                        "LDCOM_TX_CONFIRMATION",
+                        "LDCOM_TX_TRIGGER_TRANSMIT"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines a LdCom callback function for a LdComIPdu.",
+                  "required": [
+                    "LdComUserCallbackName",
+                    "LdComUserCallbackType"
+                  ]
+                }
+              },
+              "LdComUserIPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LdComUserCbkHandleId": {
+                      "type": "integer",
+                      "description": "The numerical value used as the LdCom user callback handle Id. This is the ID used by LdCom to invoke callbacks of a LdCom user (Rte, ScCluC LdCom Low Proxy or CDDs) using LdComUserCbkHandleId parameter respectively. A corresponding symbolic name reference is created, which may be used for the invocations of the user.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "LdComUserCallbackRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference(s) to all callback(s) of this LdComIPdu.",
+                        "$data": "/AUTOSAR/EcucDefs/Rte/RteLdComUser/LdComUserModuleCnf/LdComUserCallback",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteLdComUser/LdComUserModuleCnf/LdComUserCallback"
+                        }
+                      }
+                    },
+                    "LdComUserSystemTemplateSignalRef": {
+                      "type": "string",
+                      "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template).",
+                      "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Contains the configuration parameters for the LdCom's signal (LdComIPdu) inside a LdCom user module.",
+                  "required": [
+                    "LdComUserCbkHandleId",
+                    "LdComUserSystemTemplateSignalRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters of the LdCom user module."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines a LdComUser instance in the Rte. Tags: atp.Status=draft One LdComUser instance can either server for LdComIPdu on multiple EcucPartitons or exactly one EcucPartiton. How many LdComUser instances an Rte requires is vendor specific."
+      }
+    },
+    "RteOsInteraction": {
+      "type": "object",
+      "properties": {
+        "RteModeToScheduleTableMapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "RteModeScheduleTableRef": {
+                "type": "string",
+                "description": "Reference to the OsScheduleTable which shall be active in the specified RteModeSchblMapModeDeclarationRefs.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsScheduleTable"
+                }
+              },
+              "RteModeSchtblMapModeDeclarationRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the ModeDeclarations.",
+                  "$data": "MODE-DECLARATION"
+                }
+              },
+              "RteModeSchtblMapBsw": {
+                "type": "object",
+                "properties": {
+                  "RteModeSchtblMapBswInstanceRef": {
+                    "type": "string",
+                    "description": "Reference to an instance specification of a Bsw-Module.",
+                    "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance"
+                    }
+                  },
+                  "RteModeSchtblMapBswProvidedModeGroupRef": {
+                    "type": "string",
+                    "description": "Reference to an instance of a ModeDeclarationGroupPrototype of a Bsw-Module.",
+                    "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Specifies an instance of a ModeDeclarationGroupPrototype of a Bsw-Module.",
+                "required": [
+                  "RteModeSchtblMapBswInstanceRef",
+                  "RteModeSchtblMapBswProvidedModeGroupRef"
+                ]
+              },
+              "RteModeSchtblMapSwc": {
+                "type": "object",
+                "properties": {
+                  "RteModeSchtblMapSwcInstanceRef": {
+                    "type": "string",
+                    "description": "Reference to an instance specification of a SwComponentPrototype.",
+                    "$data": "/AUTOSAR/EcucDefs/Rte/RteSwComponentInstance",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteSwComponentInstance"
+                    }
+                  },
+                  "RteModeSchtblMapSwcPortRef": {
+                    "type": "string",
+                    "description": "Reference to the PPortPrototype of a SwComponentPrototype.",
+                    "$data": "ABSTRACT-PROVIDED-PORT-PROTOTYPE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Specifies an instance of a ModeDeclarationGroupPrototype of a SwComponentPrototype.",
+                "required": [
+                  "RteModeSchtblMapSwcInstanceRef",
+                  "RteModeSchtblMapSwcPortRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Provides configuration input in which Modes of a ModeDeclarionGroupPrototype of a Mode Manager a OsScheudleTable shall be active. The Mode Manager is either specified as a SwComponentPrototype (RteModeSchtblMapSwc) or as a BSW-Module (RteModeSchtblMapBsw).",
+            "required": [
+              "RteModeScheduleTableRef",
+              "RteModeSchtblMapModeDeclarationRef"
+            ]
+          }
+        },
+        "RteOsTaskChain": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "RtePredecessorOsTaskRef": {
+                "type": "string",
+                "description": "OsTask which shall chain another OsTask when it terminates.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                }
+              },
+              "RteSuccessorOsTaskRef": {
+                "type": "string",
+                "description": "OsTask which shall be chained from the predecessor OsTask.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container holds the configuration of one task chain configuration.",
+            "required": [
+              "RtePredecessorOsTaskRef",
+              "RteSuccessorOsTaskRef"
+            ]
+          }
+        },
+        "RteSyncPoint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "The RteSyncPoint is necessary to provide an cross core synchronization in case of RteEvents triggered by the same event source but mapped to tasks belonging to different partitions on different cores. The synchronization point must be reached by all referencing RteEvents before the execution in all related tasks is continued. In case of Rte(Bsw)EventSuccessorSyncPointRef the ExecutableEntity activated by the mapped event is executed before the synchronization point is entered. In case of Rte(Bsw)EventPredecessorSyncPointRef the ExecutableEntity activated by the mapped event is executed after the synchronization point is passed."
+          }
+        },
+        "RteUsedOsActivation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "RteExpectedActivationOffset": {
+                "type": "number",
+                "description": "Activation offset in seconds. Important: This is a requirement from the Rte towards the Os/Mcu setup. The Rte Generator shall assume this activation offset to be fulfilled.",
+                "minimum": 0
+              },
+              "RteExpectedTickDuration": {
+                "type": "number",
+                "description": "The expected tick duration in seconds which shall be configured to drive the OsScheduleTables or OsAlarm. Important: This is a requirement from the Rte towards the Os/Mcu setup. The Rte Generator shall assume this tick duration to be fulfilled.",
+                "minimum": 0
+              },
+              "RteActivationOsAlarmRef": {
+                "type": "string",
+                "description": "Reference to an OsAlarm.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsAlarm",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsAlarm"
+                }
+              },
+              "RteActivationOsSchTblRef": {
+                "type": "string",
+                "description": "Reference to an OsScheduleTable.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsScheduleTable"
+                }
+              },
+              "RteActivationOsTaskRef": {
+                "type": "string",
+                "description": "Reference to an OsTask.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Attributes used in the activation of OsTasks and Runnable Entities.",
+            "required": [
+              "RteExpectedActivationOffset",
+              "RteExpectedTickDuration"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Interaction of the Rte with the Os."
+    },
+    "RteRips": {
+      "type": "object",
+      "properties": {
+        "RteRipsSupport": {
+          "type": "string",
+          "description": "Globally enables or disables the support for Rte Implementation Plug-Ins (RIPS)",
+          "enum": [
+            "RTE_RIPS_OFF",
+            "RTE_RIPS_ON"
+          ]
+        },
+        "RteRipsPluginConfigurationRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Reference to the configuration container of the RTE Implementation Plug-in holding the RTE relevant settings. All referenced RTE Implementation Plug-ins are considered for the RTE generation."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container provides the configuration of the Rte Implementation Plug-In support by RTE. If the container is NOT defined, the support for Rte Implementation Plug-Ins (RIPS) is globally disabled.",
+      "required": [
+        "RteRipsSupport"
+      ]
+    },
+    "RteSwComponentInstance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteSoftwareComponentInstanceRef": {
+            "type": "string",
+            "description": "Reference to a SwComponentPrototype.",
+            "$data": "SW-COMPONENT-PROTOTYPE"
+          },
+          "RteEventToIsrMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RtePositionInIsr": {
+                  "type": "integer",
+                  "description": "Each RunnableEntity mapped to an OsIsr has a specific position within the ISR2 execution. For event driven activation this is the order of evaluation which actual RunnableEntity has to be executed.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "RteIsrEventRef": {
+                  "type": "string",
+                  "description": "Reference to the description of the ExternalTriggerOccurredEvent or TimingEvent which is pointing to the RunnableEntity being mapped. This allows a fine grained mapping of RunnableEntites based on the activating RTEEvent.",
+                  "$data": "RTE-EVENT"
+                },
+                "RteMappedToIsrRef": {
+                  "type": "string",
+                  "description": "Reference to the OsISR the RunnableEntity activated by the RteEventRef is mapped to.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsIsr",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsIsr"
+                  }
+                },
+                "RteRipsFillRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started."
+                  }
+                },
+                "RteRipsFlushRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Flush Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly after the ExecutableEntity has terminated."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Maps a RunnableEntity onto one OsIsr based on the activating ExternalTriggerOccurredEvent or TimingEvent.",
+              "required": [
+                "RteIsrEventRef",
+                "RteMappedToIsrRef",
+                "RtePositionInIsr"
+              ]
+            }
+          },
+          "RteEventToTaskMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteActivationOffset": {
+                  "type": "number",
+                  "description": "Activation offset in seconds.",
+                  "minimum": 0
+                },
+                "RteEventIsMappedToTask": {
+                  "type": "boolean",
+                  "description": "Defines whether mapping of the RteEvent to an OsTask within this RteEventToTaskMapping container is intentionally not mapped. false: The RteMappedToTaskRef parameter within RteEventToTaskMapping is not applicable and shall not be provided. true: The RteMappedToTaskRef parameter within RteEventToTaskMapping is applicable and shall be provided.",
+                  "default": false
+                },
+                "RteOsSchedulePoint": {
+                  "type": "string",
+                  "description": "Introduce a schedule point by explicitly calling Os Schedule service after the execution of the ExecutableEntity. The Rte generator is allowed to optimize several consecutive calls to Os schedule into one single call if the ExecutableEntity executions in between have been skipped. The absence of this parameter is interpreted as \"NONE\". It shall be considered an invalid configuration if the task is preemptable and the value of this parameter is not set to \"NONE\" or the parameter is absent.",
+                  "enum": [
+                    "CONDITIONAL",
+                    "NONE",
+                    "UNCONDITIONAL"
+                  ]
+                },
+                "RtePositionInTask": {
+                  "type": "integer",
+                  "description": "Each RunnableEntity mapped to an OsTask has a specific position within the task execution. For periodic activation this is the order of execution. For event driver activation this is the order of evaluation which actual RunnableEntity has to be executed. In case of direct or trusted function calls this parameter is necessary to provide an ordering of events when several ExecutableEntities are invoked by the same RTE API.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "RteServerNumberOfRequestProcessing": {
+                  "type": "integer",
+                  "description": "Specifies the maximum number of queued requests that can be handled within one OsTask execution.",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "RteServerQueueLength": {
+                  "type": "integer",
+                  "description": "Specifies the length of the queue for the server call serialization. This value overwrites the queueLength specified at the ServerComSpec.",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "RteEventPredecessorSyncPointRef": {
+                  "type": "string",
+                  "description": "The RteEventPredecessorSyncPointRef is necessary to provide a cross core synchronization in case of RteEvents triggered by the same event source but mapped to tasks belonging to different partitions on different cores. The synchronization point must be reached by all referencing RteEvents before the execution in all related tasks is continued. In case of RteEventPredecessorSyncPointRef the RunnableEntity activated by the mapped RteEvent is executed after the synchronization point is passed.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint"
+                  }
+                },
+                "RteEventSuccessorSyncPointRef": {
+                  "type": "string",
+                  "description": "The RteEventSuccessorSyncPointRef is necessary to provide a cross core synchronization in case of RteEvents triggered by the same event source but mapped to tasks belonging to different partitions on different cores. The synchronization point must be reached by all referencing RteEvents before the execution in all related tasks is continued. In case of RteEventSuccessorSyncPointRef the RunnableEntity activated by the mapped RteEvent is executed before the synchronization point is entered.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteOsInteraction/RteSyncPoint"
+                  }
+                },
+                "RteMappedToTaskRef": {
+                  "type": "string",
+                  "description": "Reference to the OsTask the RunnableEntity activated by the RteEventRef is mapped to. If no reference to the OsTask is specified the RunnableEntity shall be executed via a direct or trusted function call. The fact that no reference to an OsTask is specified for a RunnableEntity does not necessarily imply that every RTE generator has to support the implementation of this RunnableEntity as a direct or trusted function call. The standard set of use cases for direct or trusted function calls that has to be supported by every RTE generator is explicitly stated as requirements in this document. For further optimization RTE vendors are free to support additional scenarios of direct or trusted function call implementations that are not explicitly required in this document.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                  }
+                },
+                "RteUsedInitFnc": {
+                  "type": "string",
+                  "description": "The RunnableEntity is executed during initialization in the context of the Rte_Init_<InitContainer> function.",
+                  "$data": "/AUTOSAR/EcucDefs/Rte/RteInitializationRunnableBatch",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Rte/RteInitializationRunnableBatch"
+                  }
+                },
+                "RteUsedOsAlarmRef": {
+                  "type": "string",
+                  "description": "If an OsAlarm is used to activate the OsTask this RteEvent is mapped to it shall be referenced here.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsAlarm",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsAlarm"
+                  }
+                },
+                "RteUsedOsEventRef": {
+                  "type": "string",
+                  "description": "If an OsEvent is used to activate the OsTask this RteEvent is mapped to it shall be referenced here.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsEvent",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsEvent"
+                  }
+                },
+                "RteUsedOsSchTblExpiryPointRef": {
+                  "type": "string",
+                  "description": "If an OsScheduleTableExpiryPoint is used to activate the OsTask this RteEvent is mapped to it shall be referenced here.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable/OsScheduleTableExpiryPoint",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsScheduleTable/OsScheduleTableExpiryPoint"
+                  }
+                },
+                "RteVirtuallyMappedToTaskRef": {
+                  "type": "string",
+                  "description": "Optional reference to an OsTask where the activation of this RteEvent shall be evaluated. The actual execution of the Runnable Entity shall happen in the OsTask referenced by RteMappedToTaskRef.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                  }
+                },
+                "RteEventRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to the description of the RTEEvent which is pointing to the RunnableEntity being mapped. This allows a fine grained mapping of RunnableEntites based on the activating RTEEvent.",
+                    "$data": "RTE-EVENT"
+                  }
+                },
+                "RteRipsFillRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started."
+                  }
+                },
+                "RteRipsFlushRoutineRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Buffer-Flush Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly after the ExecutableEntity has terminated."
+                  }
+                },
+                "RteRipsInvocationHandlerRef": {
+                  "type": "string",
+                  "description": "Reference to a Buffer-Fill Routine implemented by an RTE Implementation Plug-In. This routine gets invoked directly before the ExecutableEntity is started."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Maps an instance of a RunnableEntity onto one OsTask based on the activating RTEEvent. In the case of a RunnableEntity executed via a direct or trusted function call this RteEventToTaskMapping is still specified but no RteMappedToTask element is included. The RtePositionInTask parameter is necessary to provide an ordering of events invoked by the same RTE API.",
+              "required": [
+                "RteEventRef"
+              ]
+            }
+          },
+          "RteExclusiveAreaImplementation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteExclusiveAreaImplMechanism": {
+                  "type": "string",
+                  "description": "To be used implementation mechanism for the specified ExclusiveArea.",
+                  "enum": [
+                    "ALL_INTERRUPT_BLOCKING",
+                    "NONE",
+                    "OS_INTERRUPT_BLOCKING",
+                    "OS_RESOURCE",
+                    "OS_SPINLOCK",
+                    "RTE_PLUGIN"
+                  ]
+                },
+                "RteExclusiveAreaOsResourceRef": {
+                  "type": "string",
+                  "description": "Optional reference to an OsResource in case RteExclusiveAreaImplMechanism is configured to OS_RESOURCE for this ExclusiveArea.",
+                  "$data": "/AUTOSAR/EcucDefs/Os/OsResource",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Os/OsResource"
+                  }
+                },
+                "RteExclusiveAreaRef": {
+                  "type": "string",
+                  "description": "Reference to the ExclusiveArea.",
+                  "$data": "EXCLUSIVE-AREA"
+                },
+                "RteExclusiveAreaResponsibleRipsPluginRef": {
+                  "type": "string",
+                  "description": "Optional reference to the configuration container of the RTE Implementation Plug-in implementing the ExclusiveArea. It's required in case RteExclusiveAreaImplMechanism is configured to RTE_PLUGIN for this ExclusiveArea."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Specifies the implementation to be used for the data consistency of this ExclusiveArea.",
+              "required": [
+                "RteExclusiveAreaImplMechanism",
+                "RteExclusiveAreaRef"
+              ]
+            }
+          },
+          "RteExternalTriggerConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteTriggerSourceQueueLength": {
+                  "type": "integer",
+                  "description": "Length of trigger queue on the trigger source side. The queue is implemented by the RTE. A value greater or equal to 1 requests an queued behavior. Setting the value of RteTriggerSourceQueueLength to 0 requests an none queued implementation of the trigger communication. If there is no RteTriggerSourceQueueLength configured for a Trigger Emitter the default value of 0 applies as well.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 0
+                },
+                "RteSwcTriggerSourceRef": {
+                  "type": "object",
+                  "properties": {
+                    "ValueIref": {
+                      "type": "object",
+                      "properties": {
+                        "ContextElementRef": {
+                          "type": "array",
+                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "TargetRef": {
+                          "type": "string",
+                          "description": "Target element of the instance reference."
+                        }
+                      },
+                      "required": [
+                        "TargetRef"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ValueIref"
+                  ],
+                  "description": "Reference to a Trigger instance in the pPortPrototype of the related component instance. The referenced Trigger instance has to belong to the same software component instance as the RteSwComponentInstance owning this parameter configures.",
+                  "$instanceRef": {
+                    "destinationContext": [
+                      "ABSTRACT-PROVIDED-PORT-PROTOTYPE"
+                    ],
+                    "destinationType": "TRIGGER"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the configuration of External Trigger Event Communication for Software Components",
+              "required": [
+                "RteSwcTriggerSourceRef",
+                "RteTriggerSourceQueueLength"
+              ]
+            }
+          },
+          "RteInternalTriggerConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteTriggerSourceQueueLength": {
+                  "type": "integer",
+                  "description": "Length of trigger queue on the trigger source side. The queue is implemented by the RTE. A value greater or equal to 1 requests an queued behavior. Setting the value of RteTriggerSourceQueueLength to 0 requests an none queued implementation of the trigger communication. If there is no RteTriggerSourceQueueLength configured for a Trigger Emitter the default value of 0 applies as well.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 0
+                },
+                "RteSwcTriggerSourceRef": {
+                  "type": "string",
+                  "description": "Reference to an InternalTriggeringPoint of the related component instance. The referenced InternalTriggeringPoint has to belong to the same software component instance as the RteSwComponentInstance owning this parameter configures.",
+                  "$data": "INTERNAL-TRIGGERING-POINT"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the configuration of Inter Runnable Triggering for Software Components",
+              "required": [
+                "RteSwcTriggerSourceRef",
+                "RteTriggerSourceQueueLength"
+              ]
+            }
+          },
+          "RteModeMachineInstanceConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteModeMachineQueueLength": {
+                  "type": "integer",
+                  "description": "Length of mode machine instance queue on the trigger source side. If there is no RteModeMachineQueueLength configured for a mode machine instance the value given in the ModeSwitchSenderComSpec.queueLength applies.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 1
+                },
+                "RteModeMachineInstanceResponsibleRipsPluginRef": {
+                  "type": "string",
+                  "description": "Optional reference to the configuration container of the RTE Implementation Plug-in implementing the protection of the mode machine instance."
+                },
+                "RteSwcModeManagerRef": {
+                  "type": "object",
+                  "properties": {
+                    "ValueIref": {
+                      "type": "object",
+                      "properties": {
+                        "ContextElementRef": {
+                          "type": "array",
+                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "TargetRef": {
+                          "type": "string",
+                          "description": "Target element of the instance reference."
+                        }
+                      },
+                      "required": [
+                        "TargetRef"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ValueIref"
+                  ],
+                  "description": "Reference to a ModeDeclarationGroupPrototype instance in the provided PortPrototype (AbstractProvidedPortPrototype) of the related component instance. The referenced ModeDeclarationGroupPrototype instance has to belong to the same software component instance as the RteSwComponentInstance owning this parameter configures.",
+                  "$instanceRef": {
+                    "destinationContext": [
+                      "ABSTRACT-PROVIDED-PORT-PROTOTYPE"
+                    ],
+                    "destinationType": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines the configuration of RTE assigned (SWS_Rte_07533) mode machine instances.",
+              "required": [
+                "RteModeMachineQueueLength",
+                "RteSwcModeManagerRef"
+              ]
+            }
+          },
+          "RteNvRamAllocation": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteNvmRamBlockLocationSymbol": {
+                  "type": "string",
+                  "description": "This is the name of the linker object name where the NVRam Block will be mirrored by the Nvm. This symbol will be resolved into the parameter \"NvmRamBlockDataAddress\" from the \"NvmBlockDescriptor\"."
+                },
+                "RteNvmRomBlockLocationSymbol": {
+                  "type": "string",
+                  "description": "This is the name of the linker object name where the NVRom Block will be accessed by the Nvm. This symbol will be resolved into the parameter \"NvmRomBlockDataAddress\" from the \"NvmBlockDescriptor\"."
+                },
+                "RteNvmBlockRef": {
+                  "type": "string",
+                  "description": "Reference to the used NvM block for storage of the NVRAMMapping information.",
+                  "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+                  }
+                },
+                "RteSwNvBlockDescriptorRef": {
+                  "type": "string",
+                  "description": "Reference to the NvBlockDescriptor in case the RTE needs to call the NvM directly (e.g. for the supportDirtyFlag feature, storeCyclic feature, server invocation for NV data management or mode switch based invocation NvM services).",
+                  "$data": "NV-BLOCK-DESCRIPTOR"
+                },
+                "RteSwNvRamMappingRef": {
+                  "type": "string",
+                  "description": "Reference to the SwSeriveDependency which is used to specify the NvBlockNeeds.",
+                  "$data": "SWC-SERVICE-DEPENDENCY"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Specifies the relationship between the AtomicSwComponentType's NVRAMMapping / NVRAM needs and the NvM module configuration.",
+              "required": [
+                "RteNvmBlockRef"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Representation of one SwComponentPrototype located on the to be configured ECU. All subcontainer configuration aspects are in relation to this SwComponentPrototype. The RteSwComponentInstance can be associated with either a AtomicSwComponentType or ParameterSwComponentType."
+      }
+    },
+    "RteSwComponentType": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "RteBypassSupportEnabled": {
+            "type": "boolean",
+            "description": "Individual switch to enable the bypass support for this software component type.",
+            "default": false
+          },
+          "RteComponentTypeRef": {
+            "type": "string",
+            "description": "Reference to either AtomicSwComponentType or ParameterSwComponentType.",
+            "$data": "SW-COMPONENT-TYPE"
+          },
+          "RteImplementationRef": {
+            "type": "string",
+            "description": "The Implementation which shall be assigned to the SwComponentType.",
+            "$data": "SWC-IMPLEMENTATION"
+          },
+          "RteComponentTypeCalibration": {
+            "type": "object",
+            "properties": {
+              "RteCalibrationSupportEnabled": {
+                "type": "boolean",
+                "description": "Enables calibration support for the specified ParameterSwComponentType or AtomicSwComponentType."
+              },
+              "RteCalibrationSwAddrMethodRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to the SwAddrMethod for which software calibration support shall be enabled.",
+                  "$data": "SW-ADDR-METHOD"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Specifies for each ParameterSwComponentType or AtomicSwComponentType whether calibration is enabled. If references to SwAddrMethod are provided in RteCalibrationSwAddrMethodRef only ParameterDataPrototypes with the referenced SwAddrMethod shall have software calibration support enabled.",
+            "required": [
+              "RteCalibrationSupportEnabled"
+            ]
+          },
+          "RteComponentTypeParameterGroup": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "RteParameterGroupSwAddrMethodRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to the SwAddrMethod for which the ParameterElementGroup shall be associated.",
+                    "$data": "SW-ADDR-METHOD"
+                  }
+                },
+                "RteParameterToGroupMapping": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "RtePositionInGroup": {
+                        "type": "integer",
+                        "description": "Provides the position in the group for a given ParameterDataPrototype.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "RteParameterRef": {
+                        "type": "string",
+                        "description": "Reference to the ParameterDataPrototype which is being mapped to the group.",
+                        "$data": "PARAMETER-DATA-PROTOTYPE"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Maps ParameterDataPrototypes into one group. The RtePositionInGroup parameter is used to provide an ordering of ParameterDataPrototypes inside the group."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Specifies the sequence order of ParameterDataPrototypes in a ParameterElementGroup for a given SwAddrMethod.",
+              "required": [
+                "RteParameterToGroupMapping"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Representation of one SwComponentType for the base of all configuration parameter which are affecting the whole type and not a specific instance.",
+        "required": [
+          "RteComponentTypeRef"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Rte (Runtime Environment) module.",
+  "required": [
+    "RteBswGeneral",
+    "RteGeneration",
+    "RteInitializationBehavior"
+  ]
+}

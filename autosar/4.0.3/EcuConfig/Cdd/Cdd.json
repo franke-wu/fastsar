@@ -1,0 +1,268 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CddComStackContribution": {
+      "type": "object",
+      "properties": {
+        "CddComIfUpperLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddComIfUpperLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddComIfHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddComIfPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddComIfPduRef"
+                ]
+              }
+            },
+            "CddComIfUpperLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddComIfHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddComIfPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddComIfPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Device Driver that serves as the UpperLayer of the Com Interface module.",
+          "required": [
+            "CddComIfUpperLayerRxPdu",
+            "CddComIfUpperLayerTxPdu"
+          ]
+        },
+        "CddComMLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddComMLowerLayerChannel": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddComMLowerLayerChannelRef": {
+                    "type": "string",
+                    "description": "Unique handle to identify one certain network. Reference to one of the network handles configured for the ComM.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the network specific parameters.",
+                "required": [
+                  "CddComMLowerLayerChannelRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Device Driver that serves as the LowerLayer of the Communication Manager module.",
+          "required": [
+            "CddComMLowerLayerChannel"
+          ]
+        },
+        "CddGenericNmLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddGenericNmLowerLayerChannel": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddGenericNmComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "NM Channel specific configuration parameters.",
+                "required": [
+                  "CddGenericNmComMNetworkHandleRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Device Driver that serves as the LowerLayer of the Generic NM module.",
+          "required": [
+            "CddGenericNmLowerLayerChannel"
+          ]
+        },
+        "CddPduRLowerLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddPduRLowerLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRLowerLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRLowerLayerPduRef"
+                ]
+              }
+            },
+            "CddPduRLowerLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRLowerLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRLowerLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Device Driver that serves as the LowerLayer of the Pdu Router module.",
+          "required": [
+            "CddPduRLowerLayerRxPdu",
+            "CddPduRLowerLayerTxPdu"
+          ]
+        },
+        "CddPduRUpperLayerContribution": {
+          "type": "object",
+          "properties": {
+            "CddPduRUpperLayerRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Rx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRUpperLayerPduRef"
+                ]
+              }
+            },
+            "CddPduRUpperLayerTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "CddPduRUpperLayerHandleId": {
+                    "type": "integer",
+                    "description": "ECU wide unique, symbolic handle for the Pdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CddPduRUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies Tx PDUs that are exchanged between the CDD and the standardized BSW module.",
+                "required": [
+                  "CddPduRUpperLayerPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Parameters that are necessary for the configuration of a Complex Device Driver that serves as the UpperLayer of the Pdu Router module.",
+          "required": [
+            "CddPduRUpperLayerRxPdu",
+            "CddPduRUpperLayerTxPdu"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contribution of COM Stack modules."
+    },
+    "CddEcucPartitionInteraction": {
+      "type": "object",
+      "properties": {
+        "CddPartitionStoppedFunctionName": {
+          "type": "string",
+          "description": "Function name to be called when the partition which is triggering the complex driver is stopped."
+        },
+        "CddEcucPartitionRef": {
+          "type": "string",
+          "description": "Reference to the \"EcucPartition\" which executes the software which triggers the CDD.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+        }
+      },
+      "additionalProperties": false,
+      "description": "This optional container holds the partition interaction configuration.",
+      "required": [
+        "CddEcucPartitionRef",
+        "CddPartitionStoppedFunctionName"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The CDD module describes the minimal requirements that are necessary for the configuration of a CDD with respect to the surrounding standardized BSW modules."
+}

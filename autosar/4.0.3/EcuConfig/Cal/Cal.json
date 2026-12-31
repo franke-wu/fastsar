@@ -1,0 +1,1075 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CalAsymDecrypt": {
+      "type": "object",
+      "properties": {
+        "CalAsymDecryptMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement an asymmetrical decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymDecryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement an asymmetrical decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymDecryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalAsymDecryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalAsymDecryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymDecrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalAsymDecryptInitConfiguration",
+              "CalAsymDecryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymDecrypt primitives.",
+      "required": [
+        "CalAsymDecryptMaxCtxBufByteSize",
+        "CalAsymDecryptMaxKeySize"
+      ]
+    },
+    "CalAsymEncrypt": {
+      "type": "object",
+      "properties": {
+        "CalAsymEncryptMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement an asymmetrical encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymEncryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement an asymmetrical encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymEncryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalAsymEncryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalAsymEncryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymEncrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalAsymEncryptInitConfiguration",
+              "CalAsymEncryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymEncrypt primitives.",
+      "required": [
+        "CalAsymEncryptMaxCtxBufByteSize",
+        "CalAsymEncryptMaxKeySize"
+      ]
+    },
+    "CalAsymPrivateKeyExtract": {
+      "type": "object",
+      "properties": {
+        "CalAsymPrivateKeyExtractMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement an asymmetrical private key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPrivateKeyExtractMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement an asymmetrical private key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPrivateKeyExtractConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalAsymPrivateKeyExtractInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalAsymPrivateKeyExtractPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPrivateKeyExtract.",
+            "required": [
+              "CalAsymPrivateKeyExtractInitConfiguration",
+              "CalAsymPrivateKeyExtractPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPrivateKeyExtract primitives.",
+      "required": [
+        "CalAsymPrivateKeyExtractMaxCtxBufByteSize",
+        "CalAsymPrivateKeyExtractMaxKeySize"
+      ]
+    },
+    "CalAsymPrivateKeyWrapAsym": {
+      "type": "object",
+      "properties": {
+        "CalAsymPrivateKeyWrapAsymMaxPrivKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CPL primitives which implement an asymmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPrivateKeyWrapAsymMaxPubKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all public key types used in all CPL primitives which implement an asymmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPrivateKeyWrapAsymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalAsymPrivateKeyWrapAsymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalAsymPrivateKeyWrapAsymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPrivateKeyWrapAsym.",
+            "required": [
+              "CalAsymPrivateKeyWrapAsymInitConfiguration",
+              "CalAsymPrivateKeyWrapAsymPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPrivateKeyWrapAsym primitives.",
+      "required": [
+        "CalAsymPrivateKeyWrapAsymMaxPrivKeySize",
+        "CalAsymPrivateKeyWrapAsymMaxPubKeySize"
+      ]
+    },
+    "CalAsymPrivateKeyWrapSym": {
+      "type": "object",
+      "properties": {
+        "CalAsymPrivateKeyWrapSymMaxPrivKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CPL primitives which implement an asymmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPrivateKeyWrapSymMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement an asymmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPrivateKeyWrapSymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalAsymPrivateKeyWrapSymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalAsymPrivateKeyWrapSymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPrivateKeyWrapSym.",
+            "required": [
+              "CalAsymPrivateKeyWrapSymInitConfiguration",
+              "CalAsymPrivateKeyWrapSymPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPrivateKeyWrapSym primitives.",
+      "required": [
+        "CalAsymPrivateKeyWrapSymMaxPrivKeySize",
+        "CalAsymPrivateKeyWrapSymMaxSymKeySize"
+      ]
+    },
+    "CalAsymPublicKeyExtract": {
+      "type": "object",
+      "properties": {
+        "CalAsymPublicKeyExtractMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement an asymmetrical public key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPublicKeyExtractMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement an asymmetrical public key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalAsymPublicKeyExtractConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalAsymPublicKeyExtractInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalAsymPublicKeyExtractPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPublicKeyExtract.",
+            "required": [
+              "CalAsymPublicKeyExtractInitConfiguration",
+              "CalAsymPublicKeyExtractPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPublicKeyExtract primitives.",
+      "required": [
+        "CalAsymPublicKeyExtractMaxCtxBufByteSize",
+        "CalAsymPublicKeyExtractMaxKeySize"
+      ]
+    },
+    "CalChecksum": {
+      "type": "object",
+      "properties": {
+        "CalChecksumMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a checksum computation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalChecksumConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalChecksumInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalChecksumPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service Checksum. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalChecksumInitConfiguration",
+              "CalChecksumPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of Checksum primitives.",
+      "required": [
+        "CalChecksumMaxCtxBufByteSize"
+      ]
+    },
+    "CalGeneral": {
+      "type": "object",
+      "properties": {
+        "CalMaxAlignScalarType": {
+          "type": "string",
+          "description": "The scalar type which has the maximum alignment restrictions on the given platform."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for common configuration options.",
+      "required": [
+        "CalMaxAlignScalarType"
+      ]
+    },
+    "CalHash": {
+      "type": "object",
+      "properties": {
+        "CalHashMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a hash computation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalHashConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalHashInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalHashPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations for the Hash service. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalHashInitConfiguration",
+              "CalHashPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of Hash primitives.",
+      "required": [
+        "CalHashMaxCtxBufByteSize"
+      ]
+    },
+    "CalKeyDerive": {
+      "type": "object",
+      "properties": {
+        "CalKeyDeriveMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a key derivation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyDeriveMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRL primitives which implement a key derivation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyDeriveConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalKeyDeriveInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalKeyDerivePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyDerive. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalKeyDeriveInitConfiguration",
+              "CalKeyDerivePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyDerive primitives.",
+      "required": [
+        "CalKeyDeriveMaxCtxBufByteSize",
+        "CalKeyDeriveMaxKeySize"
+      ]
+    },
+    "CalKeyExchangeCalcPubVal": {
+      "type": "object",
+      "properties": {
+        "CalKeyExchangeCalcPubValMaxBaseTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all base types used in all CPL primitives which implement a public value calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyExchangeCalcPubValMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a public value calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyExchangeCalcPubValMaxPrivateTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CPL primitives which implement a public value calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyExchangeCalcPubValConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalKeyExchangeCalcPubValInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalKeyExchangeCalcPubValPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyExchangeCalcPubVal. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalKeyExchangeCalcPubValInitConfiguration",
+              "CalKeyExchangeCalcPubValPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyExchangeCalcPubVal primitives.",
+      "required": [
+        "CalKeyExchangeCalcPubValMaxBaseTypeSize",
+        "CalKeyExchangeCalcPubValMaxCtxBufByteSize",
+        "CalKeyExchangeCalcPubValMaxPrivateTypeSize"
+      ]
+    },
+    "CalKeyExchangeCalcSecret": {
+      "type": "object",
+      "properties": {
+        "CalKeyExchangeCalcSecretMaxBaseTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all base types used in all CPL primitives which implement a shared secret calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyExchangeCalcSecretMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a shared secret calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyExchangeCalcSecretMaxPrivateTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CPL primitives which implement a shared secret calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalKeyExchangeCalcSecretConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalKeyExchangeCalcSecretInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalKeyExchangeCalcSecretPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyExchangeCalcSecret. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalKeyExchangeCalcSecretInitConfiguration",
+              "CalKeyExchangeCalcSecretPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyExchangeCalcSecret primitives.",
+      "required": [
+        "CalKeyExchangeCalcSecretMaxBaseTypeSize",
+        "CalKeyExchangeCalcSecretMaxCtxBufByteSize",
+        "CalKeyExchangeCalcSecretMaxPrivateTypeSize"
+      ]
+    },
+    "CalMacGenerate": {
+      "type": "object",
+      "properties": {
+        "CalMacGenerateMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a MAC generation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalMacGenerateMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a MAC generation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalMacGenerateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalMacGenerateInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalMacGeneratePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations for the MacGenerate service. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalMacGenerateInitConfiguration",
+              "CalMacGeneratePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of MacGenerate primitives.",
+      "required": [
+        "CalMacGenerateMaxCtxBufByteSize",
+        "CalMacGenerateMaxKeySize"
+      ]
+    },
+    "CalMacVerify": {
+      "type": "object",
+      "properties": {
+        "CalMacVerifyMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a MAC verification.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalMacVerifyMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a MAC verification.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalMacVerifyConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalMacVerifyInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalMacVerifyPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service MacVerify. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalMacVerifyInitConfiguration",
+              "CalMacVerifyPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of MacVerify primitives.",
+      "required": [
+        "CalMacVerifyMaxCtxBufByteSize",
+        "CalMacVerifyMaxKeySize"
+      ]
+    },
+    "CalRandomGenerate": {
+      "type": "object",
+      "properties": {
+        "CalRandomGenerateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalRandomGenerateInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalRandomGeneratePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service RandomGenerate. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalRandomGenerateInitConfiguration",
+              "CalRandomGeneratePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of RandomGenerate primitives."
+    },
+    "CalRandomSeed": {
+      "type": "object",
+      "properties": {
+        "CalRandomMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement seeding or generating a random number.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalRandomSeedConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalRandomSeedInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalRandomSeedPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service RandomSeed. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalRandomSeedInitConfiguration",
+              "CalRandomSeedPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of RandomSeed primitives.",
+      "required": [
+        "CalRandomMaxCtxBufByteSize"
+      ]
+    },
+    "CalSignatureGenerate": {
+      "type": "object",
+      "properties": {
+        "CalSignatureGenerateMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a signature generation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSignatureGenerateMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a signature generation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSignatureGenerateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSignatureGenerateInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSignatureGeneratePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SignatureGenerate. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalSignatureGenerateInitConfiguration",
+              "CalSignatureGeneratePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SignatureGenerate primitives",
+      "required": [
+        "CalSignatureGenerateMaxCtxBufByteSize",
+        "CalSignatureGenerateMaxKeySize"
+      ]
+    },
+    "CalSignatureVerify": {
+      "type": "object",
+      "properties": {
+        "CalSignatureVerifyMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a signature verification.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSignatureVerifyMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a signature verification.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSignatureVerifyConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSignatureVerifyInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSignatureVerifyPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SignatureVerify. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalSignatureVerifyInitConfiguration",
+              "CalSignatureVerifyPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SignatureVerify primitives.",
+      "required": [
+        "CalSignatureVerifyMaxCtxBufByteSize",
+        "CalSignatureVerifyMaxKeySize"
+      ]
+    },
+    "CalSymBlockDecrypt": {
+      "type": "object",
+      "properties": {
+        "CalSymBlockDecryptMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a symmetrical block decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymBlockDecryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical block decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymBlockDecryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymBlockDecryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymBlockDecryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymBlockDecrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalSymBlockDecryptInitConfiguration",
+              "CalSymBlockDecryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymBlockDecrypt primitives.",
+      "required": [
+        "CalSymBlockDecryptMaxCtxBufByteSize",
+        "CalSymBlockDecryptMaxKeySize"
+      ]
+    },
+    "CalSymBlockEncrypt": {
+      "type": "object",
+      "properties": {
+        "CalSymBlockEncryptMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a symmetrical block encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymBlockEncryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical block encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymBlockEncryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymBlockEncryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymBlockEncryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymBlockEncrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalSymBlockEncryptInitConfiguration",
+              "CalSymBlockEncryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymBlockEncrypt primitives.",
+      "required": [
+        "CalSymBlockEncryptMaxCtxBufByteSize",
+        "CalSymBlockEncryptMaxKeySize"
+      ]
+    },
+    "CalSymDecrypt": {
+      "type": "object",
+      "properties": {
+        "CalSymDecryptMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a symmetrical decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymDecryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymDecryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymDecryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymDecryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymDecrypt.",
+            "required": [
+              "CalSymDecryptInitConfiguration",
+              "CalSymDecryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymDecrypt primitives",
+      "required": [
+        "CalSymDecryptMaxCtxBufByteSize",
+        "CalSymDecryptMaxKeySize"
+      ]
+    },
+    "CalSymEncrypt": {
+      "type": "object",
+      "properties": {
+        "CalSymEncryptMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a symmetrical encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymEncryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymEncryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymBlockEncryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymEncryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymEncrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalSymBlockEncryptInitConfiguration",
+              "CalSymEncryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymEncrypt primitives.",
+      "required": [
+        "CalSymEncryptMaxCtxBufByteSize",
+        "CalSymEncryptMaxKeySize"
+      ]
+    },
+    "CalSymKeyExtract": {
+      "type": "object",
+      "properties": {
+        "CalSymKeyExtractMaxCtxBufByteSize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all context buffers used in all CPL primitives which implement a symmetrical key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymKeyExtractMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymKeyExtractConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymKeyExtractInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymKeyExtractPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyExtract. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CalSymKeyExtractInitConfiguration",
+              "CalSymKeyExtractPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymKeyExtract primitives.",
+      "required": [
+        "CalSymKeyExtractMaxCtxBufByteSize",
+        "CalSymKeyExtractMaxKeySize"
+      ]
+    },
+    "CalSymKeyWrapAsym": {
+      "type": "object",
+      "properties": {
+        "CalSymKeyWrapAsymMaxPubKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all public key  types used in all CPL primitives which implement a symmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymKeyWrapAsymMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymKeyWrapAsymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymKeyWrapAsymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymKeyWrapAsymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyWrapAsym.",
+            "required": [
+              "CalSymKeyWrapAsymInitConfiguration",
+              "CalSymKeyWrapAsymPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymKeyWrapAsym primitives.",
+      "required": [
+        "CalSymKeyWrapAsymMaxPubKeySize",
+        "CalSymKeyWrapAsymMaxSymKeySize"
+      ]
+    },
+    "CalSymKeyWrapSym": {
+      "type": "object",
+      "properties": {
+        "CalSymKeyWrapSymMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CPL primitives which implement a symmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CalSymKeyWrapSymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CalSymKeyWrapSymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CalSymKeyWrapSymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyWrapSym.",
+            "required": [
+              "CalSymKeyWrapSymInitConfiguration",
+              "CalSymKeyWrapSymPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymKeyWrapSym primitives.",
+      "required": [
+        "CalSymKeyWrapSymMaxSymKeySize"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Cal (CryptoAbstractionLibrary) module.",
+  "required": [
+    "CalGeneral"
+  ]
+}

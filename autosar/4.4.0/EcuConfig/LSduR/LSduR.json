@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LSduRBswModules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "LSduRLowerModule": {
+            "type": "boolean",
+            "description": "The LSduRLowerModule will decide who will call the APIs and who will implement the APIs. Tags: atp.Status=draft For example, if the EthIf module is referenced then the L-SDU Router module will implement the LSduR_EthIfRxIndication API and the L-SDU Router module will call the EthIf_Transmit API. Other APIs are of course also covered. An upper module can also be an lower module (e.g. the IEEE1722Tp module)."
+          },
+          "LSduRProvideTxBuffer": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the (IF) ProvideTxBuffer API or not. Value true the API is supported. Tags: atp.Status=draft"
+          },
+          "LSduRReleaseRxBuffer": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the ReleaseRxBuffer API or not. Value true the API is supported. Tags: atp.Status=draft"
+          },
+          "LSduRRxIndication": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the RxIndication API or not. Value true the API is supported. Tags: atp.Status=draft"
+          },
+          "LSduRTransmit": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the (IF) Transmit API or not. Value true the API is supported. Tags: atp.Status=draft"
+          },
+          "LSduRTxConfirmation": {
+            "type": "boolean",
+            "description": "Specifies if the BSW module supports the TxConfirmation API or not. Value true the API is supported. Tags: atp.Status=draft"
+          },
+          "LSduRUpperModule": {
+            "type": "boolean",
+            "description": "The LSduRUpperModule will decide who will call the APIs and who will implement the APIs. Tags: atp.Status=draft For example, if the IEEE1722Tp module is referenced then the L-SDU Router module will implement the LSduR_Transmit API and the L-SDU Router module will call the IEEE1722_RxIndication API. Other APIs are of course also covered. An upper module can also be an lower module (e.g. the IEEE1722Tp module)."
+          },
+          "LSduRBswModuleRef": {
+            "type": "string",
+            "description": "This is a reference to one BSW module's configuration (i.e. not the ECUC parameter definition template). Tags: atp.Status=draft Example, there could be several configurations of EthIf and this reference selects one of them.",
+            "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Each container describes a specific BSW module (upper/CDD/lower/IEEE1722Tp) that the Tags: atp.Status=draft L-SDU Router shall interface to. The reason to have it as own configuration container instead of implication of the routing path is to be able to configure CDDs properly and to force modules to be used in a post-build situation even though no routing is made to/from this module (future configurations may include these modules).",
+        "required": [
+          "LSduRBswModuleRef",
+          "LSduRLowerModule",
+          "LSduRProvideTxBuffer",
+          "LSduRReleaseRxBuffer",
+          "LSduRRxIndication",
+          "LSduRTransmit",
+          "LSduRTxConfirmation",
+          "LSduRUpperModule"
+        ]
+      }
+    },
+    "LSduRConfig": {
+      "type": "object",
+      "properties": {
+        "LSduRPath": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LSduRPathDestinationPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LSduRPathDestinationPduId": {
+                      "type": "integer",
+                      "description": "Definition of the Handle Pdu Id representing the destination of the routing path. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "LSduRPathDestinationPduRef": {
+                      "type": "string",
+                      "description": "Reference to the EcuC Pdu representing one destination of the routing path. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines the EcuC Pdu representing one or more destinations of the routing path. Tags: atp.Status=draft",
+                  "required": [
+                    "LSduRPathDestinationPduRef"
+                  ]
+                }
+              },
+              "LSduRPathSourcePdu": {
+                "type": "object",
+                "properties": {
+                  "LSduRPathSourcePduId": {
+                    "type": "integer",
+                    "description": "Definition of the Handle Pdu Id representing the source of the routing path. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "LSduRPathSourcePduRef": {
+                    "type": "string",
+                    "description": "Reference to the EcuC Pdu representing the source of the routing path. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container defines the EcuC Pdu representing the source of the routing path. Tags: atp.Status=draft",
+                "required": [
+                  "LSduRPathSourcePduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container defines a LSduR path (1:1 or 1:n) for one source Pdu to 1 or n destination Pdus. Tags: atp.Status=draft",
+            "required": [
+              "LSduRPathDestinationPdu",
+              "LSduRPathSourcePdu"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR LSduR module. Tags: atp.Status=draft"
+    },
+    "LSduRGeneral": {
+      "type": "object",
+      "properties": {
+        "LSduRDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. Tags: atp.Status=draft * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "LSduRMetaDataSupport": {
+          "type": "boolean",
+          "description": "Enable support for MetaData handling. The MetaData is defined by the referenced MetaDataType of the global PDU definitions. This feature may be used for efficient forwarding of frame attributes (e.g. EtherType), where the MetaData contains the EtherType. Tags: atp.Status=draft"
+        },
+        "LSduRVersionInfoApi": {
+          "type": "boolean",
+          "description": "If true the LSduR_GetVersionInfo API is available. Tags: atp.Status=draft",
+          "default": false
+        },
+        "LSduRZeroCostOperation": {
+          "type": "boolean",
+          "description": "If set, the LSduR configuration generator will report an error if zero-cost-operation cannot be fulfilled. This parameter shall be seen as an input requirement to the configuration generator. Tags: atp.Status=draft"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Specifies the general configuration parameters of the LSduR. Tags: atp.Status=draft",
+      "required": [
+        "LSduRDevErrorDetect",
+        "LSduRMetaDataSupport",
+        "LSduRVersionInfoApi",
+        "LSduRZeroCostOperation"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the LSduR module. Tags: atp.Status=draft",
+  "required": [
+    "LSduRConfig",
+    "LSduRGeneral"
+  ]
+}

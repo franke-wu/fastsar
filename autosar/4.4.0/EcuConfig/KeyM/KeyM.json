@@ -1,0 +1,763 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "KeyMCertificate": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "KeyMCertAlgorithmType": {
+            "type": "string",
+            "description": "Specify the cryptographic algorithm used by the CA to sign this certificate.",
+            "enum": [
+              "ECC",
+              "RSA"
+            ]
+          },
+          "KeyMCertEncodingType": {
+            "type": "string",
+            "description": "Specify in which encoding the certificate will be accepted. If this parameter is not present, then the KeyM will try to detect the encoding type in a vendor specific way from the received certificate itself, e.g., if vendor supports only DER encoding and the certificate is in a different encoding type then KeyM will reject it; if a vendor supports two encoding types, they may decide which one it is, depending on the certificate data.",
+            "enum": [
+              "CUSTOM",
+              "DER",
+              "PEM"
+            ]
+          },
+          "KeyMCertEncodingTypeCustom": {
+            "type": "string",
+            "description": "Customer specific encoding types",
+            "enum": []
+          },
+          "KeyMCertFormatType": {
+            "type": "string",
+            "description": "Specify in which format the certificate will be provided.",
+            "enum": [
+              "CRL",
+              "CVC",
+              "X509"
+            ]
+          },
+          "KeyMCertificateStorage": {
+            "type": "string",
+            "description": "Specify the storage location of the certificate.",
+            "enum": [
+              "KEYM_STORAGE_IN_CSM",
+              "KEYM_STORAGE_IN_NVM",
+              "KEYM_STORAGE_IN_RAM"
+            ]
+          },
+          "KeyMCertPublicKeyAlgorithmType": {
+            "type": "string",
+            "description": "Specify in which format the certificates public key will be provided. If this parameter is omitted, KeyMCertAlgorithmType shall be used as default value.",
+            "enum": [
+              "ECC",
+              "ECC_COMPRESS_INFO_FROM_KEY",
+              "RSA"
+            ]
+          },
+          "KeyMCertificateId": {
+            "type": "integer",
+            "description": "Identifier of the certificate. The set of configured identifiers shall be consecutive and gapless.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "KeyMCertificateMaxLength": {
+            "type": "integer",
+            "description": "Specify the maximum length in bytes of the certificate.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "KeyMCertificateName": {
+            "type": "string",
+            "description": "Provides a unique name of the certificate for identification. The certificate provisional will reference certificates by this unique name."
+          },
+          "KeyMCertificateVerifyCallbackNotificationFunc": {
+            "type": "string",
+            "description": "This parameter provides the function name for the callback <KeyM_CertificateVerifyCallbackNotification>. It indicates if a certificate verification operation was finished and provides its status. If this parameter is omitted, no callback will be provided."
+          },
+          "KeyMServiceCertificateCallbackNotificationFunc": {
+            "type": "string",
+            "description": "This parameter provides the function name for the service certificate callback <KeyM_ServiceCertificateCallbackNotification>. It indicates if a certificate service operation was finished and provides its status. If this parameter is not set, no callback will be provided."
+          },
+          "KeyMCertCertificateElementRuleRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to certificate element rules which should be verified within the certification validation step.",
+              "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificateElementVerification/KeyMCertificateElementRule",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificateElementVerification/KeyMCertificateElementRule"
+              }
+            }
+          },
+          "KeyMCertCsmSignatureGenerateJobRef": {
+            "type": "string",
+            "description": "Reference to a CSM job to calculate a signature",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          },
+          "KeyMCertCsmSignatureVerifyJobRef": {
+            "type": "string",
+            "description": "Reference to the CSM job that is used to verify the signature",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          },
+          "KeyMCertCsmSignatureVerifyKeyRef": {
+            "type": "string",
+            "description": "Reference to the CSM key associated to the CSM signature verify job. The Public Key of this certificate shall be set to the key element (CRYPTO_KE_SIGNATURE_KEY) where the key references to.",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+            }
+          },
+          "KeyMCertificateCsmKeyTargetRef": {
+            "type": "string",
+            "description": "Defines a reference to the associated CSM key where the certificate shall be stored to. The key element has key element id 0.",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+            }
+          },
+          "KeyMCertificateNvmBlockRef": {
+            "type": "string",
+            "description": "Defines a reference to the NvMblock where the certificate is going to be stored.",
+            "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMNvmBlock",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMNvmBlock"
+            }
+          },
+          "KeyMCertPrivateKeyStorageCryptoKeyRef": {
+            "type": "string",
+            "description": "Defines a storage location of the private key of a certificate.",
+            "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMCryptoKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMCryptoKey"
+            }
+          },
+          "KeyMCertTimebaseRef": {
+            "type": "string",
+            "description": "This is a reference to an StbM time base to validate the validity period. Alternatively, KeyMCertificateElementVerification with the KeyMCertificateElement of CertificateValidityPeriodNotBefore or CertificateValidityPeriodNotAfter could be used.",
+            "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+            }
+          },
+          "KeyMCertUpperHierarchicalCertRef": {
+            "type": "string",
+            "description": "Identifier of the certificate that is the next higher in the PKI hierarchical structure. The reference points to itself for root certificates.",
+            "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificate",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificate"
+            }
+          },
+          "KeyMCertificateElement": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "KeyMCertificateElementHasIteration": {
+                  "type": "boolean",
+                  "description": "Defines if the certificate element can occur more than one time. If so, the iterator can be used to retrieve the individual data values of this certificate element.",
+                  "default": false
+                },
+                "KeyMCertificateElementId": {
+                  "type": "integer",
+                  "description": "Identifier of a certificate element.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "KeyMCertificateElementMaxLength": {
+                  "type": "integer",
+                  "description": "Maximum length in bytes",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "KeyMCertificateElementObjectType": {
+                  "type": "integer",
+                  "description": "Certificate elements are stored in ASN.1 format. In this item the type of ASN.1 TLV can be specified (e.g. INTEGER has the value '2'). This can be used to identify only such certificate elements. If the type is different, the element is not included in the search. If KeyMCertificateElementObjectType is not specified, any ASN.1 encoding datatype is used to read the value.",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "KeyMCertificateElementObjectId": {
+                  "type": "string",
+                  "description": "This is the object identifier (OID) that is used to identify the certificate element within its element structure."
+                },
+                "KeyMCertificateElementOfStructure": {
+                  "type": "string",
+                  "description": "This defines in which structure the certificate element is located.",
+                  "enum": [
+                    "CertificateExtension",
+                    "CertificateIssuerName",
+                    "CertificateIssuerUniqueIdentifier",
+                    "CertificateSerialNumber",
+                    "CertificateSignature",
+                    "CertificateSignatureAlgorithm",
+                    "CertificateSignatureAlgorithmID",
+                    "CertificateSubjectAuthorization",
+                    "CertificateSubjectName",
+                    "CertificateSubjectPublicKeyInfo_PublicKeyAlgorithm",
+                    "CertificateSubjectPublicKeyInfo_SubjectPublicKey",
+                    "CertificateSubjectUniqueIdentifier",
+                    "CertificateValidityPeriodNotAfter",
+                    "CertificateValidityPeriodNotBefore",
+                    "CertificateVersionNumber",
+                    "RevokedCertificates"
+                  ]
+                },
+                "KeyMCertificateCustomService": {
+                  "type": "object",
+                  "properties": {
+                    "KeyMCertCsmCustomJobRef": {
+                      "type": "string",
+                      "description": "Reference to the CSM job that is used to process the custom actions.",
+                      "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The presence of this container defines the custom processing for this certificate.",
+                  "required": [
+                    "KeyMCertCsmCustomJobRef"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the certificate element configuration.",
+              "required": [
+                "KeyMCertificateElementHasIteration",
+                "KeyMCertificateElementId",
+                "KeyMCertificateElementMaxLength",
+                "KeyMCertificateElementOfStructure"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the certificate configuration.",
+        "required": [
+          "KeyMCertAlgorithmType",
+          "KeyMCertFormatType",
+          "KeyMCertUpperHierarchicalCertRef",
+          "KeyMCertificateId",
+          "KeyMCertificateMaxLength",
+          "KeyMCertificateName",
+          "KeyMCertificateStorage"
+        ]
+      }
+    },
+    "KeyMCertificateElementVerification": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "KeyMCertificateElementCondition": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "KeyMCertElementConditionType": {
+                  "type": "string",
+                  "description": "This parameter specifies what kind of comparison that is made for the evaluation of the mode condition.",
+                  "enum": [
+                    "KEYM_EQUALS",
+                    "KEYM_EQUALS_NOT",
+                    "KEYM_GREATER_OR_EQUAL",
+                    "KEYM_LESS_OR_EQUAL",
+                    "KEYM_LESS_THAN"
+                  ]
+                },
+                "KeyMCertificateElementRef": {
+                  "type": "string",
+                  "description": "Reference to a certificate element used for the condition.",
+                  "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificate/KeyMCertificateElement",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificate/KeyMCertificateElement"
+                  }
+                },
+                "KeyMCertificateElementConditionValue": {
+                  "type": "object",
+                  "properties": {
+                    "KeyMCertificateElementConditionArray": {
+                      "type": "object",
+                      "properties": {
+                        "KeyMCertificateElementConditionArrayElement": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "KeyMCertificateElementConditionArrayElementIndex": {
+                                "type": "integer",
+                                "description": "Index to an element of the compare value array.",
+                                "minimum": 0,
+                                "maximum": 65535
+                              },
+                              "KeyMCertificateElementConditionArrayElementValue": {
+                                "type": "integer",
+                                "description": "Value of an array element compare value.",
+                                "minimum": 0,
+                                "maximum": 18446744073709552000
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container contains the configuration of a array compare value.",
+                            "required": [
+                              "KeyMCertificateElementConditionArrayElementIndex",
+                              "KeyMCertificateElementConditionArrayElementValue"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the configuration of a array compare value."
+                    },
+                    "KeyMCertificateElementConditionCerificateElement": {
+                      "type": "object",
+                      "properties": {
+                        "KeyMCertificateElementRef": {
+                          "type": "string",
+                          "description": "Reference to another certificate element.",
+                          "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificate/KeyMCertificateElement",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMCertificate/KeyMCertificateElement"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the configuration of a certificate element as a compare value.",
+                      "required": [
+                        "KeyMCertificateElementRef"
+                      ]
+                    },
+                    "KeyMCertificateElementConditionPrimitive": {
+                      "type": "object",
+                      "properties": {
+                        "KeyMCertificateElementConditionPrimitiveValue": {
+                          "type": "integer",
+                          "description": "Primitive compare value",
+                          "minimum": 0,
+                          "maximum": 18446744073709552000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the configuration of a primitive compare value.",
+                      "required": [
+                        "KeyMCertificateElementConditionPrimitiveValue"
+                      ]
+                    },
+                    "KeyMCertificateElementConditionSenderReceiver": {
+                      "type": "object",
+                      "properties": {
+                        "KeyMCertificateElementConditionSenderReceiver": {
+                          "type": "object",
+                          "properties": {
+                            "ValueIref": {
+                              "type": "object",
+                              "properties": {
+                                "ContextElementRef": {
+                                  "type": "array",
+                                  "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "TargetRef": {
+                                  "type": "string",
+                                  "description": "Target element of the instance reference."
+                                }
+                              },
+                              "required": [
+                                "TargetRef"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "ValueIref"
+                          ],
+                          "description": "This parameter references a mode in a particular mode request port of a software component that is used for the condition.",
+                          "$instanceRef": {
+                            "destinationContext": [
+                              "ROOT-SW-COMPOSITION-PROTOTYPE",
+                              "SW-COMPONENT-PROTOTYPE",
+                              "PORT-PROTOTYPE"
+                            ],
+                            "destinationType": "AUTOSAR-DATA-PROTOTYPE"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the configuration of a dynamic compare value in a sender-/receiver interface.",
+                      "required": [
+                        "KeyMCertificateElementConditionSenderReceiver"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration of a compare value."
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration of KeyElement compare conditions which can be used as arguments for a KeyMCertificateElementRule. One KeyMCertificateElementCondition shall contain either one KeyMCertificateElementSwcCallback or one KeyMCertificateElementSwcSRDataElementRef or one KeyMCertificateElementSwcSRDataElementValueRef.",
+              "required": [
+                "KeyMCertElementConditionType",
+                "KeyMCertificateElementConditionValue"
+              ]
+            }
+          },
+          "KeyMCertificateElementRule": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "KeyMLogicalOperator": {
+                  "type": "string",
+                  "description": "This parameter specifies the logical operator to be used in the logical expression. If the expression only consists of a single condition this parameter shall not be used.",
+                  "enum": [
+                    "KEYM_AND",
+                    "KEYM_OR"
+                  ]
+                },
+                "KeyMArgumentRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "This is a choice reference either to a condition or another rule serving as sub-expression."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration of a mode rule which represents a logical expression with KeyMCertificateElementCondition or other KeyMCertificateElementRule as arguments. All arguments are processed with the operator defined by KeyMLogicalOperator, for instance: Argument_A AND Argument_B AND Argument_C.",
+              "required": [
+                "KeyMArgumentRef"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container defines if and how certificate elements are to be verified.",
+        "required": [
+          "KeyMCertificateElementCondition",
+          "KeyMCertificateElementRule"
+        ]
+      }
+    },
+    "KeyMCryptoKey": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "KeyMCryptoCsmVerifyJobType": {
+            "type": "string",
+            "description": "Specifies what type of function for key verification operation is used.",
+            "enum": [
+              "KEYM_VERIFY_AEADDECRYPT",
+              "KEYM_VERIFY_AEADENCRYPT",
+              "KEYM_VERIFY_DECRYPT",
+              "KEYM_VERIFY_ENCRYPT",
+              "KEYM_VERIFY_MACGENERATE",
+              "KEYM_VERIFY_MACVERIFY"
+            ]
+          },
+          "KeyMCryptoKeyGenerationType": {
+            "type": "string",
+            "description": "Specifies how the CryptoKey will be generated. If it is derived from another key or simply stored with KeyElementSet.",
+            "enum": [
+              "KEYM_DERIVED_KEY",
+              "KEYM_STORED_KEY"
+            ]
+          },
+          "KeyMCryptoKeyStorage": {
+            "type": "string",
+            "description": "Specify the storage location of the certificate.",
+            "enum": [
+              "KEYM_STORAGE_IN_CSM",
+              "KEYM_STORAGE_IN_NVM",
+              "KEYM_STORAGE_IN_RAM"
+            ]
+          },
+          "KeyMCryptoKeyCryptoProps": {
+            "type": "string",
+            "description": "If set, it will provide additional hints to the crypto key that is used by KeyM to identify the key. Typical approach is to set the value to the SHE-Slot ID where the key was placed to. If present, the KeyM will take the information and identify the key by its slot ID. The slot information will be extracted from the corresponding field of the M1M2M3 data."
+          },
+          "KeyMCryptoKeyGenerationInfo": {
+            "type": "string",
+            "description": "This data may contain static data for key derivation. If a key is configured to be derived from another key and this configuration item is set, the data will be added as salt."
+          },
+          "KeyMCryptoKeyName": {
+            "type": "string",
+            "description": "Provides a unique name of the key for identification. The key master will reference keys by this unique key name."
+          },
+          "KeyMCryptoKeyId": {
+            "type": "integer",
+            "description": "Identifier of the crypto key. The set of configured identifiers shall be consecutive and gapless.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "KeyMCryptoKeyMaxLength": {
+            "type": "integer",
+            "description": "The maximum size in bytes of a CryptoKey.",
+            "minimum": 1,
+            "maximum": 4294967295
+          },
+          "KeyMCryptoKeyCsmKeySourceDeriveRef": {
+            "type": "string",
+            "description": "Defines a reference to the associated CSM key that is used as source for the key derivation of this key.",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+            }
+          },
+          "KeyMCryptoKeyCsmKeyTargetRef": {
+            "type": "string",
+            "description": "Defines a reference to the associated CSM key that shall be generated.",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+            }
+          },
+          "KeyMCryptoKeyCsmVerifyJobRef": {
+            "type": "string",
+            "description": "Defines the crypto job that the key verify function can use for verification of a certain key.",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          },
+          "KeyMCryptoKeyNvmBlockRef": {
+            "type": "string",
+            "description": "Defines a reference to the NvM block where the key is going to be stored.",
+            "$data": "/AUTOSAR/EcucDefs/KeyM/KeyMNvmBlock",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/KeyM/KeyMNvmBlock"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the crypto keys that can be updated.",
+        "required": [
+          "KeyMCryptoKeyCsmKeyTargetRef",
+          "KeyMCryptoKeyGenerationType",
+          "KeyMCryptoKeyId",
+          "KeyMCryptoKeyMaxLength",
+          "KeyMCryptoKeyName",
+          "KeyMCryptoKeyStorage"
+        ]
+      }
+    },
+    "KeyMGeneral": {
+      "type": "object",
+      "properties": {
+        "KeyMCertificateChainMaxDepth": {
+          "type": "integer",
+          "description": "Maximum number of certificates defined in a certificate chain.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "KeyMKeyCertNameMaxLength": {
+          "type": "integer",
+          "description": "Maximum length in bytes of certificate or key names used for the service interface.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "KeyMCertificateManagerEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the part that manages certificates.",
+          "default": false
+        },
+        "KeyMCryptoKeyHandlerPrepareEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the key handler prepare function call. If set to true, the corresponding key handler function shall be provided.",
+          "default": false
+        },
+        "KeyMCryptoKeyHandlerServiceCertificateEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the key handler service function call. If set to true, the certificate submodule function KeyM_KH_ServiceCertificate() shall be provided.",
+          "default": false
+        },
+        "KeyMCryptoKeyHandlerStartFinalizeEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the key handler start and finalize function call. If set to true, the key handler functions KeyM_KH_Start() and KeyM_KH_Finalize() shall be provided.",
+          "default": false
+        },
+        "KeyMCryptoKeyHandlerUpdateEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the call to the key handler update function KeyM_KH_Update(). If set to true, the corresponding key handler function shall be provided.",
+          "default": false
+        },
+        "KeyMCryptoKeyHandlerVerifyEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the call to the key handler verify function KeyM_KH_Verify(). If set to true, the corresponding key handler function shall be provided.",
+          "default": false
+        },
+        "KeyMCryptoKeyManagerEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the part that manages crypto key operations.",
+          "default": false
+        },
+        "KeyMCryptoKeyPrepareFunctionEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the prepare function of the key manager. If set to true, the KeyM_Prepare() function has to be called accordingly.",
+          "default": false
+        },
+        "KeyMCryptoKeyStartFinalizeFunctionEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the start and Finish function of the key manager. If set to true, the KeyM_Start() and KeyM_Finalize() functions have to be called.",
+          "default": false
+        },
+        "KeyMCryptoKeyVerifyAsyncMode": {
+          "type": "boolean",
+          "description": "This parameter defines if the function KeyM_Verify() runs in synchronous or asynchronous mode",
+          "default": false
+        },
+        "KeyMCryptoKeyVerifyFunctionEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the verify function of the key manager. If set to true, the KeyM_Verify() function can be called.",
+          "default": false
+        },
+        "KeyMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "KeyMEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: Tags: atp.Status=draft - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "KeyMServiceCertificateFunctionEnabled": {
+          "type": "boolean",
+          "description": "Enables (TRUE) or disables (FALSE) the certificate service function of the key manager. If set to true, the KeyM_ServiceCertificate{ByCertId}() function has to be called accordingly.",
+          "default": false
+        },
+        "KeyMMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function KeyM_MainFunction in seconds.",
+          "minimum": 0
+        },
+        "KeyMSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_CERT_INTERMEDIATE_INST_REQ": {
+              "type": "string",
+              "description": "Attempt to install an intermediate certificate. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_CERT_INTERMEDIATE_UPD_REQ": {
+              "type": "string",
+              "description": "Attempt to update an existing intermediate certificate. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_CERT_ROOT_INST_REQ": {
+              "type": "string",
+              "description": "Attempt to install a root certificate. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_CERT_ROOT_UPD_REQ": {
+              "type": "string",
+              "description": "Attempt to update an existing root certificate. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_CERT_VERIF_FAILED": {
+              "type": "string",
+              "description": "A request to verify a certificate against a certificate chain was not successful. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the KeyM module shall report to the IdsM in case the coresponding security related event occurs (and if KeyMEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events. Tags: atp.Status=draft"
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds general configuration (parameters) for key manager.",
+      "required": [
+        "KeyMCertificateChainMaxDepth",
+        "KeyMCertificateManagerEnabled",
+        "KeyMCryptoKeyHandlerPrepareEnabled",
+        "KeyMCryptoKeyHandlerServiceCertificateEnabled",
+        "KeyMCryptoKeyHandlerStartFinalizeEnabled",
+        "KeyMCryptoKeyHandlerUpdateEnabled",
+        "KeyMCryptoKeyHandlerVerifyEnabled",
+        "KeyMCryptoKeyManagerEnabled",
+        "KeyMDevErrorDetect",
+        "KeyMEnableSecurityEventReporting",
+        "KeyMKeyCertNameMaxLength",
+        "KeyMMainFunctionPeriod"
+      ]
+    },
+    "KeyMNvmBlock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "KeyMNvmBlockWriteDelayed": {
+            "type": "integer",
+            "description": "This is the delay time in ms to write a key to NVM after it has been updated. A value of 0 means, that the key is written immediately after it has been updated. If several keys are update that are assigned to the same container, the first delay time expiration shall be used. All keys that have been updated during that time shall be updated and its delay timer shall be stopped.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "KeyMNvmBlockDescriptorRef": {
+            "type": "string",
+            "description": "Reference to the Nvm block description in the Nvm module configuration.",
+            "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of optional usage of Nvm in case the KeyM module requires non volatile memory in the Ecu to store information (e.g. crypto keys or certificates).",
+        "required": [
+          "KeyMNvmBlockWriteDelayed"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Mcu (Microcontroller Unit) module.",
+  "required": [
+    "KeyMGeneral"
+  ]
+}

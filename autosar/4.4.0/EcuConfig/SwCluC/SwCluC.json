@@ -1,0 +1,2000 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SwCluCBManif": {
+      "type": "object",
+      "properties": {
+        "SwCluCBManifImmutableTablesChecksum": {
+          "type": "integer",
+          "description": "This parameter defines the initialization value of the Immutable Tables Checksum. If the Binary Manifest code generator already calculates the checksum, the value can be stored here (withAuto == true).",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "SwCluCBManifSubscribedInterfaceValidityMarker": {
+          "type": "integer",
+          "description": "This parameter defines the initialization value of the Subscribed Interface Validity Marker. The init value should be set to the erased value of the flash memory.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "SwCluCBManifProvideResourceEntryGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SwCluCBManifHeaderInclude": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Defines the header file(s) where the owner of the SwCluCBManifProvideResourceEntryGroup / SwCluCBManifRequireResourceEntryGroup has the declarations of the symbols for the handle initialization."
+                }
+              },
+              "SwCluCBManifMultipleNotifierSupport": {
+                "type": "string",
+                "description": "SwCluCBManifMultipleNotifierSupport defines whether multiple Software Cluster can register on the notifier handles. For each possible connection a set of notifier handles is allocated.",
+                "enum": [
+                  "MULTIPLE_NOTIFIER_SETS",
+                  "SINGLE_NOTIFIER_SET"
+                ]
+              },
+              "SwCluCBManifResourceTypeRef": {
+                "type": "string",
+                "description": "Defines the resource type for all SwCluCBManifProvideResourceEntry / SwCluCBManifRequireResourceEntry",
+                "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCBManif/SwCluCBManifResourceType",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCBManif/SwCluCBManifResourceType"
+                }
+              },
+              "SwCluCBManifProvideResourceEntry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SwCluCBManifDefaultNotifierSymbol": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "SwCluCBManifDefaultNotifierSymbol set the default value of a Notifier Handle put into the Modifiable Interface. The number and order of SwCluCBManifDefaultNotifierSymbol needs to match the number and order of SwCluCBManifNotifierHandle in the referenced SwCluCBManifResourceType. The parameter is defined as string in order to support the usage of symbols as initialize. Values have to be set as string in a C supported number format, e.g. 0xC001CAFE. In case the provide handle holds a pointer the address operator is part of the string, e.g. &myExampleFunction"
+                      }
+                    },
+                    "SwCluCBManifProvideSymbol": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "SwCluCBManifProvideSymbol set the value of a Provide Handle put into the Immutable Interface. The number and order of SwCluCBManifProvideSymbols needs to match the number and order of SwCluCBManifProvideHandle in the referenced SwCluCBManifResourceType. The parameter is defined as string in order to support the usage of symbols as initialize. Values have to be set as string in a C supported number format, e.g. 0xC001CAFE. In case the provide handle holds a pointer the address operator is part of the string, e.g. &myExampleFunction"
+                      }
+                    },
+                    "SwCluCBManifMaxNumberOfNotifierSets": {
+                      "type": "integer",
+                      "description": "SwCluCBManifMaxNumberOfNotifierSets defines the maximum number of possible required resources using notifier handles. It is required in case SwCluCBManifMultipleNotifierSupport is set to MULTIPLE_NOTIFIER_SETS.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "SwCluCBManifResourceGuardValue": {
+                      "type": "integer",
+                      "description": "SwCluCBManifResourceGuardValue provides guarding information checked by the Software Cluster connector. A provided resources and required resources of Software Clusters can only be connected, if the resource guarding values of provider and requester are equal.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "SwCluCBManifResourceRef": {
+                      "type": "string",
+                      "description": "Reference to the CpSoftwareClusterResource determining the global resource Id. If the reference is not set, the global resource Id in the Binary Manifest will be set to 0 for this resource entry in order to indicate an invalid resource.",
+                      "$data": "CP-SOFTWARE-CLUSTER-RESOURCE"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Describes a single entry for a provided resource in the Binary Manifest.",
+                  "required": [
+                    "SwCluCBManifResourceGuardValue"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Describes a group of provided resources in the Binary Manifest. The belonging handles are put into the Binary Manifest's tables into an consecutive order which supports an array based access.",
+            "required": [
+              "SwCluCBManifMultipleNotifierSupport",
+              "SwCluCBManifResourceTypeRef"
+            ]
+          }
+        },
+        "SwCluCBManifRequireResourceEntryGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SwCluCBManifHeaderInclude": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Defines the header file(s) where the owner of the SwCluCBManifProvideResourceEntryGroup / SwCluCBManifRequireResourceEntryGroup has the declarations of the symbols for the handle initialization."
+                }
+              },
+              "SwCluCBManifResourceTypeRef": {
+                "type": "string",
+                "description": "Defines the resource type for all SwCluCBManifProvideResourceEntry / SwCluCBManifRequireResourceEntry",
+                "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCBManif/SwCluCBManifResourceType",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCBManif/SwCluCBManifResourceType"
+                }
+              },
+              "SwCluCBManifRequireResourceEntry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SwCluCBManifDefaultProvideSymbol": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "SwCluCBManifDefaultProvideSymbol set the default value of a Provide Handle put into the Modifiable Interface. The number and order of SwCluCBManifDefaultProvideSymbols needs to match the number and order of SwclCBManifProvideHandles in the referenced SwCluCBManifResourceType. The parameter is defined as string in order to support the usage of symbols as initialize. Values have to be set as string in a C supported number format, e.g. 0xC001CAFE. In case the provide handle holds a pointer the address operator is part of the string, e.g. &myExampleFunction"
+                      }
+                    },
+                    "SwCluCBManifNotifierSymbol": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "SwCluCBManifNotifierSymbol set the value of a Notifier Handle put into the Immutable Interface. The number and order of SwCluCBManifNotifierSymbol needs to match the number and order of SwclCBManifNotifierHandles in the referenced SwCluCBManifResourceType. The parameter is defined as string in order to support the usage of symbols as initialize. Values have to be set as string in a C supported number format, e.g. 0xC001CAFE. In case the provide handle holds a pointer the address operator is part of the string, e.g. &myExampleFunction"
+                      }
+                    },
+                    "SwCluCBManifIsMandatory": {
+                      "type": "boolean",
+                      "description": "SwCluCBManifIsMandatoryindicates, that the resource is mandatory to operate this Software Cluster. If the resource is not provided on the machine the connection process for this Software Cluster requiring this resource gets aborted."
+                    },
+                    "SwCluCBManifResourceGuardValue": {
+                      "type": "integer",
+                      "description": "SwCluCBManifResourceGuardValue provides guarding information checked by the Software Cluster connector. A provided resources and required resources of Software Clusters can only be connected, if the resource guarding values of provider and requester are equal.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "SwCluCBManifResourceRef": {
+                      "type": "string",
+                      "description": "Reference to the CpSoftwareClusterResource determining the global resource Id. If the reference is not set, the global resource Id in the Binary Manifest will be set to 0 for this resource entry in order to indicate an invalid resource.",
+                      "$data": "CP-SOFTWARE-CLUSTER-RESOURCE"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Describes a single entry for a required resource in the Binary Manifest.",
+                  "required": [
+                    "SwCluCBManifIsMandatory",
+                    "SwCluCBManifResourceGuardValue"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Describes a group of required resources in the Binary Manifest. The belonging handles are put into the Binary Manifest's tables into an consecutive order which supports an array based access.",
+            "required": [
+              "SwCluCBManifRequireResourceEntry",
+              "SwCluCBManifResourceTypeRef"
+            ]
+          }
+        },
+        "SwCluCBManifResourceType": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SwCluCBManifResourceId": {
+                "type": "integer",
+                "description": "Unique number of the resource type.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "SwCluCBManifNotifierHandle": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SwCluCBManifIsOptional": {
+                      "type": "boolean",
+                      "description": "Indicates that this handle is optional and may not always exist for each Provide Resource Entry or Require Resource Entry.",
+                      "default": false
+                    },
+                    "SwCluCBManifNativeHandleType": {
+                      "type": "string",
+                      "description": "This paramter determines the unterlying native type of the handle which can be * pointer to variable * value * pointer to function This information is required to correctly initialize the handle in the Immutable Interface or Modifiable Interface.",
+                      "enum": [
+                        "DATA_REFERENCE",
+                        "FUNCTION_REFERENCE",
+                        "VALUE"
+                      ]
+                    },
+                    "SwCluCBManifHandleImpleTypeRef": {
+                      "type": "string",
+                      "description": "Reference to the ImplementationDataType of the handle. This type can be additionally configured to get a correct casting of the native handle type to the returned handel type.",
+                      "$data": "IMPLEMENTATION-DATA-TYPE"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Defines a Notifier Handle and its properties for this resource type.",
+                  "required": [
+                    "SwCluCBManifIsOptional",
+                    "SwCluCBManifNativeHandleType"
+                  ]
+                }
+              },
+              "SwCluCBManifProvideHandle": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SwCluCBManifIsOptional": {
+                      "type": "boolean",
+                      "description": "Indicates that this handle is optional and may not always exist for each Provide Resource Entry or Require Resource Entry.",
+                      "default": false
+                    },
+                    "SwCluCBManifNativeHandleType": {
+                      "type": "string",
+                      "description": "This paramter determines the unterlying native type of the handle which can be * pointer to variable * value * pointer to function This information is required to correctly initialize the handle in the Immutable Interface or Modifiable Interface.",
+                      "enum": [
+                        "DATA_REFERENCE",
+                        "FUNCTION_REFERENCE",
+                        "VALUE"
+                      ]
+                    },
+                    "SwCluCBManifHandleImpleTypeRef": {
+                      "type": "string",
+                      "description": "Reference to the ImplementationDataType of the handle. This type can be additionally configured to get a correct casting of the native handle type to the returned handel type.",
+                      "$data": "IMPLEMENTATION-DATA-TYPE"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Defines a Provide Handle and its properties for this resource type.",
+                  "required": [
+                    "SwCluCBManifIsOptional",
+                    "SwCluCBManifNativeHandleType"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container defines the structure of a resource type in the Binary Manifest.",
+            "required": [
+              "SwCluCBManifResourceId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the Binary Manifest of the Software Cluster Connection",
+      "required": [
+        "SwCluCBManifImmutableTablesChecksum",
+        "SwCluCBManifSubscribedInterfaceValidityMarker"
+      ]
+    },
+    "SwCluCBaseConfigurationCheck": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SwCluCAutoBaseConfigDescriptor": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "A machine determined string which represent the basic configuration assumption. Multiple SwCluCAutoBaseConfigDescriptor values can be added to support that different tools contribute to the checksum. For instance Software Cluster Connection Tool, Compiler, Link, or Locate tooling. isAuto shall be set to true since tool chain adds its collected values automatically."
+            }
+          },
+          "SwCluCUserBaseConfigDescriptor": {
+            "type": "string",
+            "description": "A user determined string which represent the basic configuration assumption."
+          },
+          "SwCluCResourceRef": {
+            "type": "string",
+            "description": "Reference to the CpSoftwareClusterServiceResource.",
+            "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of the base configuration check of Software Cluster Connection. This configuration places a mandatory entry in the Binary Manifest where the guard value is used to proof if the general setup of the Application Software Cluster is compatible to the general setup of the Host Software Cluster. For each Application Software Cluster an individual base configuration check should be defined.",
+        "required": [
+          "SwCluCResourceRef"
+        ]
+      }
+    },
+    "SwCluCDefinitionSet": {
+      "type": "object",
+      "properties": {
+        "SwCluCDefinition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SwCluCBManifDescriptorTreatment": {
+                "type": "string",
+                "description": "Configures the existence of the Interface Descriptor Table in the Binary Object of the Software Cluster.",
+                "enum": [
+                  "EMBED_DESCRIPTORS",
+                  "OMIT_DESCRIPTORS"
+                ]
+              },
+              "SwCluCBManifOnBoardConnectorControl": {
+                "type": "string",
+                "description": "SwCluCBManifOnBoardConnectorControl enables or disables the onECU execution of the Software Cluster Connector. This setting is only applicable for the Host Software Cluster.",
+                "enum": [
+                  "DISABLE_ON_ECU_CONNECTOR",
+                  "ENABLE_ON_ECU_CONNECTOR"
+                ]
+              },
+              "SwCluCSoftwareClusterType": {
+                "type": "string",
+                "description": "The type of the Software Cluster",
+                "enum": [
+                  "APPLICATION_SW_CLUSTER",
+                  "HOST_SW_CLUSTER",
+                  "SUBSTITUTION_SW_CLUSTER"
+                ]
+              },
+              "SwCluCMachineId": {
+                "type": "integer",
+                "description": "Unique number of the (virtual or physical) machine to which the Software Cluster belongs.",
+                "minimum": 0,
+                "maximum": 254
+              },
+              "SwCluCSoftwareClusterId": {
+                "type": "integer",
+                "description": "Unique number of the Software Cluster Numbers >= 0xFE are reserved to indicate special values or the unconnected state.",
+                "minimum": 0,
+                "maximum": 239
+              },
+              "SwCluCSoftwareClusterRef": {
+                "type": "string",
+                "description": "Reference to the CpSoftwareCluster to define the link to the Software Cluster description in the System.",
+                "$data": "CP-SOFTWARE-CLUSTER"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Definition of the general properties of the Software Cluster. The defintions are separated in a set of defintions in order to enable an holistic view about all exsiting Software Cluster Definitions.",
+            "required": [
+              "SwCluCBManifDescriptorTreatment",
+              "SwCluCMachineId",
+              "SwCluCSoftwareClusterId",
+              "SwCluCSoftwareClusterType"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Definition of a set of Software Clusters",
+      "required": [
+        "SwCluCDefinition"
+      ]
+    },
+    "SwCluCGeneral": {
+      "type": "object",
+      "properties": {
+        "SwCluCDefinitionSelection": {
+          "type": "string",
+          "description": "This reference selects the Software Cluster Definition which is applied for this Software Cluster.",
+          "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCDefinitionSet/SwCluCDefinition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCDefinitionSet/SwCluCDefinition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of the Software Cluster Connection",
+      "required": [
+        "SwCluCDefinitionSelection"
+      ]
+    },
+    "SwCluCProxies": {
+      "type": "object",
+      "properties": {
+        "SwCluCProxyGenerationCom": {
+          "type": "string",
+          "description": "Defines whether the Com Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCProxyGenerationDcm": {
+          "type": "string",
+          "description": "Defines whether the Dcm Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCProxyGenerationDem": {
+          "type": "string",
+          "description": "Defines whether the Dem Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCProxyGenerationFiM": {
+          "type": "string",
+          "description": "Defines whether the FiM Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCProxyGenerationLdCom": {
+          "type": "string",
+          "description": "Defines whether the LdCom Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCProxyGenerationNvM": {
+          "type": "string",
+          "description": "Defines whether the NvM Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCProxyGenerationOs": {
+          "type": "string",
+          "description": "Defines whether the Os Proxy code and models are generated.",
+          "enum": [
+            "HIGH_PROXY",
+            "LOW_PROXY",
+            "PROXY_DISABLED"
+          ]
+        },
+        "SwCluCComProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCComProxyDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "SwCluCComProxyBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNativeBswApi": {
+                    "type": "boolean",
+                    "description": "Defines if the native C-API without pre or suffixes is offered in the Application Software Cluster on this EcucPartition.",
+                    "default": false
+                  },
+                  "SwCluCComProxyUsedSatelliteRef": {
+                    "type": "string",
+                    "description": "Reference to the SwCluCComBaseSocket which has access to a satellite of the Com. The owning SwCluCComBaseSocket uses the Com satellite of the referenced SwCluCComBaseSocket.",
+                    "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCComProxy/SwCluCComProxyBaseSocket",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCComProxy/SwCluCComProxyBaseSocket"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to the EcucPartition.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                      }
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  },
+                  "ComUserModuleCnf": {
+                    "type": "object",
+                    "properties": {
+                      "ComUserHeaderInclude": {
+                        "type": "string",
+                        "description": "Defines the header file where the Com user provides the function declarations for configured callbacks."
+                      },
+                      "ComUserCallback": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ComUserCallbackName": {
+                              "type": "string",
+                              "description": "The name of the callback function to be called."
+                            },
+                            "ComUserCallbackType": {
+                              "type": "string",
+                              "description": "The type of the Com callback",
+                              "enum": [
+                                "COM_RX_ACK",
+                                "COM_RX_INV",
+                                "COM_RX_TOUT",
+                                "COM_TX_ACK",
+                                "COM_TX_ERR",
+                                "COM_TX_TOUT"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container defines a Com callback function for signals and signal groups.",
+                          "required": [
+                            "ComUserCallbackName",
+                            "ComUserCallbackType"
+                          ]
+                        }
+                      },
+                      "ComUserSignal": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ComUserCbkHandleId": {
+                              "type": "integer",
+                              "description": "The numerical value used as the Com user callback handle Id. This ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "ComUserCallbackRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Reference(s) to all callback(s) of this signal or signal group.",
+                                "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCComProxy/SwCluCComProxyBaseSocket/ComUserModuleCnf/ComUserCallback",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCComProxy/SwCluCComProxyBaseSocket/ComUserModuleCnf/ComUserCallback"
+                                }
+                              }
+                            },
+                            "ComUserSystemTemplateSystemSignalRef": {
+                              "type": "string",
+                              "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template) which this ComUserSignal (or ComUserGroupSignal) represents.",
+                              "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Contains the configuration parameters of a signal inside a Com user module. Please note that it is valid to define ComUserSignal without any callback function."
+                        }
+                      },
+                      "ComUserSignalGroup": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "ComUserCbkHandleId": {
+                              "type": "integer",
+                              "description": "The numerical value used as the Com user callback handle Id. This ID identifies signals and signal groups in the COM callbacks using ComUserCbkHandleId parameter respectively.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "ComUserCallbackRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Reference(s) to all callback(s) of this signal or signal group.",
+                                "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCComProxy/SwCluCComProxyBaseSocket/ComUserModuleCnf/ComUserCallback",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCComProxy/SwCluCComProxyBaseSocket/ComUserModuleCnf/ComUserCallback"
+                                }
+                              }
+                            },
+                            "ComUserSystemTemplateSignalGroupRef": {
+                              "type": "string",
+                              "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignalGroup (SystemTemplate) which this ComUserSignalGroup represents.",
+                              "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Contains the configuration parameters of a signal group inside a Com user module. Please note that it is valid to define ComUserSignalGroup without any callback function."
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Contains the configuration parameters of the Com user module."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures how many EcucPartitions specific API links are required for the Com Proxy and to which cluster resource the API set belongs. In the Com Low Proxy all offered API sets (incl callbacks) needs to be configured. In the Com High Proxy only the ones are configured which are offered inside this Application Software Cluster. The reference SwCluCProxyEcucPartitionRef denotes the EcucPartition on which the API set is provided. The ComUserModuleCnf is only applicable in the Host Software Cluster and shall not be configured in the scope of a Application Software Cluster. One ComUserModuleCnf instance can either server for ComSignals and ComSignalGroups on multiple EcucPartitions or exactly one EcucPartition. How many ComUser instances an Rte in an related Application Software Cluster requires is vendor specific.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "LdCom Proxy specific parameters.",
+          "required": [
+            "SwCluCComProxyBaseSocket",
+            "SwCluCComProxyDevErrorDetect"
+          ]
+        },
+        "SwCluCDcmProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCDcmProxyDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "SwCluCDcmProxyBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNativeBswApi": {
+                    "type": "boolean",
+                    "description": "Defines if the native C-API without pre or suffixes is offered in the Application Software Cluster on this EcucPartition.",
+                    "default": false
+                  },
+                  "SwCluCDcmProxyUsedSatelliteRef": {
+                    "type": "string",
+                    "description": "Reference to the SwCluCDemBaseSocket which has access to a satellite of the Dcm. The owning SwCluCDemBaseSocket uses the Dcm satellite of the referenced SwCluCDemBaseSocket.",
+                    "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCDcmProxy/SwCluCDcmProxyBaseSocket",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCDcmProxy/SwCluCDcmProxyBaseSocket"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures how many EcucPartitions specific API links are required for the Dcm Proxy and to which cluster resource the API set belongs. In the Dcm Low Proxy all offered API sets needs to be configured. In the Dcm High Proxy only the ones are configured which are offered inside this Application Software Cluster. The reference SwCluCProxyEcucPartitionRef denotes the EcucPartition on which the API set is provided.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCDcmProxyDiagnosticData": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCDcmProxyDataRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to the diagnostic data of Dcm which can either be a DcmDspData, or a DcmDspPidService01, or a DcmDspDid. The DcmDspDid reference is only applicable in the Application Software Cluster if the DID has exactly one Diagnostic Data Element requiring the DID based interface. The reference is mandatory in the Application Software Cluster and can be used in the Host Software Cluster to identify the related diagnostic data in the Dcm configuration."
+                    }
+                  },
+                  "SwCluCDextDiagnosticDataElementRef": {
+                    "type": "string",
+                    "description": "Reference to the DiagnosticDataElement in DEXT for back-tracing in case of DEXT based configuration approaches",
+                    "$data": "DIAGNOSTIC-DATA-ELEMENT"
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configures a Diagnostic Data proxy for a DID or PID or IOControl.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCDcmProxyRoutineControl": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCDcmProxyRoutineRef": {
+                    "type": "string",
+                    "description": "Reference to the routine configuration of Dcm. The reference is mandatory in the Application Software Cluster and can be used in the Host Software Cluster to identify the related routine control in the Dcm configuration.",
+                    "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspRoutine",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspRoutine"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCDextRoutineSubfunctionRef": {
+                    "type": "string",
+                    "description": "Reference to the Routine Subfunction in DEXT for back-tracing in case of DEXT based configuration approaches",
+                    "$data": "DIAGNOSTIC-ROUTINE-SUBFUNCTION"
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configures a Routine Control proxy.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCDcmProxyServiceRequestNotification": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCDcmProxyNotificationRef": {
+                    "type": "string",
+                    "description": "Reference to the Service Request Notifcation configuration of Dcm which can either be a DcmDsdServiceRequestSupplierNotification or DcmDsdServiceRequestManufacturerNotification The reference is mandatory in the Application Software Cluster and can be used in the Host Software Cluster to identify the related notification in the Dcm configuration."
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configures a Service Request Notification proxy.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Dcm Proxy specific parameters.",
+          "required": [
+            "SwCluCDcmProxyBaseSocket",
+            "SwCluCDcmProxyDevErrorDetect"
+          ]
+        },
+        "SwCluCDemProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCDemProxyDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "SwCluCDemProxyBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNativeBswApi": {
+                    "type": "boolean",
+                    "description": "Defines if the native C-API without pre or suffixes is offered in the Application Software Cluster on this EcucPartition.",
+                    "default": false
+                  },
+                  "SwCluCDemProxyUsedSatelliteRef": {
+                    "type": "string",
+                    "description": "Reference to the SwCluCDemBaseSocket which has access to a satellite of the Dem. The owning SwCluCDemBaseSocket uses the Dem satellite of the referenced SwCluCDemBaseSocket.",
+                    "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCDemProxy/SwCluCDemProxyBaseSocket",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCDemProxy/SwCluCDemProxyBaseSocket"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures how many EcucPartitions specific API links are required for the Dem Proxy and to which cluster resource the API set belongs. In the Dem Low Proxy all offered API sets needs to be configured. In the Dem High Proxy only the ones are configured which are offered inside this Application Software Cluster. The reference SwCluCProxyEcucPartitionRef denotes the EcucPartition on which the API set is provided.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCDemProxyDiagnosticEvent": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCDemProxyEventRef": {
+                    "type": "string",
+                    "description": "Reference to the diagnostic event of Dem",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCDextDiagnosticEventRef": {
+                    "type": "string",
+                    "description": "Reference to the Diagnostic Event in DEXT for back-tracing in case of DEXT based configuration approaches",
+                    "$data": "DIAGNOSTIC-EVENT"
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configures a Diagnostic Event proxy.",
+                "required": [
+                  "SwCluCDemProxyEventRef",
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "DemProxy specific parameters.",
+          "required": [
+            "SwCluCDemProxyBaseSocket",
+            "SwCluCDemProxyDevErrorDetect"
+          ]
+        },
+        "SwCluCFiMProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCFiMProxyDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "SwCluCFiMProxyBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNativeBswApi": {
+                    "type": "boolean",
+                    "description": "Defines if the native C-API without pre or suffixes is offered in the Application Software Cluster on this EcucPartition.",
+                    "default": false
+                  },
+                  "SwCluCFiMProxyUsedSatelliteRef": {
+                    "type": "string",
+                    "description": "Reference to the SwCluCFiMBaseSocket which has access to a satellite of the FiM. The owning SwCluCFiMBaseSocket uses the FiM satellite of the referenced SwCluCFiMBaseSocket.",
+                    "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCFiMProxy/SwCluCFiMProxyBaseSocket",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCFiMProxy/SwCluCFiMProxyBaseSocket"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures how many EcucPartitions specific API links are required for the FiM Proxy and to which cluster resource the API set belongs. In the FiM Low Proxy all offered API sets needs to be configured. In the FiM High Proxy only the ones are configured which are offered inside this Application Software Cluster. The reference SwCluCProxyEcucPartitionRef denotes the EcucPartition on which the API set is provided.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCFiMProxyFID": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCDextDiagnosticFunctionIdentifierRef": {
+                    "type": "string",
+                    "description": "Reference to the DiagnosticFunctionIdentifier in DEXT for back-tracing in case of DEXT based configuration approaches",
+                    "$data": "DIAGNOSTIC-FUNCTION-IDENTIFIER"
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  },
+                  "SwCluCFiMProxyFIDRef": {
+                    "type": "string",
+                    "description": "Reference to the FIMFID",
+                    "$data": "/AUTOSAR/EcucDefs/FiM/FiMConfigSet/FiMFID",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/FiM/FiMConfigSet/FiMFID"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configures a Function Inhibition proxy.",
+                "required": [
+                  "SwCluCFiMProxyFIDRef",
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "FiM Proxy specific parameters.",
+          "required": [
+            "SwCluCFiMProxyBaseSocket",
+            "SwCluCFiMProxyDevErrorDetect"
+          ]
+        },
+        "SwCluCLdComProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCLdComProxyDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "SwCluCLdComProxyBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNativeBswApi": {
+                    "type": "boolean",
+                    "description": "Defines if the native C-API without pre or suffixes is offered in the Application Software Cluster on this EcucPartition.",
+                    "default": false
+                  },
+                  "SwCluCLdComProxyUsedSatelliteRef": {
+                    "type": "string",
+                    "description": "Reference to the SwCluCLdComBaseSocket which has access to a satellite of the LdCom. The owning SwCluCLdComBaseSocket uses the LdCom satellite of the referenced SwCluCLdComBaseSocket.",
+                    "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCLdComProxy/SwCluCLdComProxyBaseSocket",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCLdComProxy/SwCluCLdComProxyBaseSocket"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to the EcucPartition.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                      }
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  },
+                  "LdComUserModuleCnf": {
+                    "type": "object",
+                    "properties": {
+                      "LdComUserHeaderInclude": {
+                        "type": "string",
+                        "description": "Defines the header file where the LdLom user provides the function declarations for configured callbacks."
+                      },
+                      "LdComUserCallback": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "LdComUserCallbackName": {
+                              "type": "string",
+                              "description": "The name of the callback function to be called."
+                            },
+                            "LdComUserCallbackType": {
+                              "type": "string",
+                              "description": "The type of the LdCom callback",
+                              "enum": [
+                                "LDCOM_RX_INDICATION",
+                                "LDCOM_RX_START_OF_RECEPTION",
+                                "LDCOM_TP_COPY_RX_DATA",
+                                "LDCOM_TP_COPY_TX_DATA",
+                                "LDCOM_TP_RX_INDICATION",
+                                "LDCOM_TP_TX_CONFIRMATION",
+                                "LDCOM_TX_CONFIRMATION",
+                                "LDCOM_TX_TRIGGER_TRANSMIT"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container defines a LdCom callback function for a LdComIPdu.",
+                          "required": [
+                            "LdComUserCallbackName",
+                            "LdComUserCallbackType"
+                          ]
+                        }
+                      },
+                      "LdComUserIPdu": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "LdComUserCbkHandleId": {
+                              "type": "integer",
+                              "description": "The numerical value used as the LdCom user callback handle Id. This is the ID used by LdCom to invoke callbacks of a LdCom user (Rte, ScCluC LdCom Low Proxy or CDDs) using LdComUserCbkHandleId parameter respectively. A corresponding symbolic name reference is created, which may be used for the invocations of the user.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "LdComUserCallbackRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Reference(s) to all callback(s) of this LdComIPdu.",
+                                "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCLdComProxy/SwCluCLdComProxyBaseSocket/LdComUserModuleCnf/LdComUserCallback",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCLdComProxy/SwCluCLdComProxyBaseSocket/LdComUserModuleCnf/LdComUserCallback"
+                                }
+                              }
+                            },
+                            "LdComUserSystemTemplateSignalRef": {
+                              "type": "string",
+                              "description": "Reference to the ISignalToIPduMapping that contains a reference to the ISignal (System Template).",
+                              "$data": "I-SIGNAL-TO-I-PDU-MAPPING"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Contains the configuration parameters for the LdCom's signal (LdComIPdu) inside a LdCom user module.",
+                          "required": [
+                            "LdComUserCbkHandleId",
+                            "LdComUserSystemTemplateSignalRef"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Contains the configuration parameters of the LdCom user module."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures how many EcucPartitions specific API links are required for the LdCom Proxy and to which cluster resource the API set belongs. In the LdCom Low Proxy all offered API sets (incl. callbacks) needs to be configured. In the LdCom High Proxy only the ones are configured which are offered inside this Application Software Cluster. The reference SwCluCProxyEcucPartitionRef denotes the EcucPartition on which the API set is provided. The LdComUserModuleCnf is only applicable in the Host Software Cluster and shall not be configured in the scope of a Application Software Cluster. One LdComUserModuleCnf instance can either server for LdComIPdus on multiple EcucPartitons or exactly one EcucPartiton. How many LdComUser instances an Rte in an related Application Software Cluster requires is vendor specific.",
+                "required": [
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "LdCom Proxy specific parameters.",
+          "required": [
+            "SwCluCLdComProxyBaseSocket",
+            "SwCluCLdComProxyDevErrorDetect"
+          ]
+        },
+        "SwCluCNvMProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCNvMProxyDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "SwCluCNvMProxyNvBlockFillValue": {
+              "type": "integer",
+              "description": "Defines the default value used to fill unused bytes in NvBlock space in case NvBlock length in Application Software Cluster < NvBlock length configured in NvM of Host Software Cluster. Dependent on NvM Proxy implementation this parameter is only relevant for NvM Low Proxy or NvM High Proxy",
+              "minimum": 0,
+              "maximum": 255,
+              "default": 255
+            },
+            "SwCluCNvMBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNativeBswApi": {
+                    "type": "boolean",
+                    "description": "Defines if the native C-API without pre or suffixes is offered in the Application Software Cluster on this EcucPartition.",
+                    "default": false
+                  },
+                  "SwCluCNvMProxyUsedSatelliteRef": {
+                    "type": "string",
+                    "description": "Reference to the SwCluCNvMBaseSocket which has access to a satellite of the NvM. The owning SwCluCNvMBaseSocket uses the NvM satellite of the referenced SwCluCNvMBaseSocket.",
+                    "$data": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCNvMProxy/SwCluCNvMBaseSocket",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/SwCluC/SwCluCProxies/SwCluCNvMProxy/SwCluCNvMBaseSocket"
+                    }
+                  },
+                  "SwCluCProxyEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures how many EcucPartitions specific API links are required for the NvM Proxy and to which cluster resource the API set belongs. In the NvM Low Proxy all offered API sets needs to be configured. In the NvM High Proxy only the ones are configured which are offered inside this Application Software Cluster. The reference SwCluCProxyEcucPartitionRef denotes the EcucPartition on which the API set is provided.",
+                "required": [
+                  "SwCluCNvMProxyUsedSatelliteRef",
+                  "SwCluCProxyEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCNvMConfigIDProxyNvBlock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNvMProxyHostNvMBlockDescriptorRef": {
+                    "type": "string",
+                    "description": "Reference to the NvMBlockDescriptor of the NvM module in Host Software Cluster. This reference is only applicable in the context of a Host Software Cluster.",
+                    "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+                    }
+                  },
+                  "SwCluCNvMProxyNvBlockEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition on which the NvM Proxy offers the NvBlock access (call of APIfunctions, callback functions and Ports on the Service Software Component)",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Describes a Configuration ID block of an Application Software Cluster and maps it to * a CpSoftwareClusterServiceResource describing the NvBlock resource in the clustered system * a EcucPartition * a NvMBlockDescriptor (only in the context of the Host Software Cluster) In the scope of an Application Software Cluster at most one SwCluCNvMConfigIDProxyNvBlock container can exist. In the scope of a Host Software Cluster multiple SwCluCNvMConfigIDProxyNvBlock container can exist, one for each Configuration ID block of Application Software Clusters.",
+                "required": [
+                  "SwCluCNvMProxyNvBlockEcucPartitionRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCNvMProxyNvBlock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCNvMProxyNvBlockMaxLength": {
+                    "type": "integer",
+                    "description": "Defines the maximum NV block data length in bytes.",
+                    "minimum": 1,
+                    "maximum": 65535
+                  },
+                  "SwCluCNvMProxyNvBlockEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Reference to the EcucPartition on which the NvM Proxy offers the NvBlock access (call of APIfunctions, callback functions and Ports on the Service Software Component)",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  },
+                  "SwCluCNvMProxyNvMBlockDescriptorRef": {
+                    "type": "string",
+                    "description": "Reference to the NvMBlockDescriptor",
+                    "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Maps a NvMBlockDescriptor to the CpSoftwareClusterServiceResource describing the NvBlock resource in the clustered system.",
+                "required": [
+                  "SwCluCNvMProxyNvBlockEcucPartitionRef",
+                  "SwCluCNvMProxyNvBlockMaxLength",
+                  "SwCluCNvMProxyNvMBlockDescriptorRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "NvM Proxy specific parameters.",
+          "required": [
+            "SwCluCNvMBaseSocket",
+            "SwCluCNvMProxyDevErrorDetect",
+            "SwCluCNvMProxyNvBlock"
+          ]
+        },
+        "SwCluCOsProxy": {
+          "type": "object",
+          "properties": {
+            "SwCluCOsProxyIdTranslationEnabled": {
+              "type": "boolean",
+              "description": "Enables the translation of core IDs and application IDs between Host SW Cluster and Application SW Cluster - true: IDs translation from HOST into Application SW Cluster specific ones is enabled. - false: IDs translation from HOST into Application SW Cluster specific ones is disabled.",
+              "default": false
+            },
+            "SwCluCOsProxyFunctionDispatcher": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCOsProxyDispatchEntryPointFunction": {
+                    "type": "string",
+                    "description": "Name of the function which is put into the Binary Manifest as Dispatch Entry Point. In the Os High Proxy this configuration parameter is mandatory"
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container configures a function dispatcher. In the Os High Proxy this configuration puts a function as a Dispatch Entry Point in the Binary Manifest which can be called by the Os Low Proxy. In the Os Low Proxy this configuration provides the Dispatcher Function (and according resource Entry in the Binary Manifest) which is able to call the MaxNumberOfCallee Dispatch Entry Points of Os High Proxies.",
+                "required": [
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCOsProxyOsApplication": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCOsProxyOsApplicationRef": {
+                    "type": "string",
+                    "description": "Reference to the OsApplication",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsApplication",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Os/OsApplication"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Maps a OsApplication to the CpSoftwareClusterServiceResource describing the OsApplication resource in the clustered system.",
+                "required": [
+                  "SwCluCOsProxyOsApplicationRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCOsProxyOsBaseSocket": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Maps a OsBaseSocket to the CpSoftwareClusterServiceResource describing the OsBaseSocket resource in the clustered system.",
+                "required": [
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCOsProxyOsResource": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCOsProxyOsResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the OsResource",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsResource",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Os/OsResource"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Maps a OsResource to the CpSoftwareClusterServiceResource describing the OsResource resource in the clustered system.",
+                "required": [
+                  "SwCluCOsProxyOsResourceRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCOsProxyOsSpinlock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCOsProxyOsSpinlockRef": {
+                    "type": "string",
+                    "description": "Reference to the OsSpinlock",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsSpinlock",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Os/OsSpinlock"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Maps a OsSpinlock to the CpSoftwareClusterServiceResource describing the OsSpinlock resource in the clustered system.",
+                "required": [
+                  "SwCluCOsProxyOsSpinlockRef",
+                  "SwCluCResourceRef"
+                ]
+              }
+            },
+            "SwCluCOsProxyOsTask": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SwCluCOsProxyTaskActivation": {
+                    "type": "string",
+                    "description": "Configures for this particular OsTask whether ActivateTask is passed to the Host Software Cluster or not.",
+                    "enum": [
+                      "OMIT_TASK_ACTIVATION",
+                      "PASS_TASK_ACTIVATION"
+                    ]
+                  },
+                  "SwCluCOsProxyOsTaskRef": {
+                    "type": "string",
+                    "description": "Reference to the OsTask",
+                    "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                    }
+                  },
+                  "SwCluCResourceRef": {
+                    "type": "string",
+                    "description": "Reference to the CpSoftwareClusterServiceResource.",
+                    "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                  },
+                  "SwCluCOsProxyOsTaskDispatcher": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "SwCluCOsProxyMaxNumberOfCallee": {
+                          "type": "integer",
+                          "description": "Defines how many Dispatch Entry Points the dispatcher of the Os Low Proxy is able to call at most. In the Os Low Proxy this configuration parameter is mandatory.",
+                          "minimum": 1,
+                          "maximum": 255
+                        },
+                        "SwCluCOsProxyMinimumStartInterval": {
+                          "type": "number",
+                          "description": "Specifies the time in seconds by which two consecutive starts of an dispatcher Runnable are guaranteed to be separated.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "SwCluCOsProxyEcucPartitionRef": {
+                          "type": "string",
+                          "description": "If the reference is not provided, the task dispatcher is provided on the EcuPartition to which the OsApplication of the OsTask related to the owning SwCluCOsProxyOsTask belongs. If the reference is provided, the task dispatcher is provided on the referenced EcuPartition. In this case the task dispatcher is scheduled in the OsTask related to the owning SwCluCOsProxyOsTask but is changing its partition before the task dispatcher schedules proxy tasks in the Application Software Cluster.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                          }
+                        },
+                        "SwCluCResourceRef": {
+                          "type": "string",
+                          "description": "Reference to the CpSoftwareClusterServiceResource.",
+                          "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+                        },
+                        "SwCluCOsProxyDispatcherBackgroundEvent": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "SwCluCOsProxyDisabledModeInstanceRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ValueIref": {
+                                      "type": "object",
+                                      "properties": {
+                                        "ContextElementRef": {
+                                          "type": "array",
+                                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "TargetRef": {
+                                          "type": "string",
+                                          "description": "Target element of the instance reference."
+                                        }
+                                      },
+                                      "required": [
+                                        "TargetRef"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "ValueIref"
+                                  ],
+                                  "description": "Reference to the Mode instance in a PPortPrototype that disable the Event.",
+                                  "$instanceRef": {
+                                    "destinationContext": [
+                                      "SW-COMPONENT-PROTOTYPE",
+                                      "P-PORT-PROTOTYPE",
+                                      "MODE-DECLARATION-GROUP-PROTOTYPE"
+                                    ],
+                                    "destinationType": "MODE-DECLARATION"
+                                  }
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configures a BackgroundEvent starting the owing Dispatcher Runnable."
+                          }
+                        },
+                        "SwCluCOsProxyDispatcherExternalTriggerOccurredEvent": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "SwCluCOsProxyDisabledModeInstanceRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ValueIref": {
+                                      "type": "object",
+                                      "properties": {
+                                        "ContextElementRef": {
+                                          "type": "array",
+                                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "TargetRef": {
+                                          "type": "string",
+                                          "description": "Target element of the instance reference."
+                                        }
+                                      },
+                                      "required": [
+                                        "TargetRef"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "ValueIref"
+                                  ],
+                                  "description": "Reference to the Mode instance in a PPortPrototype that disable the Event.",
+                                  "$instanceRef": {
+                                    "destinationContext": [
+                                      "SW-COMPONENT-PROTOTYPE",
+                                      "P-PORT-PROTOTYPE",
+                                      "MODE-DECLARATION-GROUP-PROTOTYPE"
+                                    ],
+                                    "destinationType": "MODE-DECLARATION"
+                                  }
+                                }
+                              },
+                              "SwCluCOsProxyTriggerInstanceRef": {
+                                "type": "object",
+                                "properties": {
+                                  "ValueIref": {
+                                    "type": "object",
+                                    "properties": {
+                                      "ContextElementRef": {
+                                        "type": "array",
+                                        "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "TargetRef": {
+                                        "type": "string",
+                                        "description": "Target element of the instance reference."
+                                      }
+                                    },
+                                    "required": [
+                                      "TargetRef"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "ValueIref"
+                                ],
+                                "description": "Reference to the Trigger instances in a PPortPrototype that raise the trigger.",
+                                "$instanceRef": {
+                                  "destinationContext": [
+                                    "SW-COMPONENT-PROTOTYPE",
+                                    "P-PORT-PROTOTYPE"
+                                  ],
+                                  "destinationType": "TRIGGER"
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configures a ExternalTriggerOccurredEvent starting the owing Dispatcher Runnable.",
+                            "required": [
+                              "SwCluCOsProxyTriggerInstanceRef"
+                            ]
+                          }
+                        },
+                        "SwCluCOsProxyDispatcherInitEvent": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {},
+                            "additionalProperties": false,
+                            "description": "Configures an InitEvent starting the owing Dispatcher Runnable."
+                          }
+                        },
+                        "SwCluCOsProxyDispatcherModeSwitchEvent": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "SwCluCOsProxyDispatcherActivation": {
+                                "type": "string",
+                                "description": "Specifies if the event is activated on entering or exiting the referenced Mode instance.",
+                                "enum": [
+                                  "ON_ENTRY",
+                                  "ON_EXIT",
+                                  "ON_TRANSITION"
+                                ]
+                              },
+                              "SwCluCOsProxyDisabledModeInstanceRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ValueIref": {
+                                      "type": "object",
+                                      "properties": {
+                                        "ContextElementRef": {
+                                          "type": "array",
+                                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "TargetRef": {
+                                          "type": "string",
+                                          "description": "Target element of the instance reference."
+                                        }
+                                      },
+                                      "required": [
+                                        "TargetRef"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "ValueIref"
+                                  ],
+                                  "description": "Reference to the Mode instance in a PPortPrototype that disable the Event.",
+                                  "$instanceRef": {
+                                    "destinationContext": [
+                                      "SW-COMPONENT-PROTOTYPE",
+                                      "P-PORT-PROTOTYPE",
+                                      "MODE-DECLARATION-GROUP-PROTOTYPE"
+                                    ],
+                                    "destinationType": "MODE-DECLARATION"
+                                  }
+                                }
+                              },
+                              "SwCluCOsProxyModeInstanceRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ValueIref": {
+                                      "type": "object",
+                                      "properties": {
+                                        "ContextElementRef": {
+                                          "type": "array",
+                                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "TargetRef": {
+                                          "type": "string",
+                                          "description": "Target element of the instance reference."
+                                        }
+                                      },
+                                      "required": [
+                                        "TargetRef"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "ValueIref"
+                                  ],
+                                  "description": "Reference to one or two Mode instances in a PPortPrototype that that initiate the mode switch.",
+                                  "$instanceRef": {
+                                    "destinationContext": [
+                                      "SW-COMPONENT-PROTOTYPE",
+                                      "P-PORT-PROTOTYPE",
+                                      "MODE-DECLARATION-GROUP-PROTOTYPE"
+                                    ],
+                                    "destinationType": "MODE-DECLARATION"
+                                  }
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configures a ModeSwitchEvent starting the owing Dispatcher Runnable.",
+                            "required": [
+                              "SwCluCOsProxyDispatcherActivation",
+                              "SwCluCOsProxyModeInstanceRef"
+                            ]
+                          }
+                        },
+                        "SwCluCOsProxyDispatcherTimingEvent": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "SwCluCOsProxyTimingEventPeriod": {
+                                "type": "number",
+                                "description": "Period of timing event in seconds. The value of this attribute shall be greater than zero.",
+                                "minimum": 0
+                              },
+                              "SwCluCOsProxyDisabledModeInstanceRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "ValueIref": {
+                                      "type": "object",
+                                      "properties": {
+                                        "ContextElementRef": {
+                                          "type": "array",
+                                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                                          "items": {
+                                            "type": "string"
+                                          }
+                                        },
+                                        "TargetRef": {
+                                          "type": "string",
+                                          "description": "Target element of the instance reference."
+                                        }
+                                      },
+                                      "required": [
+                                        "TargetRef"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "ValueIref"
+                                  ],
+                                  "description": "Reference to the Mode instance in a PPortPrototype that disable the Event.",
+                                  "$instanceRef": {
+                                    "destinationContext": [
+                                      "SW-COMPONENT-PROTOTYPE",
+                                      "P-PORT-PROTOTYPE",
+                                      "MODE-DECLARATION-GROUP-PROTOTYPE"
+                                    ],
+                                    "destinationType": "MODE-DECLARATION"
+                                  }
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configures a TimingEvent starting the owing Dispatcher Runnable."
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container defines a task dispatcher for the owning proxy task. In the Os High Proxy this configuration provides the OS Task body function as a Dispatch Entry Point in the Binary manifest which can be called by the Os Low Proxy. In the HIGH_PROXY configuration at most one SwCluCOsProxyOsTaskDispatcher can be owned by a SwCluCOsProxyOsTask In the Os Low Proxy this configuration provides the Dispatcher Runnable (and according resource Entry in the Binary Manifest) which is able to call the MaxNumberOfCallee Dispatch Entry Points of Os High Proxies. In the LOW_PROXY configuration multiple SwCluCOsProxyOsTaskDispatcher can be owned by a SwCluCOsProxyOsTask. If none of the SwCluCOsProxyDispatcher<xxx>Event containers is configured it's up to the integrator to model the appropriate RTEEvent.",
+                      "required": [
+                        "SwCluCResourceRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Maps a OsTask to the CpSoftwareClusterServiceResource describing the OsTask resource in the clustered system.",
+                "required": [
+                  "SwCluCOsProxyOsTaskRef",
+                  "SwCluCOsProxyTaskActivation",
+                  "SwCluCResourceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Os Proxy specific parameters.",
+          "required": [
+            "SwCluCOsProxyIdTranslationEnabled"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of the Proxy Modules of Software Cluster Connection",
+      "required": [
+        "SwCluCProxyGenerationCom",
+        "SwCluCProxyGenerationDcm",
+        "SwCluCProxyGenerationDem",
+        "SwCluCProxyGenerationFiM",
+        "SwCluCProxyGenerationLdCom",
+        "SwCluCProxyGenerationNvM",
+        "SwCluCProxyGenerationOs"
+      ]
+    },
+    "SwCluCXcc": {
+      "type": "object",
+      "properties": {
+        "SwCluCXccDefaultDataHandling": {
+          "type": "string",
+          "description": "SwCluCXccDefaultDataHandling defines whether the default data for unconnected RPortPrototypes of a Software Cluster are instantiated as fixed constants or as calibration parameter.",
+          "enum": [
+            "DEFAULTS_AS_CALPRMS",
+            "DEFAULTS_AS_CONSTANTS"
+          ]
+        },
+        "SwCluCXccScheduleIntegration": {
+          "type": "string",
+          "description": "Defines whether the SwCluC_Xcc_MainFunction is integrated via a Service Software Component with RunnableEntity or a Basic Software Module Description with SchedulableEntity.",
+          "enum": [
+            "BASIC_SW_MODULE",
+            "SERVICE_SOFTWARE_COMPONENT"
+          ]
+        },
+        "RteRipsPluginProps": {
+          "type": "object",
+          "properties": {
+            "RtePluginSupportsIReadIWrite": {
+              "type": "boolean",
+              "description": "Denotes if or if not the plug-in supports the Rte_Rips_IRead/IWrite macros for primitive data.",
+              "default": false
+            },
+            "RteRipsGlobalCopyInstantiationPolicy": {
+              "type": "string",
+              "description": "Select whether for the relevant communication graph a RIPS plugin should instantiate the associated global copies itself or use global copies which have been instantiated by the RTE.",
+              "enum": [
+                "RTE_RIPS_INSTANTIATION_BY_PLUGIN",
+                "RTE_RIPS_INSTANTIATION_BY_RTE"
+              ]
+            },
+            "RteRipsPluginCommunicationScope": {
+              "type": "string",
+              "description": "Defines the communication scope for which the Rte Implementation Plug-Ins (RIPS) serves. If this parameter is not set, the default behavior RTE_RIPS_LOCAL_SW_CLUSTER_COM applies.",
+              "enum": [
+                "RTE_RIPS_CROSS_SW_CLUSTER_COM",
+                "RTE_RIPS_LOCAL_SW_CLUSTER_COM"
+              ]
+            },
+            "RteRipsPluginCommunicationTypeSupport": {
+              "type": "object",
+              "properties": {
+                "RteRipsPluginCommunicationType": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "The type of the communication. Tags: atp.Status=draft",
+                    "enum": [
+                      "INTER_ECU",
+                      "INTER_PARTITION",
+                      "INTRA_PARTITION"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container defines the different elements of communication graphs that the plugin is responsible for. Tags: atp.Status=draft",
+              "required": [
+                "RteRipsPluginCommunicationType"
+              ]
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container defines the identity of the Rte Implementation Plug-in and provides the RTE relevant parameters of the Rte Implementation Plug-in. The shortName of the container defines the name of the Rte Implementation Plug-in used for the API infixes.",
+          "required": [
+            "RtePluginSupportsIReadIWrite",
+            "RteRipsGlobalCopyInstantiationPolicy"
+          ]
+        },
+        "SwCluCXccBaseSocket": {
+          "type": "object",
+          "properties": {
+            "SwCluCResourceRef": {
+              "type": "string",
+              "description": "Reference to the CpSoftwareClusterServiceResource.",
+              "$data": "CP-SOFTWARE-CLUSTER-SERVICE-RESOURCE"
+            },
+            "SwCluCXccEcucPartitionRef": {
+              "type": "string",
+              "description": "Reference to the EcucPartition on which the XccBaseSocket is available.",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Maps a XccBaseSocket to the CpSoftwareClusterServiceResource describing the XccBaseSocket resource in the clustered system. Maps a XccBaseSocket to a specific EcucPartition on which the XccBaseSocket is working.",
+          "required": [
+            "SwCluCResourceRef",
+            "SwCluCXccEcucPartitionRef"
+          ]
+        },
+        "SwCluCXccMainFunction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SwCluCXccClientAssignment": {
+                "type": "string",
+                "description": "Defines if the SwCluC_Xcc_MainFunction is used as default main function for all clients which are not referenced explicitly by a SwCluCXccClientInstanceRef on this EcucPartition",
+                "enum": [
+                  "DEFAULT_FOR_ECUC_PARTITION",
+                  "ONLY_EXPLICIT_ASSIGNED_CLIENTS"
+                ]
+              },
+              "SwCluCXccMainTimeBase": {
+                "type": "number",
+                "description": "The period between successive calls to according instance of SwCluC_Xcc_MainFunction in seconds. This parameter may be used by the SwCluC generator to transform the given timeout values to internal implementation specific counter or tick values.",
+                "minimum": 0
+              },
+              "SwCluCXccClientInstanceRef": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ValueIref": {
+                      "type": "object",
+                      "properties": {
+                        "ContextElementRef": {
+                          "type": "array",
+                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "TargetRef": {
+                          "type": "string",
+                          "description": "Target element of the instance reference."
+                        }
+                      },
+                      "required": [
+                        "TargetRef"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ValueIref"
+                  ],
+                  "description": "Reference to an AsynchronousServerCallPoint",
+                  "$instanceRef": {
+                    "destinationContext": [
+                      "ROOT-SW-COMPOSITION-PROTOTYPE",
+                      "SW-COMPONENT-PROTOTYPE"
+                    ],
+                    "destinationType": "ASYNCHRONOUS-SERVER-CALL-POINT"
+                  }
+                }
+              },
+              "SwCluCXccMainPartitionRef": {
+                "type": "string",
+                "description": "Reference to EcucPartition, where the according SwCluC_Xcc_MainFunction instance is assigned to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Defines the existence and properties of a SwCluC_Xcc_MainFunction.",
+            "required": [
+              "SwCluCXccClientAssignment",
+              "SwCluCXccMainPartitionRef",
+              "SwCluCXccMainTimeBase"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the Binary Manifest of the Software Cluster Connection",
+      "required": [
+        "RteRipsPluginProps",
+        "SwCluCXccDefaultDataHandling",
+        "SwCluCXccScheduleIntegration"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Module to collect Software Cluster Connection specific configuration information.",
+  "required": [
+    "SwCluCDefinitionSet",
+    "SwCluCGeneral",
+    "SwCluCProxies"
+  ]
+}

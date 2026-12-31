@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "I2cConfigSet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "I2cChannel": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "I2cBaudRate": {
+                  "type": "integer",
+                  "description": "The baud rate of the bus in kbit/s. Tags: atp.Status=draft",
+                  "minimum": 0,
+                  "maximum": 18446744073709552000,
+                  "default": 100
+                },
+                "I2cHwUnitBaseAddress": {
+                  "type": "integer",
+                  "description": "The register address of the HW unit. Tags: atp.Status=draft",
+                  "minimum": 0,
+                  "maximum": 18446744073709552000
+                },
+                "I2cHwUnitMode": {
+                  "type": "string",
+                  "description": "Select whether the HW unit will be used in Controller or Target mode. Tags: atp.Status=draft",
+                  "enum": [
+                    "I2C_HW_UNIT_MODE_CONTROLLER",
+                    "I2C_HW_UNIT_MODE_TARGET"
+                  ]
+                },
+                "I2cTargetListening": {
+                  "type": "boolean",
+                  "description": "This parameter specifies the Target mode, always listening or on demand only. Tags: atp.Status=draft",
+                  "default": false
+                }
+              },
+              "additionalProperties": false,
+              "description": "The Hardware specific configuration parameters of the I2c. Tags: atp.Status=draft",
+              "required": [
+                "I2cBaudRate",
+                "I2cHwUnitBaseAddress",
+                "I2cHwUnitMode",
+                "I2cTargetListening"
+              ]
+            }
+          },
+          "I2cJob": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "I2cDeviceAddress": {
+                  "type": "integer",
+                  "description": "The address of a Target device which is accessed by the Controller. Tags: atp.Status=draft Values bigger than [ARTechTerm{0x7F (127)}] lead to Extended Addressing.",
+                  "minimum": 0,
+                  "maximum": 1023,
+                  "default": 0
+                },
+                "I2cJobId": {
+                  "type": "integer",
+                  "description": "The identifier of a Job. Tags: atp.Status=draft",
+                  "minimum": 0,
+                  "maximum": 255,
+                  "default": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Job specific configuration parameters of the I2c. Tags: atp.Status=draft",
+              "required": [
+                "I2cDeviceAddress",
+                "I2cJobId"
+              ]
+            }
+          },
+          "I2cSequence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "I2cEndNotification": {
+                  "type": "string",
+                  "description": "The transmission end notification to inform the user that a transmission request has been serviced. Tags: atp.Status=draft"
+                },
+                "I2cSequenceId": {
+                  "type": "integer",
+                  "description": "The Id of a I2c Sequence. Tags: atp.Status=draft",
+                  "minimum": 0,
+                  "maximum": 254,
+                  "default": 0
+                },
+                "I2cAssignedChannel": {
+                  "type": "string",
+                  "description": "References the bus which is assigned to the Job. Tags: atp.Status=draft",
+                  "$data": "/AUTOSAR/EcucDefs/I2c/I2cConfigSet/I2cChannel",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/I2c/I2cConfigSet/I2cChannel"
+                  }
+                },
+                "I2cAssignedJob": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Reference to a Job. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/I2c/I2cConfigSet/I2cJob",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/I2c/I2cConfigSet/I2cJob"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Sequence specific configuration parameters of the I2c. Tags: atp.Status=draft",
+              "required": [
+                "I2cAssignedChannel",
+                "I2cAssignedJob",
+                "I2cEndNotification",
+                "I2cSequenceId"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "The base for a multiple configuration set. Tags: atp.Status=draft",
+        "required": [
+          "I2cChannel",
+          "I2cJob",
+          "I2cSequence"
+        ]
+      }
+    },
+    "I2cGeneral": {
+      "type": "object",
+      "properties": {
+        "I2cDevErrorDetect": {
+          "type": "boolean",
+          "description": "This parameter switches the Development Error Detection and Notification ON or OFF. Tags: atp.Status=draft * True: Development error detection is enabled. * False: Development error detection is disabled.",
+          "default": false
+        },
+        "I2cVersionInfoApi": {
+          "type": "boolean",
+          "description": "This parameter enables/disables the function I2c_GetVersionInfo() to get major, minor and patch version information. Tags: atp.Status=draft",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration parameters of the I2c. Tags: atp.Status=draft",
+      "required": [
+        "I2cDevErrorDetect",
+        "I2cVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the I2c (Inter-Integrated Circuit) module. Tags: atp.Status=draft",
+  "required": [
+    "I2cConfigSet",
+    "I2cGeneral"
+  ]
+}

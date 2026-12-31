@@ -1,0 +1,1159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "MirrorConfigSet": {
+      "type": "object",
+      "properties": {
+        "MirrorInitialDestNetworkRef": {
+          "type": "string",
+          "description": "Reference to the destination bus that is selected after initialization of the Bus Mirroring module.",
+          "$data": "/AUTOSAR/EcucDefs/Mirror/MirrorConfigSet/MirrorDestNetwork",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Mirror/MirrorConfigSet/MirrorDestNetwork"
+          }
+        },
+        "MirrorDestNetwork": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "Destination bus to which frames are sent by the Bus Mirroring module.",
+            "oneOf": [
+              {
+                "title": "MirrorDestNetworkCan",
+                "type": "object",
+                "properties": {
+                  "MirrorDestQueueSize": {
+                    "type": "integer",
+                    "description": "Number of frames that can be stored in the output queue for the destination bus.",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 20
+                  },
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorStatusCanId": {
+                    "type": "integer",
+                    "description": "CAN ID of the CAN status frame. If configured, a status frame will be sent on the CAN destination bus that contains the state of all active source buses.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorDestPdu": {
+                    "type": "object",
+                    "properties": {
+                      "MirrorDestPduId": {
+                        "type": "integer",
+                        "description": "I-PDU identifier used for TxConfirmation from PduR.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "MirrorDestPduUsesTriggerTransmit": {
+                        "type": "boolean",
+                        "description": "Switches transmission via TriggerTransmit. * true: The I-PDU is transmitted using TriggerTransmit. * false: The I-PDU is transmitted directly with the Transmit call."
+                      },
+                      "MirrorDestPduRef": {
+                        "type": "string",
+                        "description": "Reference to the Pdu object representing the I-PDU.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "I-PDU used for transmission of the mirrored frames on the destination bus.",
+                    "required": [
+                      "MirrorDestPduId",
+                      "MirrorDestPduRef",
+                      "MirrorDestPduUsesTriggerTransmit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Destination bus representing a CAN network. Destination bus to which frames are sent by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorDestPdu",
+                  "MirrorDestQueueSize",
+                  "MirrorNetworkId"
+                ]
+              },
+              {
+                "title": "MirrorDestNetworkCanFD",
+                "type": "object",
+                "properties": {
+                  "MirrorDestProtocolType": {
+                    "type": "string",
+                    "description": "Protocol type to use for the transmission on the destination bus. If set to MIRROR_PT_NONE, source frames are mirrored as single frames to the destination. Otherwise, they are serialized according to the chosen protocol",
+                    "enum": [
+                      "MIRROR_PT_NONE",
+                      "MIRROR_PT_VERSION_1"
+                    ]
+                  },
+                  "MirrorDestQueueSize": {
+                    "type": "integer",
+                    "description": "Number of frames that can be stored in the output queue for the destination bus.",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 20
+                  },
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorStatusCanId": {
+                    "type": "integer",
+                    "description": "CAN ID of the CAN status frame. If configured, a status frame will be sent on the CAN destination bus that contains the state of all active source buses.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "MirrorDestTransmissionDeadline": {
+                    "type": "number",
+                    "description": "Time in seconds after which the collection of source frames into the destination frame stopped and the frame is sent at the latest. If omitted, destination frames are only sent when full or when the time stamp overflows after 655.35ms.",
+                    "minimum": 0.001,
+                    "maximum": 0.655,
+                    "default": 0.1
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorDestPdu": {
+                    "type": "object",
+                    "properties": {
+                      "MirrorDestPduId": {
+                        "type": "integer",
+                        "description": "I-PDU identifier used for TxConfirmation from PduR.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "MirrorDestPduUsesTriggerTransmit": {
+                        "type": "boolean",
+                        "description": "Switches transmission via TriggerTransmit. * true: The I-PDU is transmitted using TriggerTransmit. * false: The I-PDU is transmitted directly with the Transmit call."
+                      },
+                      "MirrorDestPduRef": {
+                        "type": "string",
+                        "description": "Reference to the Pdu object representing the I-PDU.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "I-PDU used for transmission of the mirrored frames on the destination bus.",
+                    "required": [
+                      "MirrorDestPduId",
+                      "MirrorDestPduRef",
+                      "MirrorDestPduUsesTriggerTransmit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Destination bus representing a CAN FD network. Mirroring can be configured to either direct (MirrorDestProtocolType == MIRROR_PT_NONE) or serialized (MirrorDestProtocolType != MIRROR_PT_NONE). Destination bus to which frames are sent by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorDestPdu",
+                  "MirrorDestProtocolType",
+                  "MirrorDestQueueSize",
+                  "MirrorNetworkId"
+                ]
+              },
+              {
+                "title": "MirrorDestNetworkCanXL",
+                "type": "object",
+                "properties": {
+                  "MirrorDestQueueSize": {
+                    "type": "integer",
+                    "description": "Number of frames that can be stored in the output queue for the destination bus.",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 20
+                  },
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorDestTransmissionDeadline": {
+                    "type": "number",
+                    "description": "Time in seconds after which the collection of source frames into the destination frame stopped and the frame is sent at the latest. If omitted, destination frames are only sent when full or when the time stamp overflows after 655.35ms.",
+                    "minimum": 0.001,
+                    "maximum": 0.655,
+                    "default": 0.1
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorDestPdu": {
+                    "type": "object",
+                    "properties": {
+                      "MirrorDestPduId": {
+                        "type": "integer",
+                        "description": "I-PDU identifier used for TxConfirmation from PduR.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "MirrorDestPduUsesTriggerTransmit": {
+                        "type": "boolean",
+                        "description": "Switches transmission via TriggerTransmit. * true: The I-PDU is transmitted using TriggerTransmit. * false: The I-PDU is transmitted directly with the Transmit call."
+                      },
+                      "MirrorDestPduRef": {
+                        "type": "string",
+                        "description": "Reference to the Pdu object representing the I-PDU.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "I-PDU used for transmission of the mirrored frames on the destination bus.",
+                    "required": [
+                      "MirrorDestPduId",
+                      "MirrorDestPduRef",
+                      "MirrorDestPduUsesTriggerTransmit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Destination bus representing a CAN XL network. Destination bus to which frames are sent by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorDestPdu",
+                  "MirrorDestQueueSize",
+                  "MirrorNetworkId"
+                ]
+              },
+              {
+                "title": "MirrorDestNetworkCdd",
+                "type": "object",
+                "properties": {
+                  "MirrorDestQueueSize": {
+                    "type": "integer",
+                    "description": "Number of frames that can be stored in the output queue for the destination bus.",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 20
+                  },
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorDestTransmissionDeadline": {
+                    "type": "number",
+                    "description": "Time in seconds after which the collection of source frames into the destination frame stopped and the frame is sent at the latest. If omitted, destination frames are only sent when full or when the time stamp overflows after 655.35ms.",
+                    "minimum": 0.001,
+                    "maximum": 0.655,
+                    "default": 0.1
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorDestPdu": {
+                    "type": "object",
+                    "properties": {
+                      "MirrorDestPduId": {
+                        "type": "integer",
+                        "description": "I-PDU identifier used for TxConfirmation from PduR.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "MirrorDestPduUsesTriggerTransmit": {
+                        "type": "boolean",
+                        "description": "Switches transmission via TriggerTransmit. * true: The I-PDU is transmitted using TriggerTransmit. * false: The I-PDU is transmitted directly with the Transmit call."
+                      },
+                      "MirrorDestPduRef": {
+                        "type": "string",
+                        "description": "Reference to the Pdu object representing the I-PDU.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "I-PDU used for transmission of the mirrored frames on the destination bus.",
+                    "required": [
+                      "MirrorDestPduId",
+                      "MirrorDestPduRef",
+                      "MirrorDestPduUsesTriggerTransmit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Destination bus representing a user defined network. Destination bus to which frames are sent by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorDestPdu",
+                  "MirrorDestQueueSize",
+                  "MirrorNetworkId"
+                ]
+              },
+              {
+                "title": "MirrorDestNetworkFlexRay",
+                "type": "object",
+                "properties": {
+                  "MirrorDestQueueSize": {
+                    "type": "integer",
+                    "description": "Number of frames that can be stored in the output queue for the destination bus.",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 20
+                  },
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorDestTransmissionDeadline": {
+                    "type": "number",
+                    "description": "Time in seconds after which the collection of source frames into the destination frame stopped and the frame is sent at the latest. If omitted, destination frames are only sent when full or when the time stamp overflows after 655.35ms.",
+                    "minimum": 0.001,
+                    "maximum": 0.655,
+                    "default": 0.1
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorDestPduFlexRay": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorDestPduId": {
+                          "type": "integer",
+                          "description": "I-PDU identifier used for TxConfirmation from PduR.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "MirrorDestPduUsesTriggerTransmit": {
+                          "type": "boolean",
+                          "description": "Switches transmission via TriggerTransmit. * true: The I-PDU is transmitted using TriggerTransmit. * false: The I-PDU is transmitted directly with the Transmit call."
+                        },
+                        "MirrorDestPduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the I-PDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "I-PDU used for transmission of the mirrored frames on the destination bus. For FlexRay, an arbitrary number of I-PDUs can be configured.",
+                      "required": [
+                        "MirrorDestPduId",
+                        "MirrorDestPduRef",
+                        "MirrorDestPduUsesTriggerTransmit"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Destination bus representing a FlexRay network. Destination bus to which frames are sent by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorDestPduFlexRay",
+                  "MirrorDestQueueSize",
+                  "MirrorNetworkId"
+                ]
+              },
+              {
+                "title": "MirrorDestNetworkIp",
+                "type": "object",
+                "properties": {
+                  "MirrorDestQueueSize": {
+                    "type": "integer",
+                    "description": "Number of frames that can be stored in the output queue for the destination bus.",
+                    "minimum": 1,
+                    "maximum": 65535,
+                    "default": 20
+                  },
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorDestTransmissionDeadline": {
+                    "type": "number",
+                    "description": "Time in seconds after which the collection of source frames into the destination frame stopped and the frame is sent at the latest. If omitted, destination frames are only sent when full or when the time stamp overflows after 655.35ms.",
+                    "minimum": 0.001,
+                    "maximum": 0.655,
+                    "default": 0.1
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorDestPdu": {
+                    "type": "object",
+                    "properties": {
+                      "MirrorDestPduId": {
+                        "type": "integer",
+                        "description": "I-PDU identifier used for TxConfirmation from PduR.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "MirrorDestPduUsesTriggerTransmit": {
+                        "type": "boolean",
+                        "description": "Switches transmission via TriggerTransmit. * true: The I-PDU is transmitted using TriggerTransmit. * false: The I-PDU is transmitted directly with the Transmit call."
+                      },
+                      "MirrorDestPduRef": {
+                        "type": "string",
+                        "description": "Reference to the Pdu object representing the I-PDU.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "I-PDU used for transmission of the mirrored frames on the destination bus.",
+                    "required": [
+                      "MirrorDestPduId",
+                      "MirrorDestPduRef",
+                      "MirrorDestPduUsesTriggerTransmit"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Destination bus representing an IP network. Destination bus to which frames are sent by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorDestPdu",
+                  "MirrorDestQueueSize",
+                  "MirrorNetworkId"
+                ]
+              }
+            ]
+          }
+        },
+        "MirrorSourceNetwork": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "Source bus from which frames are received by the Bus Mirroring module.",
+            "oneOf": [
+              {
+                "title": "MirrorSourceNetworkCan",
+                "type": "object",
+                "properties": {
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorSourceMaxDynamicFilters": {
+                    "type": "integer",
+                    "description": "Maximum number of filters that can be dynamically added using Mirror_AddXxxFilter().",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "default": 5
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorSourceCanFilter": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Pre-configured filter for CAN frames.",
+                      "oneOf": [
+                        {
+                          "title": "MirrorSourceCanFilterMask",
+                          "type": "object",
+                          "properties": {
+                            "MirrorSourceCanFilterCanIdCode": {
+                              "type": "integer",
+                              "description": "Value to match masked CAN IDs.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "MirrorSourceCanFilterCanIdMask": {
+                              "type": "integer",
+                              "description": "Mask applied to CAN IDs before comparison.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "MirrorSourceCanFilterId": {
+                              "type": "integer",
+                              "description": "Unique identifier of the pre-configured CAN filter.",
+                              "minimum": 0,
+                              "maximum": 255
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Pre-configured mask based filter for CAN frames. Pre-configured filter for CAN frames.",
+                          "required": [
+                            "MirrorSourceCanFilterCanIdCode",
+                            "MirrorSourceCanFilterCanIdMask",
+                            "MirrorSourceCanFilterId"
+                          ]
+                        },
+                        {
+                          "title": "MirrorSourceCanFilterRange",
+                          "type": "object",
+                          "properties": {
+                            "MirrorSourceCanFilterId": {
+                              "type": "integer",
+                              "description": "Unique identifier of the pre-configured CAN filter.",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "MirrorSourceCanFilterLower": {
+                              "type": "integer",
+                              "description": "Lowest CAN ID that is accepted by the filter.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "MirrorSourceCanFilterUpper": {
+                              "type": "integer",
+                              "description": "Highest CAN ID that is accepted by the filter.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Pre-configured range filter for CAN frames. Pre-configured filter for CAN frames.",
+                          "required": [
+                            "MirrorSourceCanFilterId",
+                            "MirrorSourceCanFilterLower",
+                            "MirrorSourceCanFilterUpper"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "MirrorSourceCanMaskBasedIdMapping": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorSourceCanMaskBasedIdMappingDestBaseId": {
+                          "type": "integer",
+                          "description": "Base ID merged with the masked parts of the original CAN ID to form the mapped CAN ID.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdCode": {
+                          "type": "integer",
+                          "description": "Value to match masked original CAN IDs.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdMask": {
+                          "type": "integer",
+                          "description": "Mask applied to original CAN IDs before comparison.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Rule for remapping a set of CAN IDs.",
+                      "required": [
+                        "MirrorSourceCanMaskBasedIdMappingDestBaseId",
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdCode",
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdMask"
+                      ]
+                    }
+                  },
+                  "MirrorSourceCanSingleIdMapping": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorSourceCanSingleIdMappingDestCanId": {
+                          "type": "integer",
+                          "description": "Mapped CAN ID.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceCanSingleIdMappingSourceCanId": {
+                          "type": "integer",
+                          "description": "Original CAN ID.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Rule for remapping a single CAN ID.",
+                      "required": [
+                        "MirrorSourceCanSingleIdMappingDestCanId",
+                        "MirrorSourceCanSingleIdMappingSourceCanId"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Source bus representing a CAN network. Source bus from which frames are received by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorNetworkId",
+                  "MirrorSourceMaxDynamicFilters"
+                ]
+              },
+              {
+                "title": "MirrorSourceNetworkCanFD",
+                "type": "object",
+                "properties": {
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorSourceMaxDynamicFilters": {
+                    "type": "integer",
+                    "description": "Maximum number of filters that can be dynamically added using Mirror_AddXxxFilter().",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "default": 5
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorSourceCanFilter": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Pre-configured filter for CAN frames.",
+                      "oneOf": [
+                        {
+                          "title": "MirrorSourceCanFilterMask",
+                          "type": "object",
+                          "properties": {
+                            "MirrorSourceCanFilterCanIdCode": {
+                              "type": "integer",
+                              "description": "Value to match masked CAN IDs.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "MirrorSourceCanFilterCanIdMask": {
+                              "type": "integer",
+                              "description": "Mask applied to CAN IDs before comparison.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "MirrorSourceCanFilterId": {
+                              "type": "integer",
+                              "description": "Unique identifier of the pre-configured CAN filter.",
+                              "minimum": 0,
+                              "maximum": 255
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Pre-configured mask based filter for CAN frames. Pre-configured filter for CAN frames.",
+                          "required": [
+                            "MirrorSourceCanFilterCanIdCode",
+                            "MirrorSourceCanFilterCanIdMask",
+                            "MirrorSourceCanFilterId"
+                          ]
+                        },
+                        {
+                          "title": "MirrorSourceCanFilterRange",
+                          "type": "object",
+                          "properties": {
+                            "MirrorSourceCanFilterId": {
+                              "type": "integer",
+                              "description": "Unique identifier of the pre-configured CAN filter.",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "MirrorSourceCanFilterLower": {
+                              "type": "integer",
+                              "description": "Lowest CAN ID that is accepted by the filter.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "MirrorSourceCanFilterUpper": {
+                              "type": "integer",
+                              "description": "Highest CAN ID that is accepted by the filter.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Pre-configured range filter for CAN frames. Pre-configured filter for CAN frames.",
+                          "required": [
+                            "MirrorSourceCanFilterId",
+                            "MirrorSourceCanFilterLower",
+                            "MirrorSourceCanFilterUpper"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "MirrorSourceCanMaskBasedIdMapping": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorSourceCanMaskBasedIdMappingDestBaseId": {
+                          "type": "integer",
+                          "description": "Base ID merged with the masked parts of the original CAN ID to form the mapped CAN ID.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdCode": {
+                          "type": "integer",
+                          "description": "Value to match masked original CAN IDs.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdMask": {
+                          "type": "integer",
+                          "description": "Mask applied to original CAN IDs before comparison.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Rule for remapping a set of CAN IDs.",
+                      "required": [
+                        "MirrorSourceCanMaskBasedIdMappingDestBaseId",
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdCode",
+                        "MirrorSourceCanMaskBasedIdMappingSourceCanIdMask"
+                      ]
+                    }
+                  },
+                  "MirrorSourceCanSingleIdMapping": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorSourceCanSingleIdMappingDestCanId": {
+                          "type": "integer",
+                          "description": "Mapped CAN ID.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceCanSingleIdMappingSourceCanId": {
+                          "type": "integer",
+                          "description": "Original CAN ID.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Rule for remapping a single CAN ID.",
+                      "required": [
+                        "MirrorSourceCanSingleIdMappingDestCanId",
+                        "MirrorSourceCanSingleIdMappingSourceCanId"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Source bus representing a CAN FD network. Source bus from which frames are received by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorNetworkId",
+                  "MirrorSourceMaxDynamicFilters"
+                ]
+              },
+              {
+                "title": "MirrorSourceNetworkFlexRay",
+                "type": "object",
+                "properties": {
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorSourceMaxDynamicFilters": {
+                    "type": "integer",
+                    "description": "Maximum number of filters that can be dynamically added using Mirror_AddXxxFilter().",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "default": 5
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorSourceFlexRayFilter": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorSourceFlexRayFilterChannelAssignment": {
+                          "type": "string",
+                          "description": "FlexRay channels accepted by the filter.",
+                          "enum": [
+                            "MIRROR_FR_CHANNEL_A",
+                            "MIRROR_FR_CHANNEL_AB",
+                            "MIRROR_FR_CHANNEL_B"
+                          ]
+                        },
+                        "MirrorSourceFlexRayFilterCycleRepetition": {
+                          "type": "integer",
+                          "description": "Cycle repetition of accepted cycles.",
+                          "minimum": 1,
+                          "maximum": 64
+                        },
+                        "MirrorSourceFlexRayFilterId": {
+                          "type": "integer",
+                          "description": "Unique identifier of the pre-configured FlexRay filter.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "MirrorSourceFlexRayFilterLowerBaseCycle": {
+                          "type": "integer",
+                          "description": "Lowest base cycle number that is accepted by the filter.",
+                          "minimum": 0,
+                          "maximum": 63
+                        },
+                        "MirrorSourceFlexRayFilterLowerSlot": {
+                          "type": "integer",
+                          "description": "Lowest slot ID that is accepted by the filter.",
+                          "minimum": 1,
+                          "maximum": 2047
+                        },
+                        "MirrorSourceFlexRayFilterUpperBaseCycle": {
+                          "type": "integer",
+                          "description": "Highest base cycle number that is accepted by the filter.",
+                          "minimum": 0,
+                          "maximum": 63
+                        },
+                        "MirrorSourceFlexRayFilterUpperSlot": {
+                          "type": "integer",
+                          "description": "Highest slot ID that is accepted by the filter.",
+                          "minimum": 1,
+                          "maximum": 2047
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Pre-configured filter for FlexRay frames.",
+                      "required": [
+                        "MirrorSourceFlexRayFilterChannelAssignment",
+                        "MirrorSourceFlexRayFilterCycleRepetition",
+                        "MirrorSourceFlexRayFilterId",
+                        "MirrorSourceFlexRayFilterLowerBaseCycle",
+                        "MirrorSourceFlexRayFilterLowerSlot",
+                        "MirrorSourceFlexRayFilterUpperBaseCycle",
+                        "MirrorSourceFlexRayFilterUpperSlot"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Source bus representing a FlexRay network. Source bus from which frames are received by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorNetworkId",
+                  "MirrorSourceMaxDynamicFilters"
+                ]
+              },
+              {
+                "title": "MirrorSourceNetworkLin",
+                "type": "object",
+                "properties": {
+                  "MirrorNetworkId": {
+                    "type": "integer",
+                    "description": "Network ID of the bus.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "MirrorSourceLinToCanBaseId": {
+                    "type": "integer",
+                    "description": "Base ID merged with the LIN frame ID to form the CAN ID.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "MirrorSourceMaxDynamicFilters": {
+                    "type": "integer",
+                    "description": "Maximum number of filters that can be dynamically added using Mirror_AddXxxFilter().",
+                    "minimum": 0,
+                    "maximum": 255,
+                    "default": 5
+                  },
+                  "MirrorComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "Reference to the ComMChannel that represents the bus.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "MirrorSourceLinFilter": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Pre-configured filter for LIN frames.",
+                      "oneOf": [
+                        {
+                          "title": "MirrorSourceLinFilterMask",
+                          "type": "object",
+                          "properties": {
+                            "MirrorSourceLinFilterId": {
+                              "type": "integer",
+                              "description": "Unique identifier of the pre-configured LIN filter.",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "MirrorSourceLinFilterLinIdCode": {
+                              "type": "integer",
+                              "description": "Value to match masked frame IDs.",
+                              "minimum": 0,
+                              "maximum": 63
+                            },
+                            "MirrorSourceLinFilterLinIdMask": {
+                              "type": "integer",
+                              "description": "Mask applied to frame IDs before comparison.",
+                              "minimum": 0,
+                              "maximum": 63
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Pre-configured mask based filter for LIN frames. Pre-configured filter for LIN frames.",
+                          "required": [
+                            "MirrorSourceLinFilterId",
+                            "MirrorSourceLinFilterLinIdCode",
+                            "MirrorSourceLinFilterLinIdMask"
+                          ]
+                        },
+                        {
+                          "title": "MirrorSourceLinFilterRange",
+                          "type": "object",
+                          "properties": {
+                            "MirrorSourceLinFilterId": {
+                              "type": "integer",
+                              "description": "Unique identifier of the pre-configured LIN filter.",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "MirrorSourceLinFilterLower": {
+                              "type": "integer",
+                              "description": "Lowest frame ID that is accepted by the filter.",
+                              "minimum": 0,
+                              "maximum": 63
+                            },
+                            "MirrorSourceLinFilterUpper": {
+                              "type": "integer",
+                              "description": "Highest frame ID that is accepted by the filter.",
+                              "minimum": 0,
+                              "maximum": 63
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Pre-configured range filter for LIN frames. Pre-configured filter for LIN frames.",
+                          "required": [
+                            "MirrorSourceLinFilterId",
+                            "MirrorSourceLinFilterLower",
+                            "MirrorSourceLinFilterUpper"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "MirrorSourceLinToCanIdMapping": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "MirrorSourceLinToCanIdMappingCanId": {
+                          "type": "integer",
+                          "description": "CAN ID which lies outside of the range mapping.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "MirrorSourceLinToCanIdMappingLinId": {
+                          "type": "integer",
+                          "description": "Frame ID which is excluded from the range mapping.",
+                          "minimum": 0,
+                          "maximum": 63
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Rule for mapping a LIN frame ID to a special CAN ID.",
+                      "required": [
+                        "MirrorSourceLinToCanIdMappingCanId",
+                        "MirrorSourceLinToCanIdMappingLinId"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Source bus representing a LIN network. Source bus from which frames are received by the Bus Mirroring module.",
+                "required": [
+                  "MirrorComMNetworkHandleRef",
+                  "MirrorNetworkId",
+                  "MirrorSourceLinToCanBaseId",
+                  "MirrorSourceMaxDynamicFilters"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the configuration parameters and sub containers of the Bus Mirroring module.",
+      "required": [
+        "MirrorDestNetwork",
+        "MirrorInitialDestNetworkRef",
+        "MirrorSourceNetwork"
+      ]
+    },
+    "MirrorGeneral": {
+      "type": "object",
+      "properties": {
+        "MirrorDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "MirrorVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support.",
+          "default": false
+        },
+        "MirrorEcucPartitionRef": {
+          "type": "string",
+          "description": "Reference to EcucPartition, where BusMirroring module is assigned to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        },
+        "MirrorStbRef": {
+          "type": "string",
+          "description": "Reference to the StbM time base to use for acquiring the time stamps used in the mirroring protocol. This reference is not required if all destination buses are CAN.",
+          "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+          }
+        },
+        "MirrorMainFunction": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "MirrorMainFunctionPeriod": {
+                "type": "number",
+                "description": "Execution cycle of the respective Mirror_MainFunction instance in seconds.",
+                "minimum": 0,
+                "default": 0.05
+              },
+              "MirrorMainPartitionRef": {
+                "type": "string",
+                "description": "Reference to EcucPartition, where the according Mirror_MainFunction instance is assigned to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Each element of this container defines one instance of Mirror_MainFunction.",
+            "required": [
+              "MirrorMainFunctionPeriod",
+              "MirrorMainPartitionRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the module.",
+      "required": [
+        "MirrorDevErrorDetect",
+        "MirrorMainFunction",
+        "MirrorVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Bus Mirroring module.",
+  "required": [
+    "MirrorConfigSet",
+    "MirrorGeneral"
+  ]
+}

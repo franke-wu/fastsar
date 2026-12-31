@@ -1,0 +1,299 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FlsTstConfigSet": {
+      "type": "object",
+      "properties": {
+        "FlsTstBlockNumberBgnd": {
+          "type": "integer",
+          "description": "This parameter shall represent the number of test blocks available for the background test.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsTstBlockNumberFgnd": {
+          "type": "integer",
+          "description": "This parameter shall represent the number of test blocks available for the foreground test.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsTstTestCompletedNotification": {
+          "type": "string",
+          "description": "Pointer to function, which shall be called after finishing the background Flash test interval."
+        },
+        "FlsTstBlockBgndConfigSet": {
+          "type": "object",
+          "properties": {
+            "FlsTstBlock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "FlsTstBlockBaseAddress": {
+                    "type": "integer",
+                    "description": "Start Address of the Flash block.",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "FlsTstBlockIndex": {
+                    "type": "integer",
+                    "description": "Foreground Test: Index identifies block to be tested by FlsTst_StartFgnd();",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsTstBlockSize": {
+                    "type": "integer",
+                    "description": "This parameter shall represent the Flash Test block size.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsTstNumberOfTestedCells": {
+                    "type": "integer",
+                    "description": "Configures the Number of cells to be tested in background mode during one scheduled task (FlsTst_MainFunction() call).",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsTstSignatureAddress": {
+                    "type": "integer",
+                    "description": "Address of the signature reference value of the Flash test block.",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "FlsTstTestAlgorithm": {
+                    "type": "string",
+                    "description": "This is the configuration of the test algorithm for foreground mode and background mode. The availability of algorithm is implementation specific.",
+                    "enum": [
+                      "FLSTST_16BIT_CRC",
+                      "FLSTST_32BIT_CRC",
+                      "FLSTST_8BIT_CRC",
+                      "FLSTST_CHECKSUM",
+                      "FLSTST_DUPLICATED_MEMORY",
+                      "FLSTST_ECC"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies configuration parameters for an individual test block.",
+                "required": [
+                  "FlsTstBlockBaseAddress",
+                  "FlsTstBlockIndex",
+                  "FlsTstBlockSize",
+                  "FlsTstNumberOfTestedCells",
+                  "FlsTstSignatureAddress",
+                  "FlsTstTestAlgorithm"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container defines the blocks in background mode.",
+          "required": [
+            "FlsTstBlock"
+          ]
+        },
+        "FlsTstBlockFgndConfigSet": {
+          "type": "object",
+          "properties": {
+            "FlsTstBlock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "FlsTstBlockBaseAddress": {
+                    "type": "integer",
+                    "description": "Start Address of the Flash block.",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "FlsTstBlockIndex": {
+                    "type": "integer",
+                    "description": "Foreground Test: Index identifies block to be tested by FlsTst_StartFgnd();",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsTstBlockSize": {
+                    "type": "integer",
+                    "description": "This parameter shall represent the Flash Test block size.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsTstNumberOfTestedCells": {
+                    "type": "integer",
+                    "description": "Configures the Number of cells to be tested in background mode during one scheduled task (FlsTst_MainFunction() call).",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsTstSignatureAddress": {
+                    "type": "integer",
+                    "description": "Address of the signature reference value of the Flash test block.",
+                    "minimum": 0,
+                    "maximum": 18446744073709551615
+                  },
+                  "FlsTstTestAlgorithm": {
+                    "type": "string",
+                    "description": "This is the configuration of the test algorithm for foreground mode and background mode. The availability of algorithm is implementation specific.",
+                    "enum": [
+                      "FLSTST_16BIT_CRC",
+                      "FLSTST_32BIT_CRC",
+                      "FLSTST_8BIT_CRC",
+                      "FLSTST_CHECKSUM",
+                      "FLSTST_DUPLICATED_MEMORY",
+                      "FLSTST_ECC"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies configuration parameters for an individual test block.",
+                "required": [
+                  "FlsTstBlockBaseAddress",
+                  "FlsTstBlockIndex",
+                  "FlsTstBlockSize",
+                  "FlsTstNumberOfTestedCells",
+                  "FlsTstSignatureAddress",
+                  "FlsTstTestAlgorithm"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container defines the blocks in foreground mode.",
+          "required": [
+            "FlsTstBlock"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Multiple Configuration Set Container",
+      "required": [
+        "FlsTstBlockNumberBgnd",
+        "FlsTstBlockNumberFgnd",
+        "FlsTstTestCompletedNotification"
+      ]
+    },
+    "FlsTstConfigurationOfOptApiServices": {
+      "type": "object",
+      "properties": {
+        "FlsTstGetCurrentStateApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetCurrentState() from the code.",
+          "default": false
+        },
+        "FlsTstGetErrorDetailsApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetErrorDetails() from the code.",
+          "default": false
+        },
+        "FlsTstGetTestResultBgndApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetTestResultBgnd() from the code.",
+          "default": false
+        },
+        "FlsTstGetTestResultFgndApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetTestResultFgnd() from the code.",
+          "default": false
+        },
+        "FlsTstGetTestSignatureBgndApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetTestSignatureBgnd() from the code.",
+          "default": false
+        },
+        "FlsTstGetTestSignatureFgndApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetTestSignatureFgnd() from the code.",
+          "default": false
+        },
+        "FlsTstStartFgndApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_StartFgnd() from the code.",
+          "default": false
+        },
+        "FlsTstSuspendResumeApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services FlsTst_Suspend() and FlsTst_Resume() from the code.",
+          "default": false
+        },
+        "FlsTstTestEccApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_TestEcc() from the code.",
+          "default": false
+        },
+        "FlsTstVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service FlsTst_GetVersionInfo() from the code.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "FlsTstGetCurrentStateApi",
+        "FlsTstGetErrorDetailsApi",
+        "FlsTstGetTestResultBgndApi",
+        "FlsTstGetTestResultFgndApi",
+        "FlsTstGetTestSignatureBgndApi",
+        "FlsTstGetTestSignatureFgndApi",
+        "FlsTstStartFgndApi",
+        "FlsTstSuspendResumeApi",
+        "FlsTstTestEccApi",
+        "FlsTstVersionInfoApi"
+      ]
+    },
+    "FlsTstDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "FLSTST_E_FLSTST_FAILURE": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Flash Failure\" has occurred."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+    },
+    "FlsTstGeneral": {
+      "type": "object",
+      "properties": {
+        "FlsTstDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switch for enabling the development error detection.",
+          "default": false
+        },
+        "FlsTstTestCompletedNotificationSupported": {
+          "type": "boolean",
+          "description": "Switch to indicate that the notification is supported.",
+          "default": true
+        },
+        "FlsTstTestResultSignature": {
+          "type": "boolean",
+          "description": "Configures the result of the test in background mode:",
+          "default": false
+        },
+        "FlsTstNumberOfTestedCellsAtomic": {
+          "type": "integer",
+          "description": "Configures the Number of cells to be tested in background mode without checking user requests (Abort, Suspend).",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsTstTestIntervalIdEndValue": {
+          "type": "integer",
+          "description": "Defines the end value of the Test Interval Id.",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "FlsTstDevErrorDetect",
+        "FlsTstNumberOfTestedCellsAtomic",
+        "FlsTstTestCompletedNotificationSupported",
+        "FlsTstTestIntervalIdEndValue",
+        "FlsTstTestResultSignature"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "FlsTstConfigSet",
+    "FlsTstConfigurationOfOptApiServices",
+    "FlsTstGeneral"
+  ]
+}

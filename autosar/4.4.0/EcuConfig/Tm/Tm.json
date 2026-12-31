@@ -1,0 +1,71 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "TmGeneral": {
+      "type": "object",
+      "properties": {
+        "TmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "TmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Tm_GetVersionInfo() from the code. ON or OFF.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of Time Service module.",
+      "required": [
+        "TmDevErrorDetect",
+        "TmVersionInfoApi"
+      ]
+    },
+    "TmPreDefTimerInstance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "TmPreDefTimerInstanceId": {
+            "type": "integer",
+            "description": "Instance handle of the timer.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "TmPreDefTimerType": {
+            "type": "string",
+            "description": "Configures the type of PreDef timer used from GPT",
+            "enum": [
+              "TM_PREDEF_TIMER_100US_32BIT",
+              "TM_PREDEF_TIMER_1US_16BIT",
+              "TM_PREDEF_TIMER_1US_24BIT",
+              "TM_PREDEF_TIMER_1US_32BIT"
+            ]
+          },
+          "TmTimerUser": {
+            "type": "string",
+            "description": "Specifies if timer instance is used via C-API or via port interface.",
+            "enum": [
+              "CAPI",
+              "PORT"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains all configurable elements for timer instances",
+        "required": [
+          "TmPreDefTimerInstanceId",
+          "TmPreDefTimerType",
+          "TmTimerUser"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Time Service module.",
+  "required": [
+    "TmGeneral"
+  ]
+}

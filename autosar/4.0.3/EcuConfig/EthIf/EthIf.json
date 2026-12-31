@@ -1,0 +1,192 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthIfConfigSet": {
+      "type": "object",
+      "properties": {
+        "EthIfConnection2EthCtrlMapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfEthCtrlRef": {
+                "type": "string",
+                "description": "Reference to the controller in Ethernet Driver on which this connection will be transmitted / received. Connections are specified in the Socket Adapter [9]."
+              },
+              "EthIfSoAdConnectionRef": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Maps a particular connection in the Ethernet Interface to the physical Ethernet Controller.",
+            "required": [
+              "EthIfEthCtrlRef",
+              "EthIfSoAdConnectionRef"
+            ]
+          }
+        },
+        "EthIfFrameOwnerConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfFrameType": {
+                "type": "integer",
+                "description": "Selects the Ethernet frame type.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "EthIfOwner": {
+                "type": "integer",
+                "description": "Selects the owner of an Ethernet frame type. The owner is a zero based index into the callback function configuration 'EthIfRxIndicationConfig'. I.e. an Ethernet frame of type IPv4 (0x800) at index 0 will call the first callback function configured in 'EthIfRxIndicationConfig'.",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of Ethernet frame owner",
+            "required": [
+              "EthIfFrameType",
+              "EthIfOwner"
+            ]
+          }
+        },
+        "EthIfRxIndicationConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfRxIndicationFunction": {
+                "type": "string",
+                "description": "Specifies receive indication callback function."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of receive callback functions.",
+            "required": [
+              "EthIfRxIndicationFunction"
+            ]
+          }
+        },
+        "EthIfTrcvLinkStateChgConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfTrcvLinkStateChgFunction": {
+                "type": "string",
+                "description": "Specifies link state change callback function"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Specifies link state change callback function",
+            "required": [
+              "EthIfTrcvLinkStateChgFunction"
+            ]
+          }
+        },
+        "EthIfTxConfirmationConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthIfTxConfirmationFunction": {
+                "type": "string",
+                "description": "Specifies transmit indication callback function"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of transmit indication callback functions.",
+            "required": [
+              "EthIfTxConfirmationFunction"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Collecting container for all parameters with post-build configuration classes.",
+      "required": [
+        "EthIfConnection2EthCtrlMapping",
+        "EthIfFrameOwnerConfig",
+        "EthIfRxIndicationConfig",
+        "EthIfTrcvLinkStateChgConfig",
+        "EthIfTxConfirmationConfig"
+      ]
+    },
+    "EthIfGeneral": {
+      "type": "object",
+      "properties": {
+        "EthIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables / Disables development error detection."
+        },
+        "EthIfEnableRxInterrupt": {
+          "type": "boolean",
+          "description": "Enables / Disables receive interrupt."
+        },
+        "EthIfEnableTxInterrupt": {
+          "type": "boolean",
+          "description": "Enables / Disables the transmit interrupt."
+        },
+        "EthIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API"
+        },
+        "EthIfVersionInfoApiMacro": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API macro implementation."
+        },
+        "EthIfMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function EthIf_MainFunctionRx and EthIf_MainFunctionTx in seconds. Ethernet Interface does not require this information but the BSW scheduler.",
+          "minimum": 0
+        },
+        "EthIfMaxTrcvsTotal": {
+          "type": "integer",
+          "description": "Limits the total number of transceivers.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "EthIfMaxTxBufsTotal": {
+          "type": "integer",
+          "description": "Limits the total number of transmit buffers.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "EthIfTrcvLinkStateChgMainReload": {
+          "type": "integer",
+          "description": "Specifies the frequency of transceiver link state change checks in each",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "EthIfPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the Ethernet Interface.",
+      "required": [
+        "EthIfDevErrorDetect",
+        "EthIfEnableRxInterrupt",
+        "EthIfEnableTxInterrupt",
+        "EthIfMainFunctionPeriod",
+        "EthIfMaxTrcvsTotal",
+        "EthIfMaxTxBufsTotal",
+        "EthIfTrcvLinkStateChgMainReload",
+        "EthIfVersionInfoApi",
+        "EthIfVersionInfoApiMacro"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the EthIf (Ethernet Interface) module.",
+  "required": [
+    "EthIfConfigSet",
+    "EthIfGeneral"
+  ]
+}

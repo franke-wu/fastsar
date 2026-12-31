@@ -1,0 +1,344 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrArTpGeneral": {
+      "type": "object",
+      "properties": {
+        "FrArTpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "FrArTpHaveAckRt": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Acknowledgement and retry mechanisms."
+        },
+        "FrArTpHaveGrpSeg": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling segmentation of 1:n messages."
+        },
+        "FrArTpHaveLm": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the mechanism for message longer than allowed by."
+        },
+        "FrArTpHaveTc": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling Transmit Cancellation and Receive Cancellation."
+        },
+        "FrArTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Version info API.",
+          "default": false
+        },
+        "FrArTpMainFuncCycle": {
+          "type": "number",
+          "description": "This parameter contains the calling period of the TPs Main Function. The parameter is specified in seconds.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration (parameters) of the FlexRay TP.",
+      "required": [
+        "FrArTpDevErrorDetect",
+        "FrArTpHaveAckRt",
+        "FrArTpHaveGrpSeg",
+        "FrArTpHaveLm",
+        "FrArTpHaveTc",
+        "FrArTpMainFuncCycle",
+        "FrArTpVersionInfoApi"
+      ]
+    },
+    "FrArTpMultipleConfig": {
+      "type": "object",
+      "properties": {
+        "FrArTpChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrArTpAckType": {
+                "type": "string",
+                "description": "This parameter defines the type of acknowledgement which is used for the specific channel.",
+                "enum": [
+                  "FRARTP_ACK_WITHOUT_RT",
+                  "FRARTP_ACK_WITH_RT",
+                  "FRARTP_NO"
+                ]
+              },
+              "FrArTpAdrType": {
+                "type": "string",
+                "description": "This parameter states the addressing type this connection has. The meanings of the values are one byte and two byte.",
+                "enum": [
+                  "FRARTP_OB",
+                  "FRARTP_TB"
+                ]
+              },
+              "FrArTpLm": {
+                "type": "string",
+                "description": "This specifies the maximum message length for the particular channel.",
+                "enum": [
+                  "FRARTP_ISO",
+                  "FRARTP_ISO6",
+                  "FRARTP_L4G"
+                ]
+              },
+              "FrArTpConcurrentConnections": {
+                "type": "integer",
+                "description": "This parameter defines the number of connections that can be active at the same time. If set to 0, all configured connections can be active at the same time.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0
+              },
+              "FrArTpMaxAr": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of trying to send a frame when a TIMEOUT AR occurs.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrArTpMaxAs": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of trying to send a frame when a TIMEOUT AS occurs.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrArTpMaxBs": {
+                "type": "integer",
+                "description": "This parameter defines the number of consecutive CFs between two FCs (block size). Valid values are 1 .. 16 when retry is activated, and 0 .. 255 otherwise.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrArTpMaxRn": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of retries (if retry is configured for the particular channel).",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrArTpMaxWft": {
+                "type": "integer",
+                "description": "This parameter defines the maximal number of wait frames to be sent for a pending connection.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrArTpGrpSeg": {
+                "type": "boolean",
+                "description": "Here can be specified, whether segmentation within a 1:n connection is allowed or not."
+              },
+              "FrArTpTc": {
+                "type": "boolean",
+                "description": "With this switch Transmit Cancellation and Receive Cancellation can be turned on or off for this channel.",
+                "default": false
+              },
+              "FrArTpStMin": {
+                "type": "number",
+                "description": "This parameter defines the minimum amount of time between two succeeding CFs of a 1:1 segmented transmission in seconds. Valid values are 0, 100µs, 200µs .. 900µs, 1ms, 2ms .. 127ms. The value can be changed at runtime using the FrArTp_ChangeParameter interface. FrArTpStMin must be an integer multiple of the cycle length multiplied with the multiplexing factor, i.e. FrArTpStMin = n * FrIfGdCycle * m, where n is an integer >= 0 and m is the cycle multiplexor of those cycles where PDUs of the PDU pool are scheduled. Please note: Due to the scheduling strategies of FrArTp, FrArTpStMin can only be kept to a degree defined by the maximum temporal distance of the PDUs of a PDU pool within one FlexRay cycle.",
+                "minimum": 0,
+                "maximum": 0.127
+              },
+              "FrArTpStMinGrpSeg": {
+                "type": "number",
+                "description": "This parameter defines the minimum amount of time between two succeeding CFs of a 1:n segmented transmission in seconds. Valid values are 0, 100µs, 200µs ... 900µs, 1ms, 2ms .. 127ms. The value can be changed at runtime using the FrArTp_ChangeParameter interface. FrArTpStMinGrpSeg must be an integer multiple of the cycle length multiplied with the multiplexing factor, i.e. FrArTpStMinGrpSeg = n * FrIfGdCycle * m, where n is an integer >= 0 and m is the cycle multiplexor of those cycles where PDUs of the PDU pool are scheduled. Please note: Due to the scheduling strategies of FrArTp, FrArTpStMinGrpSeg can only be kept to a degree defined by the maximum temporal distance of the PDUs of a PDU pool within one FlexRay cycle.",
+                "minimum": 0,
+                "maximum": 0.127
+              },
+              "FrArTpTimeBr": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds between receiving the last CF of a block or an FF-x (or SF-x) and sending out an FC or AF. It is obvious that FRARTP_TIME_BR + (FRARTP_TIMEOUT_AR * FRARTP_MAX_AR) < FRARTP_TIMEOUT_BS must hold (because the transmission duration on the bus has also to be considered). This parameter is defined in ISO 15765-2. It is contained in the configuration as a performance requirement.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrArTpTimeCs": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds between the sending of two consecutive CFs or between reception of an FC or AF and sending of the next CF . It is obvious that FRARTP_TIME_CS + (FRARTP_TIMEOUT_AS * FRARTP_MAX_AS) < FRARTP_TIMEOUT_CR must hold (because the transmission duration on the bus has also to be considered). This parameter is defined in ISO 15765-2. It is contained in the configuration as a performance requirement.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrArTpTimeoutAr": {
+                "type": "number",
+                "description": "This parameter states the timeout in seconds between the PDU transmit request of the Transport Layer to the FlexRay Interface and the corresponding confirmation of the FlexRay Interface on the receiver side (for FC or AF).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrArTpTimeoutAs": {
+                "type": "number",
+                "description": "This parameter states the timeout in seconds between the PDU transmit request for the first PDU of the group used in the current connection of the Transport Layer to the FlexRay Interface and the corresponding confirmation of the FlexRay Interface (when having sent the last PDU of the group used in this connection) on the sender side (SF-x, FF-x, CF).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrArTpTimeoutBs": {
+                "type": "number",
+                "description": "This parameter defines the timeout in seconds for waiting for an FC or AF on the sender side in a 1:1 connection.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrArTpTimeoutCr": {
+                "type": "number",
+                "description": "This parameter defines the timeout value in seconds for waiting for a CF or FF-x (in case of retry) after receiving the last CF or after sending an FC or AF on the receiver side.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrArTpConnection": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrArTpConPrioPdus": {
+                      "type": "integer",
+                      "description": "This parameter defines the number of TxNPdus to which this connection has prioritized access. It must be ensured that the number of prioritized PDUs of all connections is smaller than the total number of TxNPdus in the associated PDU pool.",
+                      "minimum": 0,
+                      "maximum": 255,
+                      "default": 0
+                    },
+                    "FrArTpLa": {
+                      "type": "integer",
+                      "description": "This parameter defines the Local Address for the respective connection. When the local instance is the sender, this is the Source Address within the TP frame. When the local instance is the receiver, this is the Target Address within the TP frame. Note that in case of 1 byte addressing only the values from 0x0000 - 0x00FF are valid. If this parameter is not configured, all related Rx N-SDUs must be configured to use the meta data item TARGET_ADDRESS_16, and all related Tx-N-SDUs must be configured to use the meta data item SOURCE_ADDRESS_16.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrArTpRa": {
+                      "type": "integer",
+                      "description": "This parameter defines the Remote Address for the respective connection. When the local instance is the sender, this is the Target Address within the TP frame. When the local instance is the receiver, this is the Source Address within the TP frame. Note that in case of 1 byte addressing only the values from 0x0000 - 0x00FF are valid. If this parameter is not configured, all related Rx N-SDUs must be configured to use the meta data item SOURCE_ADDRESS_16, and all related Tx-N-SDUs must be configured to use the meta data item TARGET_ADDRESS_16.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrArTpMultRec": {
+                      "type": "boolean",
+                      "description": "This parameter defines, whether this connection is an 1:1 ('false') or an 1:n ('true') connection. Of course, if the channel to which the connection is configured has retry or acknowledgement enabled, no retry or acknowledgement will occur in case the connection is an 1:n connection."
+                    },
+                    "FrArTpRxSdu": {
+                      "type": "object",
+                      "properties": {
+                        "FrArTpSduRxId": {
+                          "type": "integer",
+                          "description": "This is a unique identifier for a received message. This Id is used in the CancelReceive and ChangeParameter API call. ImplementationType: PduIdType",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "FrArTpRxSduRef": {
+                          "type": "string",
+                          "description": "Reference to a PDU in the global PDU structure.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Describes the Rx N-SDU. This N-SDU can produce meta data items of type SOURCE_ADDRESS_16 and TARGET_ADDRESS_16.",
+                      "required": [
+                        "FrArTpRxSduRef",
+                        "FrArTpSduRxId"
+                      ]
+                    },
+                    "FrArTpTxSdu": {
+                      "type": "object",
+                      "properties": {
+                        "FrArTpSduTxId": {
+                          "type": "integer",
+                          "description": "This is a unique identifier for a received or a to be transmitted message. With this (and by means of e.g. a lookup table) the PDU Router can route the message appropriately without dealing with the particularities of the Transport Layer. This parameter can also be seen as the identifier of a connection. ImplementationType: PduIdType",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "FrArTpTxSduRef": {
+                          "type": "string",
+                          "description": "Reference to a PDU in the global PDU structure.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Describes the Tx N-SDU. This N-SDU can consume meta data items of type SOURCE_ADDRESS_16 and TARGET_ADDRESS_16.",
+                      "required": [
+                        "FrArTpSduTxId",
+                        "FrArTpTxSduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration (parameters) of one FlexRay TP connection. A connection can only belong to one channel.",
+                  "required": [
+                    "FrArTpMultRec"
+                  ]
+                }
+              },
+              "FrArTpPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrArTpPduDirection": {
+                      "type": "string",
+                      "description": "This parameter defines the direction of the PDU.",
+                      "enum": [
+                        "FRARTP_RX",
+                        "FRARTP_TX"
+                      ]
+                    },
+                    "FrArTpPduId": {
+                      "type": "integer",
+                      "description": "This is the identifier of the LSduR PDUs (Fr N-PDU, Fr L-SDU) in which the Transport Layer Frames of this channel should be transmitted. For FrArTpPduDirection == FRARTP_RX, this parameter specifies the ID that is used by LSduR when calling FrArTp_RxIndication, while for FrArTpPduDirection == FRARTP_TX this ID is used by LSduR when calling FrArTp_TxConfirmation or FrArTp_TriggerTransmit. ImplementationType: PduIdType",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrArTpPduRef": {
+                      "type": "string",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container to hold the PDU parameters. ImplementationType: PduInfoType",
+                  "required": [
+                    "FrArTpPduDirection",
+                    "FrArTpPduId",
+                    "FrArTpPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) of one FlexRay TP channel.",
+            "required": [
+              "FrArTpAckType",
+              "FrArTpAdrType",
+              "FrArTpConnection",
+              "FrArTpGrpSeg",
+              "FrArTpLm",
+              "FrArTpMaxAr",
+              "FrArTpMaxAs",
+              "FrArTpMaxBs",
+              "FrArTpMaxRn",
+              "FrArTpPdu",
+              "FrArTpStMin",
+              "FrArTpTc",
+              "FrArTpTimeBr",
+              "FrArTpTimeCs",
+              "FrArTpTimeoutAr",
+              "FrArTpTimeoutAs",
+              "FrArTpTimeoutBs",
+              "FrArTpTimeoutCr"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR FrArTp module.",
+      "required": [
+        "FrArTpChannel"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the FrArTp (FlexRay Transport Protocol) module.",
+  "required": [
+    "FrArTpGeneral",
+    "FrArTpMultipleConfig"
+  ]
+}

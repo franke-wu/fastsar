@@ -1,0 +1,816 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "IKECertificates": {
+      "type": "object",
+      "properties": {
+        "IKEMaxPublicKeyLength": {
+          "type": "integer",
+          "description": "The maximum length of the public key in a certificate. Choose 64 for ECDSA-256, 96 for ECDSA-384, etc.",
+          "minimum": 64,
+          "maximum": 4096,
+          "default": 96
+        },
+        "IKEMaxSubjectNameSize": {
+          "type": "integer",
+          "description": "The maximum size of the Subject Name field in certificates.",
+          "minimum": 32,
+          "maximum": 1024,
+          "default": 256
+        },
+        "IKECertificateBufferRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "The referenced keys are used as buffers for temporarily storing the peer certificates.",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+            }
+          }
+        },
+        "IKECertificate": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IKEIssuerCertificateRef": {
+                "type": "string",
+                "description": "The referenced certificate is the Issuer Certificate. The Issuer Certificate is used to identifiy the certificate authority (CA) which is the issuer of the Identity Certificate. The associated public key is used for verification of the certificate.",
+                "$data": "/AUTOSAR/EcucDefs/IKE/IKECertificates/IKECertificate",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKECertificates/IKECertificate"
+                }
+              },
+              "KEIdentityCertificateRef": {
+                "type": "string",
+                "description": "The referenced key is the Identity Certificate which is used to identifiy an entity and to associate that identiy with a public key.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of an identity certificate and its issuer certificate. Use this container to configure a valid chain of certificates. The top-level certificate must be a self-signed certificate.",
+            "required": [
+              "IKEIssuerCertificateRef",
+              "KEIdentityCertificateRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for configuration of IKE certificates.",
+      "required": [
+        "IKECertificate",
+        "IKECertificateBufferRef",
+        "IKEMaxPublicKeyLength",
+        "IKEMaxSubjectNameSize"
+      ]
+    },
+    "IKEConnections": {
+      "type": "object",
+      "properties": {
+        "IKEConnectionTimeout": {
+          "type": "number",
+          "description": "Timeout for etsablishing a connection in order to handle a \"half open\" state.",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 30
+        },
+        "IKEReassemblingTimeout": {
+          "type": "number",
+          "description": "The timeout for reassembling a fragmented message. All fragments of a message must be received within this interval, Otherwise all so far received fragments are discarded.",
+          "minimum": 0.1,
+          "maximum": 60,
+          "default": 0.5
+        },
+        "IKERetransmitBase": {
+          "type": "number",
+          "description": "The base used for calculation of the exponantioal back-off of the retransmit timeouts.",
+          "minimum": 1,
+          "maximum": 2,
+          "default": 1.3
+        },
+        "IKERetransmitTimeout": {
+          "type": "number",
+          "description": "The initial retransmit timeout.",
+          "minimum": 1,
+          "maximum": 60,
+          "default": 1.5
+        },
+        "IKEFragmentSize": {
+          "type": "integer",
+          "description": "The maximum size of IKE fragment messages when fragmentation is used. The resulting buffer size for subsequent fragment messages is (Number of Fragments * Fragment Size). This fragment size is the maximum IP datagram size, used for both RX and TX.",
+          "minimum": 576,
+          "maximum": 4096,
+          "default": 1280
+        },
+        "IKELocalPort": {
+          "type": "integer",
+          "description": "The local port is the UDP port to listen to.",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 500
+        },
+        "IKEMaxNumFragments": {
+          "type": "integer",
+          "description": "The maximum number of fragment messages into which the an IKE message might be divided. If this value is set to 1, fragmentation is not supported. The resulting buffer size for subsequent fragment messages is (Number of Fragments * Fragment Size). Used for both RX and TX and affects size of TX buffer.",
+          "minimum": 1,
+          "maximum": 10,
+          "default": 3
+        },
+        "IKERetransmitTries": {
+          "type": "integer",
+          "description": "The maximum number of retransmits of a request before giving up.",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 10
+        },
+        "IKEConnection": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IKEAutostart": {
+                "type": "boolean",
+                "description": "If enabled, IKE wil automatically initiate an IKE SA on this connection after start-up of the module.",
+                "default": true
+              },
+              "IKEConnectionId": {
+                "type": "integer",
+                "description": "Identifier of the connection.",
+                "minimum": 0,
+                "maximum": 4294967295,
+                "default": 0
+              },
+              "IKERemotePort": {
+                "type": "integer",
+                "description": "The remote port is the UDP port of the ECU which a IKE connection shall be established with.",
+                "minimum": 0,
+                "maximum": 65535,
+                "default": 500
+              },
+              "IKEDpdDelay": {
+                "type": "number",
+                "description": "Specifies the interval in which Dead Peer Detection (DPD) packets shall be sent in the absence of other traffic Set to 0 to disable sending DPD packets.",
+                "minimum": 0,
+                "maximum": 1000000000,
+                "default": 30
+              },
+              "IKEIkeLifetime": {
+                "type": "number",
+                "description": "Specifies the time after which an IKE SA is terminated. Set to 0 if IKE SA never expires.",
+                "minimum": 0,
+                "maximum": 1000000000,
+                "default": 86400
+              },
+              "IKEIkeMarginTime": {
+                "type": "number",
+                "description": "Specifies how many seconds before expiry an IKE SA should be renegotiated.",
+                "minimum": 10,
+                "maximum": 1000000000,
+                "default": 600
+              },
+              "IKERemoteAddress": {
+                "type": "string",
+                "description": "The remote address is the IP address of the ECU which a IKE connection shall be established with, e.g. 192.168.50.101."
+              },
+              "IKEECUCertificateRef": {
+                "type": "string",
+                "description": "The ECU certificate is the end-entity certificate. The referenced certificate is the ECU certificate which cortains the public key used for authentication during the IKE connection setup.",
+                "$data": "/AUTOSAR/EcucDefs/IKE/IKECertificates/IKECertificate",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKECertificates/IKECertificate"
+                }
+              },
+              "IKEECUPreSharedKeyRef": {
+                "type": "string",
+                "description": "The ECU's pre-shared key.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "IKERemotePreSharedKeyRef": {
+                "type": "string",
+                "description": "The referenced key is the key which is used to identify the remote ECU during the IKE connection setup.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              },
+              "IKETcpIpLocalAddressRef": {
+                "type": "string",
+                "description": "IP address table identifier assigned by TCP/IP stack.",
+                "$data": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpLocalAddr",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpLocalAddr"
+                }
+              },
+              "IKETrustAnchorCertificateRef": {
+                "type": "string",
+                "description": "The referenced certificate is the Trust Anchor certificate which is used to identify the trusted Certification Authorities during the IKE connection setup.",
+                "$data": "/AUTOSAR/EcucDefs/IKE/IKECertificates/IKECertificate",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKECertificates/IKECertificate"
+                }
+              },
+              "IKESession": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "IKEChildSaProposal": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "IKESecurityProtocol": {
+                            "type": "string",
+                            "description": "The security protocol (i.e., AH or ESP) to be used for this Child SA.",
+                            "enum": [
+                              "IKE_PROTOCOL_AH",
+                              "IKE_PROTOCOL_ESP"
+                            ]
+                          },
+                          "IKEUseExtendedSequenceNumbers": {
+                            "type": "boolean",
+                            "description": "Whether this Child SA should use Extended Sequence Numbers (ESN), i.e., 64-Bit instead of 32-Bit sequence numbers.",
+                            "default": true
+                          },
+                          "IKEEncrTransformRef": {
+                            "type": "string",
+                            "description": "The referenced Encryption Algorithm is added to this proposal. Leave empty for AH and ESP in authentication-only mode.",
+                            "$data": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpIpSecConfigSet/TcpIpEncryptionAlgorithm",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpIpSecConfigSet/TcpIpEncryptionAlgorithm"
+                            }
+                          },
+                          "IKEIntegTransformRef": {
+                            "type": "string",
+                            "description": "The referenced Integrity Algorithm is added to this proposal.",
+                            "$data": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpIpSecConfigSet/TcpIpIntegrityAlgorithm",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpIpSecConfigSet/TcpIpIntegrityAlgorithm"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Container for configuration of IKE Authentication Header (AH) or Encapsulating Security Payload (ESP) Security Association Proposals.",
+                        "required": [
+                          "IKEIntegTransformRef",
+                          "IKESecurityProtocol",
+                          "IKEUseExtendedSequenceNumbers"
+                        ]
+                      }
+                    },
+                    "IKEIkeSaProposal": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "IKEDhTransformRef": {
+                            "type": "string",
+                            "description": "The referenced Diffie-Hellman Group Transform is added to this proposal.",
+                            "$data": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEDhTransform",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEDhTransform"
+                            }
+                          },
+                          "IKEEncrTransformRef": {
+                            "type": "string",
+                            "description": "The referenced Encryption Algorithm Transform is added to this proposal.",
+                            "$data": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEEncrTransform",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEEncrTransform"
+                            }
+                          },
+                          "IKEIntegTransformRef": {
+                            "type": "string",
+                            "description": "The referenced Integrity Algorithm Transform is added to this proposal.",
+                            "$data": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEIntegTransform",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEIntegTransform"
+                            }
+                          },
+                          "IKEPrfTransformRef": {
+                            "type": "string",
+                            "description": "The referenced Pseudorandom Function Transform is added to this proposal.",
+                            "$data": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEPrfTransform",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/IKE/IKETransforms/IKEPrfTransform"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Container for configuration of IKE IKE Security Association Proposal.",
+                        "required": [
+                          "IKEDhTransformRef",
+                          "IKEEncrTransformRef",
+                          "IKEIntegTransformRef",
+                          "IKEPrfTransformRef"
+                        ]
+                      }
+                    },
+                    "IKESignatureAuthenticationVariant": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "IKEHashAlgorithm": {
+                            "type": "string",
+                            "description": "Pre-hashing Algorithm. Please adapt to the referenced Csm jobs.",
+                            "enum": [
+                              "IKE_HASH_ALGO_SHA1",
+                              "IKE_HASH_ALGO_SHA2_256",
+                              "IKE_HASH_ALGO_SHA2_384",
+                              "IKE_HASH_ALGO_SHA2_512"
+                            ]
+                          },
+                          "IKESignatureAlgorithm": {
+                            "type": "string",
+                            "description": "Signature Algorithm. Please adapt to the referenced Csm jobs.",
+                            "enum": [
+                              "IKE_SIGNATURE_DSA",
+                              "IKE_SIGNATURE_ECDSA",
+                              "IKE_SIGNATURE_RSASSA_PSS",
+                              "IKE_SIGNATURE_RSA_ENCRYPTION"
+                            ]
+                          },
+                          "IKESignatureLength": {
+                            "type": "integer",
+                            "description": "The length of a signature generated by the configured generation job and verified by the configured verification job. E.g. 64 for ECDSA-256 or 96 for ECDSA-386.",
+                            "minimum": 64,
+                            "maximum": 1024,
+                            "default": 96
+                          },
+                          "IKESignatureGenerateJobRef": {
+                            "type": "string",
+                            "description": "The referenced Csm job is used for the execution of the CsmSignatureGenerate primitive needed for this transform.",
+                            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                            }
+                          },
+                          "IKESignatureVerifyJobRef": {
+                            "type": "string",
+                            "description": "The referenced Csm job is used for the execution of the CsmSignatureVerify primitive needed for this transform.",
+                            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Defining variants for the IKEv2 Authentication Method \"Digitial Signature\".",
+                        "required": [
+                          "IKEHashAlgorithm",
+                          "IKESignatureAlgorithm",
+                          "IKESignatureGenerateJobRef",
+                          "IKESignatureLength",
+                          "IKESignatureVerifyJobRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container for configuration of IKE session.",
+                  "required": [
+                    "IKEChildSaProposal",
+                    "IKEIkeSaProposal",
+                    "IKESignatureAuthenticationVariant"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of IKE connection.",
+            "required": [
+              "IKEAutostart",
+              "IKEConnectionId",
+              "IKEDpdDelay",
+              "IKEIkeLifetime",
+              "IKEIkeMarginTime",
+              "IKERemoteAddress",
+              "IKERemotePort",
+              "IKESession",
+              "IKETcpIpLocalAddressRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for configuration of IKE connections.",
+      "required": [
+        "IKEConnection",
+        "IKEConnectionTimeout",
+        "IKEFragmentSize",
+        "IKELocalPort",
+        "IKEMaxNumFragments",
+        "IKEReassemblingTimeout",
+        "IKERetransmitBase",
+        "IKERetransmitTimeout",
+        "IKERetransmitTries"
+      ]
+    },
+    "IKEGeneral": {
+      "type": "object",
+      "properties": {
+        "IKEVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable availability of the API IKE_GetVersionInfo(). * True: API IKE_GetVersionInfo() is available. * False: API IKE_GetVersionInfo() is not available.",
+          "default": false
+        },
+        "IKEHashJobRef": {
+          "type": "string",
+          "description": "The referenced crypto job is used to calculate the SHA-1 hash of the Subject Public Key Info element needed for the encoding of the certification authorities.",
+          "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+          }
+        },
+        "IKERandomJobRef": {
+          "type": "string",
+          "description": "The referenced crypto job is used for random number generation.",
+          "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+          }
+        },
+        "IKETcpIpSocketOwner": {
+          "type": "string",
+          "description": "The ID of the socket user.",
+          "$data": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/TcpIp/TcpIpConfig/TcpIpSocketOwnerConfig/TcpIpSocketOwner"
+          }
+        },
+        "IKEMessageFormat": {
+          "type": "object",
+          "properties": {
+            "IKEMaxAttributesPerTransform": {
+              "type": "integer",
+              "description": "The maximum number of attributes a transform may contain.",
+              "minimum": 1,
+              "maximum": 2,
+              "default": 2
+            },
+            "IKEMaxCertPayloadsPerMessage": {
+              "type": "integer",
+              "description": "The maximum number of Certificate payloads an IKE message may contain.",
+              "minimum": 1,
+              "maximum": 4,
+              "default": 4
+            },
+            "IKEMaxCertreqPayloadsPerMessage": {
+              "type": "integer",
+              "description": "The maximum number of Certificate Request payloads an IKE message may contain.",
+              "minimum": 1,
+              "maximum": 4,
+              "default": 4
+            },
+            "IKEMaxDeletePayloadsPerMessage": {
+              "type": "integer",
+              "description": "The maximum number of Delete payloads an IKE message may contain.",
+              "minimum": 1,
+              "maximum": 2,
+              "default": 2
+            },
+            "IKEMaxInitMessageSize": {
+              "type": "integer",
+              "description": "The maximum size of incoming IKE_INIT messages.",
+              "minimum": 256,
+              "maximum": 3000,
+              "default": 512
+            },
+            "IKEMaxNonceSize": {
+              "type": "integer",
+              "description": "The maximum size of incoming nonces. Must be be at least 32 bytes and at least half the key size of the largest configured pseudorandom function (PRF).",
+              "minimum": 32,
+              "maximum": 512,
+              "default": 64
+            },
+            "IKEMaxNotifyPayloadsPerMessage": {
+              "type": "integer",
+              "description": "The maximum number of Notify payloads an IKE message may contain.",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 10
+            },
+            "IKEMaxPayloadsPerMessage": {
+              "type": "integer",
+              "description": "The maximum number of payloads an IKE message may contain.",
+              "minimum": 1,
+              "maximum": 20,
+              "default": 20
+            },
+            "IKEMaxProposalsPerSaPayload": {
+              "type": "integer",
+              "description": "The maximum number of proposals a SA payload may contain.",
+              "minimum": 1,
+              "maximum": 5,
+              "default": 5
+            },
+            "IKEMaxSpisPerDeletePayload": {
+              "type": "integer",
+              "description": "The maximum number of SPIs a Delete payload may contain.",
+              "minimum": 1,
+              "maximum": 2,
+              "default": 2
+            },
+            "IKEMaxTrafficSelectorsPerTsPayload": {
+              "type": "integer",
+              "description": "The maximum number of traffic selectors a Traffic Selector payload may contain.",
+              "minimum": 1,
+              "maximum": 2,
+              "default": 2
+            },
+            "IKEMaxTransformsPerProp": {
+              "type": "integer",
+              "description": "The maximum number of transforms a proposal may contain.",
+              "minimum": 1,
+              "maximum": 5,
+              "default": 5
+            }
+          },
+          "additionalProperties": false,
+          "description": "In order to deserialize the byte stream of IKE messages to data structures memory is statically allocated. Use the parameters in this container to minimize the used memory. But, configuring too low maximum values might result in unsuccessful deserializations of received IKE messages.",
+          "required": [
+            "IKEMaxAttributesPerTransform",
+            "IKEMaxCertPayloadsPerMessage",
+            "IKEMaxCertreqPayloadsPerMessage",
+            "IKEMaxDeletePayloadsPerMessage",
+            "IKEMaxInitMessageSize",
+            "IKEMaxNonceSize",
+            "IKEMaxNotifyPayloadsPerMessage",
+            "IKEMaxPayloadsPerMessage",
+            "IKEMaxProposalsPerSaPayload",
+            "IKEMaxSpisPerDeletePayload",
+            "IKEMaxTrafficSelectorsPerTsPayload",
+            "IKEMaxTransformsPerProp"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General module settings.",
+      "required": [
+        "IKEHashJobRef",
+        "IKEMessageFormat",
+        "IKERandomJobRef",
+        "IKETcpIpSocketOwner",
+        "IKEVersionInfoApi"
+      ]
+    },
+    "IKETransforms": {
+      "type": "object",
+      "properties": {
+        "IKEDhTransform": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IKETransformId": {
+                "type": "string",
+                "description": "Diffie-Hellman Group Transform ID.",
+                "enum": [
+                  "IKE_TRANSFORM_DH_1024_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_1024_BIT_MODP_GROUP_WITH_160_BIT_PRIME_ORDER_SUBGROUP",
+                  "IKE_TRANSFORM_DH_1536_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_192_BIT_RANDOM_ECP_GROUP",
+                  "IKE_TRANSFORM_DH_2048_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_2048_BIT_MODP_GROUP_WITH_224_BIT_PRIME_ORDER_SUBGROUP",
+                  "IKE_TRANSFORM_DH_2048_BIT_MODP_GROUP_WITH_256_BIT_PRIME_ORDER_SUBGROUP",
+                  "IKE_TRANSFORM_DH_224_BIT_RANDOM_ECP_GROUP",
+                  "IKE_TRANSFORM_DH_256_BIT_RANDOM_ECP_GROUP",
+                  "IKE_TRANSFORM_DH_3072_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_384_BIT_RANDOM_ECP_GROUP",
+                  "IKE_TRANSFORM_DH_4096_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_521_BIT_RANDOM_ECP_GROUP",
+                  "IKE_TRANSFORM_DH_6144_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_768_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_8192_BIT_MODP_GROUP",
+                  "IKE_TRANSFORM_DH_BRAINPOOLP224R1",
+                  "IKE_TRANSFORM_DH_BRAINPOOLP256R1",
+                  "IKE_TRANSFORM_DH_BRAINPOOLP384R1",
+                  "IKE_TRANSFORM_DH_BRAINPOOLP512R1",
+                  "IKE_TRANSFORM_DH_CURVE25519",
+                  "IKE_TRANSFORM_DH_CURVE448"
+                ]
+              },
+              "IKEKeyRef": {
+                "type": "string",
+                "description": "The referenced Csm key is used for the execution of key management functions needed for this transform.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmKeys/CsmKey"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of Diffie-Hellman Group Transform.",
+            "required": [
+              "IKEKeyRef",
+              "IKETransformId"
+            ]
+          }
+        },
+        "IKEEncrTransform": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IKEKeyLength": {
+                "type": "integer",
+                "description": "The key length of the encryption algorithm in bytes.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 16
+              },
+              "IKETransformId": {
+                "type": "string",
+                "description": "Encryption Algorithm Transform ID.",
+                "enum": [
+                  "IKE_TRANSFORM_ENCR_3DES",
+                  "IKE_TRANSFORM_ENCR_3IDEA",
+                  "IKE_TRANSFORM_ENCR_AES_CBC",
+                  "IKE_TRANSFORM_ENCR_AES_CCM_12",
+                  "IKE_TRANSFORM_ENCR_AES_CCM_16",
+                  "IKE_TRANSFORM_ENCR_AES_CCM_8",
+                  "IKE_TRANSFORM_ENCR_AES_CTR",
+                  "IKE_TRANSFORM_ENCR_AES_GCM_12",
+                  "IKE_TRANSFORM_ENCR_AES_GCM_16",
+                  "IKE_TRANSFORM_ENCR_AES_GCM_8",
+                  "IKE_TRANSFORM_ENCR_BLOWFISH",
+                  "IKE_TRANSFORM_ENCR_CAMELLIA_CBC",
+                  "IKE_TRANSFORM_ENCR_CAMELLIA_CCM_12",
+                  "IKE_TRANSFORM_ENCR_CAMELLIA_CCM_16",
+                  "IKE_TRANSFORM_ENCR_CAMELLIA_CCM_8",
+                  "IKE_TRANSFORM_ENCR_CAMELLIA_CTR",
+                  "IKE_TRANSFORM_ENCR_CAST",
+                  "IKE_TRANSFORM_ENCR_CHACHA20_POLY1305",
+                  "IKE_TRANSFORM_ENCR_DES",
+                  "IKE_TRANSFORM_ENCR_DES_IV32",
+                  "IKE_TRANSFORM_ENCR_DES_IV64",
+                  "IKE_TRANSFORM_ENCR_IDEA",
+                  "IKE_TRANSFORM_ENCR_RC5"
+                ]
+              },
+              "IKEDecryptJobRef": {
+                "type": "string",
+                "description": "The referenced Csm job is used for the execution of the CsmDecrypt primitive needed for this transform.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                }
+              },
+              "IKEEncryptJobRef": {
+                "type": "string",
+                "description": "The referenced Csm job is used for the execution of the CsmEncrypt primitive needed for this transform.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of Encryption Algorithm Transform.",
+            "required": [
+              "IKEDecryptJobRef",
+              "IKEEncryptJobRef",
+              "IKEKeyLength",
+              "IKETransformId"
+            ]
+          }
+        },
+        "IKEIntegTransform": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IKETransformId": {
+                "type": "string",
+                "description": "Integrity Algorithm Transform ID.",
+                "enum": [
+                  "IKE_TRANSFORM_AUTH_AES_CMAC_96",
+                  "IKE_TRANSFORM_AUTH_AES_XCBC_96",
+                  "IKE_TRANSFORM_AUTH_DES_MAC",
+                  "IKE_TRANSFORM_AUTH_HMAC_MD5_128",
+                  "IKE_TRANSFORM_AUTH_HMAC_MD5_96",
+                  "IKE_TRANSFORM_AUTH_HMAC_SHA1_160",
+                  "IKE_TRANSFORM_AUTH_HMAC_SHA1_96",
+                  "IKE_TRANSFORM_AUTH_HMAC_SHA2_256_128",
+                  "IKE_TRANSFORM_AUTH_HMAC_SHA2_384_192",
+                  "IKE_TRANSFORM_AUTH_HMAC_SHA2_512_256",
+                  "IKE_TRANSFORM_AUTH_KPDK_MD5"
+                ]
+              },
+              "IKEGenerateJobRef": {
+                "type": "string",
+                "description": "The referenced Csm job is used for the execution of the CsmMacGenerate primitive needed for this transform.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                }
+              },
+              "IKEVerifyJobRef": {
+                "type": "string",
+                "description": "The referenced Csm job is used for the execution of the CsmMacVerify primitive needed for this transform.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of Integrity Algorithm Transform.",
+            "required": [
+              "IKEGenerateJobRef",
+              "IKETransformId",
+              "IKEVerifyJobRef"
+            ]
+          }
+        },
+        "IKEPrfTransform": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IKETransformId": {
+                "type": "string",
+                "description": "Pseudorandom Function Transform ID.",
+                "enum": [
+                  "IKE_TRANSFORM_PRF_AES128_CMAC",
+                  "IKE_TRANSFORM_PRF_AES128_XCBC",
+                  "IKE_TRANSFORM_PRF_HMAC_MD5",
+                  "IKE_TRANSFORM_PRF_HMAC_SHA1",
+                  "IKE_TRANSFORM_PRF_HMAC_SHA2_256",
+                  "IKE_TRANSFORM_PRF_HMAC_SHA2_384",
+                  "IKE_TRANSFORM_PRF_HMAC_SHA2_512",
+                  "IKE_TRANSFORM_PRF_HMAC_TIGER"
+                ]
+              },
+              "IKEJobRef": {
+                "type": "string",
+                "description": "The referenced Csm job is used for the execution of the CsmMacGenerate primitive needed for this transform.",
+                "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of Pseudorandom Function Transform.",
+            "required": [
+              "IKEJobRef",
+              "IKETransformId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for configuration of IKE transforms.",
+      "required": [
+        "IKEDhTransform",
+        "IKEEncrTransform",
+        "IKEIntegTransform",
+        "IKEPrfTransform"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Description for the Internet Key Exchange.",
+  "required": [
+    "IKECertificates",
+    "IKEConnections",
+    "IKEGeneral",
+    "IKETransforms"
+  ]
+}

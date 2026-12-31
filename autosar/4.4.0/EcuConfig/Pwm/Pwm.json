@@ -1,0 +1,234 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "PwmChannelConfigSet": {
+      "type": "object",
+      "properties": {
+        "PwmChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PwmChannelClass": {
+                "type": "string",
+                "description": "Class of PWM Channel. ImplementationType: Pwm_ChannelClassType",
+                "enum": [
+                  "PWM_FIXED_PERIOD",
+                  "PWM_FIXED_PERIOD_SHIFTED",
+                  "PWM_VARIABLE_PERIOD"
+                ]
+              },
+              "PwmIdleState": {
+                "type": "string",
+                "description": "The parameter PWM_IDLE_STATE represents the output state of the PWM after the signal is stopped (e.g. call of Pwm_SetOutputToIdle).",
+                "enum": [
+                  "PWM_HIGH",
+                  "PWM_LOW"
+                ]
+              },
+              "PwmPolarity": {
+                "type": "string",
+                "description": "Defines the starting polarity of each PWM channel.",
+                "enum": [
+                  "PWM_HIGH",
+                  "PWM_LOW"
+                ]
+              },
+              "PwmChannelId": {
+                "type": "integer",
+                "description": "Channel Id of the PWM channel. This value will be assigned to the symbolic name derived of the PwmChannel container short name.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "PwmDutycycleDefault": {
+                "type": "integer",
+                "description": "Value of duty cycle used for Initialization 0, represents 0% 0x8000 represents 100%",
+                "minimum": 0,
+                "maximum": 32768
+              },
+              "PwmNotification": {
+                "type": "string",
+                "description": "Definition of the Callback function."
+              },
+              "PwmPeriodDefault": {
+                "type": "number",
+                "description": "Value of period used for Initialization.(in seconds).",
+                "minimum": 0
+              },
+              "PwmChannelEcucPartitionRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Maps a PWM channel to zero or multiple ECUC partitions to limit the access to this channe. The ECUC partitions referenced are a subset of the ECUC partitions where the PWM driver is mapped to.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                  }
+                }
+              },
+              "PwmMcuClockReferencePoint": {
+                "type": "string",
+                "description": "This parameter contains reference to the McuClockReferencePoint",
+                "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an individual PWM channel.",
+            "required": [
+              "PwmChannelId",
+              "PwmDutycycleDefault",
+              "PwmIdleState",
+              "PwmMcuClockReferencePoint",
+              "PwmPeriodDefault",
+              "PwmPolarity"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Pwm module.",
+      "required": [
+        "PwmChannel"
+      ]
+    },
+    "PwmConfigurationOfOptApiServices": {
+      "type": "object",
+      "properties": {
+        "PwmDeInitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Pwm_DeInit() from the code."
+        },
+        "PwmGetOutputState": {
+          "type": "boolean"
+        },
+        "PwmSetDutyCycle": {
+          "type": "boolean"
+        },
+        "PwmSetOutputToIdle": {
+          "type": "boolean"
+        },
+        "PwmSetPeriodAndDuty": {
+          "type": "boolean"
+        },
+        "PwmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switch to indicate that the Pwm_ GetVersionInfo is supported",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "PwmDeInitApi",
+        "PwmGetOutputState",
+        "PwmSetDutyCycle",
+        "PwmSetOutputToIdle",
+        "PwmSetPeriodAndDuty",
+        "PwmVersionInfoApi"
+      ]
+    },
+    "PwmGeneral": {
+      "type": "object",
+      "properties": {
+        "PwmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "PwmDutycycleUpdatedEndperiod": {
+          "type": "boolean",
+          "description": "Switch for enabling the update of the duty cycle parameter at the end of the current period. TRUE: update of duty cycle is done at the end of period of currently generated waveform (current waveform is finished). FALSE: update of duty cycle is done immediately (just after service call, current waveform is cut)."
+        },
+        "PwmLowPowerStatesSupport": {
+          "type": "boolean",
+          "description": "Adds / removes all power state management related APIs (PWM_SetPowerState, PWM_GetCurrentPowerState, PWM_GetTargetPowerState, PWM_PreparePowerState, PWM_Main_PowerTransitionManager), indicating if the HW offers low power state management.",
+          "default": false
+        },
+        "PwmNotificationSupported": {
+          "type": "boolean",
+          "description": "Switch to indicate that the notifications are supported"
+        },
+        "PwmPeriodUpdatedEndperiod": {
+          "type": "boolean",
+          "description": "Switch for enabling the update of the period parameter at the end of the current period. TRUE: update of period/duty cycle is done at the end of period of currently generated waveform (current waveform is finished). FALSE: update of period/duty cycle is done immediately (just after service call, current waveform is cut)."
+        },
+        "PwmPowerStateAsynchTransitionMode": {
+          "type": "boolean",
+          "description": "Enables / disables support of the PWM Driver to the asynchronous power state transition.",
+          "default": false
+        },
+        "PwmIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "PwmEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the PWM driver to zero or multiple ECUC partitions to make the driver API available in the according partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "PwmKernelEcucPartitionRef": {
+          "type": "string",
+          "description": "Maps the PWM kernel to zero or one ECUC partitions to assign the driver kernel to a certain core. The ECUC partition referenced is a subset of the ECUC partitions where the PWM driver is mapped to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        },
+        "PwmPowerStateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PwmPowerState": {
+                "type": "integer",
+                "description": "Each instance of this parameter describes a different power state supported by the PWM HW. It should be defined by the HW supplier and used by the PWMDriver to reference specific HW configurations which set the PWM HW module in the referenced power state. At least the power mode corresponding to full power state shall be always configured.",
+                "minimum": 0,
+                "maximum": 18446744073709552000
+              },
+              "PwmPowerStateReadyCbkRef": {
+                "type": "string",
+                "description": "Each instance of this parameter contains a reference to a power mode callback defined in a CDD or IoHwAbs component."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Each instance of this parameter defines a power state and the callback to be called when this power state is reached.",
+            "required": [
+              "PwmPowerState",
+              "PwmPowerStateReadyCbkRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "PwmDevErrorDetect",
+        "PwmDutycycleUpdatedEndperiod",
+        "PwmIndex",
+        "PwmNotificationSupported",
+        "PwmPeriodUpdatedEndperiod"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of Pwm (Pulse Width Modulation) module.",
+  "required": [
+    "PwmChannelConfigSet",
+    "PwmConfigurationOfOptApiServices",
+    "PwmGeneral"
+  ]
+}

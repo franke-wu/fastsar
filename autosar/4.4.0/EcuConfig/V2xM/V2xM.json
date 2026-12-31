@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "V2xMConfig": {
+      "type": "object",
+      "properties": {
+        "V2xMSecurityConfig": {
+          "type": "object",
+          "properties": {
+            "V2xMSecurityVerificationOnDemand": {
+              "type": "boolean",
+              "description": "Switches the Verification on Demand (VoD) ON or OFF. * true: enabled (ON) * false: disabled (OFF)"
+            },
+            "V2xMSecurityNvMBlockDescriptorLongTermCertificates": {
+              "type": "string",
+              "description": "Reference to NVRAM block containing the none volatile data of long term certificates.",
+              "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+              }
+            },
+            "V2xMSecurityNvMBlockDescriptorPseudonymCertificates": {
+              "type": "string",
+              "description": "Reference to NVRAM block containing the none volatile data of pseudonym certificates.",
+              "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+              }
+            },
+            "V2xMSignatureGenerationJobRef": {
+              "type": "string",
+              "description": "Reference to the CSM job to perform signature generation for a V2x message",
+              "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+              }
+            },
+            "V2xMSignatureVerifyJobRef": {
+              "type": "string",
+              "description": "Reference to the CSM job to perform signature verification for a V2x message",
+              "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Configuration of the security services of V2xM.",
+          "required": [
+            "V2xMSecurityNvMBlockDescriptorLongTermCertificates",
+            "V2xMSecurityNvMBlockDescriptorPseudonymCertificates",
+            "V2xMSecurityVerificationOnDemand",
+            "V2xMSignatureGenerationJobRef",
+            "V2xMSignatureVerifyJobRef"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR V2xM module.",
+      "required": [
+        "V2xMSecurityConfig"
+      ]
+    },
+    "V2xMGeneral": {
+      "type": "object",
+      "properties": {
+        "V2xMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the V2xM Module. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xMMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of V2xM_MainFunction.Unit: [s]",
+          "minimum": 0,
+          "maximum": 0.1,
+          "default": 0.1
+        },
+        "V2xMEthIfCtrlRef": {
+          "type": "string",
+          "description": "Reference to EthIf controller where the channel and radio parameters should be read and written to.",
+          "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+          }
+        },
+        "V2xMGptChannelConfigurationRef": {
+          "type": "string",
+          "description": "Reference to General Purpose Timer.",
+          "$data": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration"
+          }
+        },
+        "V2xMNvMBlockDescriptor": {
+          "type": "string",
+          "description": "Reference to NVRAM block containing the none volatile data.",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of V2xM module.",
+      "required": [
+        "V2xMDevErrorDetect",
+        "V2xMEthIfCtrlRef",
+        "V2xMMainFunctionPeriod",
+        "V2xMNvMBlockDescriptor",
+        "V2xMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the V2xM (V2XManagement) module.",
+  "required": [
+    "V2xMConfig",
+    "V2xMGeneral"
+  ]
+}

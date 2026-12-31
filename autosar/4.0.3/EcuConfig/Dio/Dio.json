@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DioConfig": {
+      "type": "object",
+      "properties": {
+        "DioPort": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DioPortId": {
+                "type": "integer",
+                "description": "Numeric identifier of the DIO port. Not all MCU ports may be used for DIO, thus there may be \"gaps\" in the list of all IDs. This value will be",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "DioChannel": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DioChannelId": {
+                      "type": "integer",
+                      "description": "Channel Id of the DIO channel. This value will be assigned to the symbolic names.",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of an individual DIO channel. Besides a HW specific channel name which is typically fixed for a specific micro controller, additional symbolic names can be defined per channel.",
+                  "required": [
+                    "DioChannelId"
+                  ]
+                }
+              },
+              "DioChannelGroup": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DioChannelGroupIdentification": {
+                      "type": "string",
+                      "description": "The DIO channel group is identified in DIO API by a pointer to a data structure (of type Dio_ChannelGroupType). That data structure contains the channel group information."
+                    },
+                    "DioPortMask": {
+                      "type": "integer",
+                      "description": "This shall be the mask which defines the positions of the channel",
+                      "minimum": 0,
+                      "maximum": 4294967295
+                    },
+                    "DioPortOffset": {
+                      "type": "integer",
+                      "description": "The position of the Channel Group on the port, counted",
+                      "minimum": 0,
+                      "maximum": 31
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Definition and configuration of DIO channel groups. A channel group represents several adjoining DIO channels represented by a logical group.",
+                  "required": [
+                    "DioChannelGroupIdentification",
+                    "DioPortMask",
+                    "DioPortOffset"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of individual DIO ports, consisting of channels and possible channel groups.",
+            "required": [
+              "DioPortId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR DIO module. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exist once per configuration set.",
+      "required": [
+        "DioPort"
+      ]
+    },
+    "DioGeneral": {
+      "type": "object",
+      "properties": {
+        "DioDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification"
+        },
+        "DioFlipChannelApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Dio_FlipChannel() from the code."
+        },
+        "DioVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Dio_ GetVersionInfo() from the code."
+        }
+      },
+      "additionalProperties": false,
+      "description": "General DIO module configuration parameters.",
+      "required": [
+        "DioDevErrorDetect",
+        "DioFlipChannelApi",
+        "DioVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Dio (Digital IO) module.",
+  "required": [
+    "DioConfig",
+    "DioGeneral"
+  ]
+}

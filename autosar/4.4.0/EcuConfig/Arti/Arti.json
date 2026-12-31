@@ -1,0 +1,2005 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ArtiGeneric": {
+      "type": "object",
+      "properties": {
+        "ArtiGenericComponentClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiGenericComponentClassName": {
+                "type": "string",
+                "description": "Name of the class."
+              },
+              "ArtiGenericComponentClassParameter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ArtiGenericComponentClassParameterName": {
+                      "type": "string",
+                      "description": "Name of the parameter."
+                    },
+                    "ArtiGenericComponentClassParameterTypeMapRef": {
+                      "type": "string",
+                      "description": "Refers to a parameter type to interpret the parameter value.",
+                      "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Parameter definition of a class.",
+                  "required": [
+                    "ArtiGenericComponentClassParameterName"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "The class definition describes the layout of the object (similar to a \"class\" definition in C++).",
+            "required": [
+              "ArtiGenericComponentClassName"
+            ]
+          }
+        },
+        "ArtiGenericComponentInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiGenericComponentInstanceName": {
+                "type": "string",
+                "description": "Name of the instance."
+              },
+              "ArtiGenericComponentInstanceClassRef": {
+                "type": "string",
+                "description": "Refers to a ArtGenericClass of which this object is instantiated.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+                }
+              },
+              "ArtiGenericComponentInstanceParameter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ArtiGenericComponentInstanceParameterClassParameterRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Refers to an ArtiGenericComponentClassParameter that defines this parameter.",
+                        "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass/ArtiGenericComponentClassParameter",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass/ArtiGenericComponentClassParameter"
+                        }
+                      }
+                    },
+                    "ArtiGenericComponentInstanceParameterConstantRef": {
+                      "type": "string",
+                      "description": "Refers to an ArtiConstant that represents the value of this parameter.",
+                      "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiConstant",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiConstant"
+                      }
+                    },
+                    "ArtiGenericComponentInstanceParameterExpressionRef": {
+                      "type": "string",
+                      "description": "Refers to an ArtiExpression that evaluates the value of this parameter.",
+                      "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiExpression",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiExpression"
+                      }
+                    },
+                    "ArtiGenericComponentInstanceParameterHookRef": {
+                      "type": "string",
+                      "description": "Refers to a hook that records this parameter.",
+                      "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Parameter definition of an instance."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "The instance definition describes a specific instantiated object.",
+            "required": [
+              "ArtiGenericComponentInstanceClassRef",
+              "ArtiGenericComponentInstanceName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "The ArtiGeneric container contains definitions for generic objects, i.e. not belonging to a standard AUTOSAR module."
+    },
+    "ArtiHardware": {
+      "type": "object",
+      "properties": {
+        "ArtiHardwareCoreClass": {
+          "type": "object",
+          "properties": {
+            "ArtiHardwareCoreClassCurrentApplicationRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentApplicationInstance parameter.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiHardwareCoreClassCurrentIsrRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentIsrInstance parameter.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiHardwareCoreClassCurrentTaskRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentTaskInstance parameter.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiHardwareCoreClassGenericComponentRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the core description.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiHardwareCoreClassLastErrorRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiLastErrorInstance parameter.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiHardwareCoreClassRunningTaskPriorityRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiHwCoreInstanceRunningTaskPriority parameter. This attribute specifies how to evaluate the current priority of the task referred by RUNNINGTASK. The current priority can be different from the static task priority as a result of priority ceiling protocol. This attribute differs from ArtiCurrentTask->ArtiOsTaskClassPriority as here is a single variable while in multiple tasks there is a single variable per task.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ARTI \"Core\" object, extending the EcucCoreDefinition.",
+          "required": [
+            "ArtiHardwareCoreClassCurrentTaskRef"
+          ]
+        },
+        "ArtiHardwareCoreInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiHardwareCoreInstanceCoreId": {
+                "type": "integer",
+                "description": "This parameter represents the \"CoreID\" as given by the OS, returned by GetCoreID().",
+                "minimum": 0,
+                "maximum": 18446744073709552000
+              },
+              "ArtiHardwareCoreInstanceCurrentApplicationRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current application\" that is running on this core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiHardwareCoreInstanceCurrentIsrRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current ISR\" that is running on this core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiHardwareCoreInstanceCurrentTaskRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current task\" that is running on this core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiHardwareCoreInstanceEcucCoreRef": {
+                "type": "string",
+                "description": "Refers to the EcucCoreDefinition of this core.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition"
+                }
+              },
+              "ArtiHardwareCoreInstanceGenericComponentRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends a core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiHardwareCoreInstanceLastErrorRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"last error\" that happened on this core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiHardwareCoreInstanceRunningTaskPriorityRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"running task priority\" that is on this core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiHardwareCoreInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiHwCoreInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Description: Represents an instance of an ARTI \"Core\" object, extending the EcucCoreDefinition. When using ARTI for debugging or hardware based tracing, this is mandatory (i.e. multiplicity 1..*), else optional.",
+            "required": [
+              "ArtiHardwareCoreInstanceCoreId",
+              "ArtiHardwareCoreInstanceCurrentApplicationRef",
+              "ArtiHardwareCoreInstanceCurrentTaskRef",
+              "ArtiHardwareCoreInstanceEcucCoreRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "The ArtiHardware container contains ARTI extensions to the EcucHardware module."
+    },
+    "ArtiOs": {
+      "type": "object",
+      "properties": {
+        "ArtiOsGenericComponentRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Refers to an ArtiGenericComponentClass that relates to the OS.",
+            "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+            }
+          }
+        },
+        "ArtiOsAlarmClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsAlarmClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsAlarmClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiOsAlarmClassStateRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiOsAlarmStateRef in ArtiOsAlarmInstances. This attribute specifies if an alarm is \"RUNNING\" or \"STOPPED\". The refered ArtiObjectClassParameter does include the mapping from integer to human readable \"RUNNING\" or \"STOPPED\".",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiOsAlarm object."
+        },
+        "ArtiOsAlarmInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsAlarmInstanceAction": {
+                "type": "string",
+                "description": "This attribute provides a string with a description of the action when the alarm expires, e.g. \"ActivateTask TaskA\"."
+              },
+              "ArtiOsAlarmInstanceCounter": {
+                "type": "string",
+                "description": "This attribute provides a string containing the name of the counter used by this alarm."
+              },
+              "ArtiOsAlarmInstanceAlarmTimeRef": {
+                "type": "string",
+                "description": "This attribute specifies how to evaluate the time until the alarm expires next. The time should be represented in seconds.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsAlarmInstanceCycleTimeRef": {
+                "type": "string",
+                "description": "This attribute specifies how to evaluate the cycle time for cyclic alarms. The value of \"cycle time\" is 0 for non-cyclic alarms. The time should be represendet in seconds.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsAlarmInstanceEcuCRef": {
+                "type": "string",
+                "description": "Refers to an EcuC OsAlarm that is beeing extended.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsAlarm",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsAlarm"
+                }
+              },
+              "ArtiOsAlarmInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsAlarmInstance.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsAlarmInstanceStateRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"state\" of this alarm. The result then is mapped with the typemap of the ArtiOsAlarmStateRef of the ArtiOsAlarmClass.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsAlarmInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this alarm. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ArtiOsAlarm object, extending the EcuC OsTaskAlarm."
+          }
+        },
+        "ArtiOsClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsClassAppModeRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiOsAppModeInstance parameter.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsClassGenericComponentRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the OS description.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiOsClassServiceTraceRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiOsInstanceServiceTrace parameter. This attribute indicates the entry or exit of a service routine and the ID of this service routine. The value of this attribute must be evaluated from one single memory location.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ARTI \"Os\" object, extending the EcuC OsOS.",
+          "required": [
+            "ArtiOsClassAppModeRef"
+          ]
+        },
+        "ArtiOsContextClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsContextClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsContextClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ARTI \"OsContext\" object."
+        },
+        "ArtiOsContextInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsContextInstanceAddressRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"address\" of this context.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsContextInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsContext.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsContextInstanceSizeRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"size\" of this context.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsContextInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this context. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an \"ArtiContext\" object."
+          }
+        },
+        "ArtiOsInstance": {
+          "type": "object",
+          "properties": {
+            "ArtiOsInstanceAppModeRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"application mode\" of this OS.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+              }
+            },
+            "ArtiOsInstanceEcucRef": {
+              "type": "string",
+              "description": "Refers to the EcucDefs/Os/OsOS of this OS.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsOS",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Os/OsOS"
+              }
+            },
+            "ArtiOsInstanceGenericComponentRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentInstance that extends the OS.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+              }
+            },
+            "ArtiOsInstanceHookRef": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Refers to a hook defined in the OS.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook"
+                }
+              }
+            },
+            "ArtiOsInstanceServiceTraceRef": {
+              "type": "string",
+              "description": "Refers to a hook defined in the OS.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+              }
+            },
+            "ArtiOsInstanceValidRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiOsInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents an instance of an ARTI \"Os\" object, extending the EcuC OsOS.",
+          "required": [
+            "ArtiOsInstanceAppModeRef",
+            "ArtiOsInstanceEcucRef"
+          ]
+        },
+        "ArtiOsIsrClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsIsrClassGenericComponentRef": {
+              "type": "string",
+              "description": "Refers to an optional ArtiGenericComponentClass that extends the OsIsr with additional parameters.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ARTI \"OsIsr\" object, extending the EcuC OsIsr."
+        },
+        "ArtiOsIsrInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsIsrInstanceCategory": {
+                "type": "string",
+                "description": "Specifies category of this ISR. If omitted the instance is related to a CATEGORY_2.",
+                "enum": [
+                  "CATEGORY_1",
+                  "CATEGORY_2"
+                ]
+              },
+              "ArtiOsIsrInstanceFunction": {
+                "type": "string",
+                "description": "This parameter represents the C function name of the ISR routine."
+              },
+              "ArtiOsIsrInstanceId": {
+                "type": "integer",
+                "description": "This parameter represents the \"ISRID\" as given by the OS, returned by GetISRID().",
+                "minimum": 0,
+                "maximum": 18446744073709552000
+              },
+              "ArtiOsIsrInstanceEcucRef": {
+                "type": "string",
+                "description": "Refers to the EcucDefs/Os/OsIsr of this ISR.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsIsr",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsIsr"
+                }
+              },
+              "ArtiOsIsrInstanceGenericComponentRef": {
+                "type": "string",
+                "description": "Refers to an optional ArtiGenericComponentInstance that extends this OsIsr with additional parameters.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsIsrInstanceTimingProtectionLastTimeFrameRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the last time frame related to the OsIsr/OsIsrTimingProtection configuration.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsIsrInstanceTimingProtectionUsedBudgetRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the used budget related to the OsIsr/OsIsrTimingProtection configuration.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsIsrInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiOsIsrInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ARTI \"OsIsr\" object, extending the EcuC OsIsr.",
+            "required": [
+              "ArtiOsIsrInstanceId"
+            ]
+          }
+        },
+        "ArtiOsMessageContainerClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsMessageContainerClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsMessageContainerClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ARTI \"OsMessageContainer\" object. The \"OsMessageContainer\" object represents an existing combination of OSEK messages."
+        },
+        "ArtiOsMessageContainerInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsMessageContainerInstanceMsgName": {
+                "type": "string",
+                "description": "This attribute provides the name of the message as defined in OIL file."
+              },
+              "ArtiOsMessageContainerInstanceMsgType": {
+                "type": "string",
+                "description": "This attribute provides the type of the message."
+              },
+              "ArtiOsMessageContainerInstanceFirstElementRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"firstelement\" of this \"ArtiOsMessageContainer\". This attribute provides the formula for evaluation of address of first valid message. This message will be received next. If no message is in the queue the value is zero.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsMessageContainerInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsMessageContainerInstance.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsMessageContainerInstanceQueueCountRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"queuecount\" of this \"ArtiOsMessageContainer\". This attribute provides the number of valid messages in the queue and \"1\" for unqueued messages.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsMessageContainerInstanceQueueSizeRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"queuesize\" of this \"ArtiOsMessageContainer\". This attribute provides the size of the queue for queued messages and \"1\" for unqueued messages.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsMessageContainerInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiOsMessageContainerInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an \"ArtiMessageContainer\" object."
+          }
+        },
+        "ArtiOsResourceClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsResourceClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsResourceClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiOsResourceClassLockerRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiOsResourceLockerRef in ArtiOsResourceInstances. This attribute indicates the locking ArtiOsTaskInstance or ArtiOsIsrInstance.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsResourceClassStateRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiOsResourceStateRef in ArtiOsResourceInstances. This attribute represents the state of a resource (\"LOCKED\"/\"UNLOCKED\"). The ArtiObjectClassParameter does include the mapping from integer to human readable \"LOCKED\" or \"UNLOCKED\".",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiOsResource object. The ArtiOsResource object represents an OSEK resource."
+        },
+        "ArtiOsResourceInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsResourceInstancePriority": {
+                "type": "string",
+                "description": "This attribute has two components that state: that the RESOURCE is used by TASKs only or by TASKs and ISRs, and the priority that will be used when locking the RESOURCE."
+              },
+              "ArtiOsResourceInstanceEcuCRef": {
+                "type": "string",
+                "description": "Refers to an EcuC OsResource that is beeing extended.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsResource",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsResource"
+                }
+              },
+              "ArtiOsResourceInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsResourceInstance.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsResourceInstanceLockerRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"locker\" of this ArtiOsResource.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsResourceInstanceStateRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"state\" of this ArtiOsResource.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsResourceInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiOsResourceInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ArtiOsResource object."
+          }
+        },
+        "ArtiOsScheduleTableClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsScheduleTableClassCurrentStateRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentScheduleTableStateInstance parameter including the state mapping.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsScheduleTableClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsScheduleTableClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiOsScheduleTable object."
+        },
+        "ArtiOsScheduleTableInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsScheduleTableInstanceCoreRef": {
+                "type": "string",
+                "description": "Refers to the ArtiHardwareCoreInstance on which this OsScheduleTable runs.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiHardware/ArtiHardwareCoreInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiHardware/ArtiHardwareCoreInstance"
+                }
+              },
+              "ArtiOsScheduleTableInstanceCounterValueRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the absolute counter value.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsScheduleTableInstanceCurrentStateRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current state\" of this OsScheduleTable.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsScheduleTableInstanceEcucRef": {
+                "type": "string",
+                "description": "Refers to an EcuC OsScheduleTable that is beeing extended.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsScheduleTable"
+                }
+              },
+              "ArtiOsScheduleTableInstanceExpiryTimeRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the expiry time.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsScheduleTableInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsScheduleTableInstance.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsScheduleTableInstanceNextEventRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"next event\".",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsScheduleTableInstanceNextExpiryPointRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"next expiry point\".",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsScheduleTableInstanceNextScheduleTableRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"next schedule table\".",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ArtiOsScheduleTable object, extending the EcuC OsScheduleTable."
+          }
+        },
+        "ArtiOsSpinlockClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsScheduleTableClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsSpinlockClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiOsSpinlockClassCurrentOwnerTypeRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentSpinlockOwnerTypeInstance parameter including the type mapping.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsSpinlockClassCurrentStateRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentSpinlockStateInstance parameter including the state mapping.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiOsSpinlock object."
+        },
+        "ArtiOsSpinlockInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsSpinlockInstanceCurrentOwnerRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the owner ID (task or ISR2).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsSpinlockInstanceCurrentOwnerTypeRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current owner type\" of this OsSpinlock.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsSpinlockInstanceCurrentStateRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current state\" of this OsSpinlock.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsSpinlockInstanceEcuCRef": {
+                "type": "string",
+                "description": "Refers to an EcuC OsSpinlock that is beeing extended.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsSpinlock",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsSpinlock"
+                }
+              },
+              "ArtiOsSpinlockInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsSpinlockInstance.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsSpinlockInstanceLockingCoreRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the current locking core.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ArtiOsSpinlock object, extending the EcuC OsSpinlock."
+          }
+        },
+        "ArtiOsStackClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsStackClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiOsStackClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiOsStack object. The ArtiOsStack object defines the memory area of any stack in the system."
+        },
+        "ArtiOsStackInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsStackInstanceDirection": {
+                "type": "string",
+                "description": "This attribute specifies the direction of stack growth and may have either \"UP\" or \"DOWN\" as its value. UP means growing from lower to higher addresses. DOWN means growing from higher addresses to lower addresses."
+              },
+              "ArtiOsStackInstanceBaseAddressRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"baseaddress\" of this ArtiOsStack. This attribute specifies the lowest address of stack memory area, regardless of the stack direction.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsStackInstanceFillPatternRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"fillpattern\" of this ArtiOsStack. If the operating system fills the stack during initialisation, this attribute specifies with which pattern the stack area is initialised. This allows the debugger to evaluate the maximum stack usage. For \"stackdirection\" \"DOWN\" the pattern starts at \"baseaddress\". For \"stackdirection\" \"UP\" the pattern starts at \"baseaddress\" + \"size\". If no pattern is used, this attribute must be omitted.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsStackInstanceGenericComponentInstanceRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiOsStackInstance.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsStackInstanceSizeRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"size\" of this ArtiOsStack. This attribute represents the size (in bytes) of the memory area allocated for stack.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsStackInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiOsStackInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ArtiOsStack object."
+          }
+        },
+        "ArtiOsTaskClass": {
+          "type": "object",
+          "properties": {
+            "ArtiOsTaskClassClassGenericComponentRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the OsTask.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiOsTaskClassContextRef": {
+              "type": "string",
+              "description": "ArtiOsTaskContextRef in ArtiOsTaskInstances. This attribute contains a reference to the context object that the task is currently using.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsTaskClassCurrentTaskStateRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that defines the ArtiCurrentTaskStateInstance parameter including the task state mapping.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsTaskClassPriorityRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiOsTaskPriorityRef in ArtiOsTaskInstances. This attribute represents the current priority of the TASK object. The current priority can be different from the static task priority as a result of priority ceiling protocol. The priority displayed is the priority as defined in the OsTask.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            },
+            "ArtiOsTaskClassStackRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiOsTaskStackRef in ArtiOsTaskInstances. This attribute contains a reference to the stack object that the task is currently using.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ARTI \"OsTask\" object, extending the EcuC OsTask."
+        },
+        "ArtiOsTaskInstance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ArtiOsTaskInstanceFunction": {
+                "type": "string",
+                "description": "This parameter represents the C function name of the task body."
+              },
+              "ArtiOsTaskInstanceId": {
+                "type": "integer",
+                "description": "This parameter represents the \"TaskID\" as given by the OSEK OS, returned by GetTaskID().",
+                "minimum": 0,
+                "maximum": 18446744073709552000
+              },
+              "ArtiOsTaskInstanceContextRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the ArtiOsContext of this ArtiOsTask.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceCurrentActivationsRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current activations\" of this task. This attribute specifies the number of current activations for the task.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceCurrentTaskStateRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"current state\" of this task.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceEcucRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the OsTask.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                }
+              },
+              "ArtiOsTaskInstanceGenericComponentRef": {
+                "type": "string",
+                "description": "Refers to an ArtiGenericComponentInstance that extends the OsTask.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+                }
+              },
+              "ArtiOsTaskInstancePriorityRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"task priority\" of this task.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceStackRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the ArtiOsStack of this ArtiOsTask.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceTimingProtectionLastTimeFrameRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the last time frame related to the OsTask/OsTaskTimingProtection configuration.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceTimingProtectionUsedBudgetRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the used budget related to the OsTask/OsTaskTimingProtection configuration.",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              },
+              "ArtiOsTaskInstanceValidRef": {
+                "type": "string",
+                "description": "Refers to the ArtiObjectInstanceParameter that contains the evaluation for the \"validity\" of this ArtiOsTaskInstance. Every object declaration may contain a VALID attribute telling the debugger whether the object's attributes are currently valid. It may have an integer type of any size. Its possible values are 0 (invalid) and non zero (object is valid).",
+                "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectInstanceParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Represents an instance of an ARTI \"OsTask\" object, extending the EcuC OsTask.",
+            "required": [
+              "ArtiOsTaskInstanceEcucRef",
+              "ArtiOsTaskInstanceId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "The ArtiOs container contains ARTI extensions to the EcucDefs/Os module."
+    },
+    "ArtiRte": {
+      "type": "object",
+      "properties": {
+        "ArtiRteHookRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Refers to an arti hook which is called by the RTE.",
+            "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook"
+            }
+          }
+        },
+        "ArtiRteRunnableClass": {
+          "type": "object",
+          "properties": {
+            "ArtiRteRunnableClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiRteRunnableClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiRteRunnableIdRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiRteRunnableIdRef in ArtiRteRunnableEntityInstances. This attribute specifies the idOf(reName) mapping.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiRteRunnable object.",
+          "required": [
+            "ArtiRteRunnableIdRef"
+          ]
+        },
+        "ArtiRteRunnableInstance": {
+          "type": "object",
+          "properties": {
+            "ArtiRteRunnableInstanceSymbol": {
+              "type": "string",
+              "description": "Specifies the symbol / function name that implements the runnable."
+            },
+            "ArtiRteRunnableInstanceBswRef": {
+              "type": "string",
+              "description": "Refers to an Rte Runnable that is beeing extended.",
+              "$data": "RUNNABLE-ENTITY"
+            },
+            "ArtiRteRunnableInstanceGenericComponentInstanceRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiRteRunnableInstance.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents an instance of an ArtiRteRunnable object, extending the BswM RunnableEntity."
+        },
+        "ArtiRteSchedulableClass": {
+          "type": "object",
+          "properties": {
+            "ArtiRteSchedulableClassGenericComponentClassRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentClass that extends the ArtiRteSchedulableClass.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentClass"
+              }
+            },
+            "ArtiRteSchedulableIdRef": {
+              "type": "string",
+              "description": "Refers to the ArtiObjectClassParameter that declares the attribute ArtiRteSchmEntityIdRef in ArtiRteSchedulableInstances. This attribute specifies the idOf(entityName) mapping.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiObjectClassParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the layout of an ArtiRteSchedulable object.",
+          "required": [
+            "ArtiRteSchedulableIdRef"
+          ]
+        },
+        "ArtiRteSchedulableInstance": {
+          "type": "object",
+          "properties": {
+            "ArtiRteSchedulableInstanceSymbol": {
+              "type": "string",
+              "description": "Specifies the symbol / function name that implements the schedulable."
+            },
+            "ArtiRteSchedulableInstanceBswRef": {
+              "type": "string",
+              "description": "Refers to an Rte Schedulable that is beeing extended.",
+              "$data": "BSW-SCHEDULABLE-ENITIY"
+            },
+            "ArtiRteSchedulableInstanceGenericComponentInstanceRef": {
+              "type": "string",
+              "description": "Refers to an ArtiGenericComponentInstance that extends the ArtiRteSchedulableInstance.",
+              "$data": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiGeneric/ArtiGenericComponentInstance"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents an instance of an ArtiRteSchedulable object, extending the Rte Schedulable Entity."
+        },
+        "ArtiRteVfbTraceHooks": {
+          "type": "object",
+          "properties": {
+            "RteVfbTraceHooks": {
+              "type": "object",
+              "properties": {
+                "RteVfbTraceHook": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "RteVfbTraceHookApi": {
+                        "type": "string",
+                        "description": "In case of a BSW Scheduler API Trace hook or RTE API Trace hook the value of this parameter is the API name part of the VFB Trace hook ( in SWS_Rte)."
+                      },
+                      "RteVfbTraceHookVendorApiInfix": {
+                        "type": "string",
+                        "description": "In case of a BSW Scheduler API Trace hook or BSW Schedulable Entities Trace hook the value of this parameter is the optional VendorApiInfix name part of the VFB Trace hook ( in SWS_Rte)."
+                      },
+                      "RteVfbTraceHookType": {
+                        "type": "string",
+                        "description": "This specifies the type of the hook.",
+                        "enum": [
+                          "BSW_SCHEDULABLE_ENTITY_INVOCATION",
+                          "BSW_SCHEDULABLE_ENTITY_TERMINATION",
+                          "COM_SIGNAL_CALLBACK",
+                          "COM_SIGNAL_GROUP_INVALIDATION",
+                          "COM_SIGNAL_INVALIDATION",
+                          "COM_SIGNAL_RECEPTION",
+                          "COM_SIGNAL_TRANSMISSION",
+                          "OS_RECEIVED_EVENT",
+                          "OS_SET_EVENT",
+                          "OS_TASK_ACTIVATION",
+                          "OS_TASK_DISPATCH",
+                          "OS_TASK_TERMINATION",
+                          "OS_WAIT_EVENT",
+                          "RPT_RECEPTION",
+                          "RPT_TRANSMISSION",
+                          "RTE_API_RETURN",
+                          "RTE_API_START",
+                          "RUNNABLE_ENTITY_INVOCATION",
+                          "RUNNABLE_ENTITY_TERMINATION",
+                          "SCHM_API_RETURN",
+                          "SCHM_API_START"
+                        ]
+                      },
+                      "RteVfbTraceHookVendorId": {
+                        "type": "integer",
+                        "description": "In case of a BSW Scheduler API Trace hook or BSW Schedulable Entities Trace hook the optional VendorId name part of the VFB Trace hook (<vi> in SWS_Rte) is defined.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "RteVfbTraceHookEntryRef": {
+                        "type": "string",
+                        "description": "Reference to the BswModuleEntry of this VFB Trace hook in the BSWMD of the generated RTE",
+                        "$data": "BSW-MODULE-ENTRY"
+                      },
+                      "RteVfbTraceHookAccessPoint": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookAccessPointElementRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to the elements from which the Access Point was derived. Number and type of the referenced objects depend on the API.",
+                              "$data": "IDENTIFIABLE"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of an RTE API Trace hook the ShortName of this container is the Access Point name part of the VFB Trace hook (<ap> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookAccessPointElementRef"
+                        ]
+                      },
+                      "RteVfbTraceHookBswSchedulerNamePrefix": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookBswImplementationRef": {
+                            "type": "string",
+                            "description": "Reference to the BswImplementation from which the BSW Scheduler Name Prefix was derived",
+                            "$data": "BSW-IMPLEMENTATION"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of a BSW Scheduler API Trace hook or BSW Schedulable Entities Trace hook the ShortName of this container is the BSW Scheduler Name Prefix name part of the VFB Trace hook (<bsnp> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookBswImplementationRef"
+                        ]
+                      },
+                      "RteVfbTraceHookComHookEvent": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "In case of a COM Trace hook the ShortName of this container is the COM hook event part of the VFB Trace hook (<Event> in SWS_Rte)."
+                      },
+                      "RteVfbTraceHookComponentTypeSymbol": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookSwComponentTypeRef": {
+                            "type": "string",
+                            "description": "Reference to the SwComponentType from which the component type symbol was derived",
+                            "$data": "SW-COMPONENT-TYPE"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of an RTE API Trace hook, Runnable Entity Trace hook or RPT Trace hook the ShortName of this container is the component type symbol name part of the VFB Trace hook (<cts> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookSwComponentTypeRef"
+                        ]
+                      },
+                      "RteVfbTraceHookExecutableEntityName": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookExecutableEntityRef": {
+                            "type": "string",
+                            "description": "Reference to the Executable Entity from which the Runnable Entity or BSW Schedulable Entitiy name was derived",
+                            "$data": "EXECUTABLE-ENTITY"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of a Runnable Entity Trace hook or BSW Schedulable Entities Trace hook the ShortName of this container is the Executable Entity name part of the VFB Trace hook (<reName> or <entityName> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookExecutableEntityRef"
+                        ]
+                      },
+                      "RteVfbTraceHookName": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookNameElementRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to the elements from which the \"Name provided by the API\" was derived. Number and type of the referenced objects depend on the API.",
+                              "$data": "IDENTIFIABLE"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of a BSW Scheduler API Trace hook the ShortName of this container is the \"Name provided by the API\" name part of the VFB Trace hook (<name> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookNameElementRef"
+                        ]
+                      },
+                      "RteVfbTraceHookOsApplication": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookOsApplicationRef": {
+                            "type": "string",
+                            "description": "Reference to the OsApplication from which the application name was derived",
+                            "$data": "/AUTOSAR/EcucDefs/Os/OsApplication",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Os/OsApplication"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of an OS Trace hook the ShortName of this container is the application name part of the VFB Trace hook (<application> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookOsApplicationRef"
+                        ]
+                      },
+                      "RteVfbTraceHookSignal": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookSignalRef": {
+                            "type": "string",
+                            "description": "Reference to the ComSignal from which the signal name was derived",
+                            "$data": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of a COM Trace hook the ShortName of this container is the COM signal name part of the VFB Trace hook (<signalName> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookSignalRef"
+                        ]
+                      },
+                      "RteVfbTraceHookSignalGroup": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookSignalGroupRef": {
+                            "type": "string",
+                            "description": "Reference to the ComSignalGroup from which the signal group name was derived",
+                            "$data": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignalGroup",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignalGroup"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of a COM Trace hook the ShortName of this container is the COM signal group name part of the VFB Trace hook (<signalGroupName> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookSignalGroupRef"
+                        ]
+                      },
+                      "RteVfbTraceHookTask": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookTaskRef": {
+                            "type": "string",
+                            "description": "Reference to the OsTask from which the task name was derived",
+                            "$data": "/AUTOSAR/EcucDefs/Os/OsTask",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/Os/OsTask"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of an OS Trace hook the ShortName of this container is the task name part of the VFB Trace hook (<task> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookTaskRef"
+                        ]
+                      },
+                      "RteVfbTraceHookVariable": {
+                        "type": "object",
+                        "properties": {
+                          "RteVfbTraceHookVariableElementRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to the elements from which the \"identifying name of the RP global buffer\" was derived. Number and type of the referenced objects depend on the API.",
+                              "$data": "IDENTIFIABLE"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "In case of an RPT Trace hook the ShortName of this container is the \"identifying name of the RP global buffer\" name part of the VFB Trace hook (<var> in SWS_Rte).",
+                        "required": [
+                          "RteVfbTraceHookVariableElementRef"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container represents a specific VFB Trace hook. Its ShortName equals the hook function's C symbol.",
+                    "required": [
+                      "RteVfbTraceHookEntryRef",
+                      "RteVfbTraceHookType"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container defines the parent container to which all trace hook containers are added."
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container defines the parent container to which all trace hook containers are added.",
+          "required": [
+            "RteVfbTraceHooks"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "The ArtiRte Container contains all parameters for ARTI that are filled by the generators RTE.",
+      "required": [
+        "ArtiRteVfbTraceHooks"
+      ]
+    },
+    "ArtiValues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ArtiConstant": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiConstantString": {
+                  "type": "string",
+                  "description": "This is the constant value for a specific parameter."
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container holds a constant value.",
+              "required": [
+                "ArtiConstantString"
+              ]
+            }
+          },
+          "ArtiExpression": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiExpressionString": {
+                  "type": "string",
+                  "description": "This string represents a C like expression that a debugger can evaluate."
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container holds a C like expression that a debugger can evaluate. This is similar to what is already done in ORTI.",
+              "required": [
+                "ArtiExpressionString"
+              ]
+            }
+          },
+          "ArtiHook": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiHookAssociatedFunction": {
+                  "type": "string",
+                  "description": "Name of the C function that is associated with this hook."
+                },
+                "ArtiHookClass": {
+                  "type": "string",
+                  "description": "Name of the (schedule) class of macros. Classes can be one of the predefined classes or user defined."
+                },
+                "ArtiHookContext": {
+                  "type": "string",
+                  "description": "Name of the execution context. One of NOSUSP, SPRVSR, or USER. See also chapter \"ARTI Tracing Macro\"."
+                },
+                "ArtiHookEventName": {
+                  "type": "string",
+                  "description": "The name of the event as defined for a particular class, or an arbitrary name for generic classes."
+                },
+                "ArtiHookFileName": {
+                  "type": "string",
+                  "description": "File name (possibly with path) where this ArtiHook is implemented."
+                },
+                "ArtiHookInstance": {
+                  "type": "string",
+                  "description": "Name of an instance of the (schedule) class."
+                },
+                "ArtiHookEntryRef": {
+                  "type": "string",
+                  "description": "Reference to the BswModuleEntry that describes the parameters of this hook.",
+                  "$data": "BSW-MODULE-ENTRY"
+                },
+                "ArtiHookEventParameterTypeRef": {
+                  "type": "string",
+                  "description": "Refers to a parameter type to interpret the hook event number.",
+                  "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap"
+                  }
+                },
+                "ArtiHookInstanceParameterTypeRef": {
+                  "type": "string",
+                  "description": "Refers to a parameter type to interpret the hook instance number.",
+                  "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container represents an ARTI hook that is present in the module.",
+              "required": [
+                "ArtiHookClass",
+                "ArtiHookContext",
+                "ArtiHookEventName",
+                "ArtiHookInstance"
+              ]
+            }
+          },
+          "ArtiObjectClassParameter": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiObjectClassParameterTypeMapRef": {
+                  "type": "string",
+                  "description": "Refers to a parameter type to interpret the instance parameter value.",
+                  "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiParameterTypeMap"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container represents a parameter of an Arti object class definition."
+            }
+          },
+          "ArtiObjectInstanceParameter": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiObjectInstanceParameterConstantRef": {
+                  "type": "string",
+                  "description": "Refers to a constant representing the value of this parameter.",
+                  "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiConstant",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiConstant"
+                  }
+                },
+                "ArtiObjectInstanceParameterExpressionRef": {
+                  "type": "string",
+                  "description": "Refers to an expression that evaluates the value of this parameter.",
+                  "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiExpression",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiExpression"
+                  }
+                },
+                "ArtiObjectInstanceParameterHookRef": {
+                  "type": "string",
+                  "description": "Refers to a hook that records this parameter.",
+                  "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiHook"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container represents a parameter of an Arti object instance."
+            }
+          },
+          "ArtiParameterTypeMap": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiParameterTypeMapPair": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ArtiParameterTypeMapPairInput": {
+                        "type": "integer",
+                        "description": "The numerical value given by a parameter to translate. When used with ArtiHooks, this parameter is mandatory (multiplicity 1) and its value is limited to the range of 0..65535. This parameter may be used to map the values given by \"instanceParameter\" and/or the \"eventParameter\" of the ARTI_TRACE macro.",
+                        "minimum": 0,
+                        "maximum": 18446744073709552000
+                      },
+                      "ArtiParameterTypeMapPairOutput": {
+                        "type": "string",
+                        "description": "The string to display for the Input value."
+                      },
+                      "ArtiParameterTypeMapPairInputExpressionRef": {
+                        "type": "string",
+                        "description": "Refers to an expression that evaluates to a numerical value to translate.",
+                        "$data": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiExpression",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Arti/ArtiValues/ArtiExpression"
+                        }
+                      },
+                      "ArtiParameterTypeMapPairOutputRef": {
+                        "type": "string",
+                        "description": "Choice Reference to ArtiOsTaskInstance, ArtiOsIsrInstance, ArtiStatesTaskState, OsAppMode, ArtiOsContextInstance, or ArtiOsStackInstance."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "A key/value pair to map a parameter value to a display string and/or an Arti or EcuC object."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "A map of key/value pairs to map a parameter value to a display string and/or an Arti or EcuC object.",
+              "required": [
+                "ArtiParameterTypeMapPair"
+              ]
+            }
+          },
+          "ArtiStates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ArtiStatesTaskEnhanced": {
+                  "type": "boolean",
+                  "description": "Set to true, if the OS provides an \"enhanced\" state model with \"READY\" split to \"Activated\", \"Preempted\", \"Released\"."
+                },
+                "ArtiStatesScheduleTableState": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ArtiStatesScheduleTableStateEnum": {
+                        "type": "string",
+                        "description": "ArtiStatesScheduleTableState choice of the states.",
+                        "enum": [
+                          "ArtiScheduleTableStateNext",
+                          "ArtiScheduleTableStateRunning",
+                          "ArtiScheduleTableStateRunningAndSynchronous",
+                          "ArtiScheduleTableStateStopped",
+                          "ArtiScheduleTableStateWaiting"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Each state used by the OsScheduleTable has to be listed as ArtiStatesScheduleTableState parameter with a choice of the states.",
+                    "required": [
+                      "ArtiStatesScheduleTableStateEnum"
+                    ]
+                  }
+                },
+                "ArtiStatesSpinlockOwnerType": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ArtiStatesSpinlockOwnerTypeEnum": {
+                        "type": "string",
+                        "description": "ArtiStatesSpinlockOwnerType choice of the states.",
+                        "enum": [
+                          "ArtiSpinlockOwnerTypeIsr2",
+                          "ArtiSpinlockOwnerTypeTask"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Each owner type used by the OsSpinlock has to be listed as ArtiStatesSpinlockOwnerType parameter with a choice of the states.",
+                    "required": [
+                      "ArtiStatesSpinlockOwnerTypeEnum"
+                    ]
+                  }
+                },
+                "ArtiStatesSpinlockState": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ArtiStatesSpinlockStateEnum": {
+                        "type": "string",
+                        "description": "ArtiStatesSpinlockState choice of the states.",
+                        "enum": [
+                          "ArtiSpinlockStateLocked",
+                          "ArtiSpinlockStateUnlocked"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Each state used by the OsSpinlock has to be listed as ArtiStatesSpinlockState parameter with a choice of the states.",
+                    "required": [
+                      "ArtiStatesSpinlockStateEnum"
+                    ]
+                  }
+                },
+                "ArtiStatesTaskState": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "ArtiStatesTaskStateEnum": {
+                        "type": "string",
+                        "description": "ArtiStatesTaskState choice of the states.",
+                        "enum": [
+                          "ArtiTaskStateActivated",
+                          "ArtiTaskStatePreempted",
+                          "ArtiTaskStateReady",
+                          "ArtiTaskStateReleased",
+                          "ArtiTaskStateRunning",
+                          "ArtiTaskStateSuspended",
+                          "ArtiTaskStateWaiting"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Each state used by the OS has to be listed as ArtiStatesTaskState Parameter with a choice of the states.",
+                    "required": [
+                      "ArtiStatesTaskStateEnum"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains all states of tasks, isrs... that the EcuC uses.",
+              "required": [
+                "ArtiStatesTaskEnhanced"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "The ArtiValues container collects all parameter values for ARTI that are filled by the generators (OS, RTE, ...)"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "The Arti Module serves as a superordinate container collecting all information and parameters concerning ARTI."
+}

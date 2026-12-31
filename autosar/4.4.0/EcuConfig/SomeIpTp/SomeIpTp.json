@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SomeIpTpChannel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SomeIpTpNPduSeparationTime": {
+            "type": "number",
+            "description": "Sets the duration of the minimum time in seconds the SomeIpTp module shall wait between the transmissions of N-PDUs.",
+            "minimum": 0
+          },
+          "SomeIpTpRxTimeoutTime": {
+            "type": "number",
+            "description": "Timer to monitor the successful reception (see FO_PRS_SOMEIP_00378). It is started when the first NPdu is received, restarted after reception of intermediate NPdus, and is stopped when the last NPdu has been received. The value shall be calculated as follows: (SomeIpTpRxTimeoutTime = SomeIpTpNPduSeparationTime + budget), where the time budget compensates intermediary hops and jitters within the ECU implementation.",
+            "minimum": 0
+          },
+          "SomeIpTpTxBurstSize": {
+            "type": "integer",
+            "description": "Specifies the number of segments SomeIpTp shall transmit without applying the SomeIpTpNPduSeparationTime.",
+            "minimum": 1,
+            "maximum": 18446744073709552000,
+            "default": 1
+          },
+          "SomeIpTpRxNSdu": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "SomeIpTpRxSduRef": {
+                  "type": "string",
+                  "description": "Reference to a Pdu in the COM-Stack that represents the assembled RxPdu which is passed via the PduR to the upper layer.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                  }
+                },
+                "SomeIpTpRxNPdu": {
+                  "type": "object",
+                  "properties": {
+                    "SomeIpTpRxNPduHandleId": {
+                      "type": "integer",
+                      "description": "This parameter defines the handle ID that is used by the PduR when calling SomeIpTp_RxIndication.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "SomeIpTpRxNPduRef": {
+                      "type": "string",
+                      "description": "Reference to a global Pdu that is used to harmonize HandleIDs in the COM-Stack.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration parameters of the NPdu that is received from a lower layer",
+                  "required": [
+                    "SomeIpTpRxNPduHandleId",
+                    "SomeIpTpRxNPduRef"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The following parameters needs to be configured for each N-SDU which has to be passed as one assembled RxPdu to the upper layer.",
+              "required": [
+                "SomeIpTpRxNPdu",
+                "SomeIpTpRxSduRef"
+              ]
+            }
+          },
+          "SomeIpTpTxNSdu": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "SomeIpTpTxNSduHandleId": {
+                  "type": "integer",
+                  "description": "This parameter defines the handle ID of the NSdu that represents the original TxSdu which is segmented and passed via the PduR to the lower layer. This handle ID is used by PduR when calling SomeIpTp_Transmit.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "SomeIpTpTxNSduRef": {
+                  "type": "string",
+                  "description": "Reference to a global Pdu in the COM-Stack that represents the original TxSdu which is segmented and passed via the PduR to the lower layer.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                  }
+                },
+                "SomeIpTpTxNPdu": {
+                  "type": "object",
+                  "properties": {
+                    "SomeIpTpTxNPduHandleId": {
+                      "type": "integer",
+                      "description": "This parameter defines the handle ID that is used by PduR when calling SomeIpTp_TriggerTransmit.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "SomeIpTpTxNPduRef": {
+                      "type": "string",
+                      "description": "Reference to a global Pdu that is used to harmonize HandleIDs in the COM-Stack.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the configuration parameters of the segmented Tx NPdus that are transmitted to a lower layer.",
+                  "required": [
+                    "SomeIpTpTxNPduHandleId",
+                    "SomeIpTpTxNPduRef"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "The following parameters needs to be configured for each N-SDU that the SomeIpTp module transmits via the SomeIpTpChannel.",
+              "required": [
+                "SomeIpTpTxNPdu",
+                "SomeIpTpTxNSduHandleId",
+                "SomeIpTpTxNSduRef"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the configuration parameters of the SomeIpTp channel.",
+        "required": [
+          "SomeIpTpNPduSeparationTime",
+          "SomeIpTpRxTimeoutTime"
+        ]
+      }
+    },
+    "SomeIpTpGeneral": {
+      "type": "object",
+      "properties": {
+        "SomeIpTpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF."
+        },
+        "SomeIpTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activates the SomeIpTp_GetVersionInfo() API. TRUE: Enables the SomeIpTp_GetVersionInfo() API. FALSE: SomeIpTp_GetVersionInfo() API is not included.",
+          "default": false
+        },
+        "SomeIpTpRxMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the cycle time in seconds of the periodic call of the SomeIpTp_MainFunctionRx.",
+          "minimum": 0
+        },
+        "SomeIpTpTxMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the cycle time in seconds of the periodic call of the SomeIpTp_MainFunctionTx.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the SomeIpTp module.",
+      "required": [
+        "SomeIpTpDevErrorDetect",
+        "SomeIpTpRxMainFunctionPeriod",
+        "SomeIpTpTxMainFunctionPeriod",
+        "SomeIpTpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the SomeIpTp module.",
+  "required": [
+    "SomeIpTpChannel",
+    "SomeIpTpGeneral"
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "PortConfigSet": {
+      "type": "object",
+      "properties": {
+        "PortContainer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PortNumberOfPortPins": {
+                "type": "integer",
+                "description": "The number of specified PortPins in this PortContainer.",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "PortPin": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "PortPinDirection": {
+                      "type": "string",
+                      "description": "The initial direction of the pin (IN or OUT). If the direction is not changeable, the value configured here is fixed.",
+                      "enum": [
+                        "PORT_PIN_IN",
+                        "PORT_PIN_OUT"
+                      ]
+                    },
+                    "PortPinInitialMode": {
+                      "type": "string",
+                      "description": "Port pin mode from mode list for use with Port_Init() function.",
+                      "enum": [
+                        "PORT_PIN_MODE_ADC",
+                        "PORT_PIN_MODE_CAN",
+                        "PORT_PIN_MODE_DIO",
+                        "PORT_PIN_MODE_DIO_GPT",
+                        "PORT_PIN_MODE_DIO_WDG",
+                        "PORT_PIN_MODE_FLEXRAY",
+                        "PORT_PIN_MODE_ICU",
+                        "PORT_PIN_MODE_LIN",
+                        "PORT_PIN_MODE_MEM",
+                        "PORT_PIN_MODE_PWM",
+                        "PORT_PIN_MODE_SPI"
+                      ]
+                    },
+                    "PortPinLevelValue": {
+                      "type": "string",
+                      "description": "Port Pin Level value from Port pin list.",
+                      "enum": [
+                        "PORT_PIN_LEVEL_HIGH",
+                        "PORT_PIN_LEVEL_LOW"
+                      ]
+                    },
+                    "PortPinMode": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Port pin mode from mode list.",
+                        "enum": [
+                          "PORT_PIN_MODE_ADC",
+                          "PORT_PIN_MODE_CAN",
+                          "PORT_PIN_MODE_DIO",
+                          "PORT_PIN_MODE_DIO_GPT",
+                          "PORT_PIN_MODE_DIO_WDG",
+                          "PORT_PIN_MODE_FLEXRAY",
+                          "PORT_PIN_MODE_ICU",
+                          "PORT_PIN_MODE_LIN",
+                          "PORT_PIN_MODE_MEM",
+                          "PORT_PIN_MODE_PWM",
+                          "PORT_PIN_MODE_SPI"
+                        ]
+                      }
+                    },
+                    "PortPinDirectionChangeable": {
+                      "type": "boolean",
+                      "description": "Parameter to indicate if the direction is changeable on a port pin during runtime."
+                    },
+                    "PortPinModeChangeable": {
+                      "type": "boolean",
+                      "description": "Parameter to indicate if the mode is changeable on a port pin during runtime. True: Port Pin mode changeable allowed. False: Port Pin mode changeable not permitted."
+                    },
+                    "PortPinId": {
+                      "type": "integer",
+                      "description": "Pin Id of the port pin. This value will be assigned to the symbolic name derived from the port pin container short name.",
+                      "minimum": 1,
+                      "maximum": 65535
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of the individual port pins.",
+                  "required": [
+                    "PortPinDirection",
+                    "PortPinDirectionChangeable",
+                    "PortPinId",
+                    "PortPinInitialMode",
+                    "PortPinLevelValue",
+                    "PortPinMode",
+                    "PortPinModeChangeable"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container collecting the PortPins.",
+            "required": [
+              "PortNumberOfPortPins",
+              "PortPin"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is the base of a multiple configuration set",
+      "required": [
+        "PortContainer"
+      ]
+    },
+    "PortGeneral": {
+      "type": "object",
+      "properties": {
+        "PortDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification on or off."
+        },
+        "PortSetPinDirectionApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the use of the function Port_SetPinDirection()."
+        },
+        "PortSetPinModeApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the use of the function Port_SetPinMode()."
+        },
+        "PortVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Module wide configuration parameters of the PORT driver.",
+      "required": [
+        "PortDevErrorDetect",
+        "PortSetPinDirectionApi",
+        "PortSetPinModeApi",
+        "PortVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Port module.",
+  "required": [
+    "PortConfigSet",
+    "PortGeneral"
+  ]
+}

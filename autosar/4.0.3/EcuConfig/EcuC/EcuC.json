@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EcucPartitionCollection": {
+      "type": "object",
+      "properties": {
+        "EcucPartition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EcucPartitionBswModuleExecution": {
+                "type": "boolean",
+                "description": "Denotes that this partition will execute all BSW Modules. BSW Modules can only be executed in one partition."
+              },
+              "PartitionCanBeRestarted": {
+                "type": "boolean",
+                "description": "Specifies the requirement whether the Partition can be restarted. If set to true all software executing in this partition shall be capable of handling a restart."
+              },
+              "EcucPartitionSoftwareComponentInstanceRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "References the SW Component instances from the Ecu Extract that shall be executed in this partition.",
+                  "$data": "SW-COMPONENT-PROTOTYPE"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Definition of one Partition on this ECU.",
+            "required": [
+              "EcucPartitionBswModuleExecution",
+              "PartitionCanBeRestarted"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Collection of Partitions defined for this ECU."
+    },
+    "EcucPduCollection": {
+      "type": "object",
+      "properties": {
+        "PduIdTypeEnum": {
+          "type": "string",
+          "description": "The PduIdType is used within the entire AUTOSAR Com Stack except for bus drivers. The size of this global type depends on the maximum number of PDUs used within one software module. If no software module deals with more PDUs that 256, this type can be set to uint8. If at least one software module handles more than 256 PDUs, this type must be set to uint16. See AUTOSAR_SWS_CommunicationStackTypes for more details.",
+          "enum": [
+            "UINT16",
+            "UINT8"
+          ]
+        },
+        "PduLengthTypeEnum": {
+          "type": "string",
+          "description": "The PduLengthType is used within the entire AUTOSAR Com Stack except for bus drivers. The size of this global type depends on the maximum length of PDUs to be sent by an ECU. If no segmentation is used the length depends on the maximum payload size of a frame of the underlying communication system (for FlexRay maximum size is 255 bytes, therefore uint8). If segementation is used it depends on the maximum length of a  segmeneted N-PDU (in general uint16 is used). See AUTOSAR_SWS_CommunicationStackTypes for more details.",
+          "enum": [
+            "UINT16",
+            "UINT32",
+            "UINT8"
+          ]
+        },
+        "Pdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PduLength": {
+                "type": "integer",
+                "description": "Length of the Pdu in bytes.  It should be noted that in former AUTOSAR releases (Rel 2.1, Rel 3.0, Rel 3.1, Rel 4.0 Rev. 1) this parameter was defined in bits.",
+                "minimum": 0,
+                "maximum": 4095
+              },
+              "SysTPduToFrameMappingRef": {
+                "type": "string",
+                "description": "Optional reference to the PduToFrameMapping from the SystemTemplate which this Pdu represents.",
+                "$data": "PDU-TO-FRAME-MAPPING"
+              }
+            },
+            "additionalProperties": false,
+            "description": "One Pdu flowing through the COM-Stack.",
+            "required": [
+              "PduLength"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Collection of all Pdu objects flowing through the Com-Stack.",
+      "required": [
+        "PduIdTypeEnum",
+        "PduLengthTypeEnum"
+      ]
+    },
+    "EcucVariationResolver": {
+      "type": "object",
+      "properties": {
+        "PredefinedVariantRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "$data": "PREDEFINED-VARIANT"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Collection of PredefinedVariant elements containing definition of values for SwSystemconst which shall be applied when resolving the variability during ECU Configuration.",
+      "required": [
+        "PredefinedVariantRef"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Virtual module to collect ECU Configuration specific / global configuration information."
+}

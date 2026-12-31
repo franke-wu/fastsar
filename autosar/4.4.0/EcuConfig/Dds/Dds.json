@@ -1,0 +1,2358 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DdsConfig": {
+      "type": "object",
+      "properties": {
+        "DdsAppDataRxPduCollection": {
+          "type": "object",
+          "properties": {
+            "DdsAppDataRxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DdsAppDataRxPduId": {
+                    "type": "integer",
+                    "description": "The current pdu local id.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DdsAppDataRxPduRef": {
+                    "type": "string",
+                    "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the Dds module to derive the PDU Id.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The upper layer PDU used to send received data from DDS to Application.",
+                "required": [
+                  "DdsAppDataRxPduId",
+                  "DdsAppDataRxPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of upper layer Rx PDUs towards the application layer."
+        },
+        "DdsAppDataTxPduCollection": {
+          "type": "object",
+          "properties": {
+            "DdsAppDataTxPdu": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DdsAppDataTxPduId": {
+                    "type": "integer",
+                    "description": "The current pdu local id.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DdsAppDataTxPduRef": {
+                    "type": "string",
+                    "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the Dds module to derive the PDU Id.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The upper layer PDU used to transmit data from Application to DDS itself.",
+                "required": [
+                  "DdsAppDataTxPduId",
+                  "DdsAppDataTxPduRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of upper layer Tx PDUs towards the application layer."
+        },
+        "DdsDomainParticipantCollection": {
+          "type": "object",
+          "properties": {
+            "DdsDomainParticipant": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DdsDomainId": {
+                    "type": "integer",
+                    "description": "The ID of the Domain to which this DDS node belongs. It unambiguously identifies the DDS Domain to which the DomainParticipant belongs. Note: Only entities that belong to the same DDS Domain can communicate with each other.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DdsDomainParticipantId": {
+                    "type": "integer",
+                    "description": "Identifier of a Dds Domain Participant.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DdsDataReceiver": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DdsReceiverDataReaderRef": {
+                          "type": "string",
+                          "description": "Reference to the dataReader used by the receiver",
+                          "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsSubscriber/DdsDataReader",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsSubscriber/DdsDataReader"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Container useful to usability: it defines a DDS DataReader linked to a Sender/ReceiverInterface.",
+                      "required": [
+                        "DdsReceiverDataReaderRef"
+                      ]
+                    }
+                  },
+                  "DdsDataSender": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DdsSenderDataWriterRef": {
+                          "type": "string",
+                          "description": "Reference to the dataWriter used by the sender",
+                          "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsPublisher/DdsDataWriter",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsPublisher/DdsDataWriter"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Container useful to usability: it defines a DDS DataWriter linked to a Sender/ReceiverInterface.",
+                      "required": [
+                        "DdsSenderDataWriterRef"
+                      ]
+                    }
+                  },
+                  "DdsDomainParticipantCryptoInfo": {
+                    "type": "object",
+                    "properties": {
+                      "DdsDomainParticipantCsmAuthenticateJob": {
+                        "type": "string",
+                        "description": "The reference to the CSM job to be used to authenticate data.",
+                        "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                        }
+                      },
+                      "DdsDomainParticipantCsmVerifyJob": {
+                        "type": "string",
+                        "description": "The reference to the CSM job to be used to verify data.",
+                        "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container contains the configuration of the Crypto service to be used by Entities belonging to this DomainParticipant. If it is not present, it means that not security mechanism is supported.",
+                    "required": [
+                      "DdsDomainParticipantCsmAuthenticateJob",
+                      "DdsDomainParticipantCsmVerifyJob"
+                    ]
+                  },
+                  "DdsDomainParticipantMulticastRtpsPduCollection": {
+                    "type": "object",
+                    "properties": {
+                      "DdsRtpsMulticastDataRxPdu": {
+                        "type": "object",
+                        "properties": {
+                          "DdsRtpsMulticastDataRxPduId": {
+                            "type": "integer",
+                            "description": "The current pdu local id.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "DdsRtpsMulticastDataRxPduRef": {
+                            "type": "string",
+                            "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the Dds module to derive the PDU Id.",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The multicast reception lower layer pdu used to send data from the lower network layer to DDS itself.",
+                        "required": [
+                          "DdsRtpsMulticastDataRxPduId",
+                          "DdsRtpsMulticastDataRxPduRef"
+                        ]
+                      },
+                      "DdsRtpsMulticastDataTxPdu": {
+                        "type": "object",
+                        "properties": {
+                          "DdsRtpsMulticastDataTxPduId": {
+                            "type": "integer",
+                            "description": "The current pdu local id",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "DdsRtpsMulticastDataTxPduRef": {
+                            "type": "string",
+                            "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the Dds module to derive the PDU Id.",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The multicast lower layer transmission PDU used to transmit data from DDS to lower network layer.",
+                        "required": [
+                          "DdsRtpsMulticastDataTxPduId",
+                          "DdsRtpsMulticastDataTxPduRef"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "The pool of multicast lower layer PDUs towards lower network layers."
+                  },
+                  "DdsDomainParticipantQoS": {
+                    "type": "object",
+                    "properties": {
+                      "DdsEntityFactory": {
+                        "type": "object",
+                        "properties": {
+                          "DdsEntityFactoryAutoenableCreatedEntities": {
+                            "type": "boolean",
+                            "description": "See \"ENTITY_FACTORY\" chapter of DDS [cite{DDS}].",
+                            "default": true
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Describes the DDS [cite{DDS}] ENTITY_FACTORY QoS policy.",
+                        "required": [
+                          "DdsEntityFactoryAutoenableCreatedEntities"
+                        ]
+                      },
+                      "DdsUserData": {
+                        "type": "object",
+                        "properties": {
+                          "DdsUserDataValue": {
+                            "type": "string",
+                            "description": "See \"USER_DATA\" chapter of DDS [cite{DDS}]."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Describes the DDS [cite{DDS}] USER_DATA QoS policy.",
+                        "required": [
+                          "DdsUserDataValue"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container represents the configuration of QoS supported by the Dds DomainParticipant."
+                  },
+                  "DdsDomainParticipantUnicastRtpsPduCollection": {
+                    "type": "object",
+                    "properties": {
+                      "DdsRtpsDataRxPdu": {
+                        "type": "object",
+                        "properties": {
+                          "DdsRtpsDataRxPduId": {
+                            "type": "integer",
+                            "description": "The current pdu local id.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "DdsRtpsDataRxPduRef": {
+                            "type": "string",
+                            "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the Dds module to derive the PDU Id.",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The unicast reception lower layer pdu used to send data from the lower network layer to DDS itself.",
+                        "required": [
+                          "DdsRtpsDataRxPduId",
+                          "DdsRtpsDataRxPduRef"
+                        ]
+                      },
+                      "DdsRtpsDataTxPdu": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DdsRtpsDataTxPduId": {
+                              "type": "integer",
+                              "description": "The current pdu local id",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DdsRtpsDataTxPduRef": {
+                              "type": "string",
+                              "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the Dds module to derive the PDU Id.",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "The unicast transmission lower layer pdu used to transmit data from DDS to lower network layer.",
+                          "required": [
+                            "DdsRtpsDataTxPduId",
+                            "DdsRtpsDataTxPduRef"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Collection of unicast lower layer PDUs towards lower network layers."
+                  },
+                  "DdsPublisher": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DdsDataWriter": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "DdsDataWriterAppDataTxPduRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "description": "This reference refers to the DdsAppDataTxPdu which is used by the upper layer of the Dds module to transfer data which is requested to be transmitted on the network as DDS serialized data.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsAppDataTxPduCollection/DdsAppDataTxPdu",
+                                  "$reference": {
+                                    "type": "EcucReferenceDef",
+                                    "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsAppDataTxPduCollection/DdsAppDataTxPdu"
+                                  }
+                                }
+                              },
+                              "DdsDataWriterRemoteDataReaders": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "description": "Reference to the remote DdsDataReaders that the current DdsDataWriters has to send data to. For each remote DdsDataReader configured, the local DdsDataWriter shall send data by using the DdsDataReaderRemotePdu configured for the given remote DataReader.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsRemoteDomainParticipantCollection/DdsRemoteDomainParticipant/DdsRemoteDataReader",
+                                  "$reference": {
+                                    "type": "EcucReferenceDef",
+                                    "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsRemoteDomainParticipantCollection/DdsRemoteDomainParticipant/DdsRemoteDataReader"
+                                  }
+                                }
+                              },
+                              "DdsDataWriterTopicRef": {
+                                "type": "string",
+                                "description": "This reference selects the Topic on which the current Dds Writer wants to publish.",
+                                "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsTopic",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsTopic"
+                                }
+                              },
+                              "DdsDataWriterQoS": {
+                                "type": "object",
+                                "properties": {
+                                  "DdsDeadline": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsDeadlinePeriod": {
+                                        "type": "number",
+                                        "description": "See \"DEADLINE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] DEADLINE QoS policy.",
+                                    "required": [
+                                      "DdsDeadlinePeriod"
+                                    ]
+                                  },
+                                  "DdsDestinationOrder": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsDestinationOrderKind": {
+                                        "type": "string",
+                                        "description": "See \"DESTINATION_ORDER\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "BY_RECEPTION_TIMESTAMP",
+                                          "BY_SOURCE_TIMESTAMP"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] DESTINATION_ORDER QoS policy.",
+                                    "required": [
+                                      "DdsDestinationOrderKind"
+                                    ]
+                                  },
+                                  "DdsDurability": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsDurabilityKind": {
+                                        "type": "string",
+                                        "description": "See \"DURABILITY\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "PERSISTENT",
+                                          "TRANSIENT",
+                                          "TRANSIENT_LOCAL",
+                                          "VOLATILE"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] DURABILITY QoS policy.",
+                                    "required": [
+                                      "DdsDurabilityKind"
+                                    ]
+                                  },
+                                  "DdsDurabilityService": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsDurabilityServiceCleanupDelay": {
+                                        "type": "number",
+                                        "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      },
+                                      "DdsDurabilityServiceHistoryDepth": {
+                                        "type": "integer",
+                                        "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 1
+                                      },
+                                      "DdsDurabilityServiceMaxInstances": {
+                                        "type": "integer",
+                                        "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534
+                                      },
+                                      "DdsDurabilityServiceMaxSamples": {
+                                        "type": "integer",
+                                        "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534
+                                      },
+                                      "DdsDurabilityServiceMaxSamplesPerInstance": {
+                                        "type": "integer",
+                                        "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534
+                                      },
+                                      "DdsDurabilityServiceHistoryKind": {
+                                        "type": "string",
+                                        "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "KEEP_ALL",
+                                          "KEEP_LAST"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] DURABILITY_SERVICE QoS policy.",
+                                    "required": [
+                                      "DdsDurabilityServiceCleanupDelay",
+                                      "DdsDurabilityServiceHistoryDepth",
+                                      "DdsDurabilityServiceHistoryKind",
+                                      "DdsDurabilityServiceMaxInstances",
+                                      "DdsDurabilityServiceMaxSamples",
+                                      "DdsDurabilityServiceMaxSamplesPerInstance"
+                                    ]
+                                  },
+                                  "DdsHistory": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsHistoryKind": {
+                                        "type": "string",
+                                        "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "KEEP_ALL",
+                                          "KEEP_LAST"
+                                        ]
+                                      },
+                                      "DdsHistoryOrderDepth": {
+                                        "type": "integer",
+                                        "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 1
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] HISTORY QoS policy.",
+                                    "required": [
+                                      "DdsHistoryKind",
+                                      "DdsHistoryOrderDepth"
+                                    ]
+                                  },
+                                  "DdsLatencyBudget": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsLatencyBudgetDuration": {
+                                        "type": "number",
+                                        "description": "See \"LATENCY_BUDGET\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] LATENCY_BUDGET QoS policy.",
+                                    "required": [
+                                      "DdsLatencyBudgetDuration"
+                                    ]
+                                  },
+                                  "DdsLifespan": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsLifespanDuration": {
+                                        "type": "number",
+                                        "description": "See \"LIFESPAN\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] LIFESPAN QoS policy.",
+                                    "required": [
+                                      "DdsLifespanDuration"
+                                    ]
+                                  },
+                                  "DdsLiveliness": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsLivelinessLeaseDuration": {
+                                        "type": "number",
+                                        "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      },
+                                      "DdsLivenessKind": {
+                                        "type": "string",
+                                        "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "AUTOMATIC",
+                                          "MANUAL_BY_PARTICIPANT",
+                                          "MANUAL_BY_TOPIC"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] LIVELINESS QoS policy.",
+                                    "required": [
+                                      "DdsLivelinessLeaseDuration",
+                                      "DdsLivenessKind"
+                                    ]
+                                  },
+                                  "DdsOwnership": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsOwnershipKind": {
+                                        "type": "string",
+                                        "description": "See \"OWNERSHIP\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "EXCLUSIVE",
+                                          "SHARED"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] OWNERSHIP QoS policy.",
+                                    "required": [
+                                      "DdsOwnershipKind"
+                                    ]
+                                  },
+                                  "DdsOwnershipStrength": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsOwnershipStrengthValue": {
+                                        "type": "integer",
+                                        "description": "See \"OWNERSHIP_STRENGTH\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 0
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] OWNERSHIP_STRENGTH QoS policy.",
+                                    "required": [
+                                      "DdsOwnershipStrengthValue"
+                                    ]
+                                  },
+                                  "DdsReliability": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsReliabilityKind": {
+                                        "type": "string",
+                                        "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "BEST_EFFORT",
+                                          "RELIABLE"
+                                        ]
+                                      },
+                                      "DdsReliabilityMaxBlockingTime": {
+                                        "type": "number",
+                                        "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534,
+                                        "default": 0.1
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] RELIABILITY QoS policy.",
+                                    "required": [
+                                      "DdsReliabilityKind",
+                                      "DdsReliabilityMaxBlockingTime"
+                                    ]
+                                  },
+                                  "DdsResourceLimits": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsResouceLimitsMaxInstances": {
+                                        "type": "integer",
+                                        "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      },
+                                      "DdsResouceLimitsMaxSamples": {
+                                        "type": "integer",
+                                        "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      },
+                                      "DdsResouceLimitsMaxSamplesPerInstance": {
+                                        "type": "integer",
+                                        "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] RESOURCE_LIMITS QoS policy.",
+                                    "required": [
+                                      "DdsResouceLimitsMaxInstances",
+                                      "DdsResouceLimitsMaxSamples",
+                                      "DdsResouceLimitsMaxSamplesPerInstance"
+                                    ]
+                                  },
+                                  "DdsTransportPriority": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsTransportPriorityValue": {
+                                        "type": "integer",
+                                        "description": "See \"TRANSPORT_PRIORITY\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 0
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] TRANSPORT_PRIORITY QoS policy.",
+                                    "required": [
+                                      "DdsTransportPriorityValue"
+                                    ]
+                                  },
+                                  "DdsUserData": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsUserDataValue": {
+                                        "type": "string",
+                                        "description": "See \"USER_DATA\" chapter of DDS [cite{DDS}]."
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] USER_DATA QoS policy.",
+                                    "required": [
+                                      "DdsUserDataValue"
+                                    ]
+                                  },
+                                  "DdsWriterDataLifecycle": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsAutodisposeUnregisteredInstances": {
+                                        "type": "boolean",
+                                        "description": "See \"WRITER_DATA_LIFECYCLE\" chapter of DDS [cite{DDS}].",
+                                        "default": true
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] WRITER_DATA_LIFECYCLE QoS policy.",
+                                    "required": [
+                                      "DdsAutodisposeUnregisteredInstances"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "This container represents the configuration of QoS Profiles related to the current DdsDataWriter."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container represents the configuration of one data writer. One publisher can refer to one or more writer, but a writer can belong to one single publisher.",
+                            "required": [
+                              "DdsDataWriterAppDataTxPduRef",
+                              "DdsDataWriterTopicRef"
+                            ]
+                          }
+                        },
+                        "DdsPublisherQoS": {
+                          "type": "object",
+                          "properties": {
+                            "DdsEntityFactory": {
+                              "type": "object",
+                              "properties": {
+                                "DdsEntityFactoryAutoenableCreatedEntities": {
+                                  "type": "boolean",
+                                  "description": "See \"ENTITY_FACTORY\" chapter of DDS [cite{DDS}].",
+                                  "default": true
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] ENTITY_FACTORY QoS policy.",
+                              "required": [
+                                "DdsEntityFactoryAutoenableCreatedEntities"
+                              ]
+                            },
+                            "DdsGroupData": {
+                              "type": "object",
+                              "properties": {
+                                "DdsGroupDataValue": {
+                                  "type": "string",
+                                  "description": "See \"GROUP_DATA\" chapter of DDS [cite{DDS}]."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] GROUP_DATA QoS policy.",
+                              "required": [
+                                "DdsGroupDataValue"
+                              ]
+                            },
+                            "DdsPartition": {
+                              "type": "object",
+                              "properties": {
+                                "DdsPartitionName": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "description": "See \"PARTITION\" chapter of DDS [cite{DDS}]."
+                                  }
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] PARTITION QoS policy.",
+                              "required": [
+                                "DdsPartitionName"
+                              ]
+                            },
+                            "DdsPresentation": {
+                              "type": "object",
+                              "properties": {
+                                "DdsPresentationAccessScope": {
+                                  "type": "string",
+                                  "description": "See \"PRESENTATION\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "GROUP",
+                                    "INSTANCE",
+                                    "TOPIC"
+                                  ]
+                                },
+                                "DdsPresentationCoherentAccess": {
+                                  "type": "boolean",
+                                  "description": "See \"PRESENTATION\" chapter of DDS [cite{DDS}]."
+                                },
+                                "DdsPresentationOrderedAccess": {
+                                  "type": "boolean",
+                                  "description": "See \"PRESENTATION\" chapter of DDS [cite{DDS}]."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] PRESENTATION QoS policy.",
+                              "required": [
+                                "DdsPresentationAccessScope",
+                                "DdsPresentationCoherentAccess",
+                                "DdsPresentationOrderedAccess"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container represents the configuration of QoS Profiles related to the current Dds Publisher."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container represents the configuration of one Publisher.",
+                      "required": [
+                        "DdsDataWriter"
+                      ]
+                    }
+                  },
+                  "DdsRemoteDomainParticipantCollection": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DdsRemoteDomainParticipant": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "DdsRtpsRemoteDomainParticipantId": {
+                                "type": "integer",
+                                "description": "The DomainParticipant ID of the remote DDS node. Note: please refer to chapter \"User Traffic\" of Data Distribution Service (DDS), Version 1.4 for details on its usage.",
+                                "minimum": 0,
+                                "maximum": 65535
+                              },
+                              "DdsRemoteDataReader": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "DdsRemoteDataReaderPdu": {
+                                      "type": "string",
+                                      "description": "The Pdu used to transmit data to the given remote DataReader. It could refer both a unicast and a multicast Pdu"
+                                    },
+                                    "DdsDataReaderQoS": {
+                                      "type": "object",
+                                      "properties": {
+                                        "DdsDeadline": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsDeadlinePeriod": {
+                                              "type": "number",
+                                              "description": "See \"DEADLINE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] DEADLINE QoS policy.",
+                                          "required": [
+                                            "DdsDeadlinePeriod"
+                                          ]
+                                        },
+                                        "DdsDestinationOrder": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsDestinationOrderKind": {
+                                              "type": "string",
+                                              "description": "See \"DESTINATION_ORDER\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "BY_RECEPTION_TIMESTAMP",
+                                                "BY_SOURCE_TIMESTAMP"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] DESTINATION_ORDER QoS policy.",
+                                          "required": [
+                                            "DdsDestinationOrderKind"
+                                          ]
+                                        },
+                                        "DdsHistory": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsHistoryKind": {
+                                              "type": "string",
+                                              "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "KEEP_ALL",
+                                                "KEEP_LAST"
+                                              ]
+                                            },
+                                            "DdsHistoryOrderDepth": {
+                                              "type": "integer",
+                                              "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 1
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] HISTORY QoS policy.",
+                                          "required": [
+                                            "DdsHistoryKind",
+                                            "DdsHistoryOrderDepth"
+                                          ]
+                                        },
+                                        "DdsLatencyBudget": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsLatencyBudgetDuration": {
+                                              "type": "number",
+                                              "description": "See \"LATENCY_BUDGET\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] LATENCY_BUDGET QoS policy.",
+                                          "required": [
+                                            "DdsLatencyBudgetDuration"
+                                          ]
+                                        },
+                                        "DdsLiveliness": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsLivelinessLeaseDuration": {
+                                              "type": "number",
+                                              "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            },
+                                            "DdsLivenessKind": {
+                                              "type": "string",
+                                              "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "AUTOMATIC",
+                                                "MANUAL_BY_PARTICIPANT",
+                                                "MANUAL_BY_TOPIC"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] LIVELINESS QoS policy.",
+                                          "required": [
+                                            "DdsLivelinessLeaseDuration",
+                                            "DdsLivenessKind"
+                                          ]
+                                        },
+                                        "DdsOwnership": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsOwnershipKind": {
+                                              "type": "string",
+                                              "description": "See \"OWNERSHIP\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "EXCLUSIVE",
+                                                "SHARED"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] OWNERSHIP QoS policy.",
+                                          "required": [
+                                            "DdsOwnershipKind"
+                                          ]
+                                        },
+                                        "DdsReaderDataLifecycle": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsAutopurgeDisposedSamplesDelay": {
+                                              "type": "integer",
+                                              "description": "See \"READER_DATA_LIFECYCLE\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            },
+                                            "DdsAutopurgeNowriterSamplesDelay": {
+                                              "type": "integer",
+                                              "description": "See \"READER_DATA_LIFECYCLE\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] READER_DATA_LIFECYCLE QoS policy.",
+                                          "required": [
+                                            "DdsAutopurgeDisposedSamplesDelay",
+                                            "DdsAutopurgeNowriterSamplesDelay"
+                                          ]
+                                        },
+                                        "DdsReliability": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsReliabilityKind": {
+                                              "type": "string",
+                                              "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "BEST_EFFORT",
+                                                "RELIABLE"
+                                              ]
+                                            },
+                                            "DdsReliabilityMaxBlockingTime": {
+                                              "type": "number",
+                                              "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534,
+                                              "default": 0.1
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] RELIABILITY QoS policy.",
+                                          "required": [
+                                            "DdsReliabilityKind",
+                                            "DdsReliabilityMaxBlockingTime"
+                                          ]
+                                        },
+                                        "DdsResourceLimits": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsResouceLimitsMaxInstances": {
+                                              "type": "integer",
+                                              "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            },
+                                            "DdsResouceLimitsMaxSamples": {
+                                              "type": "integer",
+                                              "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            },
+                                            "DdsResouceLimitsMaxSamplesPerInstance": {
+                                              "type": "integer",
+                                              "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] RESOURCE_LIMITS QoS policy.",
+                                          "required": [
+                                            "DdsResouceLimitsMaxInstances",
+                                            "DdsResouceLimitsMaxSamples",
+                                            "DdsResouceLimitsMaxSamplesPerInstance"
+                                          ]
+                                        },
+                                        "DdsTimeBasedFilter": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsTimeBasedFilterMinimumSeparation": {
+                                              "type": "number",
+                                              "description": "See \"TIME_BASED_FILTER\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] TIME_BASED_FILTER QoS policy.",
+                                          "required": [
+                                            "DdsTimeBasedFilterMinimumSeparation"
+                                          ]
+                                        },
+                                        "DdsUserData": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsUserDataValue": {
+                                              "type": "string",
+                                              "description": "See \"USER_DATA\" chapter of DDS [cite{DDS}]."
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] USER_DATA QoS policy.",
+                                          "required": [
+                                            "DdsUserDataValue"
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false,
+                                      "description": "This container represents the configuration of QoS Profiles related to the current DdsDataReader."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "The configuration of a specific remote DataReader.",
+                                  "required": [
+                                    "DdsRemoteDataReaderPdu"
+                                  ]
+                                }
+                              },
+                              "DdsRemoteDataWriter": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "DdsRemoteDataWriterPdu": {
+                                      "type": "string",
+                                      "description": "The Pdu used to receive data from the given remote DataWriter. It could refer both a unicast and a multicast Pdu"
+                                    },
+                                    "DdsDataWriterQoS": {
+                                      "type": "object",
+                                      "properties": {
+                                        "DdsDeadline": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsDeadlinePeriod": {
+                                              "type": "number",
+                                              "description": "See \"DEADLINE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] DEADLINE QoS policy.",
+                                          "required": [
+                                            "DdsDeadlinePeriod"
+                                          ]
+                                        },
+                                        "DdsDestinationOrder": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsDestinationOrderKind": {
+                                              "type": "string",
+                                              "description": "See \"DESTINATION_ORDER\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "BY_RECEPTION_TIMESTAMP",
+                                                "BY_SOURCE_TIMESTAMP"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] DESTINATION_ORDER QoS policy.",
+                                          "required": [
+                                            "DdsDestinationOrderKind"
+                                          ]
+                                        },
+                                        "DdsDurability": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsDurabilityKind": {
+                                              "type": "string",
+                                              "description": "See \"DURABILITY\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "PERSISTENT",
+                                                "TRANSIENT",
+                                                "TRANSIENT_LOCAL",
+                                                "VOLATILE"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] DURABILITY QoS policy.",
+                                          "required": [
+                                            "DdsDurabilityKind"
+                                          ]
+                                        },
+                                        "DdsDurabilityService": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsDurabilityServiceCleanupDelay": {
+                                              "type": "number",
+                                              "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            },
+                                            "DdsDurabilityServiceHistoryDepth": {
+                                              "type": "integer",
+                                              "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 1
+                                            },
+                                            "DdsDurabilityServiceMaxInstances": {
+                                              "type": "integer",
+                                              "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534
+                                            },
+                                            "DdsDurabilityServiceMaxSamples": {
+                                              "type": "integer",
+                                              "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534
+                                            },
+                                            "DdsDurabilityServiceMaxSamplesPerInstance": {
+                                              "type": "integer",
+                                              "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534
+                                            },
+                                            "DdsDurabilityServiceHistoryKind": {
+                                              "type": "string",
+                                              "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "KEEP_ALL",
+                                                "KEEP_LAST"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] DURABILITY_SERVICE QoS policy.",
+                                          "required": [
+                                            "DdsDurabilityServiceCleanupDelay",
+                                            "DdsDurabilityServiceHistoryDepth",
+                                            "DdsDurabilityServiceHistoryKind",
+                                            "DdsDurabilityServiceMaxInstances",
+                                            "DdsDurabilityServiceMaxSamples",
+                                            "DdsDurabilityServiceMaxSamplesPerInstance"
+                                          ]
+                                        },
+                                        "DdsHistory": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsHistoryKind": {
+                                              "type": "string",
+                                              "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "KEEP_ALL",
+                                                "KEEP_LAST"
+                                              ]
+                                            },
+                                            "DdsHistoryOrderDepth": {
+                                              "type": "integer",
+                                              "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 1
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] HISTORY QoS policy.",
+                                          "required": [
+                                            "DdsHistoryKind",
+                                            "DdsHistoryOrderDepth"
+                                          ]
+                                        },
+                                        "DdsLatencyBudget": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsLatencyBudgetDuration": {
+                                              "type": "number",
+                                              "description": "See \"LATENCY_BUDGET\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] LATENCY_BUDGET QoS policy.",
+                                          "required": [
+                                            "DdsLatencyBudgetDuration"
+                                          ]
+                                        },
+                                        "DdsLifespan": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsLifespanDuration": {
+                                              "type": "number",
+                                              "description": "See \"LIFESPAN\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] LIFESPAN QoS policy.",
+                                          "required": [
+                                            "DdsLifespanDuration"
+                                          ]
+                                        },
+                                        "DdsLiveliness": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsLivelinessLeaseDuration": {
+                                              "type": "number",
+                                              "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534
+                                            },
+                                            "DdsLivenessKind": {
+                                              "type": "string",
+                                              "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "AUTOMATIC",
+                                                "MANUAL_BY_PARTICIPANT",
+                                                "MANUAL_BY_TOPIC"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] LIVELINESS QoS policy.",
+                                          "required": [
+                                            "DdsLivelinessLeaseDuration",
+                                            "DdsLivenessKind"
+                                          ]
+                                        },
+                                        "DdsOwnership": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsOwnershipKind": {
+                                              "type": "string",
+                                              "description": "See \"OWNERSHIP\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "EXCLUSIVE",
+                                                "SHARED"
+                                              ]
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] OWNERSHIP QoS policy.",
+                                          "required": [
+                                            "DdsOwnershipKind"
+                                          ]
+                                        },
+                                        "DdsOwnershipStrength": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsOwnershipStrengthValue": {
+                                              "type": "integer",
+                                              "description": "See \"OWNERSHIP_STRENGTH\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 0
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] OWNERSHIP_STRENGTH QoS policy.",
+                                          "required": [
+                                            "DdsOwnershipStrengthValue"
+                                          ]
+                                        },
+                                        "DdsReliability": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsReliabilityKind": {
+                                              "type": "string",
+                                              "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}].",
+                                              "enum": [
+                                                "BEST_EFFORT",
+                                                "RELIABLE"
+                                              ]
+                                            },
+                                            "DdsReliabilityMaxBlockingTime": {
+                                              "type": "number",
+                                              "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                              "minimum": 0,
+                                              "maximum": 65.534,
+                                              "default": 0.1
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] RELIABILITY QoS policy.",
+                                          "required": [
+                                            "DdsReliabilityKind",
+                                            "DdsReliabilityMaxBlockingTime"
+                                          ]
+                                        },
+                                        "DdsResourceLimits": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsResouceLimitsMaxInstances": {
+                                              "type": "integer",
+                                              "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            },
+                                            "DdsResouceLimitsMaxSamples": {
+                                              "type": "integer",
+                                              "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            },
+                                            "DdsResouceLimitsMaxSamplesPerInstance": {
+                                              "type": "integer",
+                                              "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 65534
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] RESOURCE_LIMITS QoS policy.",
+                                          "required": [
+                                            "DdsResouceLimitsMaxInstances",
+                                            "DdsResouceLimitsMaxSamples",
+                                            "DdsResouceLimitsMaxSamplesPerInstance"
+                                          ]
+                                        },
+                                        "DdsTransportPriority": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsTransportPriorityValue": {
+                                              "type": "integer",
+                                              "description": "See \"TRANSPORT_PRIORITY\" chapter of DDS [cite{DDS}].",
+                                              "minimum": 0,
+                                              "maximum": 65534,
+                                              "default": 0
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] TRANSPORT_PRIORITY QoS policy.",
+                                          "required": [
+                                            "DdsTransportPriorityValue"
+                                          ]
+                                        },
+                                        "DdsUserData": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsUserDataValue": {
+                                              "type": "string",
+                                              "description": "See \"USER_DATA\" chapter of DDS [cite{DDS}]."
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] USER_DATA QoS policy.",
+                                          "required": [
+                                            "DdsUserDataValue"
+                                          ]
+                                        },
+                                        "DdsWriterDataLifecycle": {
+                                          "type": "object",
+                                          "properties": {
+                                            "DdsAutodisposeUnregisteredInstances": {
+                                              "type": "boolean",
+                                              "description": "See \"WRITER_DATA_LIFECYCLE\" chapter of DDS [cite{DDS}].",
+                                              "default": true
+                                            }
+                                          },
+                                          "additionalProperties": false,
+                                          "description": "Describes the DDS [cite{DDS}] WRITER_DATA_LIFECYCLE QoS policy.",
+                                          "required": [
+                                            "DdsAutodisposeUnregisteredInstances"
+                                          ]
+                                        }
+                                      },
+                                      "additionalProperties": false,
+                                      "description": "This container represents the configuration of QoS Profiles related to the current DdsDataWriter."
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "The configuration of a specific remote DataWriter.",
+                                  "required": [
+                                    "DdsRemoteDataWriterPdu"
+                                  ]
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Static configuration of remote endpoints. This container contains information about reachability and QoS parameters of remote endpoints.",
+                            "required": [
+                              "DdsRtpsRemoteDomainParticipantId"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Collection of Remote Domain Participants."
+                    }
+                  },
+                  "DdsSubscriber": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DdsDataReader": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "DdsDataReaderAppDataRxPduRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "description": "This reference refers to the DdsAppDataRxPdu which is used by Dds module to forward de-serialized DDS data to the upper layer of the DDS module.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsAppDataRxPduCollection/DdsAppDataRxPdu",
+                                  "$reference": {
+                                    "type": "EcucReferenceDef",
+                                    "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsAppDataRxPduCollection/DdsAppDataRxPdu"
+                                  }
+                                }
+                              },
+                              "DdsDataReaderRemoteDataWriters": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "description": "Reference to the remote DdsDataWriters from which the current DdsDataReaders would like to receive data. Data from a remote writer is received by using the DdsRemoteDataWriterPdu referred by the given DdsRemoteDataWriter.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsRemoteDomainParticipantCollection/DdsRemoteDomainParticipant/DdsRemoteDataWriter",
+                                  "$reference": {
+                                    "type": "EcucReferenceDef",
+                                    "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsRemoteDomainParticipantCollection/DdsRemoteDomainParticipant/DdsRemoteDataWriter"
+                                  }
+                                }
+                              },
+                              "DdsDataReaderTopicRef": {
+                                "type": "string",
+                                "description": "This reference selects the Topic on which the current Dds Reader wants to receive.",
+                                "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsTopic",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsTopic"
+                                }
+                              },
+                              "DdsDataReaderQoS": {
+                                "type": "object",
+                                "properties": {
+                                  "DdsDeadline": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsDeadlinePeriod": {
+                                        "type": "number",
+                                        "description": "See \"DEADLINE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] DEADLINE QoS policy.",
+                                    "required": [
+                                      "DdsDeadlinePeriod"
+                                    ]
+                                  },
+                                  "DdsDestinationOrder": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsDestinationOrderKind": {
+                                        "type": "string",
+                                        "description": "See \"DESTINATION_ORDER\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "BY_RECEPTION_TIMESTAMP",
+                                          "BY_SOURCE_TIMESTAMP"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] DESTINATION_ORDER QoS policy.",
+                                    "required": [
+                                      "DdsDestinationOrderKind"
+                                    ]
+                                  },
+                                  "DdsHistory": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsHistoryKind": {
+                                        "type": "string",
+                                        "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "KEEP_ALL",
+                                          "KEEP_LAST"
+                                        ]
+                                      },
+                                      "DdsHistoryOrderDepth": {
+                                        "type": "integer",
+                                        "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 1
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] HISTORY QoS policy.",
+                                    "required": [
+                                      "DdsHistoryKind",
+                                      "DdsHistoryOrderDepth"
+                                    ]
+                                  },
+                                  "DdsLatencyBudget": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsLatencyBudgetDuration": {
+                                        "type": "number",
+                                        "description": "See \"LATENCY_BUDGET\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] LATENCY_BUDGET QoS policy.",
+                                    "required": [
+                                      "DdsLatencyBudgetDuration"
+                                    ]
+                                  },
+                                  "DdsLiveliness": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsLivelinessLeaseDuration": {
+                                        "type": "number",
+                                        "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      },
+                                      "DdsLivenessKind": {
+                                        "type": "string",
+                                        "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "AUTOMATIC",
+                                          "MANUAL_BY_PARTICIPANT",
+                                          "MANUAL_BY_TOPIC"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] LIVELINESS QoS policy.",
+                                    "required": [
+                                      "DdsLivelinessLeaseDuration",
+                                      "DdsLivenessKind"
+                                    ]
+                                  },
+                                  "DdsOwnership": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsOwnershipKind": {
+                                        "type": "string",
+                                        "description": "See \"OWNERSHIP\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "EXCLUSIVE",
+                                          "SHARED"
+                                        ]
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] OWNERSHIP QoS policy.",
+                                    "required": [
+                                      "DdsOwnershipKind"
+                                    ]
+                                  },
+                                  "DdsReaderDataLifecycle": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsAutopurgeDisposedSamplesDelay": {
+                                        "type": "integer",
+                                        "description": "See \"READER_DATA_LIFECYCLE\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      },
+                                      "DdsAutopurgeNowriterSamplesDelay": {
+                                        "type": "integer",
+                                        "description": "See \"READER_DATA_LIFECYCLE\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] READER_DATA_LIFECYCLE QoS policy.",
+                                    "required": [
+                                      "DdsAutopurgeDisposedSamplesDelay",
+                                      "DdsAutopurgeNowriterSamplesDelay"
+                                    ]
+                                  },
+                                  "DdsReliability": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsReliabilityKind": {
+                                        "type": "string",
+                                        "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}].",
+                                        "enum": [
+                                          "BEST_EFFORT",
+                                          "RELIABLE"
+                                        ]
+                                      },
+                                      "DdsReliabilityMaxBlockingTime": {
+                                        "type": "number",
+                                        "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534,
+                                        "default": 0.1
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] RELIABILITY QoS policy.",
+                                    "required": [
+                                      "DdsReliabilityKind",
+                                      "DdsReliabilityMaxBlockingTime"
+                                    ]
+                                  },
+                                  "DdsResourceLimits": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsResouceLimitsMaxInstances": {
+                                        "type": "integer",
+                                        "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      },
+                                      "DdsResouceLimitsMaxSamples": {
+                                        "type": "integer",
+                                        "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      },
+                                      "DdsResouceLimitsMaxSamplesPerInstance": {
+                                        "type": "integer",
+                                        "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                        "minimum": 0,
+                                        "maximum": 65534,
+                                        "default": 65534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] RESOURCE_LIMITS QoS policy.",
+                                    "required": [
+                                      "DdsResouceLimitsMaxInstances",
+                                      "DdsResouceLimitsMaxSamples",
+                                      "DdsResouceLimitsMaxSamplesPerInstance"
+                                    ]
+                                  },
+                                  "DdsTimeBasedFilter": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsTimeBasedFilterMinimumSeparation": {
+                                        "type": "number",
+                                        "description": "See \"TIME_BASED_FILTER\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                        "minimum": 0,
+                                        "maximum": 65.534
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] TIME_BASED_FILTER QoS policy.",
+                                    "required": [
+                                      "DdsTimeBasedFilterMinimumSeparation"
+                                    ]
+                                  },
+                                  "DdsUserData": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DdsUserDataValue": {
+                                        "type": "string",
+                                        "description": "See \"USER_DATA\" chapter of DDS [cite{DDS}]."
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Describes the DDS [cite{DDS}] USER_DATA QoS policy.",
+                                    "required": [
+                                      "DdsUserDataValue"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "This container represents the configuration of QoS Profiles related to the current DdsDataReader."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container represents the configuration of one data reader. One subscriber can refer to one or more readers, but a reader can belong to one single subscriber.",
+                            "required": [
+                              "DdsDataReaderAppDataRxPduRef",
+                              "DdsDataReaderTopicRef"
+                            ]
+                          }
+                        },
+                        "DdsSubscriberQoS": {
+                          "type": "object",
+                          "properties": {
+                            "DdsEntityFactory": {
+                              "type": "object",
+                              "properties": {
+                                "DdsEntityFactoryAutoenableCreatedEntities": {
+                                  "type": "boolean",
+                                  "description": "See \"ENTITY_FACTORY\" chapter of DDS [cite{DDS}].",
+                                  "default": true
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] ENTITY_FACTORY QoS policy.",
+                              "required": [
+                                "DdsEntityFactoryAutoenableCreatedEntities"
+                              ]
+                            },
+                            "DdsGroupData": {
+                              "type": "object",
+                              "properties": {
+                                "DdsGroupDataValue": {
+                                  "type": "string",
+                                  "description": "See \"GROUP_DATA\" chapter of DDS [cite{DDS}]."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] GROUP_DATA QoS policy.",
+                              "required": [
+                                "DdsGroupDataValue"
+                              ]
+                            },
+                            "DdsPartition": {
+                              "type": "object",
+                              "properties": {
+                                "DdsPartitionName": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "description": "See \"PARTITION\" chapter of DDS [cite{DDS}]."
+                                  }
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] PARTITION QoS policy.",
+                              "required": [
+                                "DdsPartitionName"
+                              ]
+                            },
+                            "DdsPresentation": {
+                              "type": "object",
+                              "properties": {
+                                "DdsPresentationAccessScope": {
+                                  "type": "string",
+                                  "description": "See \"PRESENTATION\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "GROUP",
+                                    "INSTANCE",
+                                    "TOPIC"
+                                  ]
+                                },
+                                "DdsPresentationCoherentAccess": {
+                                  "type": "boolean",
+                                  "description": "See \"PRESENTATION\" chapter of DDS [cite{DDS}]."
+                                },
+                                "DdsPresentationOrderedAccess": {
+                                  "type": "boolean",
+                                  "description": "See \"PRESENTATION\" chapter of DDS [cite{DDS}]."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] PRESENTATION QoS policy.",
+                              "required": [
+                                "DdsPresentationAccessScope",
+                                "DdsPresentationCoherentAccess",
+                                "DdsPresentationOrderedAccess"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container represents the configuration of QoS Profiles related to the current Dds Subscriber."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container represents the configuration of a Subscriber.",
+                      "required": [
+                        "DdsDataReader"
+                      ]
+                    }
+                  },
+                  "DdsTopic": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DdsTopicName": {
+                          "type": "string",
+                          "description": "Identifies name of the Topic. Communication between publishers and subscribers is based on the topic name."
+                        },
+                        "DdsTopicImplementationType": {
+                          "type": "string",
+                          "description": "This reference selects the ImplementationDataType the topic is related. A Topic is used to publish a well-defined data type, described by the referenced ImplementationDataType. Note: if the Topic is related to a SenderReceiver communication, the reference to the ImplementationDataType shall exist",
+                          "$data": "IMPLEMENTATION-DATA-TYPE"
+                        },
+                        "DdsTopicQoS": {
+                          "type": "object",
+                          "properties": {
+                            "DdsDeadline": {
+                              "type": "object",
+                              "properties": {
+                                "DdsDeadlinePeriod": {
+                                  "type": "number",
+                                  "description": "See \"DEADLINE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                  "minimum": 0,
+                                  "maximum": 65.534
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] DEADLINE QoS policy.",
+                              "required": [
+                                "DdsDeadlinePeriod"
+                              ]
+                            },
+                            "DdsDestinationOrder": {
+                              "type": "object",
+                              "properties": {
+                                "DdsDestinationOrderKind": {
+                                  "type": "string",
+                                  "description": "See \"DESTINATION_ORDER\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "BY_RECEPTION_TIMESTAMP",
+                                    "BY_SOURCE_TIMESTAMP"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] DESTINATION_ORDER QoS policy.",
+                              "required": [
+                                "DdsDestinationOrderKind"
+                              ]
+                            },
+                            "DdsDurability": {
+                              "type": "object",
+                              "properties": {
+                                "DdsDurabilityKind": {
+                                  "type": "string",
+                                  "description": "See \"DURABILITY\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "PERSISTENT",
+                                    "TRANSIENT",
+                                    "TRANSIENT_LOCAL",
+                                    "VOLATILE"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] DURABILITY QoS policy.",
+                              "required": [
+                                "DdsDurabilityKind"
+                              ]
+                            },
+                            "DdsDurabilityService": {
+                              "type": "object",
+                              "properties": {
+                                "DdsDurabilityServiceCleanupDelay": {
+                                  "type": "number",
+                                  "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                  "minimum": 0,
+                                  "maximum": 65.534
+                                },
+                                "DdsDurabilityServiceHistoryDepth": {
+                                  "type": "integer",
+                                  "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534,
+                                  "default": 1
+                                },
+                                "DdsDurabilityServiceMaxInstances": {
+                                  "type": "integer",
+                                  "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534
+                                },
+                                "DdsDurabilityServiceMaxSamples": {
+                                  "type": "integer",
+                                  "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534
+                                },
+                                "DdsDurabilityServiceMaxSamplesPerInstance": {
+                                  "type": "integer",
+                                  "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534
+                                },
+                                "DdsDurabilityServiceHistoryKind": {
+                                  "type": "string",
+                                  "description": "See \"DURABILITY_SERVICE\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "KEEP_ALL",
+                                    "KEEP_LAST"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] DURABILITY_SERVICE QoS policy.",
+                              "required": [
+                                "DdsDurabilityServiceCleanupDelay",
+                                "DdsDurabilityServiceHistoryDepth",
+                                "DdsDurabilityServiceHistoryKind",
+                                "DdsDurabilityServiceMaxInstances",
+                                "DdsDurabilityServiceMaxSamples",
+                                "DdsDurabilityServiceMaxSamplesPerInstance"
+                              ]
+                            },
+                            "DdsHistory": {
+                              "type": "object",
+                              "properties": {
+                                "DdsHistoryKind": {
+                                  "type": "string",
+                                  "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "KEEP_ALL",
+                                    "KEEP_LAST"
+                                  ]
+                                },
+                                "DdsHistoryOrderDepth": {
+                                  "type": "integer",
+                                  "description": "See \"HISTORY\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534,
+                                  "default": 1
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] HISTORY QoS policy.",
+                              "required": [
+                                "DdsHistoryKind",
+                                "DdsHistoryOrderDepth"
+                              ]
+                            },
+                            "DdsLatencyBudget": {
+                              "type": "object",
+                              "properties": {
+                                "DdsLatencyBudgetDuration": {
+                                  "type": "number",
+                                  "description": "See \"LATENCY_BUDGET\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                  "minimum": 0,
+                                  "maximum": 65.534
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] LATENCY_BUDGET QoS policy.",
+                              "required": [
+                                "DdsLatencyBudgetDuration"
+                              ]
+                            },
+                            "DdsLifespan": {
+                              "type": "object",
+                              "properties": {
+                                "DdsLifespanDuration": {
+                                  "type": "number",
+                                  "description": "See \"LIFESPAN\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                  "minimum": 0,
+                                  "maximum": 65.534
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] LIFESPAN QoS policy.",
+                              "required": [
+                                "DdsLifespanDuration"
+                              ]
+                            },
+                            "DdsLiveliness": {
+                              "type": "object",
+                              "properties": {
+                                "DdsLivelinessLeaseDuration": {
+                                  "type": "number",
+                                  "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                  "minimum": 0,
+                                  "maximum": 65.534
+                                },
+                                "DdsLivenessKind": {
+                                  "type": "string",
+                                  "description": "See \"LIVELINESS\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "AUTOMATIC",
+                                    "MANUAL_BY_PARTICIPANT",
+                                    "MANUAL_BY_TOPIC"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] LIVELINESS QoS policy.",
+                              "required": [
+                                "DdsLivelinessLeaseDuration",
+                                "DdsLivenessKind"
+                              ]
+                            },
+                            "DdsOwnership": {
+                              "type": "object",
+                              "properties": {
+                                "DdsOwnershipKind": {
+                                  "type": "string",
+                                  "description": "See \"OWNERSHIP\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "EXCLUSIVE",
+                                    "SHARED"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] OWNERSHIP QoS policy.",
+                              "required": [
+                                "DdsOwnershipKind"
+                              ]
+                            },
+                            "DdsReliability": {
+                              "type": "object",
+                              "properties": {
+                                "DdsReliabilityKind": {
+                                  "type": "string",
+                                  "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}].",
+                                  "enum": [
+                                    "BEST_EFFORT",
+                                    "RELIABLE"
+                                  ]
+                                },
+                                "DdsReliabilityMaxBlockingTime": {
+                                  "type": "number",
+                                  "description": "See \"RELIABILITY\" chapter of DDS [cite{DDS}]. Time given in seconds.",
+                                  "minimum": 0,
+                                  "maximum": 65.534,
+                                  "default": 0.1
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] RELIABILITY QoS policy.",
+                              "required": [
+                                "DdsReliabilityKind",
+                                "DdsReliabilityMaxBlockingTime"
+                              ]
+                            },
+                            "DdsResourceLimits": {
+                              "type": "object",
+                              "properties": {
+                                "DdsResouceLimitsMaxInstances": {
+                                  "type": "integer",
+                                  "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534,
+                                  "default": 65534
+                                },
+                                "DdsResouceLimitsMaxSamples": {
+                                  "type": "integer",
+                                  "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534,
+                                  "default": 65534
+                                },
+                                "DdsResouceLimitsMaxSamplesPerInstance": {
+                                  "type": "integer",
+                                  "description": "See \"RESOURCE_LIMITS\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534,
+                                  "default": 65534
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] RESOURCE_LIMITS QoS policy.",
+                              "required": [
+                                "DdsResouceLimitsMaxInstances",
+                                "DdsResouceLimitsMaxSamples",
+                                "DdsResouceLimitsMaxSamplesPerInstance"
+                              ]
+                            },
+                            "DdsTopicData": {
+                              "type": "object",
+                              "properties": {
+                                "DdsTopicDataValue": {
+                                  "type": "string",
+                                  "description": "See \"TOPIC_DATA\" chapter of DDS [cite{DDS}]."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] TOPIC_DATA QoS policy.",
+                              "required": [
+                                "DdsTopicDataValue"
+                              ]
+                            },
+                            "DdsTransportPriority": {
+                              "type": "object",
+                              "properties": {
+                                "DdsTransportPriorityValue": {
+                                  "type": "integer",
+                                  "description": "See \"TRANSPORT_PRIORITY\" chapter of DDS [cite{DDS}].",
+                                  "minimum": 0,
+                                  "maximum": 65534,
+                                  "default": 0
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Describes the DDS [cite{DDS}] TRANSPORT_PRIORITY QoS policy.",
+                              "required": [
+                                "DdsTransportPriorityValue"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container contains the configuration of the QoS supported by the DdsTopic"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container represents the configuration of one Topic.",
+                      "required": [
+                        "DdsTopicName"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container represents the configuration of one single Domain Participant hosted within the current node. One node can contain more than one Domain Participant.",
+                "required": [
+                  "DdsDomainId",
+                  "DdsDomainParticipantId"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of DDS Domain Participants.",
+          "required": [
+            "DdsDomainParticipant"
+          ]
+        },
+        "DdsRxQueueCollection": {
+          "type": "object",
+          "properties": {
+            "DdsRxQueue": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DdsQueueAlgorithm": {
+                    "type": "string",
+                    "description": "Single queue scheduling algorithm",
+                    "enum": [
+                      "FIFO",
+                      "LIFO",
+                      "VENDOR_SPECIFIC"
+                    ]
+                  },
+                  "DdsRxQueuePeriod": {
+                    "type": "number",
+                    "description": "Scheduling period of the single queue. Time given in seconds.",
+                    "minimum": 0,
+                    "maximum": 65.534
+                  },
+                  "DdsRxQueueSize": {
+                    "type": "integer",
+                    "description": "Queue size in bytes",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DdsRxQueueMulticastPduRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to a reception multicast lower layer PDU to be stored in the given queue.",
+                      "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsDomainParticipantMulticastRtpsPduCollection/DdsRtpsMulticastDataRxPdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsDomainParticipantMulticastRtpsPduCollection/DdsRtpsMulticastDataRxPdu"
+                      }
+                    }
+                  },
+                  "DdsRxQueueUnicastPduRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to a reception unicast lower layer Pdu to be stored in the given queue.",
+                      "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsDomainParticipantUnicastRtpsPduCollection/DdsRtpsDataRxPdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsDomainParticipantCollection/DdsDomainParticipant/DdsDomainParticipantUnicastRtpsPduCollection/DdsRtpsDataRxPdu"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The queue used to save DdsRtpsDataRxPdus from PduR (as lower) to DDS. One single queue can be used to save one or more DdsRtpsDataRxPdus.",
+                "required": [
+                  "DdsQueueAlgorithm",
+                  "DdsRxQueuePeriod",
+                  "DdsRxQueueSize"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of Rx queues.",
+          "required": [
+            "DdsRxQueue"
+          ]
+        },
+        "DdsTxQueueCollection": {
+          "type": "object",
+          "properties": {
+            "DdsTxQueue": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DdsQueueAlgorithm": {
+                    "type": "string",
+                    "description": "Single queue scheduling algorithm",
+                    "enum": [
+                      "FIFO",
+                      "LIFO",
+                      "VENDOR_SPECIFIC"
+                    ]
+                  },
+                  "DdsTxQueuePeriod": {
+                    "type": "number",
+                    "description": "Scheduling period of the single queue. Time given in seconds.",
+                    "minimum": 0,
+                    "maximum": 65.534
+                  },
+                  "DdsTxQueueSize": {
+                    "type": "integer",
+                    "description": "Queue size in bytes",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DdsTxQueuePduRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to a transmission upper layer PDU to be stored in the given queue.",
+                      "$data": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsAppDataTxPduCollection/DdsAppDataTxPdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Dds/DdsConfig/DdsAppDataTxPduCollection/DdsAppDataTxPdu"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The queue used to save DdsAppDataTxPdus from PduR (as upper) to DDS. One single queue can be used to save one or more DdsAppDataTxPdus.",
+                "required": [
+                  "DdsQueueAlgorithm",
+                  "DdsTxQueuePduRef",
+                  "DdsTxQueuePeriod",
+                  "DdsTxQueueSize"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of Tx queues.",
+          "required": [
+            "DdsTxQueue"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Dds module."
+    },
+    "DdsGeneral": {
+      "type": "object",
+      "properties": {
+        "DdsDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "DdsMainRxFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the cycle time in seconds of the periodic call of the Dds_MainFunction_Rx.",
+          "minimum": 0
+        },
+        "DdsMainTxFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the cycle time in seconds of the periodic call of the Dds_MainFunction_Tx.",
+          "minimum": 0
+        },
+        "DdsSynchronizedTimeBaseRef": {
+          "type": "string",
+          "description": "Reference to a StbM Synchronized Time Base.",
+          "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container lists the general configuration parameters for the Dds module.",
+      "required": [
+        "DdsDevErrorDetect",
+        "DdsMainRxFunctionPeriod",
+        "DdsMainTxFunctionPeriod"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Dds module.",
+  "required": [
+    "DdsConfig",
+    "DdsGeneral"
+  ]
+}

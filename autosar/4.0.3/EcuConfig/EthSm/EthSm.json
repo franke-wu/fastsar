@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthSmGeneral": {
+      "type": "object",
+      "properties": {
+        "EthSmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables and disables the development errer detection and notification mechanism."
+        },
+        "EthSmDummyMode": {
+          "type": "boolean",
+          "description": "Disables the API to the EthIf. The API to the ComM is available but the functionality is deactivated. The function calls from the ComM will be answered with the return value E_OK."
+        },
+        "EthSmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables and disables the version info API."
+        },
+        "EthSmMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period in seconds that the MainFunction has to be triggered with.",
+          "minimum": 0.005,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global parameter of the Ethernet State Manager.",
+      "required": [
+        "EthSmDevErrorDetect",
+        "EthSmDummyMode",
+        "EthSmMainFunctionPeriod",
+        "EthSmVersionInfoApi"
+      ]
+    },
+    "EthSmNetwork": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "EthSmConfirmationTimeout": {
+            "type": "number",
+            "description": "Timeout in seconds for the calls to EthIf:",
+            "minimum": 0
+          },
+          "EthSMComMNetworkHandleRef": {
+            "type": "string",
+            "description": "Unique handle to identify one certain Ethernet network. Reference to one of the network handles configured for the ComM."
+          },
+          "EthSmControllerId": {
+            "type": "string",
+            "description": "ID of the Ethernet controller assigned to the configured network handle. Reference to one of the controllers of Eth configuration."
+          },
+          "EthSmTransceiverId": {
+            "type": "string",
+            "description": "ID of the ethernet transceiver assigned to the configured network handle. Reference to one of the transceivers of EthTrcv configuration."
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the Ethernet network-specific parameters of each Ethernet network. It also contains the controller and transceiver IDs assigned to a Ethernet network.",
+        "required": [
+          "EthSMComMNetworkHandleRef",
+          "EthSmConfirmationTimeout",
+          "EthSmControllerId",
+          "EthSmTransceiverId"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Ethernet State Manager",
+  "required": [
+    "EthSmGeneral",
+    "EthSmNetwork"
+  ]
+}

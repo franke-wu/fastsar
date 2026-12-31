@@ -1,0 +1,536 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinIfGeneral": {
+      "type": "object",
+      "properties": {
+        "LinIfCancelTransmitSupported": {
+          "type": "boolean",
+          "description": "Global Pre-Compile Switch to reliably prevent the generation of the dummy LinIf_CancelTransmit API."
+        },
+        "LinIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF."
+        },
+        "LinIfMultipleDriversSupported": {
+          "type": "boolean",
+          "description": "States if multiple drivers are included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if multiple drivers are not used."
+        },
+        "LinIfMultipleTrcvDriverSupported": {
+          "type": "boolean",
+          "description": "States if multiple transceiver drivers are included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if multiple transceiver drivers are not used."
+        },
+        "LinIfNcOptionalRequestSupported": {
+          "type": "boolean",
+          "description": "States if the node configuration commands Assign NAD and Conditional Change NAD are supported."
+        },
+        "LinIfTpSupported": {
+          "type": "boolean",
+          "description": "States if the TP is included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if the TP is not used."
+        },
+        "LinIfTrcvDriverSupported": {
+          "type": "boolean",
+          "description": "States if transceiver drivers are included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if transceiver drivers are not used."
+        },
+        "LinIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the LinIf_GetVersionInfo function ON or OFF."
+        },
+        "LinIfPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "LinIfCancelTransmitSupported",
+        "LinIfDevErrorDetect",
+        "LinIfMultipleDriversSupported",
+        "LinIfMultipleTrcvDriverSupported",
+        "LinIfNcOptionalRequestSupported",
+        "LinIfTpSupported",
+        "LinIfTrcvDriverSupported",
+        "LinIfVersionInfoApi"
+      ]
+    },
+    "LinIfGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "LinIfTimeBase": {
+          "type": "number",
+          "description": "The delay between processing two frames is a multiple of the LIN Interface time-base in seconds.",
+          "minimum": 0,
+          "maximum": 0.255
+        },
+        "LinIfChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinIfChannelId": {
+                "type": "integer",
+                "description": "This parameter holds the unique channel index value. The value shall be the same as the ComMChannelId of the ComMChannel referenced by LinIfComMNetworkHandleRef.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "LinIfGotoSleepConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the goto-sleep command shall be sent.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfScheduleRequestConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the successfully performed schedule table change.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfStartupState": {
+                "type": "string",
+                "description": "Defines the state of each LIN channel after startup",
+                "enum": [
+                  "NORMAL",
+                  "SLEEP"
+                ]
+              },
+              "LinIfWakeupConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the wake-up shall be sent.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfChannelRef": {
+                "type": "string",
+                "description": "Reference to the used channel in Lin."
+              },
+              "LinIfComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Unique handle to identify one certain LIN network. Reference to one of the network handles configured for the ComM."
+              },
+              "LinIfFrame": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LinIfChecksumType": {
+                      "type": "string",
+                      "description": "Type of checksum that the frame is using.",
+                      "enum": [
+                        "CLASSIC",
+                        "ENHANCED"
+                      ]
+                    },
+                    "LinIfFrameType": {
+                      "type": "string",
+                      "description": "Type of frame that is described (e.g. sporadic frame).",
+                      "enum": [
+                        "ASSIGN",
+                        "ASSIGN_FRAME_ID_RANGE",
+                        "ASSIGN_NAD",
+                        "CONDITIONAL",
+                        "EVENT_TRIGGERED",
+                        "FREE",
+                        "MRF",
+                        "SAVE_CONFIGURATION",
+                        "SPORADIC",
+                        "SRF",
+                        "UNASSIGN",
+                        "UNCONDITIONAL"
+                      ]
+                    },
+                    "LinIfLength": {
+                      "type": "integer",
+                      "description": "Length of the LIN SDU in bytes.",
+                      "minimum": 1,
+                      "maximum": 8
+                    },
+                    "LinIfPid": {
+                      "type": "integer",
+                      "description": "Protected ID of the LIN frame. There is no reason to calculate the Parity in run-time.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinIfFixedFrameSdu": {
+                      "type": "object",
+                      "properties": {
+                        "LinIfFixedFrameSduByte": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "LinIfFixedFrameSduBytePos": {
+                                "type": "integer",
+                                "description": "Index of the Byte in the SDU (response) 8 byte array.",
+                                "minimum": 0,
+                                "maximum": 7
+                              },
+                              "LinIfFixedFrameSduByteVal": {
+                                "type": "integer",
+                                "description": "Byte value in the SDU (response) 8-byte array.",
+                                "minimum": 0,
+                                "maximum": 255
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container represents a byte within the 8 byte array.",
+                            "required": [
+                              "LinIfFixedFrameSduBytePos",
+                              "LinIfFixedFrameSduByteVal"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "In case this is a fixed frame this is the SDU (response).",
+                      "required": [
+                        "LinIfFixedFrameSduByte"
+                      ]
+                    },
+                    "LinIfSubstitutionFrames": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "LinIfFramePriority": {
+                            "type": "integer",
+                            "description": "Priority of an unconditional frame if used as a sporadic frame.",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "LinIfSubstitutionFrameRef": {
+                            "type": "string",
+                            "description": "Reference to an unconditional Frame that can be sent in a sporadic Frame slot.",
+                            "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "List of unconditional Frames that can be sent in a sporadic Frame slot.",
+                        "required": [
+                          "LinIfFramePriority",
+                          "LinIfSubstitutionFrameRef"
+                        ]
+                      }
+                    },
+                    "LinIfPduDirection": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Direction of the frame",
+                      "oneOf": [
+                        {
+                          "title": "LinIfInternalPdu",
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "Represents a Diagnostic or Configuration frame : no Message ID (no PduId)."
+                        },
+                        {
+                          "title": "LinIfRxPdu",
+                          "type": "object",
+                          "properties": {
+                            "LinIfRxIndicationUL": {
+                              "type": "string",
+                              "description": "This parameter defines the name of the <User_RxIndication>. This parameter depends on the parameter LinIfUserRxIndicationUL."
+                            },
+                            "LinIfUserRxIndicationUL": {
+                              "type": "string",
+                              "description": "This parameter defines the upper layer (UL) module to which the indication of the successfully received LINRXPDUID has to be routed via <User_RxIndication>.",
+                              "enum": [
+                                "CDD",
+                                "PDUR"
+                              ]
+                            },
+                            "LinIfRxPduRef": {
+                              "type": "string",
+                              "description": "Reference to the PDU that is received in this frame.",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "represents a received PDU/frame",
+                          "required": [
+                            "LinIfRxPduRef",
+                            "LinIfUserRxIndicationUL"
+                          ]
+                        },
+                        {
+                          "title": "LinIfSlaveToSlavePdu",
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "represents a slave-to-slave PDU/frame. Master does only send the header but doesn't receive the response."
+                        },
+                        {
+                          "title": "LinIfTxPdu",
+                          "type": "object",
+                          "properties": {
+                            "LinIfTxConfirmationUL": {
+                              "type": "string",
+                              "description": "This parameter defines the name of the <User_TxConfirmation>. This parameter depends on the parameter LinIfUserTxUL."
+                            },
+                            "LinIfTxTriggerTransmitUL": {
+                              "type": "string",
+                              "description": "This parameter defines the name of the <User_TriggerTransmit>. This parameter  depends on the parameter LinIfUserTxUL. If LinIfUserTxUL equals PDUR, the name  of the <User_TriggerTransmit> is fixed."
+                            },
+                            "LinIfTxPduId": {
+                              "type": "integer",
+                              "description": "Identifier of the Pdu for the upper layer.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "LinIfUserTxUL": {
+                              "type": "string",
+                              "description": "This parameter defines the upper layer (UL) module to which the trigger of the transmitted LinTxPdu (via the <User_TriggerTransmit>) or the confirmation of the successfully transmitted LinTxPdu has to be routed (via the <User_TxConfirmation>).",
+                              "enum": [
+                                "CDD",
+                                "PDUR"
+                              ]
+                            },
+                            "LinIfTxPduRef": {
+                              "type": "string",
+                              "description": "Reference to the PDU that is transmitted in this frame.",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "represents a transmitted PDU/frame",
+                          "required": [
+                            "LinIfTxPduId",
+                            "LinIfTxPduRef",
+                            "LinIfUserTxUL"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Generic container for all types of LIN frames. The shortName of this container is used as LinIfFrameName.",
+                  "required": [
+                    "LinIfChecksumType",
+                    "LinIfFrameType",
+                    "LinIfLength",
+                    "LinIfPduDirection",
+                    "LinIfPid"
+                  ]
+                }
+              },
+              "LinIfMaster": {
+                "type": "object",
+                "properties": {
+                  "LinIfClusterTimeBase": {
+                    "type": "number",
+                    "description": "Defines a time-base for one LIN cluster in seconds (normally 0.002, 0.005 or 0.010s).",
+                    "minimum": 0,
+                    "maximum": 0.255
+                  },
+                  "LinIfJitter": {
+                    "type": "number",
+                    "description": "The jitter specifies the differences between the maximum and minimum delay from time base tick to the header sending start point in seconds.",
+                    "minimum": 0,
+                    "maximum": 0.255
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Each Master can only be connected to one physical channel. This could be compared to the Node parameter in a LDF file.",
+                "required": [
+                  "LinIfClusterTimeBase",
+                  "LinIfJitter"
+                ]
+              },
+              "LinIfScheduleTable": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LinIfResumePosition": {
+                      "type": "string",
+                      "description": "Defines, where a schedule table shall be proceeded in case if it has been interrupted by a RUN-ONCE table.",
+                      "enum": [
+                        "CONTINUE_AT_IT_POINT",
+                        "START_FROM_BEGINNING"
+                      ]
+                    },
+                    "LinIfRunMode": {
+                      "type": "string",
+                      "description": "The schedule table can be executed in two different modes.",
+                      "enum": [
+                        "RUN_CONTINUOUS",
+                        "RUN_ONCE"
+                      ]
+                    },
+                    "LinIfScheduleMode": {
+                      "type": "string",
+                      "description": "The schedule table can be executed in three different modes.",
+                      "enum": [
+                        "LINTP_APPLICATIVE_SCHEDULE",
+                        "LINTP_DIAG_REQUEST",
+                        "LINTP_DIAG_RESPONSE"
+                      ]
+                    },
+                    "LinIfScheduleTableIndex": {
+                      "type": "integer",
+                      "description": "This is the unique index used by upper layers to identify a schedule. Note that the NULL_SCHEDULE for each channel has index 0.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinIfScheduleTableName": {
+                      "type": "string",
+                      "description": "Optional schedule name used to cross-reference with a LDF. This parameter shall always be accompanied by LIN_IF_SCHEDULE_INDEX."
+                    },
+                    "LinIfEntry": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "LinIfDelay": {
+                            "type": "number",
+                            "description": "Delay to next entry in schedule table in seconds.",
+                            "minimum": 0,
+                            "maximum": 0.255
+                          },
+                          "LinIfEntryIndex": {
+                            "type": "integer",
+                            "description": "Position of the Frame Entry in the Schedule Table. The first entry index in the schedule table is 0.",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "LinIfCollisionResolvingRef": {
+                            "type": "string",
+                            "description": "Reference to the schedule table, which resolves the collision.",
+                            "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable"
+                          },
+                          "LinIfFrameRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to the frames that belong to this schedule table entry.",
+                              "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Describes an entry in the schedule table (also known as Frame Slot).",
+                        "required": [
+                          "LinIfDelay",
+                          "LinIfEntryIndex",
+                          "LinIfFrameRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Describes a schedule table. Each LinIfChannel may have several schedule tables. Each schedule table can only be connected to one channel.",
+                  "required": [
+                    "LinIfResumePosition",
+                    "LinIfRunMode",
+                    "LinIfScheduleMode",
+                    "LinIfScheduleTableIndex"
+                  ]
+                }
+              },
+              "LinIfSlave": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LinIfConfiguredNad": {
+                      "type": "integer",
+                      "description": "Definition of the initial node address",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinIfFunctionId": {
+                      "type": "integer",
+                      "description": "LIN function ID",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinIfSupplierId": {
+                      "type": "integer",
+                      "description": "LIN Supplier ID",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "LinIfVariant": {
+                      "type": "integer",
+                      "description": "Specifies the Variant ID",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinIfProtocolVersion": {
+                      "type": "string",
+                      "description": "Defines the LIN Protocol version which is used by the slave."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The Node attributes of the Slaves are provided with these parameter. The ShortName of this container is used as LinIfNodeName.",
+                  "required": [
+                    "LinIfConfiguredNad",
+                    "LinIfFunctionId",
+                    "LinIfProtocolVersion",
+                    "LinIfSupplierId",
+                    "LinIfVariant"
+                  ]
+                }
+              },
+              "LinIfTransceiverDrvConfig": {
+                "type": "object",
+                "properties": {
+                  "LinIfTrcvWakeupNotification": {
+                    "type": "boolean",
+                    "description": "Selects whether wakeup indication notification is supported.",
+                    "default": false
+                  },
+                  "LinIfTrcvIdRef": {
+                    "type": "string",
+                    "description": "Logical handle of the underlying LIN transceiver to be served by the LIN Interface."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of all addressed LIN transceivers by each underlying LIN Transceiver Driver.",
+                "required": [
+                  "LinIfTrcvIdRef",
+                  "LinIfTrcvWakeupNotification"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "LinIfChannelId",
+              "LinIfChannelRef",
+              "LinIfComMNetworkHandleRef",
+              "LinIfGotoSleepConfirmationUL",
+              "LinIfMaster",
+              "LinIfScheduleRequestConfirmationUL",
+              "LinIfScheduleTable",
+              "LinIfStartupState",
+              "LinIfWakeupConfirmationUL"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameter of the LinIf.",
+      "required": [
+        "LinIfChannel",
+        "LinIfTimeBase"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the LinIf (LIN Interface) module.",
+  "required": [
+    "LinIfGeneral",
+    "LinIfGlobalConfig"
+  ]
+}

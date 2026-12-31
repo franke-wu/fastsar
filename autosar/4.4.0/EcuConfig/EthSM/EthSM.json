@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthSMGeneral": {
+      "type": "object",
+      "properties": {
+        "EthSMDataLinkInfoApi": {
+          "type": "boolean",
+          "description": "Enables and disables the API: ISO15118Chrg_DataLinkIndication Tags: atp.Status=draft",
+          "default": false
+        },
+        "EthSMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EthSMDummyMode": {
+          "type": "boolean",
+          "description": "Disables the API to the EthIf. The API to the ComM is available but the functionality is deactivated. The function calls from the ComM will be answered with the return value E_OK."
+        },
+        "EthSMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables and disables the version info API.",
+          "default": false
+        },
+        "EthSMMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period in seconds that the MainFunction has to be triggered with.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global parameter of the Ethernet State Manager.",
+      "required": [
+        "EthSMDataLinkInfoApi",
+        "EthSMDevErrorDetect",
+        "EthSMDummyMode",
+        "EthSMMainFunctionPeriod",
+        "EthSMVersionInfoApi"
+      ]
+    },
+    "EthSMNetwork": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "EthSMForwardSilentCommunicationEnabled": {
+            "type": "boolean",
+            "description": "Specifies if a request COMM_SILENT_COMMUNICATION shall be forwarded to the corresponding EthIfController. If the parameter is set to TRUE and EthSM in called with COMM_SILENT_COMMUNICATION, then EthSM call the corresponding EthIfController with ETH_MODE_ACTIVE_TX_OFFLINE to reject any transmission request. Therefore, only reception handling of Ethernet frames is performed. If the parameter is set to FALSE and EthSM in called with COMM_SILENT_COMMUNICATION, then EthSM will NOT forward the call to EthIf. Therefore, transmission AND reception handling of Ethernet frames is performed.",
+            "default": false
+          },
+          "EthSMTcpIpUsed": {
+            "type": "boolean",
+            "description": "Specifies if the interaction with a TcpIp module is enabled or disabled for the EthSMNetwork",
+            "default": true
+          },
+          "EthSMWakeupSleepOnDatalineEnabled": {
+            "type": "boolean",
+            "description": "Specifies if an active communication request shall be forwarded to the lower layer to trigger a wake-up on the Ethernet network, e.g. trigger a wake-up on dataline if OA TC10 compliant Ethernet hardware is used. If the parameter is set to TRUE and EthSM in called with COMM_FULL_COMMUNICATION_WITH_WAKEUP_REQUEST, then EthSM call the corresponding EthIfController everytime with ETH_MODE_ACTIVE_WITH_WAKEUP_REQUEST to trigger an wake-up request in the lower layer.",
+            "default": false
+          },
+          "EthSMComMNetworkHandleRef": {
+            "type": "string",
+            "description": "Unique handle to identify one certain Ethernet network. Reference to one of the network handles configured for the ComM.",
+            "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+            }
+          },
+          "EthSMEthIfControllerRef": {
+            "type": "string",
+            "description": "Reference to EthIfCtrl container where a ETH controller and transceiver (optional) combination is configured.",
+            "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+            }
+          },
+          "EthSMDemEventParameterRefs": {
+            "type": "object",
+            "properties": {
+              "ETHSM_E_LINK_DOWN": {
+                "type": "string",
+                "description": "Reference to configured DEM event to report bus off errors for this Eth network.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the Ethernet network-specific parameters of each Ethernet network. It also contains the reference to combination of controller and transceiver assigned to an Ethernet network.",
+        "required": [
+          "EthSMComMNetworkHandleRef",
+          "EthSMEthIfControllerRef",
+          "EthSMForwardSilentCommunicationEnabled",
+          "EthSMTcpIpUsed",
+          "EthSMWakeupSleepOnDatalineEnabled"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Ethernet State Manager",
+  "required": [
+    "EthSMGeneral",
+    "EthSMNetwork"
+  ]
+}

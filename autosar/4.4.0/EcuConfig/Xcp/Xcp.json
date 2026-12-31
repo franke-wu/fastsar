@@ -1,0 +1,608 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "XcpConfig": {
+      "type": "object",
+      "properties": {
+        "XcpCommunicationChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "XcpChannelRxPduRef": {
+                "type": "string",
+                "description": "Optional reference to the XCP Rx PDU.",
+                "$data": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpPdu/XcpRxPdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpPdu/XcpRxPdu"
+                }
+              },
+              "XcpChannelTxPduRef": {
+                "type": "string",
+                "description": "Reference to the XCP Tx PDU.",
+                "$data": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpPdu/XcpTxPdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpPdu/XcpTxPdu"
+                }
+              },
+              "XcpComMChannelRef": {
+                "type": "string",
+                "description": "Reference to the ComM channel the PDUs belong to.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container represents the configuration of the communication channel of XCP.",
+            "required": [
+              "XcpChannelTxPduRef",
+              "XcpComMChannelRef"
+            ]
+          }
+        },
+        "XcpDaqList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "XcpDaqListNumber": {
+                "type": "integer",
+                "description": "Index number of the DAQ list",
+                "minimum": 0,
+                "maximum": 65534
+              },
+              "XcpMaxOdt": {
+                "type": "integer",
+                "description": "MAX_ODT indicates the maximum amount of ODTs in this DAQ list (STATIC configuration)",
+                "minimum": 0,
+                "maximum": 252
+              },
+              "XcpMaxOdtEntries": {
+                "type": "integer",
+                "description": "This parameter indicates the maximum amount of entries in an ODT of this DAQ list (STATIC configuration).",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "XcpDaqListType": {
+                "type": "string",
+                "description": "This indicates whether this DAQ list represents a DAQ or a STIM.",
+                "enum": [
+                  "DAQ",
+                  "DAQ_STIM",
+                  "STIM"
+                ]
+              },
+              "XcpDto": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "XcpDtoPid": {
+                      "type": "integer",
+                      "description": "Packet identifier (PID) of the DTO that identifies the ODT the content of the DTO.",
+                      "minimum": 0,
+                      "maximum": 251
+                    },
+                    "XcpDto2PduMapping": {
+                      "type": "string",
+                      "description": "This reference specifies the mapping of the DTO to the PDUs from the lower-layer interfaces (CanIf, FrIf, SoAd and Cdd). A reference to a XcpRxPdu is only feasible if the the DaqListType is DAQ_STIM. A reference to a XcpTxPdu is only feasible if the DaqListType is DAQ."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects data transfer object specific parameters for the DAQ list.",
+                  "required": [
+                    "XcpDto2PduMapping",
+                    "XcpDtoPid"
+                  ]
+                }
+              },
+              "XcpOdt": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "XcpOdtEntryMaxSize": {
+                      "type": "integer",
+                      "description": "This parameter indicates the upper limit for the size of the element described by an ODT entry. Depending on the DaqListType this ODT belongs to it describes the limit for a DAQ (MAX_ODT_ENTRY_SIZE_DAQ) or a STIM (MAX_ODT_ENTRY_SIZE_STIM).",
+                      "minimum": 0,
+                      "maximum": 254
+                    },
+                    "XcpOdtNumber": {
+                      "type": "integer",
+                      "description": "Index number of this ODT within the DAQ list.",
+                      "minimum": 0,
+                      "maximum": 251
+                    },
+                    "XcpOdt2DtoMapping": {
+                      "type": "string",
+                      "description": "This reference maps the ODT to the according DTO in which it will be transmitted.",
+                      "$data": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpDaqList/XcpDto",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpDaqList/XcpDto"
+                      }
+                    },
+                    "XcpOdtEntry": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "XcpOdtEntryAddress": {
+                            "type": "string",
+                            "description": "Memory address that the ODT entry is referencing to."
+                          },
+                          "XcpOdtEntryBitOffset": {
+                            "type": "integer",
+                            "description": "Represent the bit offset in case of the element represents status bit.",
+                            "minimum": 0,
+                            "maximum": 31
+                          },
+                          "XcpOdtEntryLength": {
+                            "type": "integer",
+                            "description": "Length of the referenced memory area that is referenced by the ODT entry.",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "XcpOdtEntryNumber": {
+                            "type": "integer",
+                            "description": "Index number of the ODT entry",
+                            "minimum": 0,
+                            "maximum": 254
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container collects all configuration parameters that comprise an ODT entry."
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains ODT-specific parameter for the DAQ list.",
+                  "required": [
+                    "XcpOdtEntry",
+                    "XcpOdtEntryMaxSize"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of the DAQs.",
+            "required": [
+              "XcpDaqListNumber",
+              "XcpDaqListType",
+              "XcpMaxOdt",
+              "XcpMaxOdtEntries"
+            ]
+          }
+        },
+        "XcpEventChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "XcpEventChannelConsistency": {
+                "type": "string",
+                "description": "Type of consistency used by event channel",
+                "enum": [
+                  "DAQ",
+                  "EVENT",
+                  "ODT"
+                ]
+              },
+              "XcpEventChannelTimeUnit": {
+                "type": "string",
+                "description": "This configuration parameter indicates the unit of the event channel time cycle.",
+                "enum": [
+                  "TIMESTAMP_UNIT_100MS",
+                  "TIMESTAMP_UNIT_100NS",
+                  "TIMESTAMP_UNIT_100PS",
+                  "TIMESTAMP_UNIT_100US",
+                  "TIMESTAMP_UNIT_10MS",
+                  "TIMESTAMP_UNIT_10NS",
+                  "TIMESTAMP_UNIT_10PS",
+                  "TIMESTAMP_UNIT_10US",
+                  "TIMESTAMP_UNIT_1MS",
+                  "TIMESTAMP_UNIT_1NS",
+                  "TIMESTAMP_UNIT_1PS",
+                  "TIMESTAMP_UNIT_1S",
+                  "TIMESTAMP_UNIT_1US"
+                ]
+              },
+              "XcpEventChannelType": {
+                "type": "string",
+                "description": "This configuration parameter indicates what kind of DAQ list can be allocated to this event channel.",
+                "enum": [
+                  "DAQ",
+                  "DAQ_STIM",
+                  "STIM"
+                ]
+              },
+              "XcpEventChannelMaxDaqList": {
+                "type": "integer",
+                "description": "Maximum amount of DAQ lists that are handled by this event channel.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "XcpEventChannelNumber": {
+                "type": "integer",
+                "description": "Index number of the event channel.",
+                "minimum": 0,
+                "maximum": 65534
+              },
+              "XcpEventChannelPriority": {
+                "type": "integer",
+                "description": "Priority of the event channel",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "XcpEventChannelTimeCycle": {
+                "type": "integer",
+                "description": "The event channel time cycle indicates which sampling period is used to process this event channel. A value of 0 means 'Not cyclic'.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "XcpEventChannelTriggeredDaqListRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "References all DAQ lists that are trigged by this event channel.",
+                  "$data": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpDaqList",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Xcp/XcpConfig/XcpDaqList"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of event channels on the XCP slave.",
+            "required": [
+              "XcpEventChannelConsistency",
+              "XcpEventChannelMaxDaqList",
+              "XcpEventChannelNumber",
+              "XcpEventChannelPriority",
+              "XcpEventChannelTimeCycle",
+              "XcpEventChannelType"
+            ]
+          }
+        },
+        "XcpPageSwitching": {
+          "type": "object",
+          "properties": {
+            "XcpSegment": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "XcpReferencePageAddress": {
+                    "type": "string",
+                    "description": "Memory address of the reference page (Page ID = 0)."
+                  },
+                  "XcpWorkingPageAddress": {
+                    "type": "string",
+                    "description": "Memory address address of the working page (Page ID = 1)."
+                  },
+                  "XcpSegmentLength": {
+                    "type": "integer",
+                    "description": "Length of the segment in bytes.",
+                    "minimum": 0,
+                    "maximum": 18446744073709552000
+                  },
+                  "XcpPage": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "XcpPageAddress": {
+                          "type": "string",
+                          "description": "Memory address of the optional page (Page ID = 2 ... 255)."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container represents configuration of the optional page element.",
+                      "required": [
+                        "XcpPageAddress"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container represents configuration of the page switching segment element.",
+                "required": [
+                  "XcpReferencePageAddress",
+                  "XcpSegmentLength",
+                  "XcpWorkingPageAddress"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container represents configuration of the page switching feature."
+        },
+        "XcpPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "Contains PDU information. A PDU may be either a transmission PDU or a reception PDU.",
+            "oneOf": [
+              {
+                "title": "XcpRxPdu",
+                "type": "object",
+                "properties": {
+                  "XcpRxPduId": {
+                    "type": "integer",
+                    "description": "ID of the PDU that will be received via a Xcp_<module>RxIndication.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "XcpRxPduRef": {
+                    "type": "string",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies received PDUs. Contains PDU information. A PDU may be either a transmission PDU or a reception PDU.",
+                "required": [
+                  "XcpRxPduId",
+                  "XcpRxPduRef"
+                ]
+              },
+              {
+                "title": "XcpTxPdu",
+                "type": "object",
+                "properties": {
+                  "XcpTxPduId": {
+                    "type": "integer",
+                    "description": "The PDU identifier, which has to be used by the lower layer BSW module for TxConfirmations or TriggerTransmits.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "XcpTxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the external PDU definition.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies transmission PDUs. Contains PDU information. A PDU may be either a transmission PDU or a reception PDU.",
+                "required": [
+                  "XcpTxPduId",
+                  "XcpTxPduRef"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR Xcp module.",
+      "required": [
+        "XcpDaqList",
+        "XcpEventChannel",
+        "XcpPdu"
+      ]
+    },
+    "XcpGeneral": {
+      "type": "object",
+      "properties": {
+        "XcpDaqConfigType": {
+          "type": "string",
+          "description": "Sets the DAQ_CONFIG_TYPE bit within the DAQ_PROPERTIES parameter to \"static\" or to \"dynamic\". If DAQ_STATIC is selected, the DAQ_CONFIG_TYPE bit is set to \"0\". If DAQ_DYNAMIC is selected, the DAQ_CONFIG_TYPE bit is set to \"1\".",
+          "enum": [
+            "DAQ_DYNAMIC",
+            "DAQ_STATIC"
+          ]
+        },
+        "XcpIdentificationFieldType": {
+          "type": "string",
+          "description": "Type of Identification Field the slave will use when transferring DAQ Packets to the master. The master has to use the same Type of Identification Field when transferring STIM Packets to the slave.",
+          "enum": [
+            "ABSOLUTE",
+            "RELATIVE_BYTE",
+            "RELATIVE_WORD",
+            "RELATIVE_WORD_ALIGNED"
+          ]
+        },
+        "XcpTimestampType": {
+          "type": "string",
+          "description": "This parameter indicates the number of bytes used for the timestamp field. In case No_TIME_STAMP is selected the timestamp field is not available.",
+          "enum": [
+            "FOUR_BYTE",
+            "NO_TIME_STAMP",
+            "ONE_BYTE",
+            "TWO_BYTE"
+          ]
+        },
+        "XcpTimestampUnit": {
+          "type": "string",
+          "description": "This parameter indicates the resolution of the data acquisition clock of the slave when transferring data to master.",
+          "enum": [
+            "TIMESTAMP_UNIT_100MS",
+            "TIMESTAMP_UNIT_100NS",
+            "TIMESTAMP_UNIT_100PS",
+            "TIMESTAMP_UNIT_100US",
+            "TIMESTAMP_UNIT_10MS",
+            "TIMESTAMP_UNIT_10NS",
+            "TIMESTAMP_UNIT_10PS",
+            "TIMESTAMP_UNIT_10US",
+            "TIMESTAMP_UNIT_1MS",
+            "TIMESTAMP_UNIT_1NS",
+            "TIMESTAMP_UNIT_1PS",
+            "TIMESTAMP_UNIT_1S",
+            "TIMESTAMP_UNIT_1US"
+          ]
+        },
+        "XcpDaqCount": {
+          "type": "integer",
+          "description": "Indicates the number of DAQ lists for dynamic configuration.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "XcpMaxCto": {
+          "type": "integer",
+          "description": "MAX_CTO shows the maximum length of a CTO packet in bytes.",
+          "minimum": 8,
+          "maximum": 255
+        },
+        "XcpMaxDto": {
+          "type": "integer",
+          "description": "MAX_DTO shows the maximum length of a DTO packet in bytes.",
+          "minimum": 8,
+          "maximum": 65535
+        },
+        "XcpMaxEventChannel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "XcpMinDaq": {
+          "type": "integer",
+          "description": "Indicates the number of predefined, read only DAQ lists on the XCP slave.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "XcpOdtCount": {
+          "type": "integer",
+          "description": "This parameter indicates the amount of ODTs of a DAQ list using dynamic DAQ list configuration.",
+          "minimum": 0,
+          "maximum": 252
+        },
+        "XcpOdtEntriesCount": {
+          "type": "integer",
+          "description": "Indicates the amount of entries into an ODT using dynamic DAQ list configuration.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "XcpOdtEntrySizeDaq": {
+          "type": "integer",
+          "description": "Indicates the size of an element described by an ODT entry to the DaqListType for a DAQ.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "XcpOdtEntrySizeStim": {
+          "type": "integer",
+          "description": "Indicates the size of an element described by an ODT entry to the DaqListType for a stim.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "XcpTimestampTicks": {
+          "type": "integer",
+          "description": "This parameter defines the timestamp that will increment based TIMESTAMP_TICKS per unit and wrap around if an overflow occurs.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "XcpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "XcpFlashProgrammingEnabled": {
+          "type": "boolean",
+          "description": "Enabling of XCP Flash programming functionality"
+        },
+        "XcpOnCanEnabled": {
+          "type": "boolean",
+          "description": "Enabling of XCPonCAN functionality"
+        },
+        "XcpOnCddEnabled": {
+          "type": "boolean",
+          "description": "Enabling of XCPonCdd functionality"
+        },
+        "XcpOnEthernetEnabled": {
+          "type": "boolean",
+          "description": "Enabling of XCPonEthernet functionality"
+        },
+        "XcpOnFlexRayEnabled": {
+          "type": "boolean",
+          "description": "Enabling of XCPonFlexRay functionality"
+        },
+        "XcpPrescalerSupported": {
+          "type": "boolean",
+          "description": "This parameter enables and disables the support for Prescaler support. True is Enabled, False is disabled"
+        },
+        "XcpSuppressTxSupport": {
+          "type": "boolean",
+          "description": "Switches the support of suppressing transmission of PDUs per communication channel on or off. TRUE: Suppressing of TxPDUs supported FALSE: Suppressing of TxPDUs not supported"
+        },
+        "XcpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables/disables the existence of the XCP_GetVersionInfo() API service. TRUE: XCP_GetVersionInfo() API service exists FALSE: XCP_GetVersionInfo() API service does not exist",
+          "default": false
+        },
+        "XcpMainFunctionPeriod": {
+          "type": "number",
+          "description": "The XCP does not require this information but the BSW scheduler, which invokes the main function, needs it in order to plan its tasks.",
+          "minimum": 0
+        },
+        "XcpCounterRef": {
+          "type": "string",
+          "description": "This parameter contains a reference to the counter, which is used by XCP.",
+          "$data": "/AUTOSAR/EcucDefs/Os/OsCounter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Os/OsCounter"
+          }
+        },
+        "XcpNvRamBlockIdRef": {
+          "type": "string",
+          "description": "This reference contains the link to a non-volatile memory block to be used in the feature \"RESUME MODE\" so this information has to be stored non volatile to be available directly after start-up of the ECU.",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the XCP.",
+      "required": [
+        "XcpCounterRef",
+        "XcpDaqConfigType",
+        "XcpDaqCount",
+        "XcpDevErrorDetect",
+        "XcpFlashProgrammingEnabled",
+        "XcpIdentificationFieldType",
+        "XcpMainFunctionPeriod",
+        "XcpMaxCto",
+        "XcpMaxDto",
+        "XcpMaxEventChannel",
+        "XcpMinDaq",
+        "XcpOdtCount",
+        "XcpOdtEntriesCount",
+        "XcpOdtEntrySizeDaq",
+        "XcpOdtEntrySizeStim",
+        "XcpOnCanEnabled",
+        "XcpOnCddEnabled",
+        "XcpOnEthernetEnabled",
+        "XcpOnFlexRayEnabled",
+        "XcpPrescalerSupported",
+        "XcpSuppressTxSupport",
+        "XcpTimestampTicks",
+        "XcpTimestampType",
+        "XcpTimestampUnit",
+        "XcpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the XCP module",
+  "required": [
+    "XcpConfig",
+    "XcpGeneral"
+  ]
+}

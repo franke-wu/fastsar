@@ -1,0 +1,251 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "McuGeneralConfiguration": {
+      "type": "object",
+      "properties": {
+        "McuDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "McuGetRamStateApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable/disable the API Mcu_GetRamState. (e.g. If the H/W does not support the functionality, this parameter can be used to disable the Api)."
+        },
+        "McuInitClock": {
+          "type": "boolean",
+          "description": "If this parameter is set to FALSE, the clock initialization has to be disabled from the MCU driver. This concept applies when there are some write once clock registers and a bootloader is present. If this parameter is set to TRUE, the MCU driver is responsible of the clock initialization.",
+          "default": true
+        },
+        "McuNoPll": {
+          "type": "boolean",
+          "description": "This parameter shall be set True, if the H/W does not have a PLL or the PLL circuitry is enabled after the power on without S/W intervention. In this case MCU_DistributePllClock has to be disabled and MCU_GetPllStatus has to return MCU_PLL_STATUS_UNDEFINED. Otherwise this parameters has to be set False",
+          "default": true
+        },
+        "McuPerformResetApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the use of the function Mcu_PerformReset()"
+        },
+        "McuVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information.",
+          "default": false
+        },
+        "McuEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the MCU driver to zero or multiple ECUC partition to make the driver API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration (parameters) of the MCU driver.",
+      "required": [
+        "McuDevErrorDetect",
+        "McuGetRamStateApi",
+        "McuInitClock",
+        "McuNoPll",
+        "McuPerformResetApi",
+        "McuVersionInfoApi"
+      ]
+    },
+    "McuModuleConfiguration": {
+      "type": "object",
+      "properties": {
+        "McuClockSrcFailureNotification": {
+          "type": "string",
+          "description": "Enables/Disables clock failure notification. In case this feature is not supported by HW the setting should be disabled.",
+          "enum": [
+            "DISABLED",
+            "ENABLED"
+          ]
+        },
+        "McuNumberOfMcuModes": {
+          "type": "integer",
+          "description": "This parameter shall represent the number of Modes available for the MCU. calculationFormula = Number of configured McuModeSettingConf",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "McuRamSectors": {
+          "type": "integer",
+          "description": "This parameter shall represent the number of RAM sectors available for the MCU. calculationFormula = Number of configured McuRamSectorSettingConf",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "McuResetSetting": {
+          "type": "integer",
+          "description": "This parameter relates to the MCU specific reset configuration. This applies to the function Mcu_PerformReset, which performs a microcontroller reset using the hardware feature of the microcontroller.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "McuClockSettingConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "McuClockSettingId": {
+                "type": "integer",
+                "description": "The Id of this McuClockSettingConfig to be used as argument for the API call \"Mcu_InitClock\".",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "McuClockReferencePoint": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "McuClockReferencePointFrequency": {
+                      "type": "number",
+                      "description": "This is the frequency for the specific instance of the McuClockReferencePoint container. It shall be given in Hz.",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines a reference point in the Mcu Clock tree. It defines the frequency which then can be used by other modules as an input value. Lower multiplicity is 1, as even in the simplest case (only one frequency is used), there is one frequency to be defined.",
+                  "required": [
+                    "McuClockReferencePointFrequency"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for the Clock settings of the MCU. Please see MCU031 for more information on the MCU clock settings.",
+            "required": [
+              "McuClockReferencePoint",
+              "McuClockSettingId"
+            ]
+          }
+        },
+        "McuDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "MCU_E_CLOCK_FAILURE": {
+              "type": "string",
+              "description": "Reference to configured DEM event to report \"Clock source failure\".",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+        },
+        "McuModeSettingConf": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "McuMode": {
+                "type": "integer",
+                "description": "The parameter represents the MCU Mode settings.",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for the Mode setting of the MCU. Please see MCU035 for more information on the MCU mode settings.",
+            "required": [
+              "McuMode"
+            ]
+          }
+        },
+        "McuRamSectorSettingConf": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "McuRamDefaultValue": {
+                "type": "integer",
+                "description": "This parameter shall represent the Data pre-setting to be initialized",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "McuRamSectionBaseAddress": {
+                "type": "integer",
+                "description": "This parameter shall represent the MCU RAM section base address",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "McuRamSectionSize": {
+                "type": "integer",
+                "description": "This parameter represents the MCU RAM Section size in bytes.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "McuRamSectionWriteSize": {
+                "type": "integer",
+                "description": "This parameter shall define the size in bytes of data which can be written into RAM at once.",
+                "minimum": 0,
+                "maximum": 4294967295,
+                "default": 8
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for the RAM Sector setting. Please see MCU030 for more information on RAM sec-tor settings.",
+            "required": [
+              "McuRamDefaultValue",
+              "McuRamSectionBaseAddress",
+              "McuRamSectionSize",
+              "McuRamSectionWriteSize"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration (parameters) of the MCU driver",
+      "required": [
+        "McuClockSettingConfig",
+        "McuClockSrcFailureNotification",
+        "McuModeSettingConf",
+        "McuNumberOfMcuModes",
+        "McuRamSectors"
+      ]
+    },
+    "McuPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "McuResetReasonConf": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "McuResetReason": {
+                "type": "integer",
+                "description": "The parameter represents the different type of reset that a Micro supports. This parameter is referenced by the parameter EcuMResetReason in the ECU State manager module.",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration for the different type of reset reason that can be retrieved from Mcu_GetResetReason Api.",
+            "required": [
+              "McuResetReason"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container holding all MCU specific published information parameters",
+      "required": [
+        "McuResetReasonConf"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Mcu (Microcontroller Unit) module.",
+  "required": [
+    "McuGeneralConfiguration",
+    "McuModuleConfiguration",
+    "McuPublishedInformation"
+  ]
+}

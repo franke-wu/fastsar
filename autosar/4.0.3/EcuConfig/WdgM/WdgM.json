@@ -1,0 +1,427 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "WdgMConfigSet": {
+      "type": "object",
+      "properties": {
+        "WdgMInitialMode": {
+          "type": "string",
+          "description": "The mode that the Watchdog Manager is in after it has been initialized."
+        },
+        "WdgMDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "WDGM_E_IMPROPER_CALLER": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the defensive behavior checks have detected an improper caller."
+            },
+            "WDGM_E_MONITORING": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Monitoring has failed and a watchdog reset will occur\" has occured."
+            },
+            "WDGM_E_SET_MODE": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Watchdog drivers' mode switch has failed\" has occured."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+        },
+        "WdgMMode": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "WdgMExpiredSupervisionCycleTol": {
+                "type": "integer",
+                "description": "This parameter shall be used to define a value that fixes the amount of expired supervision cycles for how long the blocking of watchdog triggering shall be postponed, AFTER THE GLOBAL SUPERVISION STATUS HAS REACHED THE STATE EXPIRED.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "WdgMModeId": {
+                "type": "integer",
+                "description": "This parameter fixes the identfier for the mode. This identifier is for instance passed as a parameter to the WdgM_SetMode service.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "WdgMSupervisionCycle": {
+                "type": "number",
+                "description": "This parameter defines the schedule period of the main function WdgM_MainFunction.",
+                "minimum": 0
+              },
+              "WdgMAliveSupervision": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMExpectedAliveIndications": {
+                      "type": "integer",
+                      "description": "This parameter contains the amount of expected alive indications of the Checkpoint within the referenced amount of defined supervision cycles according to corresponding SE.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "WdgMMaxMargin": {
+                      "type": "integer",
+                      "description": "This parameter contains the amount of alive indications of the Checkpoint that are acceptable to be additional to the expected alive indications within the corresponding supervision reference cycle.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "WdgMMinMargin": {
+                      "type": "integer",
+                      "description": "This parameter contains the amount of alive indications of the Checkpoint that are acceptable to be missed from the expected alive indications within the corresponding supervision reference cycle.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "WdgMSupervisionReferenceCycle": {
+                      "type": "integer",
+                      "description": "This parameter shall contain the amount of supervision cycles to be used as reference by the alive-supervision mechanism to perform the checkup with counted alive indications according to corresponding SE.",
+                      "minimum": 1,
+                      "maximum": 65535
+                    },
+                    "WdgMAliveSupervisionCheckpointRef": {
+                      "type": "string",
+                      "description": "Reference to Checkpoint within a Supervised Entity that shall be supervised."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects all configuration parameters of Alive-Supervision of one Checkpoint. Note that each Checkpoint may have different parameters. For example, it may have different min and max margin.",
+                  "required": [
+                    "WdgMAliveSupervisionCheckpointRef",
+                    "WdgMExpectedAliveIndications",
+                    "WdgMMaxMargin",
+                    "WdgMMinMargin",
+                    "WdgMSupervisionReferenceCycle"
+                  ]
+                }
+              },
+              "WdgMDeadlineSupervision": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMDeadlineMax": {
+                      "type": "number",
+                      "description": "This parameter contains the longest time span after which the deadline is considered to be met.",
+                      "minimum": 0
+                    },
+                    "WdgMDeadlineMin": {
+                      "type": "number",
+                      "description": "This parameter contains the shortest time span after which the deadline is considered to be met.",
+                      "minimum": 0
+                    },
+                    "WdgMDeadlineStartRef": {
+                      "type": "string",
+                      "description": "This is the reference to the start Checkpoint for Deadline Supervision."
+                    },
+                    "WdgMDeadlineStopRef": {
+                      "type": "string",
+                      "description": "This is the reference to the stop Checkpoint for Deadline Supervision."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects all configuration parameters for Deadline Supervision for a Supervised Entity.",
+                  "required": [
+                    "WdgMDeadlineMax",
+                    "WdgMDeadlineMin",
+                    "WdgMDeadlineStartRef",
+                    "WdgMDeadlineStopRef"
+                  ]
+                }
+              },
+              "WdgMExternalLogicalSupervision": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMExternalCheckpointFinalRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "This is the reference to the final Checkpoint(s) for this External Graph."
+                      }
+                    },
+                    "WdgMExternalCheckpointInitialRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "This is the reference to the initial Checkpoint(s) for this External Graph."
+                      }
+                    },
+                    "WdgMExternalTransition": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "WdgMExternalTransitionDestRef": {
+                            "type": "string",
+                            "description": "This is the reference to the destination Checkpoint of an External Transition."
+                          },
+                          "WdgMExternalTransitionSourceRef": {
+                            "type": "string",
+                            "description": "This is the reference to the source Checkpoint of an External Transition."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container collects the Checkpoints for an External Transition across Supervised Entities.",
+                        "required": [
+                          "WdgMExternalTransitionDestRef",
+                          "WdgMExternalTransitionSourceRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects all configuration parameters for Logical Supervision for one external graph.",
+                  "required": [
+                    "WdgMExternalCheckpointFinalRef",
+                    "WdgMExternalCheckpointInitialRef"
+                  ]
+                }
+              },
+              "WdgMLocalStatusParams": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMFailedAliveSupervisionRefCycleTol": {
+                      "type": "integer",
+                      "description": "This parameter shall contain the acceptable amount of reference cycles with incorrect/failed alive supervisions for this Supervised Entity.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "WdgMLocalStatusSupervisedEntityRef": {
+                      "type": "string",
+                      "description": "This is the reference to the Supervised Entity for which the Local Status parameters are specified."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects all configuration parameters for the Local Status of a Supervised Entity.",
+                  "required": [
+                    "WdgMFailedAliveSupervisionRefCycleTol",
+                    "WdgMLocalStatusSupervisedEntityRef"
+                  ]
+                }
+              },
+              "WdgMTrigger": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMTriggerConditionValue": {
+                      "type": "integer",
+                      "description": "This parameter shall contain the value that is passed to WdgIf_SetTriggerCondition for this watchdog.",
+                      "minimum": 1,
+                      "maximum": 65535
+                    },
+                    "WdgMWatchdogMode": {
+                      "type": "string",
+                      "description": "This parameter contains the watchdog mode that shall be used for the referenced watchdog in this Watchdog Manager mode.",
+                      "enum": [
+                        "WDGIF_FAST_MODE",
+                        "WDGIF_OFF_MODE",
+                        "WDGIF_SLOW_MODE"
+                      ]
+                    },
+                    "WdgMTriggerWatchdogRef": {
+                      "type": "string",
+                      "description": "This parameter is a reference to the configured watchdog."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects all configuration parameters for the triggering of hardware watchdogs.",
+                  "required": [
+                    "WdgMTriggerConditionValue",
+                    "WdgMTriggerWatchdogRef",
+                    "WdgMWatchdogMode"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "The container describes one of several modes of the Watchdog Manager.",
+            "required": [
+              "WdgMExpiredSupervisionCycleTol",
+              "WdgMModeId",
+              "WdgMSupervisionCycle"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container describes one of multiple configuration sets of WdgM.",
+      "required": [
+        "WdgMInitialMode",
+        "WdgMMode"
+      ]
+    },
+    "WdgMGeneral": {
+      "type": "object",
+      "properties": {
+        "WdgMDefensiveBehavior": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable/disable the defensive behavior of the Watchdog Manager module.",
+          "default": false
+        },
+        "WdgMDemStoppedSupervisionReport": {
+          "type": "boolean",
+          "description": "Parameter to enable/disable the error reporting to DEM."
+        },
+        "WdgMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable/disable development error detection and reporting."
+        },
+        "WdgMImmediateReset": {
+          "type": "boolean",
+          "description": "This parameter enables/disablse the immediate reset feature in case of alive-supervision failure."
+        },
+        "WdgMOffModeEnabled": {
+          "type": "boolean",
+          "description": "This parameter enables/disables the selection of the \"OffMode\" of the watchdog driver."
+        },
+        "WdgMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable/disable the existence of the API WdgM_GetVersionInfo. Shall be used to remove unneeded code segments."
+        },
+        "WdgMCallerIds": {
+          "type": "object",
+          "properties": {
+            "WdgMCallerId": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "description": "This parameter defines one valid CallerId for the callers who have permission to call the function WdgM_SetMode.",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the definition of valid CallerIds for the callers who have permission to call the function WdgM_SetMode."
+        },
+        "WdgMSupervisedEntity": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "WdgMSupervisedEntityId": {
+                "type": "integer",
+                "description": "This parameter shall contain the unique identifier of the supervised entity.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "WdgMEcucPartitionRef": {
+                "type": "string",
+                "description": "Denotes in which \"EcucPartition\" the supervised entity is executed. When the partition is stopped, the supervised entity shall be de-activated in the WdgM to avoid an ECU reset.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+              },
+              "WdgMOsApplicationRef": {
+                "type": "string",
+                "description": "Optional reference to an OS Application. Beware, the Watchdog Manager module will trigger a partition restart of this OS Application when the corresponding Supervised Entity reaches WDGM_LOCAL_STATUS_FAILED.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsApplication"
+              },
+              "WdgMInternalCheckpointInitialRef": {
+                "type": "string",
+                "description": "This is the reference to the initial Checkpoint for this Supervised Entity."
+              },
+              "WdgMInternallCheckpointFinalRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "This is the reference to the final Checkpoint(s) for this Supervised Entity."
+                }
+              },
+              "WdgMCheckpoint": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMCheckpointId": {
+                      "type": "integer",
+                      "description": "This parameter shall contain the unique identifier of Checkpoint.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects all Checkpoints of this Supervised Entity. Each Supervised Entity has at least one Checkpoint.",
+                  "required": [
+                    "WdgMCheckpointId"
+                  ]
+                }
+              },
+              "WdgMInternalTransition": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "WdgMInternalTransitionDestRef": {
+                      "type": "string",
+                      "description": "This is the reference to the destination Checkpoint of a Internal Transition within this Supervised Entity."
+                    },
+                    "WdgMInternalTransitionSourceRef": {
+                      "type": "string",
+                      "description": "This is the reference to the source Checkpoint of a Internal Transition within this Supervised Entity."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container defines the graph of Internal Transitions within this Supervised Entity.",
+                  "required": [
+                    "WdgMInternalTransitionDestRef",
+                    "WdgMInternalTransitionSourceRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container collects all common (mode-independent) parameters of a Supervised Entity to be supervised by the Watchdog Manager.",
+            "required": [
+              "WdgMCheckpoint",
+              "WdgMInternalCheckpointInitialRef",
+              "WdgMInternallCheckpointFinalRef",
+              "WdgMSupervisedEntityId"
+            ]
+          }
+        },
+        "WdgMWatchdog": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "WdgMWatchdogName": {
+                "type": "string",
+                "description": "This parameter shall contain the symbolic name of the watchdog instance."
+              },
+              "WdgMWatchdogDeviceRef": {
+                "type": "string",
+                "description": "Reference to one device container of Watchdog Interface. In the referenced container WdgIfDevice, the parameter WdgIfDeviceIndex contains the Index parameter that WdgM has to use for WdgIf_SetTriggerCondition calls for that watchdog instance."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container collects all common (mode-independent) parameters of a Watchdog to be triggered by the Watchdog Manager.",
+            "required": [
+              "WdgMWatchdogDeviceRef",
+              "WdgMWatchdogName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container defines all general configuration parameters of the Watchdog Manager.",
+      "required": [
+        "WdgMDefensiveBehavior",
+        "WdgMDemStoppedSupervisionReport",
+        "WdgMDevErrorDetect",
+        "WdgMImmediateReset",
+        "WdgMOffModeEnabled",
+        "WdgMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the WdgM (Watchdog Manager) module.",
+  "required": [
+    "WdgMConfigSet",
+    "WdgMGeneral"
+  ]
+}

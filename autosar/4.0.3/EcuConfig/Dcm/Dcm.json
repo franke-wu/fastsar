@@ -1,0 +1,2107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DcmConfigSet": {
+      "type": "object",
+      "properties": {
+        "DcmDsd": {
+          "type": "object",
+          "properties": {
+            "DcmDsdServiceTable": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDsdSidTabId": {
+                    "type": "integer",
+                    "description": "Due the fact of using one or more service tables the member of the Service Identifier Table includes a unique id for the Service Identifier Table.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "DcmDsdService": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DcmDsdSidTabFnc": {
+                          "type": "string",
+                          "description": "Callback function of the ECU Supplier specific component for the particular DcmDsdSidTabServiceId."
+                        },
+                        "DcmDsdSidTabServiceId": {
+                          "type": "integer",
+                          "description": "Id of the Service identifier.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DcmDsdSidTabSubfuncAvail": {
+                          "type": "boolean",
+                          "description": "Information whether the DcmDsdSidTabServiceId includes Sub functions or not. Used for the Handling of \"suppressPosRspMsgIndicationBit\" ISO14229-1 can be referenced here, as this specification gives fix definition, if an SID includes Subfunction or not."
+                        },
+                        "DcmDsdSidTabModeRuleRef": {
+                          "type": "string",
+                          "description": "Reference to DcmDspModeRule",
+                          "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                        },
+                        "DcmDsdSidTabSecurityLevelRef": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "Link to the Security Access Levels needed for execution of the DcmDsdService.",
+                            "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                          }
+                        },
+                        "DcmDsdSidTabSessionLevelRef": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "description": "Link to the Session Control needed for execution of the DcmDsdService. Please refer to the ISO 14229-1, ISO 15031-5 and \"Verification of the Diagnostic Session\". Please note, that it shall be provided to configure several DcmDsdSidTabSessionLevelRef per DcmDsdService. If there is no reference, no check of session level shall be done.",
+                            "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession/DcmDspSessionRow"
+                          }
+                        },
+                        "DcmDsdSubService": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "DcmDsdSubServiceFnc": {
+                                "type": "string",
+                                "description": "Callback function of the ECU Supplier specific component. This parameter is related to the interface <Module>_<DiagnosticService>_<SubService>."
+                              },
+                              "DcmDsdSubServiceId": {
+                                "type": "integer",
+                                "description": "Id of the SubService identifier. The possible Subfunction parameter value are predefined in the ISO 14229-1 and ISO 15031-5.",
+                                "minimum": 0,
+                                "maximum": 255
+                              },
+                              "DcmDsdSubServiceModeRuleRef": {
+                                "type": "string",
+                                "description": "Reference to DcmDspModeRule",
+                                "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                              },
+                              "DcmDsdSubServiceSecurityLevelRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "description": "Link to the Security Level needed for execution of the DcmDsdSubService.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                                }
+                              },
+                              "DcmDsdSubServiceSessionLevelRef": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "description": "Link to the Session Control needed for execution of the DcmDsdSubService.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession/DcmDspSessionRow"
+                                }
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container contains the configuration (DSD parameters) for SubServices. This configuration is available only for services having Subfunction: this container exists only if parameter DcmDsdSidTabSubfuncAvail, of this service, is set to TRUE and the parameter DcmDsdSidTabFnc is not existing.",
+                            "required": [
+                              "DcmDsdSubServiceId"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the configuration (DSD parameters) for Service.",
+                      "required": [
+                        "DcmDsdSidTabServiceId",
+                        "DcmDsdSidTabSubfuncAvail"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (DSD parameters) for Service Identifier Table.",
+                "required": [
+                  "DcmDsdService",
+                  "DcmDsdSidTabId"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "These parameters apply to Diagnostic Service Dispatcher. All parameters for all service dispatchers are included in this one configuration container.",
+          "required": [
+            "DcmDsdServiceTable"
+          ]
+        },
+        "DcmDsl": {
+          "type": "object",
+          "properties": {
+            "DcmDslBuffer": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDslBufferSize": {
+                    "type": "integer",
+                    "description": "Size of Diagnostic Buffer (in Bytes)",
+                    "minimum": 8,
+                    "maximum": 4294967294
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) for the diagnostic buffer.",
+                "required": [
+                  "DcmDslBufferSize"
+                ]
+              }
+            },
+            "DcmDslCallbackDCMRequestService": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "The name of this container is used to define the name of the R-Port through which the DCM access the interface CallbackDCMRequestServices."
+              }
+            },
+            "DcmDslDiagResp": {
+              "type": "object",
+              "properties": {
+                "DcmDslDiagRespMaxNumRespPend": {
+                  "type": "integer",
+                  "description": "Maximum number of negative responses with response code 0x78 (requestCorrectlyReceived-ResponsePending) allowed per request. DCM will send a negative response with response code 0x10                 (generalReject), in case the limit value gets reached.",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "DcmDslDiagRespOnSecondDeclinedRequest": {
+                  "type": "boolean",
+                  "description": "Defines the reaction upon a second request (ClientB) that can not be processed (e.g. due to priority assessment)."
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration (parameters) for the ResponsePending handling",
+              "required": [
+                "DcmDslDiagRespMaxNumRespPend",
+                "DcmDslDiagRespOnSecondDeclinedRequest"
+              ]
+            },
+            "DcmDslProtocol": {
+              "type": "object",
+              "properties": {
+                "DcmDslProtocolRow": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDslProtocolEndiannessConvEnabled": {
+                        "type": "boolean",
+                        "description": "Enables /disables the endianness conversion, per diagnostic"
+                      },
+                      "DcmDslProtocolIsParallelExecutab": {
+                        "type": "boolean",
+                        "description": "Enables the parallel processing of ROE or Periodic Transmission protocol. Only these both protocols are allowed to run in parallel to normal protocol (UDS, OBD)."
+                      },
+                      "DcmSendRespPendOnTransToBoot": {
+                        "type": "boolean",
+                        "description": "Parameter specifying if the ECU should send a NRC 0x78 (response pending) before transitioning to the bootloader (parameter set to TRUE) or if the transition shall be initiated without sending NRC 0x78 (parameter set to FALSE).",
+                        "default": true
+                      },
+                      "DcmDslProtocolID": {
+                        "type": "string",
+                        "description": "The diagnostic protocol type for the DCM DSL protocol that is being configured.",
+                        "enum": [
+                          "DCM_OBD_ON_CAN",
+                          "DCM_OBD_ON_FLEXRAY",
+                          "DCM_OBD_ON_IP",
+                          "DCM_PERIODICTRANS_ON_IP",
+                          "DCM_PERIODIC_ON_CAN",
+                          "DCM_PERIODIC_ON_FLEXRAY",
+                          "DCM_ROE_ON_CAN",
+                          "DCM_ROE_ON_FLEXRAY",
+                          "DCM_ROE_ON_IP",
+                          "DCM_SUPPLIER_1",
+                          "DCM_SUPPLIER_10",
+                          "DCM_SUPPLIER_11",
+                          "DCM_SUPPLIER_12",
+                          "DCM_SUPPLIER_13",
+                          "DCM_SUPPLIER_14",
+                          "DCM_SUPPLIER_15",
+                          "DCM_SUPPLIER_2",
+                          "DCM_SUPPLIER_3",
+                          "DCM_SUPPLIER_4",
+                          "DCM_SUPPLIER_5",
+                          "DCM_SUPPLIER_6",
+                          "DCM_SUPPLIER_7",
+                          "DCM_SUPPLIER_8",
+                          "DCM_SUPPLIER_9",
+                          "DCM_UDS_ON_CAN",
+                          "DCM_UDS_ON_FLEXRAY",
+                          "DCM_UDS_ON_IP"
+                        ]
+                      },
+                      "DcmDslProtocolTransType": {
+                        "type": "string",
+                        "description": "Selects the transmission type for protocol.",
+                        "enum": [
+                          "TYPE1",
+                          "TYPE2"
+                        ]
+                      },
+                      "DcmDslProtocolPreemptTimeout": {
+                        "type": "number",
+                        "description": "This is the value for the timeout (in milliseconds) of preempting protocol until protocol needs to be started.",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      "DcmTimStrP2ServerAdjust": {
+                        "type": "number",
+                        "description": "This parameter is used to gurantee that the DCM response is available on the bus before reaching P2.This parameter value in milliseconds has to be configured as a multiple of DcmTaskTime and is minimum in the timing handling of P2.",
+                        "minimum": 0,
+                        "maximum": 1000
+                      },
+                      "DcmTimStrP2StarServerAdjust": {
+                        "type": "number",
+                        "description": "This parameter is used to gurantee that the DCM response is available on the bus before reaching P2*.This parameter value in milliseconds has to be configured as multiple of DcmTaskTime and is minimum in the timing handling of P2*.",
+                        "minimum": 0,
+                        "maximum": 5000
+                      },
+                      "DcmDslProtocolPriority": {
+                        "type": "integer",
+                        "description": "The SWS for DCM defines this item as uint8. This is the protocol priority that is used during protocol preemption handling.",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "DcmDslProtocolRxBufferID": {
+                        "type": "string",
+                        "description": "Link to buffer configuration (DcmDslBuffer) for configuration of protocol buffer used for Rx actions.",
+                        "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsl/DcmDslBuffer"
+                      },
+                      "DcmDslProtocolSIDTable": {
+                        "type": "string",
+                        "description": "Link to the used diagnostic service table for this protocol.",
+                        "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsd/DcmDsdServiceTable"
+                      },
+                      "DcmDslProtocolSessionRef": {
+                        "type": "string",
+                        "description": "Reference to the DcmDspSession table used for this protocol ConfigurationClass.",
+                        "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession"
+                      },
+                      "DcmDslProtocolTxBufferID": {
+                        "type": "string",
+                        "description": "Link to buffer configuration (DcmDslBuffer) for configuration of protocol buffer used for Tx actions.",
+                        "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsl/DcmDslBuffer"
+                      },
+                      "DcmDslConnection": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "This container contains links between Diagnostic Protocol (=DcmDslProtocolRow) and the according Rx or Tx channel.",
+                          "oneOf": [
+                            {
+                              "title": "DcmDslMainConnection",
+                              "type": "object",
+                              "properties": {
+                                "DcmDslProtocolRxTesterSourceAddr": {
+                                  "type": "integer",
+                                  "description": "Tester source address uniquely describes a client and will be used e.g. within",
+                                  "minimum": 0,
+                                  "maximum": 65535
+                                },
+                                "DcmDslPeriodicTranmissionConRef": {
+                                  "type": "string",
+                                  "description": "Configures the link to the connection of PeriodicTransmission protocol for the processing of the PeriodicTransmission events.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsl/DcmDslProtocol/DcmDslProtocolRow/DcmDslConnection/DcmDslPeriodicTransmission"
+                                },
+                                "DcmDslROEConnectionRef": {
+                                  "type": "string",
+                                  "description": "Configures the link to the connection of ROE protocol for processing of the ROE events.",
+                                  "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsl/DcmDslProtocol/DcmDslProtocolRow/DcmDslConnection/DcmDslResponseOnEvent"
+                                },
+                                "DcmDslProtocolRx": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DcmDslProtocolRxAddrType": {
+                                        "type": "string",
+                                        "description": "Declares the communication type of this DCM_PROTOCOL_DCMRXPDUID.",
+                                        "enum": [
+                                          "DCM_FUNCTIONAL_TYPE",
+                                          "DCM_PHYSICAL_TYPE"
+                                        ]
+                                      },
+                                      "DcmDslProtocolRxChannelId": {
+                                        "type": "integer",
+                                        "description": "Channel Identifier associated to the received Pdu.",
+                                        "minimum": 0,
+                                        "maximum": 255
+                                      },
+                                      "DcmDslProtocolRxPduId": {
+                                        "type": "integer",
+                                        "description": "DcmRxPduId value for reception of requests.",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                      },
+                                      "DcmDslProtocolRxPduRef": {
+                                        "type": "string",
+                                        "description": "DcmRxPduId reference for reception of requests / Multiple links shall be allowed. (e.g. one DcmRxPduId to receive func requests, one DcmRxPduId to receive phys requests)",
+                                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                                      },
+                                      "DcmDslProtocolRxComMChannelRef": {
+                                        "type": "string",
+                                        "description": "Reference to the ComMChannel on which the DcmDslProtocolRxPdu is received."
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "This container contains the configuration (parameters) for the protocol configuration of RX channel (for each protocol)",
+                                    "required": [
+                                      "DcmDslProtocolRxAddrType",
+                                      "DcmDslProtocolRxChannelId",
+                                      "DcmDslProtocolRxComMChannelRef",
+                                      "DcmDslProtocolRxPduId",
+                                      "DcmDslProtocolRxPduRef"
+                                    ]
+                                  }
+                                },
+                                "DcmDslProtocolTx": {
+                                  "type": "object",
+                                  "properties": {
+                                    "DcmDslTxConfirmationPduId": {
+                                      "type": "integer",
+                                      "description": "Handle Id to be used by the Lower Layer to confirm the transmission of the DcmDsProtocolTxPdu to the LowerLayer.",
+                                      "minimum": 0,
+                                      "maximum": 65535
+                                    },
+                                    "DcmDslProtocolTxPduRef": {
+                                      "type": "string",
+                                      "description": "DcmTxPduId reference for transmission of responses",
+                                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "description": "This container contains the configuration (parameters) for the protocol configuration of TX channel (for each protocol)",
+                                  "required": [
+                                    "DcmDslProtocolTxPduRef",
+                                    "DcmDslTxConfirmationPduId"
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "This container contains configuration for Diagnostic Main Connection",
+                              "required": [
+                                "DcmDslProtocolRx",
+                                "DcmDslProtocolRxTesterSourceAddr",
+                                "DcmDslProtocolTx"
+                              ]
+                            },
+                            {
+                              "title": "DcmDslPeriodicTransmission",
+                              "type": "object",
+                              "properties": {
+                                "DcmDslPeriodicConnection": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "DcmDslPeriodicTxConfirmationPduId": {
+                                        "type": "integer",
+                                        "description": "Handle Id to be used by the Lower Layer to confirm the transmission of the DcmDslPeriodicTxPdu to the LowerLayer.",
+                                        "minimum": 0,
+                                        "maximum": 65535
+                                      },
+                                      "DcmDslPeriodicTxPduRef": {
+                                        "type": "string",
+                                        "description": "This is the reference to the PDU ID to be used by this DCM when sending Periodic Transmissions. It is only needed for Type2 Periodic Transmissions configurations.",
+                                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                                      }
+                                    },
+                                    "additionalProperties": false,
+                                    "description": "Holding the TxPduId configuration for PeriodicTransmission.",
+                                    "required": [
+                                      "DcmDslPeriodicTxConfirmationPduId",
+                                      "DcmDslPeriodicTxPduRef"
+                                    ]
+                                  }
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "This container contains the configuration (parameters) for Periodic Transmission service."
+                            },
+                            {
+                              "title": "DcmDslResponseOnEvent",
+                              "type": "object",
+                              "properties": {
+                                "DcmDslRoeTxConfirmationPduId": {
+                                  "type": "integer",
+                                  "description": "Handle Id to be used by the Lower Layer to confirm the transmission of the DcmDslRoeTxPdu to the LowerLayer.",
+                                  "minimum": 0,
+                                  "maximum": 65535
+                                },
+                                "DcmDslRoeTxPduRef": {
+                                  "type": "string",
+                                  "description": "Reference to the PDU for transmission of ROE response (only needed for ROE Transmission Type is TYPE2)",
+                                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "This container contains the configuration (parameters) for ResponseOnEvent service."
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of a single Row of configuration for the protocol configuration (for each protocol)",
+                    "required": [
+                      "DcmDslConnection",
+                      "DcmDslProtocolEndiannessConvEnabled",
+                      "DcmDslProtocolID",
+                      "DcmDslProtocolIsParallelExecutab",
+                      "DcmDslProtocolPreemptTimeout",
+                      "DcmDslProtocolPriority",
+                      "DcmDslProtocolRxBufferID",
+                      "DcmDslProtocolSIDTable",
+                      "DcmDslProtocolTxBufferID",
+                      "DcmSendRespPendOnTransToBoot",
+                      "DcmTimStrP2ServerAdjust",
+                      "DcmTimStrP2StarServerAdjust"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration (parameters) for the protocol configuration (for each protocol) The following parameters needs to be configured per protocol.",
+              "required": [
+                "DcmDslProtocolRow"
+              ]
+            },
+            "DcmDslServiceRequestManufacturerNotification": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "The name of this container is used to define the name of the R-Port through which the DCM accesses the interface ServiceRequestNotification."
+              }
+            },
+            "DcmDslServiceRequestSupplierNotification": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "The name of this container is used to define the name of the R-Port through which the DCM accesses the interface ServiceRequestNotification."
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "These parameters apply to a Diagnostic Session Layer. There may be a parameter set (DSL Configuration) per protocol.",
+          "required": [
+            "DcmDslBuffer",
+            "DcmDslCallbackDCMRequestService",
+            "DcmDslDiagResp",
+            "DcmDslProtocol"
+          ]
+        },
+        "DcmDsp": {
+          "type": "object",
+          "properties": {
+            "DcmDspMaxDidToRead": {
+              "type": "integer",
+              "description": "Indicates the maximum allowed DIDs in a single \"ReadDataByIdentifier\" request.",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "DcmDspPowerDownTime": {
+              "type": "integer",
+              "description": "This parameter indicates to the client the minimum time of the  stand-by sequence the server will remain in the power-down sequence.",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "DcmDspComControl": {
+              "type": "object",
+              "properties": {
+                "DcmDspComControlAllChannel": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspAllComMChannelRef": {
+                        "type": "string",
+                        "description": "Reference to ComM channel."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Collection of ComM channels which shall be controlled if all networks are addressed.",
+                    "required": [
+                      "DcmDspAllComMChannelRef"
+                    ]
+                  }
+                },
+                "DcmDspComControlSetting": {
+                  "type": "object",
+                  "properties": {
+                    "DcmDspComControlCommunicationReEnableModeRuleRef": {
+                      "type": "string",
+                      "description": "Reference to DcmDspModeRule Mode rule which controls re-enabling",
+                      "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Provide the configuration of the Communication control."
+                },
+                "DcmDspComControlSpecificChannel": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspSubnetNumber": {
+                        "type": "integer",
+                        "description": "Subnet Number which controls the specific ComMChannel.",
+                        "minimum": 1,
+                        "maximum": 14
+                      },
+                      "DcmDspSpecificComMChannelRef": {
+                        "type": "string",
+                        "description": "Reference to ComM channel."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Assigns subnet number to ComM channel which will be controlled.",
+                    "required": [
+                      "DcmDspSpecificComMChannelRef",
+                      "DcmDspSubnetNumber"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "DcmDspControlDTCSetting": {
+              "type": "object",
+              "properties": {
+                "DcmDspControlDTCSettingReEnableModeRuleRef": {
+                  "type": "string",
+                  "description": "Reference to DcmDspModeRule",
+                  "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Provide the configuration of the ControlDTCSetting mechanism."
+            },
+            "DcmDspData": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspDataConditionCheckReadFnc": {
+                    "type": "string",
+                    "description": "Function name to demand application if the conditions (e.g. System state) to read the DID are correct. (ConditionCheckRead-function)."
+                  },
+                  "DcmDspDataEcuSignal": {
+                    "type": "string",
+                    "description": "Function name to control the access to a certain ECU Signal by the DCM. (IoHwAb_Dcm_<EcuSignalName>-function)."
+                  },
+                  "DcmDspDataFreezeCurrentStateFnc": {
+                    "type": "string",
+                    "description": "Function name to request to application to freeze the current state of an IOControl. (FreezeCurrentState-function)."
+                  },
+                  "DcmDspDataGetScalingInfoFnc": {
+                    "type": "string",
+                    "description": "Function name to request to application the scaling information of the DID. (GetScalingInformation-function)."
+                  },
+                  "DcmDspDataReadDataLengthFnc": {
+                    "type": "string",
+                    "description": "Function name to request from application the data length of a DID. (ReadDataLength-function)."
+                  },
+                  "DcmDspDataReadEcuSignal": {
+                    "type": "string",
+                    "description": "Function name for read access to a certain ECU Signal by the DCM. (IoHwAb_Dcm_Read<EcuSignalName>-function)."
+                  },
+                  "DcmDspDataReadFnc": {
+                    "type": "string",
+                    "description": "Function name to request from application the data value of a DID. (ReadData-function)."
+                  },
+                  "DcmDspDataResetToDefaultFnc": {
+                    "type": "string",
+                    "description": "Function name to request to application to reset an IOControl to default value. (ResetToDefault-function)."
+                  },
+                  "DcmDspDataReturnControlToEcuFnc": {
+                    "type": "string",
+                    "description": "Function name to request to application to return control to ECU of an IOControl. (ReturnControlToECU-function)."
+                  },
+                  "DcmDspDataShortTermAdjustmentFnc": {
+                    "type": "string",
+                    "description": "Function name to request to application to adjuste the IO signal. (ShortTermAdjustment-function)."
+                  },
+                  "DcmDspDataWriteFnc": {
+                    "type": "string",
+                    "description": "Function name to request application to write the data value of a DID. (WriteData-function)."
+                  },
+                  "DcmDspDataSize": {
+                    "type": "integer",
+                    "description": "Length of data in bits associated to the Data. If Data has variable datalength, that corresponds to the maximum datalength.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DcmDspDataType": {
+                    "type": "string",
+                    "description": "Provide the data type of Data belonging to a DID.",
+                    "enum": [
+                      "BOOLEAN",
+                      "SINT16",
+                      "SINT32",
+                      "SINT8",
+                      "UINT16",
+                      "UINT32",
+                      "UINT8"
+                    ]
+                  },
+                  "DcmDspDataUsePort": {
+                    "type": "string",
+                    "description": "Define wich interface shall be used to access the data.",
+                    "enum": [
+                      "USE_BLOCK_ID",
+                      "USE_DATA_ASYNCH_CLIENT_SERVER",
+                      "USE_DATA_ASYNCH_FNC",
+                      "USE_DATA_SENDER_RECEIVER",
+                      "USE_DATA_SYNCH_CLIENT_SERVER",
+                      "USE_DATA_SYNCH_FNC",
+                      "USE_ECU_SIGNAL"
+                    ]
+                  },
+                  "DcmDspDataInfoRef": {
+                    "type": "string",
+                    "description": "Reference to 1 DcmDspDataInfo",
+                    "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspDataInfo"
+                  },
+                  "DcmDspDataBlockIdRef": {
+                    "type": "string",
+                    "description": "NRAM blockId to access the data."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of a Data belonging to a DID",
+                "required": [
+                  "DcmDspDataInfoRef",
+                  "DcmDspDataSize",
+                  "DcmDspDataUsePort"
+                ]
+              }
+            },
+            "DcmDspDataInfo": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspDataFixedLength": {
+                    "type": "boolean",
+                    "description": "Indicates if the datalength of the Data is fixed"
+                  },
+                  "DcmDspDataScalingInfoSize": {
+                    "type": "integer",
+                    "description": "If Scaling information service is available for this Data, it provides the size of the scaling information.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of a Data",
+                "required": [
+                  "DcmDspDataFixedLength"
+                ]
+              }
+            },
+            "DcmDspDid": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspDidIdentifier": {
+                    "type": "integer",
+                    "description": "2 byte Identifier of the DID",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DcmDspDidRoeQueueEnabled": {
+                    "type": "boolean",
+                    "description": "If set to TRUE, the ROE queue mechanism will be used in case of ROE OnChangeOfDataIdentifier on this DID."
+                  },
+                  "DcmDspDidUsed": {
+                    "type": "boolean",
+                    "description": "Allow to activate or deactivate the usage of a DID, for multi  purpose ECUs"
+                  },
+                  "DcmDspDidInfoRef": {
+                    "type": "string",
+                    "description": "Reference to DcmDspDidInfo containing information on this DID.",
+                    "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspDidInfo"
+                  },
+                  "DcmDspDidRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Reference to DcmDspDid in case this DID refer to one or serveral other DID's",
+                      "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspDid"
+                    }
+                  },
+                  "DcmDspDidExtRoe": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspDidRoeActivateFnc": {
+                        "type": "string",
+                        "description": "Function name to activate/deactivate an ROE event managed externally. Only relevant if DcmDspDataUsePort== USE_DATA_SYNCH_FNC or USE_DATA_ASYNCH_FNC. This parameter is related to the interface xxx_ActivateEvent."
+                      },
+                      "DcmDspDidRoeEventId": {
+                        "type": "integer",
+                        "description": "EventId to be used within Apis  Dcm_TriggerOnEvent() and xxx_ActivateEvent()",
+                        "minimum": 0,
+                        "maximum": 255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provide information to manage a responseOnEvent  request on this DID externally. If this container doesn't exist, an ROE event on this DID will be managed internally.",
+                    "required": [
+                      "DcmDspDidRoeEventId"
+                    ]
+                  },
+                  "DcmDspDidSignal": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DcmDspDidDataPos": {
+                          "type": "integer",
+                          "description": "Defines the position of the data defined by DcmDspDidDataRef reference to DcmDspData container in the DID.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "DcmDspDidDataRef": {
+                          "type": "string",
+                          "description": "Reference to 1 DcmDspData container relevant for this DID.",
+                          "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspData"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container defines the reference to 1 DcmDspData container and position relevant for this DID.",
+                      "required": [
+                        "DcmDspDidDataPos",
+                        "DcmDspDidDataRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of the DID.",
+                "required": [
+                  "DcmDspDidIdentifier",
+                  "DcmDspDidInfoRef",
+                  "DcmDspDidUsed"
+                ]
+              }
+            },
+            "DcmDspDidInfo": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspDidDynamicallyDefined": {
+                    "type": "boolean",
+                    "description": "Indicates if this DID can be dynamically defined"
+                  },
+                  "DcmDspDidAccess": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspDidControl": {
+                        "type": "object",
+                        "properties": {
+                          "DcmDspDidFreezeCurrentState": {
+                            "type": "boolean",
+                            "description": "<b>This indicates the presence of \"FreezeCurrentState\".</b>"
+                          },
+                          "DcmDspDidResetToDefault": {
+                            "type": "boolean",
+                            "description": "<b>This indicates the presence of \"ResetToDefault\".</b>"
+                          },
+                          "DcmDspDidReturnControlToEcu": {
+                            "type": "boolean",
+                            "description": "<b>This indicates the presence of \"ReturnControlToEcu\".</b>"
+                          },
+                          "DcmDspDidShortTermAdjustment": {
+                            "type": "boolean",
+                            "description": "This indicates the presence of \"ShortTermAdjustment\"."
+                          },
+                          "DcmDspDidControlModeRuleRef": {
+                            "type": "string",
+                            "description": "Reference to DcmDspModeRule",
+                            "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                          },
+                          "DcmDspDidControlSecurityLevelRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to DcmDspSecurityRow",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                            }
+                          },
+                          "DcmDspDidControlSessionRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to DcmDspSessionRow",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession/DcmDspSessionRow"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container contains the configuration (parameters) of the DID control."
+                      },
+                      "DcmDspDidRead": {
+                        "type": "object",
+                        "properties": {
+                          "DcmDspDidReadModeRuleRef": {
+                            "type": "string",
+                            "description": "Reference to DcmDspModeRule",
+                            "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                          },
+                          "DcmDspDidReadSecurityLevelRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to DcmDspSecurityRow",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                            }
+                          },
+                          "DcmDspDidReadSessionRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to DcmDspSessionRow",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession/DcmDspSessionRow"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container contains the configuration (parameters) of the DID read."
+                      },
+                      "DcmDspDidWrite": {
+                        "type": "object",
+                        "properties": {
+                          "DcmDspDidWriteModeRuleRef": {
+                            "type": "string",
+                            "description": "Reference to DcmDspModeRule",
+                            "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                          },
+                          "DcmDspDidWriteSecurityLevelRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to DcmDspSecurityRow",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                            }
+                          },
+                          "DcmDspDidWriteSessionRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "Reference to DcmDspSessionRow",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession/DcmDspSessionRow"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container contains the configuration (parameters) of the DID write."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container contains the configuration (parameters) of the DID access"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of the DID's Info",
+                "required": [
+                  "DcmDspDidAccess",
+                  "DcmDspDidDynamicallyDefined"
+                ]
+              }
+            },
+            "DcmDspDidRange": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspDidRangeHasGaps": {
+                    "type": "boolean",
+                    "description": "Parameter specifying if there are gaps in the DID range (parameter set to TRUE) or not (parameter set to FALSE)"
+                  },
+                  "DcmDspDidRangeUsePort": {
+                    "type": "boolean",
+                    "description": "When the parameter DcmDspDidRangeUsePort is set to true the DCM will access the Data using an R-Port requiring a PortInteface DataServices_DIDRange. In that case, DcmDspDidRangeIsDidAvailableFnc, DcmDspDidRangeReadDidFnc and DcmDspDidRangeWriteDidFnc are ignored and the RTE APIs are used. When the parameter DcmDspDidRangeUsePort is false, the DCM calls the functions defined in DcmDspDidRangeIsDidAvailableFnc, DcmDspDidRangeReadDidFnc and DcmDspDidRangeWriteDidFnc."
+                  },
+                  "DcmDspDidRangeIdentifierLowerLimit": {
+                    "type": "integer",
+                    "description": "Lower limit of DID range.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DcmDspDidRangeIdentifierUpperLimit": {
+                    "type": "integer",
+                    "description": "Upper limit of DID range.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DcmDspDidRangeMaxDataLength": {
+                    "type": "integer",
+                    "description": "Maximum data length in bytes",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DcmDspDidRangeIsDidAvailableFnc": {
+                    "type": "string",
+                    "description": "Function name to request from application if a specific DID is available within the range or not."
+                  },
+                  "DcmDspDidRangeReadDidFnc": {
+                    "type": "string",
+                    "description": "Function name to request from application the data range value of a DID.(ReadData-function)."
+                  },
+                  "DcmDspDidRangeWriteDidFnc": {
+                    "type": "string",
+                    "description": "Function name to request application to write the data range value of a DID.(WriteData-function)."
+                  },
+                  "DcmDspDidRangeInfoRef": {
+                    "type": "string",
+                    "description": "Reference to DcmDspDidInfo containing information on this DID Range.",
+                    "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspDidInfo"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container defines the DID Range",
+                "required": [
+                  "DcmDspDidRangeHasGaps",
+                  "DcmDspDidRangeIdentifierLowerLimit",
+                  "DcmDspDidRangeIdentifierUpperLimit",
+                  "DcmDspDidRangeInfoRef",
+                  "DcmDspDidRangeMaxDataLength",
+                  "DcmDspDidRangeUsePort"
+                ]
+              }
+            },
+            "DcmDspMemory": {
+              "type": "object",
+              "properties": {
+                "DcmDspUseMemoryId": {
+                  "type": "boolean",
+                  "description": "If this parameter is set to false, the DCM will not use MemoryIdentifier parameter."
+                },
+                "DcmDspMemoryIdInfo": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspMemoryIdValue": {
+                        "type": "integer",
+                        "description": "Value of the memory device identifer used. This parameter is only relevant if the memory Id parameter use is enabled. (DcmDspUseMemoryId = TRUE)",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "DcmDspReadMemoryRangeInfo": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspReadMemoryRangeHigh": {
+                              "type": "integer",
+                              "description": "High memory address of a range allowed for reading",
+                              "minimum": 0,
+                              "maximum": 4294967294
+                            },
+                            "DcmDspReadMemoryRangeLow": {
+                              "type": "integer",
+                              "description": "Low memory address of a range allowed for reading",
+                              "minimum": 0,
+                              "maximum": 4294967294
+                            },
+                            "DcmDspReadMemoryRangeModeRuleRef": {
+                              "type": "string",
+                              "description": "Reference to DcmDspModeRule",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                            },
+                            "DcmDspReadMemoryRangeSecurityLevelRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Link to the Security Access Levels needed for read  access on this memory address. If there is no reference, no check of security level shall be done.",
+                                "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provides the range of memory address allowed for reading",
+                          "required": [
+                            "DcmDspReadMemoryRangeHigh",
+                            "DcmDspReadMemoryRangeLow"
+                          ]
+                        }
+                      },
+                      "DcmDspWriteMemoryRangeInfo": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspWriteMemoryRangeHigh": {
+                              "type": "integer",
+                              "description": "High memory address of a range allowed for writting.",
+                              "minimum": 0,
+                              "maximum": 4294967294
+                            },
+                            "DcmDspWriteMemoryRangeLow": {
+                              "type": "integer",
+                              "description": "Low memory address of a range allowed for writting",
+                              "minimum": 0,
+                              "maximum": 4294967294
+                            },
+                            "DcmDspWriteMemoryRangeModeRuleRef": {
+                              "type": "string",
+                              "description": "Reference to DcmDspModeRule",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                            },
+                            "DcmDspWriteMemoryRangeSecurityLevelRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Link to the Security Access Levels needed for write  access on this memory address. If there is no reference, no check of security level shall be done.",
+                                "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provides the range of memory address allowed for writting.",
+                          "required": [
+                            "DcmDspWriteMemoryRangeHigh",
+                            "DcmDspWriteMemoryRangeLow"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provides the value of memory identifier used to select the desired memory device"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration of the memory access.",
+              "required": [
+                "DcmDspMemoryIdInfo",
+                "DcmDspUseMemoryId"
+              ]
+            },
+            "DcmDspPid": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspPidIdentifier": {
+                    "type": "integer",
+                    "description": "1 byte Identifier of the PID",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "DcmDspPidSize": {
+                    "type": "integer",
+                    "description": "Length of the PID in byte.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "DcmDspPidService": {
+                    "type": "string",
+                    "description": "Allow to indicate if this PID is used for service $01 or/and $02.",
+                    "enum": [
+                      "DCM_SERVICE_01",
+                      "DCM_SERVICE_01_02",
+                      "DCM_SERVICE_02"
+                    ]
+                  },
+                  "DcmDspPidUsed": {
+                    "type": "boolean",
+                    "description": "Allow to activate or deactivate the usage of a PID, for multi  purpose ECUs"
+                  },
+                  "DcmDspPidData": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DcmDspPidDataPos": {
+                          "type": "integer",
+                          "description": "This is the position in bit of the PID structure and will not start at position 0 in case a support information is availabe (for bit-mapped PIDs).",
+                          "minimum": 0,
+                          "maximum": 2040
+                        },
+                        "DcmDspPidDataSize": {
+                          "type": "integer",
+                          "description": "Length of data associated to the PID in bit.",
+                          "minimum": 0,
+                          "maximum": 2040
+                        },
+                        "DcmDspPidDataSupportInfo": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspPidDataSupportInfoBit": {
+                              "type": "integer",
+                              "description": "referenced Bit of the SupportInfo",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "DcmDspPidDataSupportInfoRef": {
+                              "type": "string",
+                              "description": "Reference to DcmDspPidSupportInfo",
+                              "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspPid/DcmDspPidSupportInfo"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container defines the supported information.",
+                          "required": [
+                            "DcmDspPidDataSupportInfoBit",
+                            "DcmDspPidDataSupportInfoRef"
+                          ]
+                        },
+                        "DcmDspPidService01": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspPidDataReadFnc": {
+                              "type": "string",
+                              "description": "Function name for reading PID data value."
+                            },
+                            "DcmDspPidDataUsePort": {
+                              "type": "string",
+                              "description": "If this parameter is set to USE_DATA_SYNCH_FNC, the DCM will use the function defined in DcmDspPidDataReadFnc to get the PID data value.",
+                              "enum": [
+                                "USE_DATA_SENDER_RECEIVER",
+                                "USE_DATA_SYNCH_CLIENT_SERVER",
+                                "USE_DATA_SYNCH_FNC"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Contains specific configuration parameter of PID for service $01. This container exists only if DcmDspPidService is set to DCM_SERVICE_01 or DCM_SERVICE_01_02.",
+                          "required": [
+                            "DcmDspPidDataUsePort"
+                          ]
+                        },
+                        "DcmDspPidService02": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspPidDataDemRef": {
+                              "type": "string",
+                              "description": "Reference to DemPidDataElement in DEM configuration. Allows to link the DCM PID and DEM PID configuration for Mode $02.",
+                              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemPidClass/DemPidDataElement"
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Contains specific configuration parameter of PID for service $02. This container exists only if DcmDspPidService is set to DCM_SERVICE_02 or DCM_SERVICE_01_02."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container defines the parameter for a Signal in the PID.",
+                      "required": [
+                        "DcmDspPidDataPos",
+                        "DcmDspPidDataSize"
+                      ]
+                    }
+                  },
+                  "DcmDspPidSupportInfo": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DcmDspPidSupportInfoLen": {
+                          "type": "integer",
+                          "description": "Length of the supported information in bytes.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DcmDspPidSupportInfoPos": {
+                          "type": "integer",
+                          "description": "Position of the supported information in bytes.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container defines the support information (typically byte A) to declare the usability of the data bytes within the so-called bit-mapped PIDs (e.g. PID$68).",
+                      "required": [
+                        "DcmDspPidSupportInfoLen",
+                        "DcmDspPidSupportInfoPos"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container defines the availability of a PID to the DCM.",
+                "required": [
+                  "DcmDspPidData",
+                  "DcmDspPidIdentifier",
+                  "DcmDspPidService",
+                  "DcmDspPidSize",
+                  "DcmDspPidUsed"
+                ]
+              }
+            },
+            "DcmDspRequestControl": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspRequestControlInBufferSize": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "DcmDspRequestControlOutBufferSize": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "DcmDspRequestControlTestId": {
+                    "type": "integer",
+                    "description": "Test Id for Service $08",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of the \"Request control of on-board system, test or component\" service (Service $08).",
+                "required": [
+                  "DcmDspRequestControlInBufferSize",
+                  "DcmDspRequestControlOutBufferSize",
+                  "DcmDspRequestControlTestId"
+                ]
+              }
+            },
+            "DcmDspRoe": {
+              "type": "object",
+              "properties": {
+                "DcmDspRoeBufSize": {
+                  "type": "integer",
+                  "description": "Size of the buffer used to managed internally the subservice OnChangeOfDataIdentifier of ResponseOnEvent Service.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "DcmDspRoeMaxEventLength": {
+                  "type": "integer",
+                  "description": "Provide the max size in byte of an ROE message that will be stored in the ROE transmission queue.",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "DcmDspRoeMaxNumberOfRetry": {
+                  "type": "integer",
+                  "description": "Provide the max number of re-transmission of an ROE event in case of transmission failure.",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "DcmDspRoeMaxQueueLength": {
+                  "type": "integer",
+                  "description": "Provide the max number of element in the ROE transmission queue.",
+                  "minimum": 1,
+                  "maximum": 65535
+                },
+                "DcmDspRoeInitFnc": {
+                  "type": "string",
+                  "description": "Function name to initialize an ROE event managed externally."
+                },
+                "DcmDspRoeStopFnc": {
+                  "type": "string",
+                  "description": "Function name to stop an ROE event managed externally."
+                },
+                "DcmDspRoeInitOnDSC": {
+                  "type": "boolean",
+                  "description": "If set to TRUE the ROE functionality is re-initialized on reception of service DiagnosticSessionControl."
+                },
+                "DcmDspRoeQueueEnabled": {
+                  "type": "boolean",
+                  "description": "If set to TRUE, the ROE queue mechanism is enabled on DCM."
+                },
+                "DcmDspRoeInterMessageTime": {
+                  "type": "number",
+                  "description": "Provide the minimum time in ms between two transmissions of ROE event. It is used for the delay between two different consecutive Roe transmissions and between two transmissions of the retry mechanism.",
+                  "minimum": 0,
+                  "maximum": 5000
+                }
+              },
+              "additionalProperties": false,
+              "description": "Provide the configuration of the ResponseOnEvent mechanism.",
+              "required": [
+                "DcmDspRoeInitOnDSC",
+                "DcmDspRoeInterMessageTime",
+                "DcmDspRoeMaxNumberOfRetry",
+                "DcmDspRoeQueueEnabled"
+              ]
+            },
+            "DcmDspRoutine": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspRequestResultsRoutineFnc": {
+                    "type": "string",
+                    "description": "Function name for request to application the results of a routine. (Routine_RequestResults-function)"
+                  },
+                  "DcmDspStartRoutineFnc": {
+                    "type": "string",
+                    "description": "Function name for request to application to start a routine. (Routine_Start-function)"
+                  },
+                  "DcmDspStopRoutineFnc": {
+                    "type": "string",
+                    "description": "Function name for request to application to stop a routine. (Routine_Stop-function)"
+                  },
+                  "DcmDspRequestResultsRoutineSupported": {
+                    "type": "boolean",
+                    "description": "Indicates if the optional requestRoutineResults in the RoutineControl is supported"
+                  },
+                  "DcmDspRoutineFixedLength": {
+                    "type": "boolean",
+                    "description": "Indicates if the datalength of the optional record in the RoutineControl request and response is fixed."
+                  },
+                  "DcmDspRoutineUsePort": {
+                    "type": "boolean",
+                    "description": "If this parameter is set to true, the DCM uses a port requiring a PortInterface RoutineServices_<ROUTINENAME>."
+                  },
+                  "DcmDspRoutineUsed": {
+                    "type": "boolean",
+                    "description": "Allow to activate or deactivate the usage of a Routine, for multi  purpose ECUs"
+                  },
+                  "DcmDspStopRoutineSupported": {
+                    "type": "boolean",
+                    "description": "Indicates if the optional stopRoutine in the RoutineControl is supported"
+                  },
+                  "DcmDspRoutineIdentifier": {
+                    "type": "integer",
+                    "description": "2 bytes Identifier of the RID",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "DcmDspRoutineInfoRef": {
+                    "type": "string",
+                    "description": "Reference to DcmDspRoutineInfo containing information on this routine.",
+                    "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspRoutineInfo"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) for Routines",
+                "required": [
+                  "DcmDspRequestResultsRoutineSupported",
+                  "DcmDspRoutineFixedLength",
+                  "DcmDspRoutineIdentifier",
+                  "DcmDspRoutineInfoRef",
+                  "DcmDspRoutineUsePort",
+                  "DcmDspRoutineUsed",
+                  "DcmDspStopRoutineSupported"
+                ]
+              }
+            },
+            "DcmDspRoutineInfo": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspRoutineAuthorization": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspRoutineModeRuleRef": {
+                        "type": "string",
+                        "description": "Reference to DcmDspModeRule",
+                        "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmProcessingConditions/DcmModeRule"
+                      },
+                      "DcmDspRoutineSecurityLevelRef": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "description": "Reference to DcmDspSecurityRow",
+                          "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSecurity/DcmDspSecurityRow"
+                        }
+                      },
+                      "DcmDspRoutineSessionRef": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "description": "Reference to DcmDspSessionRow",
+                          "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspSession/DcmDspSessionRow"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container contains the configuration (parameters) for the Routine Authorization."
+                  },
+                  "DcmDspRoutineRequestResOut": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspRoutineRequestResOutSignal": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspRoutineSignalLength": {
+                              "type": "integer",
+                              "description": "Provide the length in bits of the signal in the RoutineControl request/response",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalPos": {
+                              "type": "integer",
+                              "description": "Provide the position of the signal in the RoutineControl request/response.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalType": {
+                              "type": "string",
+                              "description": "Provide the type of the signal in the RoutineControl request/response.",
+                              "enum": [
+                                "BOOLEAN",
+                                "SINT16",
+                                "SINT32",
+                                "SINT8",
+                                "UINT16",
+                                "UINT32",
+                                "UINT8",
+                                "VARIABLE_LENGTH"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provide description of a routine signal used in RoutineControl service.",
+                          "required": [
+                            "DcmDspRoutineSignalLength",
+                            "DcmDspRoutineSignalPos",
+                            "DcmDspRoutineSignalType"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provide description of output parameter of RequestResult subservice for RoutineControl service.",
+                    "required": [
+                      "DcmDspRoutineRequestResOutSignal"
+                    ]
+                  },
+                  "DcmDspRoutineStopIn": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspRoutineStopInSignal": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspRoutineSignalLength": {
+                              "type": "integer",
+                              "description": "Provide the length in bits of the signal in the RoutineControl request/response",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalPos": {
+                              "type": "integer",
+                              "description": "Provide the position of the signal in the RoutineControl request/response.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalType": {
+                              "type": "string",
+                              "description": "Provide the type of the signal in the RoutineControl request/response.",
+                              "enum": [
+                                "BOOLEAN",
+                                "SINT16",
+                                "SINT32",
+                                "SINT8",
+                                "UINT16",
+                                "UINT32",
+                                "UINT8",
+                                "VARIABLE_LENGTH"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provide description of a routine signal used in RoutineControl service.",
+                          "required": [
+                            "DcmDspRoutineSignalLength",
+                            "DcmDspRoutineSignalPos",
+                            "DcmDspRoutineSignalType"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provide description of input parameter of Stop subservice for RoutineControl service.",
+                    "required": [
+                      "DcmDspRoutineStopInSignal"
+                    ]
+                  },
+                  "DcmDspRoutineStopOut": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspRoutineStopOutSignal": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspRoutineSignalLength": {
+                              "type": "integer",
+                              "description": "Provide the length in bits of the signal in the RoutineControl request/response",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalPos": {
+                              "type": "integer",
+                              "description": "Provide the position of the signal in the RoutineControl request/response.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalType": {
+                              "type": "string",
+                              "description": "Provide the type of the signal in the RoutineControl request/response.",
+                              "enum": [
+                                "BOOLEAN",
+                                "SINT16",
+                                "SINT32",
+                                "SINT8",
+                                "UINT16",
+                                "UINT32",
+                                "UINT8",
+                                "VARIABLE_LENGTH"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provide description of a routine signal used in RoutineControl service.",
+                          "required": [
+                            "DcmDspRoutineSignalLength",
+                            "DcmDspRoutineSignalPos",
+                            "DcmDspRoutineSignalType"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provide description of output parameter of Stop subservice for RoutineControl service.",
+                    "required": [
+                      "DcmDspRoutineStopOutSignal"
+                    ]
+                  },
+                  "DcmDspStartRoutineIn": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspStartRoutineInSignal": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspRoutineSignalLength": {
+                              "type": "integer",
+                              "description": "Provide the length in bits of the signal in the RoutineControl request/response",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalPos": {
+                              "type": "integer",
+                              "description": "Provide the position of the signal in the RoutineControl request/response.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalType": {
+                              "type": "string",
+                              "description": "Provide the type of the signal in the RoutineControl  request/response.",
+                              "enum": [
+                                "BOOLEAN",
+                                "SINT16",
+                                "SINT32",
+                                "SINT8",
+                                "UINT16",
+                                "UINT32",
+                                "UINT8",
+                                "VARIABLE_LENGTH"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provide description of a routine signal used in RoutineControl service.",
+                          "required": [
+                            "DcmDspRoutineSignalLength",
+                            "DcmDspRoutineSignalPos",
+                            "DcmDspRoutineSignalType"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provide description of input parameter of Start subservice for RoutineControl service",
+                    "required": [
+                      "DcmDspStartRoutineInSignal"
+                    ]
+                  },
+                  "DcmDspStartRoutineOut": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspStartRoutineOutSignal": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspRoutineSignalLength": {
+                              "type": "integer",
+                              "description": "Provide the length in bits of the signal in the RoutineControl request/response.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalPos": {
+                              "type": "integer",
+                              "description": "Provide the position of the signal in the RoutineControl request/response.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "DcmDspRoutineSignalType": {
+                              "type": "string",
+                              "description": "Provide the type of the signal in the RoutineControl  request/response.",
+                              "enum": [
+                                "BOOLEAN",
+                                "SINT16",
+                                "SINT32",
+                                "SINT8",
+                                "UINT16",
+                                "UINT32",
+                                "UINT8",
+                                "VARIABLE_LENGTH"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Provide description of a routine signal used in RoutineControl service.",
+                          "required": [
+                            "DcmDspRoutineSignalLength",
+                            "DcmDspRoutineSignalPos",
+                            "DcmDspRoutineSignalType"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Provide description of output parameter of Start subservice for RoutineControl service.",
+                    "required": [
+                      "DcmDspStartRoutineOutSignal"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) for Routine's Info.",
+                "required": [
+                  "DcmDspRoutineAuthorization"
+                ]
+              }
+            },
+            "DcmDspSecurity": {
+              "type": "object",
+              "properties": {
+                "DcmDspSecurityRow": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspSecurityADRSize": {
+                        "type": "integer",
+                        "description": "Size of the AccessDataRecord used in GetSeed",
+                        "minimum": 1,
+                        "maximum": 4294967295
+                      },
+                      "DcmDspSecurityKeySize": {
+                        "type": "integer",
+                        "description": "size of the security key (in Bytes).",
+                        "minimum": 1,
+                        "maximum": 4294967295
+                      },
+                      "DcmDspSecurityLevel": {
+                        "type": "integer",
+                        "description": "Value of Security level.",
+                        "minimum": 1,
+                        "maximum": 63
+                      },
+                      "DcmDspSecurityNumAttDelay": {
+                        "type": "integer",
+                        "description": "Number of failed security accesses after which the delay time is activated",
+                        "minimum": 1,
+                        "maximum": 255
+                      },
+                      "DcmDspSecuritySeedSize": {
+                        "type": "integer",
+                        "description": "size of the security seed (in Bytes).",
+                        "minimum": 1,
+                        "maximum": 4294967295
+                      },
+                      "DcmDspSecurityDelayTime": {
+                        "type": "number",
+                        "description": "Delay time after failed security access (in ms). This is started after DcmDspSecurityNumAttDelay number of failed security accesses.",
+                        "minimum": 0,
+                        "maximum": 20000
+                      },
+                      "DcmDspSecurityDelayTimeOnBoot": {
+                        "type": "number",
+                        "description": "Start delay timer on power on (in ms)",
+                        "minimum": 0,
+                        "maximum": 20000
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Definition of a single Row of configuration for security level configuration (per security level)",
+                    "required": [
+                      "DcmDspSecurityDelayTime",
+                      "DcmDspSecurityDelayTimeOnBoot",
+                      "DcmDspSecurityKeySize",
+                      "DcmDspSecurityLevel",
+                      "DcmDspSecurityNumAttDelay",
+                      "DcmDspSecuritySeedSize"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration ( DSP parameter) for security level configuration (per security level)"
+            },
+            "DcmDspSession": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspSessionRow": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DcmDspSessionForBoot": {
+                          "type": "string",
+                          "description": "This parameter defines whether this diagnostic session allows to jump to Bootloader (OEM Bootloader or System Supplier Bootloader). If this diagnostic session doesn't allow to jump to Bootloader the value DCM_NO_BOOT shall be chosen.",
+                          "enum": [
+                            "DCM_NO_BOOT",
+                            "DCM_OEM_BOOT",
+                            "DCM_SYS_BOOT"
+                          ]
+                        },
+                        "DcmDspSessionLevel": {
+                          "type": "integer",
+                          "description": "Value of the Session control. The symbolicName represents the Name of the Session",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DcmDspSessionP2ServerMax": {
+                          "type": "number",
+                          "description": "This is the session value for P2ServerMax in milliseconds (per Session Control).",
+                          "minimum": 0,
+                          "maximum": 1000
+                        },
+                        "DcmDspSessionP2StarServerMax": {
+                          "type": "number",
+                          "description": "This is the session value for P2*ServerMax in milliseconds (per Session Control).",
+                          "minimum": 0,
+                          "maximum": 100000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Definition of a single Row of session control configuration (per session control)",
+                      "required": [
+                        "DcmDspSessionForBoot",
+                        "DcmDspSessionLevel",
+                        "DcmDspSessionP2ServerMax",
+                        "DcmDspSessionP2StarServerMax"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration ( DSP parameter) session control configuration (per session control)"
+              }
+            },
+            "DcmDspTestResultByObdmid": {
+              "type": "object",
+              "properties": {
+                "DcmDspTestResultObdmidTid": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspTestResultObdmid": {
+                        "type": "integer",
+                        "description": "OBDMID for Service $06",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "DcmDspTestResultObdmidTids": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "DcmDspTestResultObdmidTidUaSid": {
+                              "type": "integer",
+                              "description": "Unit And Scaling ID for Service $06",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "DcmDspTestResultObdmidTidRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Link to reported TIDs of this OBDMID",
+                                "$data": "/AUTOSAR/EcucDefs/Dcm/DcmConfigSet/DcmDsp/DcmDspTestResultByObdmid/DcmDspTestResultTid"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container contains the configuration (parameters) of the TIDs belonging to the OBDMID for the \"Request on-board monitoring test results\" service (Service $06).",
+                          "required": [
+                            "DcmDspTestResultObdmidTidRef",
+                            "DcmDspTestResultObdmidTidUaSid"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container contains the configuration (parameters) of a OBDMID and the assigned TIDs for the \"Request on-board monitoring test results\" service (Service $06).",
+                    "required": [
+                      "DcmDspTestResultObdmid",
+                      "DcmDspTestResultObdmidTids"
+                    ]
+                  }
+                },
+                "DcmDspTestResultTid": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "DcmDspTestResultTestId": {
+                        "type": "integer",
+                        "description": "Test Id for Service $06",
+                        "minimum": 0,
+                        "maximum": 255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container contains the configuration (parameters) of a single TID for the \"Request on-board monitoring test results\" service (Service $06).",
+                    "required": [
+                      "DcmDspTestResultTestId"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration (parameters) of the \"Request on-board monitoring test results\" service (Service $06).",
+              "required": [
+                "DcmDspTestResultObdmidTid",
+                "DcmDspTestResultTid"
+              ]
+            },
+            "DcmDspVehInfo": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmDspVehInfoInfoType": {
+                    "type": "integer",
+                    "description": "value of InfoType.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "DcmDspVehInfoData": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DcmDspVehInfoDataOrder": {
+                          "type": "integer",
+                          "description": "Defines the order of the data item in the InfoType; values: 0..255; first data item having the order number 0; the next 1 and so on.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DcmDspVehInfoDataSize": {
+                          "type": "integer",
+                          "description": "Size in bytes of the InfoType data item.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DcmDspVehInfoDataReadFnc": {
+                          "type": "string",
+                          "description": "Function name for reading InfoType data item."
+                        },
+                        "DcmDspVehInfoDataUsePort": {
+                          "type": "boolean",
+                          "description": "When the parameter DcmDspVehInfoUsePort is set to true the DCM will access the Data using an R-Port requiring a PortInteface InfotypeServices_<VEHINFODATA>. The R-Port is named"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Data Item of an InfoType; post-fix of the port interface name.",
+                      "required": [
+                        "DcmDspVehInfoDataOrder",
+                        "DcmDspVehInfoDataSize",
+                        "DcmDspVehInfoDataUsePort"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) of the \"Request vehicle information service\" (service $09).",
+                "required": [
+                  "DcmDspVehInfoData",
+                  "DcmDspVehInfoInfoType"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "These parameters apply to Diagnostic Service Processing. There will always be one set of these parameters per DCM.",
+          "required": [
+            "DcmDspSecurity",
+            "DcmDspSession"
+          ]
+        },
+        "DcmGeneral": {
+          "type": "object",
+          "properties": {
+            "DcmDevErrorDetect": {
+              "type": "boolean",
+              "description": "Preprocessor switch to enable or disable the Development Error Detection (DET) mechanism."
+            },
+            "DcmRequestManufacturerNotificationEnabled": {
+              "type": "boolean",
+              "description": "Allows to enable or disable the requested notification mechanism for the Manufacturer."
+            },
+            "DcmRequestSupplierNotificationEnabled": {
+              "type": "boolean",
+              "description": "Allows to enable or disable the requested notification mechanism for the Supplier."
+            },
+            "DcmRespondAllRequest": {
+              "type": "boolean",
+              "description": "If set to FALSE the DCM will not respond to diagnostic request  that contains a service ID which is in the range from 0x40 to 0x7F or in the  range from 0xC0 to 0xFF (Response IDs)."
+            },
+            "DcmVersionInfoApi": {
+              "type": "boolean",
+              "description": "Preprocessor switch to enable or disable the output Version info of the functionality."
+            },
+            "DcmTaskTime": {
+              "type": "number",
+              "description": "Allow to configure the time for the periodic cyclic task. Please note: This configuration value shall be equal to the value in the ScheduleManager module.",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains the configuration (parameters) for Component wide parameters",
+          "required": [
+            "DcmDevErrorDetect",
+            "DcmRequestManufacturerNotificationEnabled",
+            "DcmRequestSupplierNotificationEnabled",
+            "DcmRespondAllRequest",
+            "DcmTaskTime",
+            "DcmVersionInfoApi"
+          ]
+        },
+        "DcmPageBufferCfg": {
+          "type": "object",
+          "properties": {
+            "DcmPagedBufferEnabled": {
+              "type": "boolean",
+              "description": "Allow to enable or disable the Page buffer mechanism."
+            },
+            "DcmPagedBufferTimeout": {
+              "type": "number",
+              "description": "Allow to configure the Timeout (in ms) towards the application for filling the next page.",
+              "minimum": 0,
+              "maximum": 1000
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains the configuration (parameters) for Page Buffer handling",
+          "required": [
+            "DcmPagedBufferEnabled"
+          ]
+        },
+        "DcmProcessingConditions": {
+          "type": "object",
+          "properties": {
+            "DcmModeCondition": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmConditionType": {
+                    "type": "string",
+                    "description": "This parameter specifies what kind of comparison that is made for the evaluation of the mode condition.",
+                    "enum": [
+                      "DCM_EQUALS",
+                      "DCM_EQUALS_NOT"
+                    ]
+                  },
+                  "DcmBswModeRef": {
+                    "type": "string",
+                    "description": "This parameter references a mode of a ModeDeclarationGroupPrototype provided by a Basic Software Module used for the condition.",
+                    "$data": "MODE-DECLARATION"
+                  },
+                  "DcmSwcModeRef": {
+                    "type": "string",
+                    "description": "This parameter references a mode in a particular mode request port of a software component that is used for the condition.",
+                    "$data": "MODE-DECLARATION"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration of a mode condition which can be used as argument in DcmModeRules.",
+                "required": [
+                  "DcmConditionType"
+                ]
+              }
+            },
+            "DcmModeRule": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "DcmLogicalOperator": {
+                    "type": "string",
+                    "description": "This parameter specifies the logical operator to be used in the logical expression. If the expression only consists of a single condition this parameter shall not be used.",
+                    "enum": [
+                      "DCM_AND",
+                      "DCM_OR"
+                    ]
+                  },
+                  "DcmModeRuleNrcValue": {
+                    "type": "integer",
+                    "description": "Optional parameter which defines the NRC to be sent in case the mode rule condition is not valid.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "DcmArgumentRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "This is a choice reference either to a mode condition or a an other mode rule serving as sub-expression."
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration of a mode rule which represents a logical expression with DcmModeCondistions or other DcmModeRules as arguments.",
+                "required": [
+                  "DcmArgumentRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains the configuration ( DSP parameter) for mode arbitration functionality of the Dcm",
+          "required": [
+            "DcmModeCondition",
+            "DcmModeRule"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the DCM module supporting multiple configuration sets.",
+      "required": [
+        "DcmDsd",
+        "DcmDsl",
+        "DcmGeneral",
+        "DcmPageBufferCfg"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Dcm (Diagnostic Communications Manager) module.",
+  "required": [
+    "DcmConfigSet"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CnV2xMGeneral": {
+      "type": "object",
+      "properties": {
+        "CnV2xMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the CnV2xM Module. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xMMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xM_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.1
+        },
+        "CnV2xMEthIfCtrlRef": {
+          "type": "string",
+          "description": "This is represents the reference to the Ethernet interface taken to transmit the C-V2X packets to. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the BSW module CnV2xM. Tags: atp.Status=draft",
+      "required": [
+        "CnV2xMDevErrorDetect",
+        "CnV2xMEthIfCtrlRef",
+        "CnV2xMMainFunctionPeriod",
+        "CnV2xMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CnV2xM module. Tags: atp.Status=draft",
+  "required": [
+    "CnV2xMGeneral"
+  ]
+}

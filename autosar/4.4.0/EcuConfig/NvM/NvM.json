@@ -1,0 +1,566 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "NvMBlockCiphering": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "NvMNvBlockNVRAMDataLength": {
+            "type": "integer",
+            "description": "This value specified the block length in case ciphered data is stored in NV RAM - in that case the plain data length may not match the ciphered data length. Tags: atp.Status=draft This value needs be filled out, if the ciphering, encryption and decryption, of the data is enabled for this block. It will be used instead of the NvMNvBlockLength to access the NV RAM. Hint: This value can be equal or bigger than 'NvMNvBlockLength' depending on the characteristics of the referenced CSM Job inside 'NvMNameOfEncryptionJob' (e.g. CSM job adds padding information).",
+            "minimum": 1,
+            "maximum": 65535,
+            "default": 16
+          },
+          "NvMCsmDecryptionJobReference": {
+            "type": "string",
+            "description": "This parameter references a CSM decrypt job used to decrypt ciphered data after reading it from NV RAM. Tags: atp.Status=draft",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          },
+          "NvMCsmEncryptionJobReference": {
+            "type": "string",
+            "description": "This parameter references a CSM encrypt job used to encrypt plain data before writing it to the NV RAM. Tags: atp.Status=draft",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container for a chiphering of the Block. Tags: atp.Status=draft",
+        "required": [
+          "NvMCsmDecryptionJobReference",
+          "NvMCsmEncryptionJobReference",
+          "NvMNvBlockNVRAMDataLength"
+        ]
+      }
+    },
+    "NvMBlockDescriptor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "NvMBlockCrcType": {
+            "type": "string",
+            "description": "Defines CRC data width for the NVRAM block. Default: NVM_CRC16, i.e. CRC16 will be used if NVM_BLOCK_USE_CRC==true",
+            "enum": [
+              "NVM_CRC16",
+              "NVM_CRC32",
+              "NVM_CRC8"
+            ]
+          },
+          "NvMBlockManagementType": {
+            "type": "string",
+            "description": "Defines the block management type for the NVRAM block.[SWS_NvM_00137]",
+            "enum": [
+              "NVM_BLOCK_DATASET",
+              "NVM_BLOCK_NATIVE",
+              "NVM_BLOCK_REDUNDANT"
+            ]
+          },
+          "NvMBlockHeaderInclude": {
+            "type": "string",
+            "description": "Defines the header file where the owner of the NVRAM block has the declarations of the permanent RAM data block, ROM data block (if configured) and the callback function prototype for each configured callback. If no permanent RAM block, ROM block or callback functions are configured then this configuration parameter shall be ignored."
+          },
+          "NvMRamBlockDataAddress": {
+            "type": "string",
+            "description": "Defines the start address of the RAM block data. If this is not configured, no permanent RAM data block is available for the selected block management type."
+          },
+          "NvMRomBlockDataAddress": {
+            "type": "string",
+            "description": "Defines the start address of the ROM block data. If not configured, no ROM block is available for the selected block management type."
+          },
+          "NvMBlockJobPriority": {
+            "type": "integer",
+            "description": "Defines the job priority for a NVRAM block (0 = Immediate priority).",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "NvMMaxNumOfReadRetries": {
+            "type": "integer",
+            "description": "Defines the maximum number of read retries.",
+            "minimum": 0,
+            "maximum": 7,
+            "default": 0
+          },
+          "NvMMaxNumOfWriteRetries": {
+            "type": "integer",
+            "description": "Defines the maximum number of write retries for a NVRAM block with [ECUC_NvM_00061]. Regardless of configuration a consistency check (and maybe write retries) are always forced for each block which is processed by the request NvM_WriteAll and NvM_WriteBlock.",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "NvMNvBlockBaseNumber": {
+            "type": "integer",
+            "description": "Configuration parameter to perform the link between the NVM_NVRAM_BLOCK_IDENTIFIER used by the SW-Cs and the FEE_BLOCK_NUMBER expected by the memory abstraction modules. The parameter value equals the FEE_BLOCK_NUMBER or EA_BLOCK_NUMBER shifted to the right by NvMDatasetSelectionBits bits. (ref. to chapter 7.1.2.1). Calculation Formula: value = TargetBlockReference.[Ea/Fee]BlockConfiguration.[Ea/Fee]BlockNumber >> NvMDatasetSelectionBits",
+            "minimum": 1,
+            "maximum": 65534
+          },
+          "NvMNvBlockLength": {
+            "type": "integer",
+            "description": "Defines the NV block data length in bytes. Note: The implementer can add the attribute 'withAuto' to the parameter definition which indicates that the length can be calculated by the generator automatically (e.g. by using a parser that searches and analyzes the data structure corresponding to the block). When 'withAuto' is set to 'true' for this parameter definition the 'isAutoValue' can be set to 'true'. If 'isAutoValue' is set to 'true' the actual value will not be considered during ECU Configuration but will be (re-)calculated by the code generator and stored in the value attribute afterwards.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "NvMNvBlockNum": {
+            "type": "integer",
+            "description": "Defines the number of multiple NV blocks in a contiguous area according to the given block management type. 1-255 For NVRAM blocks to be configured of block management type NVM_BLOCK_DATASET. The actual range is limited according to SWS_NvM_00444. 1 For NVRAM blocks to be configured of block management type NVM_BLOCK_NATIVE 2 For NVRAM blocks to be configured of block management type NVM_BLOCK_REDUNDANT",
+            "minimum": 1,
+            "maximum": 255
+          },
+          "NvMNvramBlockIdentifier": {
+            "type": "integer",
+            "description": "Identification of a NVRAM block via a unique block identifier. Implementation Type: NvM_BlockIdType. min = 2 max = 2^(16- NVM_DATASET_SELECTION_BITS)-1 Reserved NVRAM block IDs: 0 -> to derive multi block request results via NvM_GetErrorStatus 1 -> redundant NVRAM block which holds the configuration ID (generation tool should check that this block is correctly configured from type,CRC and size point of view)",
+            "minimum": 2,
+            "maximum": 65535
+          },
+          "NvMNvramDeviceId": {
+            "type": "integer",
+            "description": "Defines the NVRAM device ID where the NVRAM block is located. Calculation Formula: value = TargetBlockReference.[Ea/Fee]DeviceIndex",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "NvMRomBlockNum": {
+            "type": "integer",
+            "description": "Defines the number of multiple ROM blocks in a contiguous area according to the given block management type. 0-254 For NVRAM blocks to be configured of block management type NVM_BLOCK_DATASET. The actual range is limited according to SWS_NvM_00444. 0-1 For NVRAM blocks to be configured of block management type NVM_BLOCK_NATIVE 0-1 For NVRAM blocks to be configured of block management type NVM_BLOCK_REDUNDANT",
+            "minimum": 0,
+            "maximum": 254
+          },
+          "NvMWriteVerificationDataSize": {
+            "type": "integer",
+            "description": "Defines the number of bytes to compare in each step when comparing the content of a RAM Block and a block read back.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "NvMBlockUseAutoValidation": {
+            "type": "boolean",
+            "description": "Defines whether the RAM Block shall be auto validated during shutdown phase. true: if auto validation mechanism is used, false: otherwise",
+            "default": false
+          },
+          "NvMBlockUseCompression": {
+            "type": "boolean",
+            "description": "Defines whether the data is compressed before written. Tags: atp.Status=draft true: data compression activated (takes more time to read and write) false: no compression",
+            "default": false
+          },
+          "NvMBlockUseCrc": {
+            "type": "boolean",
+            "description": "Defines CRC usage for the NVRAM block, i.e. memory space for CRC is reserved in RAM and NV memory. true: CRC will be used for this NVRAM block. false: CRC will not be used for this NVRAM block. Note: Configuring CRC for a block with immediate priority is not recommended, since the CRC calculation may extend over more than one NvM main function and this could increase the time of writing the immediate data significantly, thus defeating the purpose of immediate priority."
+          },
+          "NvMBlockUseCRCCompMechanism": {
+            "type": "boolean",
+            "description": "Defines whether the CRC of the RAM Block shall be compared during a write job with the CRC which was calculated during the last successful read or write job. true: if compare mechanism is used, false: otherwise",
+            "default": false
+          },
+          "NvMBlockUsePort": {
+            "type": "boolean",
+            "description": "If this parameter is true it defines whether: * the port with interface 'NvMMirror' for synchronization mechanism callbacks are generated if the parameter NvMBlockUseSyncMechanism is configured TRUE; * the port with interface 'NvMNotifyInitBlock' for initialization block callback is generated if NvMInitBlockCallback parameter is configured (independent of the content); * the port with interface 'NvMNotifyJobFinished' for single block callback is generated if NvMSingleBlockCallback parameter is configured (independent of the content); * the port with interface 'NvMAdmin' for SetBlockProtection operation is generated."
+          },
+          "NvMBlockUseSetRamBlockStatus": {
+            "type": "boolean",
+            "description": "Defines if NvMSetRamBlockStatusApi shall be used for this block or not. Note: If NvMSetRamBlockStatusApi is disabled this configuration parameter shall be ignored. true: calling of NvMSetRamBlockStatus for this RAM block shall set the status of the RAM block. false: calling of NvMSetRamBlockStatus for this RAM block shall be ignored."
+          },
+          "NvMBlockUseSyncMechanism": {
+            "type": "boolean",
+            "description": "Defines whether an explicit synchronization mechanism with a RAM mirror and callback routines for transferring data to and from NvM module's RAM mirror is used for NV block. true if synchronization mechanism is used, false otherwise.",
+            "default": false
+          },
+          "NvMBlockWriteProt": {
+            "type": "boolean",
+            "description": "Defines an initial write protection of the NV block true: Initial block write protection is enabled. false: Initial block write protection is disabled."
+          },
+          "NvMBswMBlockStatusInformation": {
+            "type": "boolean",
+            "description": "This parameter specifies whether BswM is informed about the current status of the specified block. True: Call BswM_NvM_CurrentBlockMode on changes False: Don't inform BswM at all",
+            "default": false
+          },
+          "NvMCalcRamBlockCrc": {
+            "type": "boolean",
+            "description": "Defines CRC (re)calculation for the permanent RAM block or NVRAM blocks which are configured to use explicit synchronization mechanism. true: CRC will be (re)calculated for this permanent RAM block. false: CRC will not be (re)calculated for this permanent RAM block."
+          },
+          "NvMResistantToChangedSw": {
+            "type": "boolean",
+            "description": "Defines whether a NVRAM block shall be treated resistant to configuration changes or not. If there is no default data available at configuration time then the application shall be responsible for providing the default initialization data. In this case the application has to use NvM_GetErrorStatus()to be able to distinguish between first initialization and corrupted data. true: NVRAM block is resistant to changed software. false: NVRAM block is not resistant to changed software."
+          },
+          "NvMSelectBlockForFirstInitAll": {
+            "type": "boolean",
+            "description": "Defines whether a block will be processed or not by NvM_FirstInitAll. A block can be configured to be processed even if it doesn't have permanent RAM and/or explicit synchronization. TRUE: block will be processed by NvM_FirstInitAll FALSE: block will not be processed by NvM_FirstInitAll",
+            "default": false
+          },
+          "NvMSelectBlockForReadAll": {
+            "type": "boolean",
+            "description": "Defines whether a NVRAM block shall be processed during NvM_ReadAll or not. This configuration parameter has only influence on those NVRAM blocks which are configured to have a permanent RAM block or which are configured to use explicit synchronization mechanism. true: NVRAM block shall be processed by NvM_ReadAll false: NVRAM block shall not be processed by NvM_ReadAll"
+          },
+          "NvMSelectBlockForWriteAll": {
+            "type": "boolean",
+            "description": "Defines whether a NVRAM block shall be processed during NvM_WriteAll or not. This configuration parameter has only influence on those NVRAM blocks which are configured to have a permanent RAM block or which are configured to use explicit synchronization mechanism. true: NVRAM block shall be processed by NvM_WriteAll false: NVRAM block shall not be processed by NvM_WriteAll"
+          },
+          "NvMStaticBlockIDCheck": {
+            "type": "boolean",
+            "description": "Defines if the Static Block ID check is enabled. false: Static Block ID check is disabled. true: Static Block ID check is enabled.",
+            "default": false
+          },
+          "NvMWriteBlockOnce": {
+            "type": "boolean",
+            "description": "Defines write protection after first write. The NVRAM manager sets the write protection bit either after the NV block was written the first time or if the block was already written and it is detected as valid and consistent during a read for it. true: Defines write protection after first write is enabled. false: Defines write protection after first write is disabled."
+          },
+          "NvMWriteVerification": {
+            "type": "boolean",
+            "description": "Defines if Write Verification is enabled. false: Write verification is disabled. true: Write Verification is enabled.",
+            "default": false
+          },
+          "NvMReadRamBlockFromNvCallback": {
+            "type": "string",
+            "description": "Entry address of a block specific callback routine which shall be called in order to let the application copy data from the NvM module's mirror to RAM block. Implementation type: Std_ReturnType E_OK: copy was successful E_NOT_OK: copy was not successful, callback routine to be called again"
+          },
+          "NvMWriteRamBlockToNvCallback": {
+            "type": "string",
+            "description": "Entry address of a block specific callback routine which shall be called in order to let the application copy data from RAM block to NvM module's mirror. Implementation type: Std_ReturnType E_OK: copy was successful E_NOT_OK: copy was not successful, callback routine to be called again"
+          },
+          "NvMBlockCipheringRef": {
+            "type": "string",
+            "description": "Reference to ciphering container. Tags: atp.Status=draft If configured, NvM encrypt the data before storage and decrypt the data after restoring. If empty, the NvM stores and restore the original user data.",
+            "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockCiphering",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockCiphering"
+            }
+          },
+          "NvMBlockEcucPartitionRef": {
+            "type": "string",
+            "description": "Maps the NV block to zero or one ECUC partition to limit the access to this NV block. The ECUC partition referenced is within the subset of the ECUC partitions where the NvM is mapped to.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          },
+          "NvMInitBlockCallback": {
+            "type": "object",
+            "properties": {
+              "NvMInitBlockCallbackFnc": {
+                "type": "string",
+                "description": "Entry address of a block specific callback routine which shall be called if no ROM data is available for initialization of the NVRAM block. If not configured, no specific callback routine shall be called for initialization of the NVRAM block with default data."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The presence of this container indicates, that a block specific callback routine is called if no ROM data is available for initialization of the NVRAM block. If the container is not present, no callback routine is called for initialization of the NVRAM block with default data. In case the container has a NvMInitBlockCallbackFnc, the NvM will call this function. In case there is no NvMInitBlockCallbackFnc, the NvM will have an port PNIB_{Block}."
+          },
+          "NvMSingleBlockCallback": {
+            "type": "object",
+            "properties": {
+              "NvMSingleBlockCallbackFnc": {
+                "type": "string",
+                "description": "Entry address of the block specific callback routine which shall be invoked on termination of each asynchronous single block request [SWS_NvM_00113]."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The presence of this container indicates, that the block specific callback routine which shall be invoked on termination of each asynchronous single block request [SWS_NvM_00113] If the container is not present, no callback routine is called.. In case the container has a NvMSingleBlockCallbackFnc, the NvM will call this function. In case there is no NvMSingleBlockCallbackFnc, the NvM will have an port PNJF_{Block}."
+          },
+          "NvMTargetBlockReference": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "This parameter is just a container for the parameters for EA and FEE",
+            "oneOf": [
+              {
+                "title": "NvMEaRef",
+                "type": "object",
+                "properties": {
+                  "NvMNameOfEaBlock": {
+                    "type": "string",
+                    "description": "reference to EaBlock",
+                    "$data": "/AUTOSAR/EcucDefs/Ea/EaBlockConfiguration",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Ea/EaBlockConfiguration"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "EEPROM Abstraction This parameter is just a container for the parameters for EA and FEE",
+                "required": [
+                  "NvMNameOfEaBlock"
+                ]
+              },
+              {
+                "title": "NvMFeeRef",
+                "type": "object",
+                "properties": {
+                  "NvMNameOfFeeBlock": {
+                    "type": "string",
+                    "description": "reference to FeeBlock",
+                    "$data": "/AUTOSAR/EcucDefs/Fee/FeeBlockConfiguration",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Fee/FeeBlockConfiguration"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Flash EEPROM Emulation This parameter is just a container for the parameters for EA and FEE",
+                "required": [
+                  "NvMNameOfFeeBlock"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container for a management structure to configure the composition of a given NVRAM Block Management Type. Its multiplicity describes the number of configured NVRAM blocks, one block is required to be configured. The NVRAM block descriptors are condensed in the NVRAM block descriptor table.",
+        "required": [
+          "NvMBlockEcucPartitionRef",
+          "NvMBlockJobPriority",
+          "NvMBlockManagementType",
+          "NvMBlockUseAutoValidation",
+          "NvMBlockUseCRCCompMechanism",
+          "NvMBlockUseCompression",
+          "NvMBlockUseCrc",
+          "NvMBlockUsePort",
+          "NvMBlockUseSetRamBlockStatus",
+          "NvMBlockUseSyncMechanism",
+          "NvMBlockWriteProt",
+          "NvMBswMBlockStatusInformation",
+          "NvMMaxNumOfReadRetries",
+          "NvMMaxNumOfWriteRetries",
+          "NvMNvBlockBaseNumber",
+          "NvMNvBlockLength",
+          "NvMNvBlockNum",
+          "NvMNvramBlockIdentifier",
+          "NvMNvramDeviceId",
+          "NvMResistantToChangedSw",
+          "NvMRomBlockNum",
+          "NvMStaticBlockIDCheck",
+          "NvMTargetBlockReference",
+          "NvMWriteBlockOnce",
+          "NvMWriteVerification",
+          "NvMWriteVerificationDataSize"
+        ]
+      }
+    },
+    "NvMCommon": {
+      "type": "object",
+      "properties": {
+        "NvMApiConfigClass": {
+          "type": "string",
+          "description": "Preprocessor switch to enable some API calls which are related to NVM API configuration classes.",
+          "enum": [
+            "NVM_API_CONFIG_CLASS_1",
+            "NVM_API_CONFIG_CLASS_2",
+            "NVM_API_CONFIG_CLASS_3"
+          ]
+        },
+        "NvMBswMMultiBlockJobStatusInformation": {
+          "type": "boolean",
+          "description": "This parameter specifies whether BswM is informed about the current status of the multiblock job. True: call BswM_NvM_CurrentJobMode if ReadAll and WriteAll are started, finished, canceled False: do not inform BswM at all",
+          "default": true
+        },
+        "NvMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "NvMDynamicConfiguration": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable the dynamic configuration management handling by the NvM_ReadAll request. true: Dynamic configuration management handling enabled. false: Dynamic configuration management handling disabled. This parameter affects all NvM processing related to Block with ID 1 and all processing related to Resistant to Changed Software. If the Dynamic Configuration is disabled, Block 1 cannot be used by NvM."
+        },
+        "NvMJobPrioritization": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable job prioritization handling true: Job prioritization handling enabled. false: Job prioritization handling disabled."
+        },
+        "NvMPollingMode": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable/disable the polling mode in the NVRAM Manager and at the same time disable/enable the callback functions useable by lower layers true: Polling mode enabled, callback function usage disabled. false: Polling mode disabled, callback function usage enabled."
+        },
+        "NvMSetRamBlockStatusApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch to enable the API NvM_SetRamBlockStatus. true: API NvM_SetRamBlockStatus enabled. false: API NvM_SetRamBlockStatus disabled."
+        },
+        "NvMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information]. true: Version info API enabled. false: Version info API disabled.",
+          "default": false
+        },
+        "NvMCompiledConfigId": {
+          "type": "integer",
+          "description": "Configuration ID regarding the NV memory layout. This configuration ID shall be published as e.g. a SW-C shall have the possibility to write it to NV memory.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "NvMCrcNumOfBytes": {
+          "type": "integer",
+          "description": "If CRC is configured for at least one NVRAM block, this parameter defines the maximum number of bytes which shall be processed within one cycle of job processing.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "NvMCsmRetryCounter": {
+          "type": "integer",
+          "description": "This value specifies the number of CSM encryption/decryption job retry attempts. Tags: atp.Status=draft CSM jobs for block reading and writing may fail (e.g. module busy, queue full, ...). To not directly abort the read/write with an error status, the NvM will retry the CSM job for the configured NvMCsmRetryCounter times. Configuring 0 means: no retry behavior; job will be aborted directly.",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "NvMDatasetSelectionBits": {
+          "type": "integer",
+          "description": "Defines the number of least significant bits which shall be used to address a certain dataset of a NVRAM block within the interface to the memory hardware abstraction. 0..8: Number of bits which are used for dataset or redundant block addressing. 0: No dataset or redundant NVRAM blocks are configured at all, no selection bits required. 1: In case of redundant NVRAM blocks are configured, but no dataset NVRAM blocks.",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "NvMRepeatMirrorOperations": {
+          "type": "integer",
+          "description": "Defines the number of retries to let the application copy data to or from the NvM module's mirror before postponing the current job.",
+          "minimum": 0,
+          "maximum": 7,
+          "default": 0
+        },
+        "NvMSizeImmediateJobQueue": {
+          "type": "integer",
+          "description": "Defines the number of queue entries for the immediate priority job queue. If NVM_JOB_PRIORITIZATION is switched OFF this parameter shall be out of scope.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "NvMSizeStandardJobQueue": {
+          "type": "integer",
+          "description": "Defines the number of queue entries for the standard job queue.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "NvMMainFunctionPeriod": {
+          "type": "number",
+          "description": "The period between successive calls to the main function in seconds.",
+          "minimum": 0
+        },
+        "NvMMultiBlockCallback": {
+          "type": "string",
+          "description": "Entry address of the common callback routine which shall be invoked on termination of each asynchronous multi block request"
+        },
+        "NvMBufferAlignmentValue": {
+          "type": "string",
+          "description": "Parameter determines the alignment of the start address that NvM buffers need to have. Tags: atp.Status=draft Value shall be inherited from EaBufferAlignmentValue or FeeBufferAlignmentValue."
+        },
+        "NvMEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the NvM to one or multiple ECUC partitions to make its C-APIs available in the according partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "NvMMasterEcucPartitionRef": {
+          "type": "string",
+          "description": "Maps the NvM master to zero or one ECUC partition to assign the master functionality to a certain core. The ECUC partition referenced is a subset of the ECUC partitions where the NvM is mapped to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for common configuration options.",
+      "required": [
+        "NvMApiConfigClass",
+        "NvMBswMMultiBlockJobStatusInformation",
+        "NvMBufferAlignmentValue",
+        "NvMCompiledConfigId",
+        "NvMCrcNumOfBytes",
+        "NvMDatasetSelectionBits",
+        "NvMDevErrorDetect",
+        "NvMDynamicConfiguration",
+        "NvMEcucPartitionRef",
+        "NvMJobPrioritization",
+        "NvMMainFunctionPeriod",
+        "NvMPollingMode",
+        "NvMRepeatMirrorOperations",
+        "NvMSetRamBlockStatusApi",
+        "NvMSizeStandardJobQueue",
+        "NvMVersionInfoApi"
+      ]
+    },
+    "NvmDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "NVM_E_HARDWARE": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the hardware error has occured.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "NVM_E_INTEGRITY_FAILED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"API request integrity failed\" has occurred.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "NVM_E_LOSS_OF_REDUNDANCY": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"loss of redundancy\" has occurred.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "NVM_E_REQ_FAILED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"API request failed\" has occurred.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "NVM_E_VERIFY_FAILED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Write Verification failed\" has occurred.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "NVM_E_WRITE_PROTECTED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"write attempt to NVRAM block with write protection\" has occurred.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "NVM_E_WRONG_BLOCK_ID": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Static Block ID check failed\" has occurred.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the NvM (NvRam Manager) module.",
+  "required": [
+    "NvMBlockDescriptor",
+    "NvMCommon"
+  ]
+}

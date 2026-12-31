@@ -1,0 +1,376 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SpiDriver": {
+      "type": "object",
+      "properties": {
+        "SpiMaxChannel": {
+          "type": "integer",
+          "description": "This parameter contains the number of Channels configured. It will be gathered by tools during the configuration stage.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "SpiMaxJob": {
+          "type": "integer",
+          "description": "Total number of Jobs configured.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "SpiMaxSequence": {
+          "type": "integer",
+          "description": "Total number of Sequences configured.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "SpiChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SpiChannelId": {
+                "type": "integer",
+                "description": "SPI Channel ID, used as parameter in SPI API functions.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "SpiDataWidth": {
+                "type": "integer",
+                "description": "This parameter is the width of a transmitted data unit.",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "SpiDefaultData": {
+                "type": "integer",
+                "description": "The default data to be transmitted when (for internal buffer or external buffer) the pointer passed to Spi_WriteIB (for internal buffer) or to Spi_SetupEB (for external buffer) is NULL.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "SpiEbMaxLength": {
+                "type": "integer",
+                "description": "This parameter contains the maximum size (in bytes) of data buffers in case of EB Channels and only.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "SpiIbNBuffers": {
+                "type": "integer",
+                "description": "This parameter contains the maximum number of data buffers in case of IB Channels and only.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "SpiChannelType": {
+                "type": "string",
+                "description": "Buffer usage with EB/IB channel.",
+                "enum": [
+                  "EB",
+                  "IB"
+                ]
+              },
+              "SpiTransferStart": {
+                "type": "string",
+                "description": "This parameter defines the first starting bit for transmission.",
+                "enum": [
+                  "LSB",
+                  "MSB"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "All data needed to configure one SPI-channel",
+            "required": [
+              "SpiChannelId",
+              "SpiChannelType",
+              "SpiDataWidth",
+              "SpiEbMaxLength",
+              "SpiIbNBuffers",
+              "SpiTransferStart"
+            ]
+          }
+        },
+        "SpiDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "SPI_E_HARDWARE_ERROR": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when a hardware error was detected. If the reference is not configured the error shall not be reported."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+        },
+        "SpiExternalDevice": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SpiBaudrate": {
+                "type": "number",
+                "description": "This parameter is the communication baudrate - This parameter allows",
+                "minimum": 0
+              },
+              "SpiTimeClk2Cs": {
+                "type": "number",
+                "description": "Timing between clock and chip select (in seconds) - This parameter allows to use a range of values from 0 up to 0.0001 seconds.",
+                "minimum": 0,
+                "maximum": 0.0001
+              },
+              "SpiCsIdentifier": {
+                "type": "string",
+                "description": "This parameter is the symbolic name to identify the Chip Select (CS) allocated to this Job."
+              },
+              "SpiCsPolarity": {
+                "type": "string",
+                "description": "This parameter defines the active polarity of Chip Select.",
+                "enum": [
+                  "HIGH",
+                  "LOW"
+                ]
+              },
+              "SpiCsSelection": {
+                "type": "string",
+                "description": "When the Chip select handling is enabled (see SpiEnableCs), then this parameter specifies if the chip select is handled automatically by Peripheral HW engine or via general purpose IO by Spi driver.",
+                "enum": [
+                  "CS_VIA_GPIO",
+                  "CS_VIA_PERIPHERAL_ENGINE"
+                ]
+              },
+              "SpiDataShiftEdge": {
+                "type": "string",
+                "description": "This parameter defines the SPI data shift edge.",
+                "enum": [
+                  "LEADING",
+                  "TRAILING"
+                ]
+              },
+              "SpiHwUnit": {
+                "type": "string",
+                "description": "This parameter is the symbolic name to identify the HW SPI Hardware",
+                "enum": [
+                  "CSIB0",
+                  "CSIB1",
+                  "CSIB2",
+                  "CSIB3"
+                ]
+              },
+              "SpiShiftClockIdleLevel": {
+                "type": "string",
+                "description": "This parameter defines the SPI shift clock idle level.",
+                "enum": [
+                  "HIGH",
+                  "LOW"
+                ]
+              },
+              "SpiEnableCs": {
+                "type": "boolean",
+                "description": "This parameter enables or not the Chip Select handling functions. If this parameter is enabled then parameter SpiCsSelection further details the type of chip selection."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The communication settings of an external device. Closely linked to SpiJob.",
+            "required": [
+              "SpiBaudrate",
+              "SpiCsIdentifier",
+              "SpiCsPolarity",
+              "SpiDataShiftEdge",
+              "SpiEnableCs",
+              "SpiHwUnit",
+              "SpiShiftClockIdleLevel",
+              "SpiTimeClk2Cs"
+            ]
+          }
+        },
+        "SpiJob": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SpiHwUnitSynchronous": {
+                "type": "string",
+                "description": "If SpiHwUnitSynchronous is set to \"SYNCHRONOUS\", the SpiJob uses its containing SpiDriver in a synchronous manner. If it is set to \"ASYNCHRONOUS\", it uses the driver in an asynchronous way. If the parameter is not set, the SpiChannel uses the driver also in an asynchronous way.",
+                "enum": [
+                  "ASYNCHRONOUS",
+                  "SYNCHRONOUS"
+                ]
+              },
+              "SpiJobEndNotification": {
+                "type": "string",
+                "description": "This parameter is a reference to a notification function."
+              },
+              "SpiJobId": {
+                "type": "integer",
+                "description": "SPI Job ID, used as parameter in SPI API functions.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "SpiJobPriority": {
+                "type": "integer",
+                "description": "Priority set accordingly to SPI093: 0, lowest, 3, highest priority",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "SpiDeviceAssignment": {
+                "type": "string",
+                "description": "Reference to the external device used by this job",
+                "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiExternalDevice"
+              },
+              "SpiChannelList": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "SpiChannelIndex": {
+                      "type": "integer",
+                      "description": "This parameter specifies the order of Channels within the Job.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "SpiChannelAssignment": {
+                      "type": "string",
+                      "description": "A job reference to a SPI channel.",
+                      "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiChannel"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "References to SPI channels and their order within the Job.",
+                  "required": [
+                    "SpiChannelAssignment",
+                    "SpiChannelIndex"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "All data needed to configure one SPI-Job, amongst others the connection between the internal SPI unit and the special settings for an external device is done.",
+            "required": [
+              "SpiChannelList",
+              "SpiDeviceAssignment",
+              "SpiJobId",
+              "SpiJobPriority"
+            ]
+          }
+        },
+        "SpiSequence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "SpiInterruptibleSequence": {
+                "type": "boolean",
+                "description": "This parameter allows or not this Sequence to be suspended by another one."
+              },
+              "SpiSeqEndNotification": {
+                "type": "string",
+                "description": "This parameter is a reference to a notification function."
+              },
+              "SpiSequenceId": {
+                "type": "integer",
+                "description": "SPI Sequence ID, used as parameter in SPI API functions.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "SpiJobAssignment": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "A sequence references several jobs, which are executed during a communication sequence",
+                  "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiJob"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "All data needed to configure one SPI-sequence",
+            "required": [
+              "SpiInterruptibleSequence",
+              "SpiJobAssignment",
+              "SpiSequenceId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of one instance (if multiplicity is 1, it is the sole configuration) of an SPI driver.",
+      "required": [
+        "SpiChannel",
+        "SpiExternalDevice",
+        "SpiJob",
+        "SpiSequence"
+      ]
+    },
+    "SpiGeneral": {
+      "type": "object",
+      "properties": {
+        "SpiCancelApi": {
+          "type": "boolean",
+          "description": "Switches the Spi_Cancel function ON or OFF."
+        },
+        "SpiDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF."
+        },
+        "SpiHwStatusApi": {
+          "type": "boolean",
+          "description": "Switches the Spi_GetHWUnitStatus function ON or OFF."
+        },
+        "SpiInterruptibleSeqAllowed": {
+          "type": "boolean",
+          "description": "Switches the Interruptible Sequences handling functionality ON or OFF."
+        },
+        "SpiSupportConcurrentSyncTransmit": {
+          "type": "boolean",
+          "description": "Specifies whether concurrent Spi_SyncTransmit() calls for different sequences shall be configurable."
+        },
+        "SpiVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the Spi_GetVersionInfo function ON or OFF."
+        },
+        "SpiChannelBuffersAllowed": {
+          "type": "integer",
+          "description": "Selects the SPI Handler/Driver Channel Buffers usage allowed and",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "SpiLevelDelivered": {
+          "type": "integer",
+          "description": "Selects the SPI Handler/Driver level of scalable functionality that is",
+          "minimum": 0,
+          "maximum": 2
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration settings for SPI-Handler",
+      "required": [
+        "SpiCancelApi",
+        "SpiChannelBuffersAllowed",
+        "SpiDevErrorDetect",
+        "SpiHwStatusApi",
+        "SpiInterruptibleSeqAllowed",
+        "SpiLevelDelivered",
+        "SpiSupportConcurrentSyncTransmit",
+        "SpiVersionInfoApi"
+      ]
+    },
+    "SpiPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "SpiMaxHwUnit": {
+          "type": "integer",
+          "description": "Number of different SPI hardware microcontroller peripherals (units/busses) available and handled by this SPI Handler/Driver module.",
+          "minimum": 0,
+          "maximum": 18446744073709551615
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container holding all SPI specific published information parameters",
+      "required": [
+        "SpiMaxHwUnit"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Spi (Serial Peripheral Interface) module.",
+  "required": [
+    "SpiDriver",
+    "SpiGeneral",
+    "SpiPublishedInformation"
+  ]
+}

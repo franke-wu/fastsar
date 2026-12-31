@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "MemMapAddressingModeSet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MemMapSupportedAddressingMethodOption": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods."
+            }
+          },
+          "MemMapSupportedSectionInitializationPolicy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods."
+            }
+          },
+          "MemMapSupportedMemoryAllocationKeywordPolicy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods.",
+              "enum": [
+                "MEMMAP_ALLOCATION_KEYWORD_POLICY_ADDR_METHOD_SHORT_NAME",
+                "MEMMAP_ALLOCATION_KEYWORD_POLICY_ADDR_METHOD_SHORT_NAME_AND_ALIGNMENT"
+              ]
+            }
+          },
+          "MemMapSupportedSectionType": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods.",
+              "enum": [
+                "MEMMAP_SECTION_TYPE_CALIBRATION_OFFLINE",
+                "MEMMAP_SECTION_TYPE_CALIBRATION_ONLINE",
+                "MEMMAP_SECTION_TYPE_CAL_PRM",
+                "MEMMAP_SECTION_TYPE_CODE",
+                "MEMMAP_SECTION_TYPE_CONFIG_DATA",
+                "MEMMAP_SECTION_TYPE_CONST",
+                "MEMMAP_SECTION_TYPE_EXCLUDE_FROM_FLASH",
+                "MEMMAP_SECTION_TYPE_USER_DEFINED",
+                "MEMMAP_SECTION_TYPE_VAR",
+                "MEMMAP_SECTION_TYPE_VAR_FAST",
+                "MEMMAP_SECTION_TYPE_VAR_NO_INIT",
+                "MEMMAP_SECTION_TYPE_VAR_POWER_ON_INIT"
+              ]
+            }
+          },
+          "MemMapAddressingMode": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapAddressingModeStart": {
+                  "type": "string",
+                  "description": "Defines a set of #pragma statements implementing the start of a section."
+                },
+                "MemMapAddressingModeStop": {
+                  "type": "string",
+                  "description": "Defines a set of #pragma statements implementing the start of a section."
+                },
+                "MemMapAlignmentSelector": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Defines a the alignments for which the MemMapAddressingMode applies."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines a addressing mode with a set of #pragma statements implementing the start and the stop of a section.",
+              "required": [
+                "MemMapAddressingModeStart",
+                "MemMapAddressingModeStop",
+                "MemMapAlignmentSelector"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines a set of addressing modes which might apply to a SwAddrMethod.",
+        "required": [
+          "MemMapAddressingMode"
+        ]
+      }
+    },
+    "MemMapAllocation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MemMapGenericMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapSwAddressMethodRef": {
+                  "type": "string",
+                  "description": "Reference to the SwAddrMethod which applies to the MemMapGenericMapping.",
+                  "$data": "SW-ADDR-METHOD"
+                },
+                "MemMapAddressingModeSetRef": {
+                  "type": "string",
+                  "description": "Reference to the MemMapAddressingModeSet which applies to the MemMapGenericMapping.",
+                  "$data": "/AUTOSAR/EcucDefs/MemMap/MemMapAddressingModeSet"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines which SwAddrMethod is implemented with which MemMapAddressingModeSet.",
+              "required": [
+                "MemMapAddressingModeSetRef",
+                "MemMapSwAddressMethodRef"
+              ]
+            }
+          },
+          "MemMapSectionSpecificMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapMemorySectionRef": {
+                  "type": "string",
+                  "description": "Reference to the MemorySection which applies to the MemMapSectionSpecificMapping.",
+                  "$data": "MEMORY-SECTION"
+                },
+                "MemMapAddressingModeSetRef": {
+                  "type": "string",
+                  "description": "Reference to the MemMapAddressingModeSet which applies to the MemMapModuleSectionSpecificMapping.",
+                  "$data": "/AUTOSAR/EcucDefs/MemMap/MemMapAddressingModeSet"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines which MemorySection of a BSW Module or a Software Component is implemented with which MemMapAddressingModeSet.",
+              "required": [
+                "MemMapAddressingModeSetRef",
+                "MemMapMemorySectionRef"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines a set of addressing modes which might apply to a SwAddrMethod."
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the MemMap module."
+}

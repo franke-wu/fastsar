@@ -1,0 +1,376 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrTpGeneral": {
+      "type": "object",
+      "properties": {
+        "FrTpAckRt": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Acknowledgement and retry mechanisms."
+        },
+        "FrTpChangeParamApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the API to change FrTp communication"
+        },
+        "FrTpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling development error detection."
+        },
+        "FrTpFullDuplexEnable": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling full duplex mechanisms for all channels.",
+          "default": false
+        },
+        "FrTpTransmitCancellation": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling Transmit Cancellation."
+        },
+        "FrTpUnknownMsgLength": {
+          "type": "boolean",
+          "description": "Preprocessor switch to support data transfer with unknown message length."
+        },
+        "FrTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Version info API."
+        },
+        "FrTpChanNum": {
+          "type": "integer",
+          "description": "Preprocessor switch for defining the number of concurrent channels the module supports. Up to 32 channels shall be definable here.",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "FrTpMainFuncCycle": {
+          "type": "number",
+          "description": "This parameter contains the calling period of the TPs Main Function. The parameter is specified in seconds.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the FlexRay Transport Protocol module.",
+      "required": [
+        "FrTpAckRt",
+        "FrTpChanNum",
+        "FrTpChangeParamApi",
+        "FrTpDevErrorDetect",
+        "FrTpFullDuplexEnable",
+        "FrTpMainFuncCycle",
+        "FrTpTransmitCancellation",
+        "FrTpUnknownMsgLength",
+        "FrTpVersionInfoApi"
+      ]
+    },
+    "FrTpMultipleConfig": {
+      "type": "object",
+      "properties": {
+        "FrTpConnection": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpBandwidthLimitation": {
+                "type": "boolean",
+                "description": "This parameter indicates wheather the connection requires a  bandwidth limitation or not. If FrTpBandwidthLimitation=True the sender shall send a StartFrame always on the first PDU of a PDU-Pool."
+              },
+              "FrTpMultipleReceiverCon": {
+                "type": "boolean",
+                "description": "This parameter defines, whether this connection is an 1:1 ('false') or an 1:n ('true') connection. If data segmentation is required this parameter is used to check whether segmentation is possible or not. If the connection is 1:n segmentation is not possible and an error will occur."
+              },
+              "FrTpLa": {
+                "type": "integer",
+                "description": "This parameter defines the Local Address for the respective connection. When the local instance is the sender, this is the Source Address within the TP frame. When the local instance is the receiver, this is the Target Address within the TP frame.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FrTpRa": {
+                "type": "integer",
+                "description": "This parameter defines the Remote Address for the respective connection. When the local instance is the sender, this is the Target Address within the TP frame. When the local instance is the receiver, this is the Source Address within the TP frame.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FrTpConCtrlRef": {
+                "type": "string",
+                "description": "FrTpConnectionControlReference:",
+                "$data": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpConnectionControl"
+              },
+              "FrTpRxPduPoolRef": {
+                "type": "string",
+                "description": "This parameter defines a reference to a RxPduPool.",
+                "$data": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpRxPduPool"
+              },
+              "FrTpTxPduPoolRef": {
+                "type": "string",
+                "description": "This parameter defines a reference to a TxPduPool.",
+                "$data": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpTxPduPool"
+              },
+              "FrTpRxSdu": {
+                "type": "object",
+                "properties": {
+                  "FrTpRxSduId": {
+                    "type": "integer",
+                    "description": "This unique identifier is used for change parameter request or receive cancellation from PduR to FrTp.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrTpRxSduRef": {
+                    "type": "string",
+                    "description": "Reference to a PDU in the global PDU structure.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This parameter defines the Rx Service Data Unit Identifier (Sdu Id) which uniquely identifies a data transfer (inter-module communication) between FrTp and PDUR.",
+                "required": [
+                  "FrTpRxSduId",
+                  "FrTpRxSduRef"
+                ]
+              },
+              "FrTpTxSdu": {
+                "type": "object",
+                "properties": {
+                  "FrTpTxSduId": {
+                    "type": "integer",
+                    "description": "This is a unique identifier for a to be transmitted message from the PduR to the FrTp.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrTpTxSduRef": {
+                    "type": "string",
+                    "description": "Reference to a PDU in the global PDU structure.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This parameter defines the Tx Service Data Unit Identifier (Sdu Id) which uniquely identifies a data transfer (inter-module communication) between FrTp and PDUR.",
+                "required": [
+                  "FrTpTxSduId",
+                  "FrTpTxSduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the connection specific parameters to transfer N-PDUs via FlexRay TP.",
+            "required": [
+              "FrTpBandwidthLimitation",
+              "FrTpConCtrlRef",
+              "FrTpLa",
+              "FrTpMultipleReceiverCon",
+              "FrTpRa"
+            ]
+          }
+        },
+        "FrTpConnectionControl": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpAckType": {
+                "type": "string",
+                "description": "This parameter defines the type of acknowledgement which is used for the specific channel.",
+                "enum": [
+                  "FRTP_ACK_WITH_RT",
+                  "FRTP_NO"
+                ]
+              },
+              "FrTpMaxAr": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of trying to send a frame when a TIMEOUT AR occurs.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpMaxAs": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of trying to send a frame when a TIMEOUT AS occurs.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpMaxBufferSize": {
+                "type": "integer",
+                "description": "Limits the maximal buffer size the FrTp can choose in order to limit the amount of Tx buffer that will be requested at the sender side in a segmented transfer.",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "FrTpMaxFCWait": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of FlowControl N-PDUs with FlowState \"WAIT\"",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpMaxFrIf": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of trying to send a frame when the FrIf returns an error.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpMaxNbrOfNPduPerCycle": {
+                "type": "integer",
+                "description": "This parameter is part of the ISO 10681-2 protocol's FlowControl parameter \"Bandwidth Control (BC)\". It limits the number of N-Pdus the sender is allowed to transmit within a FlexRay cycle.",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "FrTpMaxRn": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of retries (if retry is configured).",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpSCexp": {
+                "type": "integer",
+                "description": "This parameter is part of the ISO 10681-2 protocol's FlowControl parameter \"Bandwidth Control (BC)\". It represents the exponent to calculate the minimum number of \"Separation Cycles\" the sender has to wait for the next transmission of an FrTp N-Pdu.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "FrTpTimeBr": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds the FrTp requires to transmit a corresponding FlowControl Frame. According to ISO 10681-2 this parameter is a performance requirement.",
+                "minimum": 0,
+                "maximum": 0.255
+              },
+              "FrTpTimeBuffer": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds of waiting for the next try to get a Tx or Rx buffer.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeFrIf": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds of waiting for the next try (if retry is activated) to send via FrIf_Transmit.",
+                "minimum": 0,
+                "maximum": 0.255
+              },
+              "FrTpTimeoutAr": {
+                "type": "number",
+                "description": "This parameter states the timeout in seconds between the PDU transmit request of the Transport Layer to the FlexRay Interface and the corresponding confirmation of the FlexRay Interface on the receiver side (for FC or AF).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutAs": {
+                "type": "number",
+                "description": "This parameter specifies the timeout in seconds the FrIf shall confirm a transmitted Pdu to the FrTp.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutBs": {
+                "type": "number",
+                "description": "This parameter defines the timeout in seconds for waiting for an FC or AF on the sender side in a 1:1 connection.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutCr": {
+                "type": "number",
+                "description": "This parameter defines the timeout value in seconds a receiver is waiting for a CF or a LF.",
+                "minimum": 0,
+                "maximum": 65.535
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration parameters to control a FlexRay TP connection.",
+            "required": [
+              "FrTpAckType",
+              "FrTpMaxAr",
+              "FrTpMaxAs",
+              "FrTpMaxBufferSize",
+              "FrTpMaxFCWait",
+              "FrTpMaxFrIf",
+              "FrTpMaxNbrOfNPduPerCycle",
+              "FrTpMaxRn",
+              "FrTpSCexp",
+              "FrTpTimeBr",
+              "FrTpTimeBuffer",
+              "FrTpTimeFrIf",
+              "FrTpTimeoutAr",
+              "FrTpTimeoutAs",
+              "FrTpTimeoutBs",
+              "FrTpTimeoutCr"
+            ]
+          }
+        },
+        "FrTpRxPduPool": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpRxPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrTpRxPduId": {
+                      "type": "integer",
+                      "description": "This is a unique identifier for a received message which is forwarded from the FrIf to the FrTp.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrTpRxPduRef": {
+                      "type": "string",
+                      "description": "Reference to a PDU in the global PDU structure.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container to hold the PDU parameters.",
+                  "required": [
+                    "FrTpRxPduId",
+                    "FrTpRxPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains all Pdus that are assigned to that Pdu Pool."
+          }
+        },
+        "FrTpTxPduPool": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpTxPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrTpTxConfirmationPduId": {
+                      "type": "integer",
+                      "description": "Handle Id to be used by the FrIf to confirm the transmission of the FrTpTxPdu to the FrIf module.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrTpTxPduRef": {
+                      "type": "string",
+                      "description": "Reference to a PDU in the global PDU structure.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container to hold the PDU parameters.",
+                  "required": [
+                    "FrTpTxConfirmationPduId",
+                    "FrTpTxPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains all Pdus that are assigned to that Pdu Pool.",
+            "required": [
+              "FrTpTxPdu"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds one or several multiple configuration sets.",
+      "required": [
+        "FrTpConnection",
+        "FrTpConnectionControl"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the FlexRay Transport Protocol module according to ISO 10681-2.",
+  "required": [
+    "FrTpGeneral",
+    "FrTpMultipleConfig"
+  ]
+}

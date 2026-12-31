@@ -1,0 +1,1178 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FirewallConfig": {
+      "type": "object",
+      "properties": {
+        "FirewallInitialStateRef": {
+          "type": "string",
+          "description": "Reference to the Firewall State that is defined as the default state. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/Firewall/FirewallState",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Firewall/FirewallState"
+          }
+        },
+        "FirewallEthernetFrame": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FirewallLowerLayerPdu": {
+                "type": "object",
+                "properties": {
+                  "FirewallLowerLayerPduId": {
+                    "type": "integer",
+                    "description": "PDU identifier used for RxIndication from LSduR. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallLowerLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Represents the lower layer PDU associated with an EthernetFrame. This PDU is usually linked to the EthIf via LSduR. It may accept any meta data item types for forwarding to the upper layer, but may consume meta data items of the types BROADCAST_8 and FILTER_RULE_ID_16. Tags: atp.Status=draft",
+                "required": [
+                  "FirewallLowerLayerPduId",
+                  "FirewallLowerLayerPduRef"
+                ]
+              },
+              "FirewallUpperLayerPdu": {
+                "type": "object",
+                "properties": {
+                  "FirewallUpperLayerPduId": {
+                    "type": "integer",
+                    "description": "PDU identifier used for ReleaseRxBuffer from LSduR. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallUpperLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Represents the upper layer PDU associated with an EthernetFrame. This PDU is linked to the LSduR and its upper layer modules, e.g. the TcpIp. It may provide any meta data item types forwarded from the lower layer. Tags: atp.Status=draft",
+                "required": [
+                  "FirewallUpperLayerPduId",
+                  "FirewallUpperLayerPduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "An ethernet frame to be filtered. Tags: atp.Status=draft",
+            "required": [
+              "FirewallLowerLayerPdu",
+              "FirewallUpperLayerPdu"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the Firewall module. Tags: atp.Status=draft",
+      "required": [
+        "FirewallEthernetFrame",
+        "FirewallInitialStateRef"
+      ]
+    },
+    "FirewallGeneral": {
+      "type": "object",
+      "properties": {
+        "FirewallDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. Tags: atp.Status=draft * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "FirewallVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support. Tags: atp.Status=draft",
+          "default": false
+        },
+        "FirwallEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: Tags: atp.Status=draft - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "FirewallMainFunctionPeriod": {
+          "type": "number",
+          "description": "Execution cycle of the respective Firewall_MainFunction instance in seconds. Tags: atp.Status=draft",
+          "minimum": 0,
+          "default": 0.05
+        },
+        "FirewallSwitchRuleMgmtTimeout": {
+          "type": "number",
+          "description": "Timeout to wait for a confirmation of a switch core configuration request. Tags: atp.Status=draft",
+          "minimum": 0
+        },
+        "FirewallSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_FW_PACKET_BLOCKED_BY_PERSTREAMFILTERING": {
+              "type": "string",
+              "description": "A network packet was blocked due to per-stream filtering in the switch Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_DATALINKLAYER_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch on data link layer Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_DDS_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch in the DDS-RTPS protocol Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_DOIP_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch in the DoIP protocol Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_GENERIC_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch on generic inspection level Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_ICMP_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch within the ICMP protocol Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_IPV4_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch on IPv4 layer Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_IPV6_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch on IPv6 layer Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_RATELIMIT": {
+              "type": "string",
+              "description": "A network packet was blocked due to the rate limit was reached Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_SOMEIP_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch in the SOME/IP protocol Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_SOMEIPSD_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch in the SOME/IP SD protocol Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_TCP_MAXCONNECTIONS": {
+              "type": "string",
+              "description": "A network packet was blocked due to the maximal number of open Tags: atp.Status=draft TCP connections was reached",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_TCP_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch on TCP layer Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_TCP_STATETRANSITION": {
+              "type": "string",
+              "description": "A network packet was blocked due to an invalid TCP state transition Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_TCP_TIMEOUT": {
+              "type": "string",
+              "description": "A network packet was blocked due to TCP timeout Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_FW_PACKET_BLOCKED_UDP_MISMATCH": {
+              "type": "string",
+              "description": "A network packet was blocked due to a rule mismatch on UDP layer Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the Firwall module shall report to the IdsM in case the coresponding security related event occurs (and if FirewallEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events. Tags: atp.Status=draft"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the module. Tags: atp.Status=draft",
+      "required": [
+        "FirewallDevErrorDetect",
+        "FirewallMainFunctionPeriod",
+        "FirewallVersionInfoApi",
+        "FirwallEnableSecurityEventReporting"
+      ]
+    },
+    "FirewallRule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FirewallBucketSize": {
+            "type": "integer",
+            "description": "This attribute defines the capacity of the queue for rate limitation (leaky-bucket Algorithm). Tags: atp.Status=draft",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "FirewallRefillAmount": {
+            "type": "integer",
+            "description": "This attribute defines the output rate that describes how many packets leave the queue per second (leaky-bucket Algorithm). Tags: atp.Status=draft",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "FirewallDataLinkFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallFilterEtherType": {
+                "type": "integer",
+                "description": "Definition of the filter Ether Type. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallFilterVlanId": {
+                "type": "integer",
+                "description": "Definition of the filter VLAN ID. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4094
+              },
+              "FirewallFilterVlanPriority": {
+                "type": "integer",
+                "description": "Definition of the filter VLAN Priority. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "FirewallFilterMACDestAddress": {
+                "type": "object",
+                "properties": {
+                  "FirewallFilterMACAddressKey": {
+                    "type": "string",
+                    "description": "Specifies the 48-bit physical address (MAC address) key value. Tags: atp.Status=draft"
+                  },
+                  "FirewallFilterMACAddressMask": {
+                    "type": "string",
+                    "description": "Specifies the 48-bit physical address (MAC address) mask value. Tags: atp.Status=draft"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of one MAC destination filter. Tags: atp.Status=draft",
+                "required": [
+                  "FirewallFilterMACAddressKey",
+                  "FirewallFilterMACAddressMask"
+                ]
+              },
+              "FirewallFilterMACSrcAddress": {
+                "type": "object",
+                "properties": {
+                  "FirewallFilterMACAddressKey": {
+                    "type": "string",
+                    "description": "Specifies the 48-bit physical address (MAC address) key value. Tags: atp.Status=draft"
+                  },
+                  "FirewallFilterMACAddressMask": {
+                    "type": "string",
+                    "description": "Specifies the 48-bit physical address (MAC address) mask value. Tags: atp.Status=draft"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of one MAC source filter. Tags: atp.Status=draft",
+                "required": [
+                  "FirewallFilterMACAddressKey",
+                  "FirewallFilterMACAddressMask"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of filter rules on the DataLink layer Tags: atp.Status=draft"
+          },
+          "FirewallDdsFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallDdsAppId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the appId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "FirewallDdsHostId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the hostId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "FirewallDdsInstanceId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the instanceId in the DDSI-RTPS header and the INFO_DST (0x0E) submessage matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "FirewallDdsMajorProtocolVersion": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the majorProtocolVersion in the DDSI-RTPS header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallDdsMinorProtocolVersion": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the minorProtocolVersion in the DDSI-RTPS header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallDdsProductId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the productId in the DDSI-RTPS header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallDdsReaderEntityId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the readerEntityID in a DDSI-RTPS submessage matches Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallDdsSubmessageType": {
+                "type": "integer",
+                "description": "Defines the allowed submessage type in the DDSI-RTPS message Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallDdsVendorId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the vendorId in the DDSI-RTPS header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallDdsWriterEntityId": {
+                "type": "integer",
+                "description": "Filter for DDSI-RTPS messages in which the writerEntityID in a DDSI-RTPS submessage matches Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of filter rules for Dds Tags: atp.Status=draft"
+          },
+          "FirewallDoipFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallDoipInverseProtocolVersion": {
+                "type": "integer",
+                "description": "Filter to match DoIP messages in which the inverseprotocolVersion in the DoIP header matches. Tags: atp.Status=draft",
+                "minimum": 2,
+                "maximum": 255
+              },
+              "FirewallDoipPayloadLength": {
+                "type": "integer",
+                "description": "Filter to match DoIP messages in which the payloadLength in the DoIP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "FirewallDoipPayloadType": {
+                "type": "integer",
+                "description": "Filter to match DoIP messages in which the payloadType in the DoIP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallDoipProtocolVersion": {
+                "type": "integer",
+                "description": "Filter to match DoIP messages in which the protocolVersion in the DoIP header matches. Tags: atp.Status=draft",
+                "minimum": 2,
+                "maximum": 255
+              },
+              "FirewallDoipUdsService": {
+                "type": "integer",
+                "description": "Filter to match DoIP messages that contain the udsService. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "FirewallDoipDestAddress": {
+                "type": "object",
+                "properties": {
+                  "FirewallDoipDestAddressLowerValue": {
+                    "type": "integer",
+                    "description": "Filter to match DoIP messages in which the destinationAddress is greater or equal than FirwallDoipDestAddressLowerValue Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallDoipDestAddressUpperValue": {
+                    "type": "integer",
+                    "description": "Filter to match DoIP messages in which the destinationAddress is smaller or equal than FirewallDoipDestAddressUpperValue Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of a source port filter. Tags: atp.Status=draft"
+              },
+              "FirewallDoipSrcAddress": {
+                "type": "object",
+                "properties": {
+                  "FirewallDoipSrcAddressLowerValue": {
+                    "type": "integer",
+                    "description": "Filter to match DoIP messages in which the sourceAddress is greater or equal than FirwallDoipDestAddressLowerValue Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallDoipSrcAddressUpperValue": {
+                    "type": "integer",
+                    "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of a source port filter. Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of filter rules for DoIP Tags: atp.Status=draft"
+          },
+          "FirewallNetworkLayerFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallNetworkLayerIpv4FilterConfig": {
+                "type": "object",
+                "properties": {
+                  "FirewallChecksumVerification": {
+                    "type": "boolean",
+                    "description": "Defines whether checksum verification is performed or not. Tags: atp.Status=draft"
+                  },
+                  "FirewallDoNotFragment": {
+                    "type": "boolean",
+                    "description": "Filter to match packets that have the doNotFragment bit in the Header set. Tags: atp.Status=draft"
+                  },
+                  "FirewallMoreFragments": {
+                    "type": "boolean",
+                    "description": "Filter to match packets that have the moreFragments flag in the Header set. Tags: atp.Status=draft"
+                  },
+                  "FirewallDifferentiatedServiceCodePoint": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a DSCP value. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallExplicitCongestionNotification": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a ECN code point. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallInternetHeaderLength": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a minimum ipv4 header length. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallIpProtocolNumber": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a IP protocol number . Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FirewallFilterIPDestAddress": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterIPAddressKey": {
+                        "type": "string",
+                        "description": "IP address key pattern. Tags: atp.Status=draft"
+                      },
+                      "FirewallFilterIPAddressMask": {
+                        "type": "string",
+                        "description": "IP address mask pattern. Tags: atp.Status=draft"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of one IP destination filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterIPAddressKey",
+                      "FirewallFilterIPAddressMask"
+                    ]
+                  },
+                  "FirewallFilterIPSrcAddress": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterIPAddressKey": {
+                        "type": "string",
+                        "description": "IP address key pattern. Tags: atp.Status=draft"
+                      },
+                      "FirewallFilterIPAddressMask": {
+                        "type": "string",
+                        "description": "IP address mask pattern. Tags: atp.Status=draft"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of one IP source filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterIPAddressKey",
+                      "FirewallFilterIPAddressMask"
+                    ]
+                  },
+                  "FirewallFilterIPv4Ttl": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallIpv4TtlMax": {
+                        "type": "integer",
+                        "description": "Filter to match packets with a max ttl value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 255
+                      },
+                      "FirewallIpv4TtlMin": {
+                        "type": "integer",
+                        "description": "Filter to match packets with a min ttl value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Filter to match packets with a ttl value (TimeToLive defines the lifetime of data on the network). Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallIpv4TtlMax",
+                      "FirewallIpv4TtlMin"
+                    ]
+                  },
+                  "FirewallNetworkLayerIcmpConfig": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallChecksumVerification": {
+                        "type": "boolean",
+                        "description": "Defines whether checksum verification is performed or not. Tags: atp.Status=draft"
+                      },
+                      "FirewallIcmpCode": {
+                        "type": "integer",
+                        "description": "Filter to match packets with the Icmp code. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FirewallIcmpType": {
+                        "type": "integer",
+                        "description": "Filter to match packets with the Icmp type. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallIcmpCode",
+                      "FirewallIcmpType"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of filter rules for IPv6 on the Network layer Tags: atp.Status=draft"
+              },
+              "FirewallNetworkLayerIpv6FilterConfig": {
+                "type": "object",
+                "properties": {
+                  "FirewallIpFlowLabel": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a defined flow label. Tags: atp.Status=draft",
+                    "minimum": 1,
+                    "maximum": 1048575
+                  },
+                  "FirewallIpHopLimit": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a minimum hop limit. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FirewallIpNextHeader": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a defined type of an extension header. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FirewallITrafficClass": {
+                    "type": "integer",
+                    "description": "Filter to match packets with a defined traffic class or priority. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FirewallFilterIPDestAddress": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterIPAddressKey": {
+                        "type": "string",
+                        "description": "IP address key pattern. Tags: atp.Status=draft"
+                      },
+                      "FirewallFilterIPAddressMask": {
+                        "type": "string",
+                        "description": "IP address mask pattern. Tags: atp.Status=draft"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of one IP destination filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterIPAddressKey",
+                      "FirewallFilterIPAddressMask"
+                    ]
+                  },
+                  "FirewallFilterIPSrcAddress": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterIPAddressKey": {
+                        "type": "string",
+                        "description": "IP address key pattern. Tags: atp.Status=draft"
+                      },
+                      "FirewallFilterIPAddressMask": {
+                        "type": "string",
+                        "description": "IP address mask pattern. Tags: atp.Status=draft"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of one IP source filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterIPAddressKey",
+                      "FirewallFilterIPAddressMask"
+                    ]
+                  },
+                  "FirewallNetworkLayerIcmpConfig": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallChecksumVerification": {
+                        "type": "boolean",
+                        "description": "Defines whether checksum verification is performed or not. Tags: atp.Status=draft"
+                      },
+                      "FirewallIcmpCode": {
+                        "type": "integer",
+                        "description": "Filter to match packets with the Icmp code. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FirewallIcmpType": {
+                        "type": "integer",
+                        "description": "Filter to match packets with the Icmp type. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of filter rules for ICMP (Internet Control Message Protocol). Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallIcmpCode",
+                      "FirewallIcmpType"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of filter rules on the Network layer Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of filter rules on the Network layer Tags: atp.Status=draft"
+          },
+          "FirewallPayloadBytePatternFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallPayloadByteConfig": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FirewallPaylodByteOffset": {
+                      "type": "integer",
+                      "description": "This parameter defines the byte offset in the datagram (start byte of the Ethernet frame, i.e. offset 0 corresponds to the first byte of the destination MAC address). Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 18446744073709552000
+                    },
+                    "FirewallPaylodByteValue": {
+                      "type": "integer",
+                      "description": "This attribute defines the byteValue in the datagram. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of a single byte in the datagram. Tags: atp.Status=draft",
+                  "required": [
+                    "FirewallPaylodByteOffset",
+                    "FirewallPaylodByteValue"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a generic firewall rule that defines the individual bytes of a message that shall match. Tags: atp.Status=draft"
+          },
+          "FirewallSomeipProtocolFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallSomeipClientId": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the clientId in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallSomeipMajorVersion": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the majorVersion in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallSomeipMessageType": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the message type in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallSomeipMethodId": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the methodId in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallSomeipProtocolVersion": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the protocol version in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallSomeipReturnCode": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the return code in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FirewallSomeipServiceInterfaceId": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the serviceInterfaceId in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallSomeipLengthVerification": {
+                "type": "boolean",
+                "description": "Defines whether length verification is performed or not. Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of SOME/IP Protocol firewall rules Tags: atp.Status=draft"
+          },
+          "FirewallSomeipSdFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallSomeipEntryType": {
+                "type": "integer",
+                "description": "Filter for SOME/IP SD messages in which the entryType in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 18446744073709552000
+              },
+              "FirewallSomeipEventGroupId": {
+                "type": "integer",
+                "description": "Filter for SOME/IP SD messages in which the eventGroupId in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallSomeipServiceInstanceId": {
+                "type": "integer",
+                "description": "Filter for SOME/IP SD messages in which the serviceInstanceId in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallSomeipServiceInterfaceId": {
+                "type": "integer",
+                "description": "Filter for SOME/IP messages in which the serviceInterfaceId in the SOME/IP header matches. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FirewallSomeipMajorVersion": {
+                "type": "object",
+                "properties": {
+                  "FirewallMajorVersionMaxValue": {
+                    "type": "integer",
+                    "description": "Filter for SOME/IP SD messages in which the MajorVersion in the SOME/IP header is smaller or equal than this value. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FirewallMajorVersionMinValue": {
+                    "type": "integer",
+                    "description": "Filter for SOME/IP SD messages in which the MajorVersion in the SOME/IP header is greater or equal than this value. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Filter for SOME/IP SD messages in which the MajorVersion in the SOME/IP header is in the configured max and min value. Tags: atp.Status=draft"
+              },
+              "FirewallSomeipMinorVersion": {
+                "type": "object",
+                "properties": {
+                  "FirewallMinorVersionMaxValue": {
+                    "type": "integer",
+                    "description": "Filter for SOME/IP SD messages in which the MinorVersion in the SOME/IP header is smaller or equal than than this value. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 4294967294
+                  },
+                  "FirewallMinorVersionMinValue": {
+                    "type": "integer",
+                    "description": "Filter for SOME/IP SD messages in which the MinorVersion in the SOME/IP header is greater or equal than this value. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 4294967294
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Filter for SOME/IP SD messages in which the MinorVersion in the SOME/IP header is in the configured max and min value. Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of SOME/IP Service Discovery firewall rules Tags: atp.Status=draft"
+          },
+          "FirewallTransportLayerFilterConfig": {
+            "type": "object",
+            "properties": {
+              "FirewallTransportLayerTcpFilterConfig": {
+                "type": "object",
+                "properties": {
+                  "FirewallChecksumVerification": {
+                    "type": "boolean",
+                    "description": "Defines whether checksum verification is performed or not. Tags: atp.Status=draft"
+                  },
+                  "FirewallStateManagementBasedOnTcpFlags": {
+                    "type": "boolean",
+                    "description": "This attribute defines whether the StateManagement is based on TCP flags or not. Tags: atp.Status=draft"
+                  },
+                  "FirewallNumberOfParallelTcpSessions": {
+                    "type": "integer",
+                    "description": "This parameter defines the maximal number of TCP Sessions that are allowed to be established. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallTimeoutCheck": {
+                    "type": "integer",
+                    "description": "This parameter defines the TCP Session timeout in seconds Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FirewallFilterDestPort": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterPortLowerValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FirewallFilterPortUpperValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of a destination port filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterPortLowerValue",
+                      "FirewallFilterPortUpperValue"
+                    ]
+                  },
+                  "FirewallFilterSrcPort": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterPortLowerValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FirewallFilterPortUpperValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of a source port filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterPortLowerValue",
+                      "FirewallFilterPortUpperValue"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of filter rules for TCP on Transport Layer level. Tags: atp.Status=draft"
+              },
+              "FirewallTransportLayerUdpFilterConfig": {
+                "type": "object",
+                "properties": {
+                  "FirewallChecksumVerification": {
+                    "type": "boolean",
+                    "description": "Defines whether checksum verification is performed or not. Tags: atp.Status=draft"
+                  },
+                  "FirewallFilterDestPort": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterPortLowerValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FirewallFilterPortUpperValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of a destination port filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterPortLowerValue",
+                      "FirewallFilterPortUpperValue"
+                    ]
+                  },
+                  "FirewallFilterSrcPort": {
+                    "type": "object",
+                    "properties": {
+                      "FirewallFilterPortLowerValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FirewallFilterPortUpperValue": {
+                        "type": "integer",
+                        "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration of a source port filter. Tags: atp.Status=draft",
+                    "required": [
+                      "FirewallFilterPortLowerValue",
+                      "FirewallFilterPortUpperValue"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of filter rules for UDP on Transport Layer level. Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of filter rules on Transport Layer level. Tags: atp.Status=draft"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Firewall Rule that defines the control information in individual packets. Tags: atp.Status=draft"
+      }
+    },
+    "FirewallState": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FirewallStateId": {
+            "type": "integer",
+            "description": "Parameter that identifies the Firewall State. Tags: atp.Status=draft",
+            "minimum": 0,
+            "maximum": 65535
+          }
+        },
+        "additionalProperties": false,
+        "description": "Collection of Firewall states in which the Firewall may be activated (via the FirewallStateRef). Tags: atp.Status=draft",
+        "required": [
+          "FirewallStateId"
+        ]
+      }
+    },
+    "FirewallStateDependentRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FirewallDefaultAction": {
+            "type": "string",
+            "description": "This attribute defines a defaultAction. Tags: atp.Status=draft",
+            "enum": [
+              "ALLOW",
+              "BLOCK"
+            ]
+          },
+          "FirewallStateRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to firewall states in which the Firewall is active. If one of the referenced Firewall States is active then the firewall rule shall be considered active as well. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/Firewall/FirewallState",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Firewall/FirewallState"
+              }
+            }
+          },
+          "FirewallActionForMatchingRules": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "FirewallAction": {
+                  "type": "string",
+                  "description": "Action that is performed by the firewall if the matchingRule is fulfilled. Tags: atp.Status=draft",
+                  "enum": [
+                    "ALLOW",
+                    "BLOCK"
+                  ]
+                },
+                "FirewallMatchingEgressRule": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Firewall rule expression against which the egress network traffic is matched. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/Firewall/FirewallRule",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Firewall/FirewallRule"
+                    }
+                  }
+                },
+                "FirewallMatchingIngressRule": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Firewall rule expression against which the ingress network traffic is matched. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/Firewall/FirewallRule",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Firewall/FirewallRule"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Firewall action that is performed if the referenced pattern matches. Tags: atp.Status=draft"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Firewall rules that are defined in a firewall state Tags: atp.Status=draft",
+        "required": [
+          "FirewallActionForMatchingRules",
+          "FirewallStateRef"
+        ]
+      }
+    },
+    "FirewallSwitchBucketCounterStatistics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FwSwitchBucketCounterPollingInterval": {
+            "type": "number",
+            "description": "Length of the switch bucket counter polling time interval (in seconds). Note: Shall be configured as a multiple of the IdsM main function period. Tags: atp.Status=draft"
+          },
+          "FirewallEthIfSwitchRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "Reference to EthIfSwitch for which the bucket counter statistics applies. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfSwitch",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfSwitch"
+              }
+            }
+          },
+          "FirewallingWithPerStreamFiltering": {
+            "type": "string",
+            "description": "Reference to EthIfSwitch for which the bucket counter statistics applies. Tags: atp.Status=draft",
+            "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Polling of switch bucket counter statistics Tags: atp.Status=draft",
+        "required": [
+          "FirewallEthIfSwitchRef",
+          "FwSwitchBucketCounterPollingInterval"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Firewall module. Tags: atp.Status=draft",
+  "required": [
+    "FirewallConfig",
+    "FirewallGeneral",
+    "FirewallRule",
+    "FirewallState",
+    "FirewallStateDependentRules"
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinTpGeneral": {
+      "type": "object",
+      "properties": {
+        "LinTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the LinTp_GetVersionInfo function ON or OFF."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container that holds all LIN transport protocol general parameters.",
+      "required": [
+        "LinTpVersionInfoApi"
+      ]
+    },
+    "LinTpGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "LinTpMaxNumberOfRespPendingFrames": {
+          "type": "integer",
+          "description": "Configures the maximum number of allowed response pending frames.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "LinTpNumberOfRxNSdu": {
+          "type": "integer",
+          "description": "Number of transport protocol messages that can be received for all channels this node is connected to.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "LinTpNumberOfTxNSdu": {
+          "type": "integer",
+          "description": "Number of transport protocol messages that can be transmitted for all channels this node is connected to.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "LinTpP2Max": {
+          "type": "number",
+          "description": "P2 Timeout when a response pending frame is expected in seconds.",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "LinTpP2Timing": {
+          "type": "number",
+          "description": "Definition of the P2 timeout observation parameter in seconds.",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "LinTpChannelConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinTpDropNotRequestedNad": {
+                "type": "boolean",
+                "description": "Configures if TP Frames of not requested LIN-Slaves are dropped or not.",
+                "default": false
+              },
+              "LinTpScheduleChangeDiag": {
+                "type": "boolean",
+                "description": "Enables or disables the call of BswM_LinTp_RequestMode() to diagnostic request/response schedule.",
+                "default": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the channel specific configuration parameter of LinTp.",
+            "required": [
+              "LinTpDropNotRequestedNad",
+              "LinTpScheduleChangeDiag"
+            ]
+          }
+        },
+        "LinTpRxNSdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinTpDl": {
+                "type": "integer",
+                "description": "Data Length Code of this RxNsdu. In case of variable length message, this value indicates the minimum data length.",
+                "minimum": 1,
+                "maximum": 4095
+              },
+              "LinTpRxNSduId": {
+                "type": "integer",
+                "description": "The identifier of the Transport Protocol message. This ID will be the one that is communicated with upper layers.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinTpRxNSduNad": {
+                "type": "integer",
+                "description": "A N-SDU transported on LIN is identified using the NAD for the specific slave.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "LinTpNcr": {
+                "type": "number",
+                "description": "Value in seconds of the N_Cr timeout. N_Cr is the time until reception of the next Consecutive Frame N_PDU.",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "LinTpRxNSduPduRef": {
+                "type": "string",
+                "description": "Reference to the global PDU",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+              },
+              "LinTpRxNSduChannelRef": {
+                "type": "string",
+                "description": "Index of the channel this N-SDU belongs to."
+              }
+            },
+            "additionalProperties": false,
+            "description": "For each received N-SDU on any channel the node is connected to.",
+            "required": [
+              "LinTpDl",
+              "LinTpRxNSduChannelRef",
+              "LinTpRxNSduId",
+              "LinTpRxNSduNad",
+              "LinTpRxNSduPduRef"
+            ]
+          }
+        },
+        "LinTpTxNSdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinTpNas": {
+                "type": "number",
+                "description": "Value in second of the N_As timeout. N_As is the time for transmission of a LIN frame (any N_PDU) on the part of the sender.",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "LinTpNcs": {
+                "type": "number",
+                "description": "Value in seconds of the performance requirement of N_Cs. N_Cs is the time which elapses between the transmit request of a CF N-PDU until the transmit request of the next CF N-PDU.",
+                "minimum": 0
+              },
+              "LinTpTxNSduId": {
+                "type": "integer",
+                "description": "The identifier of the Transport Protocol message. This ID will be the one that is communicated with upper layers.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinTpTxNSduNad": {
+                "type": "integer",
+                "description": "A N-SDU transported on LIN is identified using the NAD for the specific slave.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "LinTpTxNSduPduRef": {
+                "type": "string",
+                "description": "Reference to the global PDU",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+              },
+              "LinTpTxNSduChannelRef": {
+                "type": "string",
+                "description": "Index of the channel this N-SDU belongs to."
+              }
+            },
+            "additionalProperties": false,
+            "description": "For each transmitted N-SDU on any channel the node is connected to.",
+            "required": [
+              "LinTpNas",
+              "LinTpTxNSduChannelRef",
+              "LinTpTxNSduId",
+              "LinTpTxNSduNad",
+              "LinTpTxNSduPduRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameter of the LinTp.",
+      "required": [
+        "LinTpMaxNumberOfRespPendingFrames",
+        "LinTpNumberOfRxNSdu",
+        "LinTpNumberOfTxNSdu",
+        "LinTpP2Max",
+        "LinTpP2Timing"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Singleton descriptor for the LIN Transport Protocol.",
+  "required": [
+    "LinTpGeneral",
+    "LinTpGlobalConfig"
+  ]
+}

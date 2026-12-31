@@ -1,0 +1,411 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanTrcvConfigSet": {
+      "type": "object",
+      "properties": {
+        "CanTrcvSPICommRetries": {
+          "type": "integer",
+          "description": "Indicates the maximum number of communication retries in case of a failed SPI communication (applies both to timed out communication and to errors/NACK in the response data). If configured value is '0', no retry is allowed (communication is expected to succeed at first try).",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "CanTrcvSPICommTimeout": {
+          "type": "integer",
+          "description": "Indicates the maximum time allowed to the CanTrcv for replying (either positively or negatively) to a SPI command. Timeout is configured in milliseconds. Timeout value of '0' means that no specific timeout is to be used by CanTrcv and the communication is executed at the best of the SPI HW capacity.",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 0
+        },
+        "CanTrcvChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanTrcvChannelId": {
+                "type": "integer",
+                "description": "Unique identifier of the CAN Transceiver Channel.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanTrcvMaxBaudrate": {
+                "type": "integer",
+                "description": "Indicates the data transfer rate in kbps. Maximum data transfer rate in kbps for transceiver hardware type. Only used for validation purposes. This value can be used by configuration tools.",
+                "minimum": 0,
+                "maximum": 20000
+              },
+              "CanTrcvChannelUsed": {
+                "type": "boolean",
+                "description": "Shall the related CAN transceiver channel be used?",
+                "default": true
+              },
+              "CanTrcvControlsPowerSupply": {
+                "type": "boolean",
+                "description": "Is ECU power supply controlled by this transceiver? TRUE = Controlled by transceiver. FALSE = Not controlled by transceiver.",
+                "default": false
+              },
+              "CanTrcvHwPnSupport": {
+                "type": "boolean",
+                "description": "Indicates whether the HW supports the selective wake-up function TRUE = Selective wakeup feature is supported by the transceiver FALSE = Selective wakeup functionality is not available in transceiver",
+                "default": false
+              },
+              "CanTrcvWakeupByBusUsed": {
+                "type": "boolean",
+                "description": "Is wake up by bus supported? If CAN transceiver hardware does not support wake up by bus value is always FALSE. If CAN transceiver hardware supports wake up by bus value is TRUE or FALSE depending whether it is used or not. TRUE = Is used. FALSE = Is not used.",
+                "default": false
+              },
+              "CanTrcvInitState": {
+                "type": "string",
+                "description": "State of CAN transceiver after call to CanTrcv_Init.",
+                "enum": [
+                  "CANTRCV_OP_MODE_SLEEP",
+                  "CANTRCV_OP_MODE_STANDBY"
+                ]
+              },
+              "CanTrcvChannelEcucPartitionRef": {
+                "type": "string",
+                "description": "Maps the CAN transceiver channel to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the CAN transceiver driver is mapped to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              },
+              "CanTrcvIcuChannelRef": {
+                "type": "string",
+                "description": "Reference to the IcuChannel to enable/disable the interrupts for wakeups.",
+                "$data": "/AUTOSAR/EcucDefs/Icu/IcuConfigSet/IcuChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Icu/IcuConfigSet/IcuChannel"
+                }
+              },
+              "CanTrcvPorWakeupSourceRef": {
+                "type": "string",
+                "description": "Symbolic name reference to specify the wakeup sources that should be used in the calls to EcuM_SetWakeupEvent as specified in [SWS_CanTrcv_00183] and [SWS_CanTrcv_00184]. This reference is mandatory if the HW supports POR or SYSERR flags",
+                "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+                }
+              },
+              "CanTrcvSyserrWakeupSourceRef": {
+                "type": "string",
+                "description": "Symbolic name reference to specify the wakeup sources that should be used in the calls to EcuM_SetWakeupEvent as specified in [SWS_CanTrcv_00183] and [SWS_CanTrcv_00184] This reference is mandatory if the HW supports POR or SYSERR flags",
+                "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+                }
+              },
+              "CanTrcvWakeupSourceRef": {
+                "type": "string",
+                "description": "Reference to a wakeup source in the EcuM configuration. This reference is only needed if CanTrcvWakeupByBusUsed is true.",
+                "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+                }
+              },
+              "CanTrcvAccess": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "Container gives CanTrcv Driver information about access to a single CAN transceiver.",
+                "oneOf": [
+                  {
+                    "title": "CanTrcvDioAccess",
+                    "type": "object",
+                    "properties": {
+                      "CanTrcvDioChannelAccess": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "CanTrcvHardwareInterfaceName": {
+                              "type": "string",
+                              "description": "CAN transceiver hardware interface name. It is typically the name of a pin. From a Dio point of view it is either a port, a single channel or a channel group. Depending on this fact either CANTRCV_DIO_PORT_SYMBOLIC_NAME or CANTRCV_DIO_CHANNEL_SYMBOLIC_NAME or CANTRCV_DIO_CHANNEL_GROUP_SYMBOLIC_NAME shall reference a Dio configuration. The CAN transceiver driver implementation description shall list up this name for the appropriate CAN transceiver hardware."
+                            },
+                            "CanTrcvDioSymNameRef": {
+                              "type": "string",
+                              "description": "Choice Reference to a DIO Port, DIO Channel or DIO Channel Group. This reference replaces the CANTRCV_DIO_PORT_SYM_NAME, CANTRCV_DIO_CHANNEL_SYM_NAME and CANTRCV_DIO_GROUP_SYM_NAME references in the Can Trcv SWS."
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Container gives DIO channel access by single Can transceiver channel.",
+                          "required": [
+                            "CanTrcvDioSymNameRef",
+                            "CanTrcvHardwareInterfaceName"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Container gives CAN transceiver driver information about accessing ports and port pins. In addition relation between CAN transceiver hardware pin names and Dio port access information is given. If a CAN transceiver hardware has no Dio interface, there is no instance of this container. Container gives CanTrcv Driver information about access to a single CAN transceiver.",
+                    "required": [
+                      "CanTrcvDioChannelAccess"
+                    ]
+                  },
+                  {
+                    "title": "CanTrcvSpiAccess",
+                    "type": "object",
+                    "properties": {
+                      "CanTrcvSpiSequence": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "CanTrcvSpiAccessSynchronous": {
+                              "type": "boolean",
+                              "description": "This parameter is used to define whether the access to the Spi sequence is synchronous or asynchronous. true: SPI access is synchronous. false: SPI access is asynchronous.",
+                              "default": false
+                            },
+                            "CanTrcvSpiSequenceName": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Reference to a Spi sequence configuration container.",
+                                "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence"
+                                }
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Container gives CAN transceiver driver information about one SPI sequence. One SPI sequence used by CAN transceiver driver is in exclusive use for it. No other driver is allowed to access this sequence. CAN transceiver driver may use one sequence to access n CAN transceiver hardwares chips of the same type or n sequences are used to access one single CAN transceiver hardware chip. If a CAN transceiver hardware has no SPI interface, there is no instance of this container."
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Container gives CAN transceiver driver information about accessing Spi. If a CAN transceiver hardware has no Spi interface, there is no instance of this container. Container gives CanTrcv Driver information about access to a single CAN transceiver.",
+                    "required": [
+                      "CanTrcvSpiSequence"
+                    ]
+                  }
+                ]
+              },
+              "CanTrcvDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "CANTRCV_E_BUS_ERROR": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when bus error has occurred.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+              },
+              "CanTrcvPartialNetwork": {
+                "type": "object",
+                "properties": {
+                  "CanTrcvBaudRate": {
+                    "type": "integer",
+                    "description": "Indicates the data transfer rate in kbps.",
+                    "minimum": 0,
+                    "maximum": 12000
+                  },
+                  "CanTrcvPnFrameCanId": {
+                    "type": "integer",
+                    "description": "CAN ID of the Wake-up Frame (WUF).",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "CanTrcvPnFrameCanIdMask": {
+                    "type": "integer",
+                    "description": "ID Mask for the selective activation of the transceiver. It is used to enableFrame Wake-up (WUF) on a group of IDs.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "CanTrcvPnFrameDlc": {
+                    "type": "integer",
+                    "description": "Data Length of the Wake-up Frame (WUF).",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "CanTrcvBusErrFlag": {
+                    "type": "boolean",
+                    "description": "Indicates if the Bus Error (BUSERR) flag is managed by the BSW. This flag is set if a bus failure is detected by the transceiver. TRUE = Supported by transceiver and managed by BSW. FALSE = Not managed by BSW.",
+                    "default": false
+                  },
+                  "CanTrcvPnCanIdIsExtended": {
+                    "type": "boolean",
+                    "description": "Indicates whether extended or standard ID is used. TRUE = Extended Can identifier is used. FALSE = Standard Can identifier is used",
+                    "default": false
+                  },
+                  "CanTrcvPnEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether the selective wake-up function is enabled or disabled in HW. TRUE = Selective wakeup feature is enabled in the transceiver hardware FALSE = Selective wakeup feature is disabled in the transceiver hardware",
+                    "default": false
+                  },
+                  "CanTrcvPowerOnFlag": {
+                    "type": "boolean",
+                    "description": "Description: Indicates if the Power On Reset (POR) flag is available and is managed by the transceiver. TRUE = Supported by Hardware. FALSE = Not supported by Hardware",
+                    "default": false
+                  },
+                  "CanTrcvPnFrameDataMaskSpec": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "CanTrcvPnFrameDataMask": {
+                          "type": "integer",
+                          "description": "Defines the n byte (Byte0 = LSB) of the data payload mask to be used on the received payload in order to determine if the transceiver must be woken up by the received Wake-up Frame (WUF).",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanTrcvPnFrameDataMaskIndex": {
+                          "type": "integer",
+                          "description": "holds the position n in frame of the mask-part",
+                          "minimum": 0,
+                          "maximum": 7
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Defines data payload mask to be used on the received payload in order to determine if the transceiver must be woken up by the received Wake-up Frame (WUF).",
+                      "required": [
+                        "CanTrcvPnFrameDataMask",
+                        "CanTrcvPnFrameDataMaskIndex"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container gives CAN transceiver driver information about the configuration of Partial Networking functionality.",
+                "required": [
+                  "CanTrcvBaudRate",
+                  "CanTrcvBusErrFlag",
+                  "CanTrcvPnCanIdIsExtended",
+                  "CanTrcvPnEnabled",
+                  "CanTrcvPnFrameCanId",
+                  "CanTrcvPnFrameCanIdMask",
+                  "CanTrcvPnFrameDlc",
+                  "CanTrcvPowerOnFlag"
+                ]
+              },
+              "CanXLTrcvChannel": {
+                "type": "object",
+                "properties": {
+                  "CanXLTrcvEthEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Maps the Ethernet Interface access to the CAN XL transceiver channel to zero or one ECUC partitions.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container is specified in the SWS CAN XL Transceiver Driver and represents a CAN XL transceiver channel. If this container is present, the CAN transceiver will provide the extended CanXLTrcv API."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container gives CAN transceiver driver information about a single CAN transceiver (channel).",
+            "required": [
+              "CanTrcvAccess",
+              "CanTrcvChannelId",
+              "CanTrcvChannelUsed",
+              "CanTrcvControlsPowerSupply",
+              "CanTrcvHwPnSupport",
+              "CanTrcvInitState",
+              "CanTrcvMaxBaudrate"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR CanTrcv module.",
+      "required": [
+        "CanTrcvChannel"
+      ]
+    },
+    "CanTrcvGeneral": {
+      "type": "object",
+      "properties": {
+        "CanTrcvDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "CanTrcvVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches version information API on and off. If switched off, function need not be present in compiled code.",
+          "default": false
+        },
+        "CanTrcvIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "CanTrcvMainFunctionDiagnosticsPeriod": {
+          "type": "number",
+          "description": "This parameter describes the period for cyclic call to CanTrcv_MainFunctionDiagnostics. Unit is seconds.",
+          "minimum": 0
+        },
+        "CanTrcvMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter describes the period for cyclic call to CanTrcv_MainFunction. Unit is seconds.",
+          "minimum": 0
+        },
+        "CanTrcvWaitTime": {
+          "type": "number",
+          "description": "Wait time for transceiver state changes in seconds.",
+          "minimum": 0,
+          "maximum": 0.000255
+        },
+        "CanTrcvTimerType": {
+          "type": "string",
+          "description": "Type of the Time Service Predefined Timer.",
+          "enum": [
+            "None",
+            "Timer_1us16bit"
+          ]
+        },
+        "CanTrcvWakeUpSupport": {
+          "type": "string",
+          "description": "Informs whether wake up is supported by polling or not supported. In case no wake up is supported by the hardware, setting has to be NOT_SUPPORTED. Only in the case of wake up supported by polling, function CanTrcv_MainFunction has to be present and to be invoked by the scheduler.",
+          "enum": [
+            "CANTRCV_WAKEUP_BY_POLLING",
+            "CANTRCV_WAKEUP_NOT_SUPPORTED"
+          ]
+        },
+        "CanTrcvEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the CAN transceiver driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container gives CAN transceiver driver basic information.",
+      "required": [
+        "CanTrcvDevErrorDetect",
+        "CanTrcvIndex",
+        "CanTrcvVersionInfoApi",
+        "CanTrcvWakeUpSupport"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CanTrcv (CAN Transceiver driver) module.",
+  "required": [
+    "CanTrcvConfigSet",
+    "CanTrcvGeneral"
+  ]
+}

@@ -1,0 +1,427 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "PduRBswModules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "PduRCancelReceive": {
+            "type": "boolean",
+            "description": "Specifies if the Transport protocol module supports the CancelReceive API or not. Value true the API is supported."
+          },
+          "PduRCancelTransmit": {
+            "type": "boolean",
+            "description": "Specifies if the BSW module supports the CancelTransmit API or not. Value true the API is supported."
+          },
+          "PduRCommunicationInterface": {
+            "type": "boolean",
+            "description": "Specifies if the BSW module supports the Communication Interface APIs or not. Value true the APIs are supported. A module can have both Communication Interface APIs and Transport Protocol APIs (e.g. the COM module)."
+          },
+          "PduRCopyRxData": {
+            "type": "boolean",
+            "description": "Specifies if the Transport protocol module supports the CopyRxData API or not. Value true the API is supported."
+          },
+          "PduRCopyTxData": {
+            "type": "boolean",
+            "description": "Specifies if the Transport protocol module supports the CopyTxData API or not. Value true the API is supported."
+          },
+          "PduRLowerModule": {
+            "type": "boolean",
+            "description": "The PduRLowerModule will decide who will call the APIs and who will implement the APIs. For example, if the CanIf module is referenced then the PDU Router module will implement the PduR_CanIfRxIndication API. And the PDUR module will call the CanIf_Transmit API. Other APIs are of course also covered. An upper module can also be an lower module (e.g. the IpduM module)."
+          },
+          "PduRReleaseRxBuffer": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the ReleaseRxBuffer API or not. Value true the API is supported. Tags: atp.Status=draft"
+          },
+          "PduRRetransmission": {
+            "type": "boolean",
+            "description": "If set to true this means that the destination transport protocol module will use the retransmission feature. This parameter might be set to false if the retransmission feature is not used, even though the destination transport protocol is supporting it. This parameter is only valid for transport protocol modules and gateway operations. If transmission from a local upper layer module this module will handle the retransmission."
+          },
+          "PduRRxIndication": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the RxIndication API or not. Value true the API is supported."
+          },
+          "PduRStartOfReception": {
+            "type": "boolean",
+            "description": "Specifies if the Transport protocol module supports the StartOfReception API or not. Value true the API is supported."
+          },
+          "PduRTpRxIndication": {
+            "type": "boolean",
+            "description": "Specifies if the Transport protocol module supports the TpRxIndication API or not. Value true the API is supported."
+          },
+          "PduRTpTransmit": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the TP Transmit API or not. Value true the API is supported."
+          },
+          "PduRTpTxConfirmation": {
+            "type": "boolean",
+            "description": "Specifies if the Transport protocol module supports the TpTxConfirmation API or not. Value true the API is supported."
+          },
+          "PduRTransmit": {
+            "type": "boolean",
+            "description": "Specifies if BSW module supports the (IF) Transmit API or not. Value true the API is supported."
+          },
+          "PduRTransportProtocol": {
+            "type": "boolean",
+            "description": "The PDU Router module shall use the API parameters specified for transport protocol interface."
+          },
+          "PduRTriggertransmit": {
+            "type": "boolean",
+            "description": "Specifies if the BSW module supports the TriggerTransmit API or not. Value true means that the BSW module supports the TriggerTransmit interface which a lower layer module can call and also that it can call the TriggerTransmit interface of an upper layer module. Value false means that the BSW module does not support the TriggerTransmit interface which a lower layer module can call and also that it shall not call the TriggerTransmit interface of an upper layer module."
+          },
+          "PduRTxConfirmation": {
+            "type": "boolean",
+            "description": "Specifies if the BSW module supports the TxConfirmation API or not. Value true the API is supported."
+          },
+          "PduRUpperModule": {
+            "type": "boolean",
+            "description": "The PduRUpperModule will decide who will call the APIs and who will implement the APIs. For example, if the COM module is referenced then the PDU Router module will implement the PduR_Transmit API. And the PDUR module will call the Com_RxIndication API. Other APIs are of course also covered. An upper module can also be an lower module (e.g. the IpduM module)."
+          },
+          "PduRBswModuleRef": {
+            "type": "string",
+            "description": "This is a reference to one BSW module's configuration (i.e. not the ECUC parameter definition template). Example, there could be several configurations of LinIf and this reference selects one of them.",
+            "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Each container describes a specific BSW module (upper/CDD/lower/IpduM) that the PDU Router shall interface to. The reason to have it as own configuration container instead of implication of the routing path is to be able to configure CDDs properly and to force module's to be used in a post-build situation even though no routing is made to/from this module (future configurations may include these modules).",
+        "required": [
+          "PduRBswModuleRef",
+          "PduRCancelReceive",
+          "PduRCancelTransmit",
+          "PduRCommunicationInterface",
+          "PduRCopyRxData",
+          "PduRCopyTxData",
+          "PduRLowerModule",
+          "PduRReleaseRxBuffer",
+          "PduRRetransmission",
+          "PduRRxIndication",
+          "PduRStartOfReception",
+          "PduRTpRxIndication",
+          "PduRTpTransmit",
+          "PduRTpTxConfirmation",
+          "PduRTransmit",
+          "PduRTransportProtocol",
+          "PduRTriggertransmit",
+          "PduRTxConfirmation",
+          "PduRUpperModule"
+        ]
+      }
+    },
+    "PduRDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "PDUR_ROUTING_PATH_BUFFER_OVERFLOW": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case PDUR_ROUTING_PATH_BUFFER_OVERFLOW error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+    },
+    "PduRGeneral": {
+      "type": "object",
+      "properties": {
+        "PduRDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "PduRMetaDataSupport": {
+          "type": "boolean",
+          "description": "Enable support for MetaData handling. The MetaData is defined by the referenced MetaDataType of the global PDU definitions. This feature may be used for efficient address based routing and generic CAN-CAN-routing, where the MetaData contains the CAN ID.",
+          "default": false
+        },
+        "PduRVersionInfoApi": {
+          "type": "boolean",
+          "description": "If true the PduR_GetVersionInfo API is available.",
+          "default": false
+        },
+        "PduRZeroCostOperation": {
+          "type": "boolean",
+          "description": "If set the PduR configuration generator will report an error if zero-cost-operation cannot be fulfilled. This parameter shall be seen as an input requirement to the configuration generator."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is a subcontainer of PduR and specifies the general configuration parameters of the PDU Router.",
+      "required": [
+        "PduRDevErrorDetect",
+        "PduRVersionInfoApi",
+        "PduRZeroCostOperation"
+      ]
+    },
+    "PduRRoutingPaths": {
+      "type": "object",
+      "properties": {
+        "PduRConfigurationId": {
+          "type": "integer",
+          "description": "Identification of the configuration of the PduR configuration. This identification can be read using the PduR API.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "PduRMaxRoutingPathCnt": {
+          "type": "integer",
+          "description": "Maximum number of RoutingPaths in all RoutingTables. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "PduRMaxRoutingPathGroupCnt": {
+          "type": "integer",
+          "description": "Maximum number of RoutingPathGroups. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "PduRBuffer": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PduRPduMaxLength": {
+                "type": "integer",
+                "description": "Length of the PDU buffer in bytes. This parameter limits the size of buffered routed PDUs.",
+                "minimum": 1,
+                "maximum": 4294967295
+              }
+            },
+            "additionalProperties": false,
+            "description": "Specifies a buffer used for gatewaying via communication interfaces or transport protocols, transport protocol 1:n receiving, or for fan-in reception routing for communication interface modules.",
+            "required": [
+              "PduRPduMaxLength"
+            ]
+          }
+        },
+        "PduRDestPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PduRDestPduDataProvision": {
+                "type": "string",
+                "description": "Specifies how data are provided: direct (as part of the Transmit call) or via the TriggerTransmit callback function. Only required for non-TP gatewayed I-PDUs.",
+                "enum": [
+                  "PDUR_DIRECT",
+                  "PDUR_TRIGGERTRANSMIT"
+                ]
+              },
+              "PduRDestPduHandleId": {
+                "type": "integer",
+                "description": "PDU identifier assigned by PDU Router. Used by communication interface and transport protocol modules for confirmation (PduR_<Lo>TxConfirmation) and for TriggerTransmit (PduR_<Lo>TriggerTransmit).",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "PduRTransmissionConfirmation": {
+                "type": "boolean",
+                "description": "This parameter is only for communication interfaces. Transport protocol modules will always call the TxConfirmation function. If set the destination communication interface module will call the TxConfirmation. However the TxConfirmation may be not called due to error. So the PduR shall not block until the TxConfirmation is called. One background for this parameter is for the PduR to know when all modules have confirmed a multicast operation."
+              },
+              "PduRDestPduRef": {
+                "type": "string",
+                "description": "Destination PDU reference; reference to unique PDU identifier which shall be used by the PDU Router instead of the source PDU ID when calling the related function of the destination module.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container is a subcontainer of PduRRoutingPath and specifies one destination for the PDU to be routed.",
+            "required": [
+              "PduRDestPduRef",
+              "PduRTransmissionConfirmation"
+            ]
+          }
+        },
+        "PduRRoutingPath": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PduRQueueDepth": {
+                "type": "integer",
+                "description": "This parameter defines the queue depth for this routing path.",
+                "minimum": 1,
+                "maximum": 255
+              },
+              "PduRTpThreshold": {
+                "type": "integer",
+                "description": "This parameter is only relevant for TP routings. When configured, it enables on-the-fly routing and defines the number of bytes which must have been received before transmission on the destination bus may start. When omitted, direct TP routing is enforced. The PduRouter shall ensure that a buffer is allocated for this routing path which is at least as large as the threshold.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "PduRQueueingStrategy": {
+                "type": "string",
+                "description": "Specifies the buffering strategy in case of fan-in or multicast operations, relating to queue usage.",
+                "enum": [
+                  "PDUR_COMMON_QUEUE",
+                  "PDUR_DEDICATED_QUEUE"
+                ]
+              },
+              "PduRDestBufferRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to a buffer in the PduR. This buffer is required for communication interface gatewaying, and for transport protocol gatewaying or for fan-in reception routing for communication interface modules.",
+                  "$data": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRBuffer",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRBuffer"
+                  }
+                }
+              },
+              "PduRDestPduRRef": {
+                "type": "string",
+                "$data": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRDestPdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRDestPdu"
+                }
+              },
+              "PduRRoutingPathGroupRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to routing paths.",
+                  "$data": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRRoutingPathGroup",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRRoutingPathGroup"
+                  }
+                }
+              },
+              "PduRSrcPduRRef": {
+                "type": "string",
+                "$data": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRSrcPdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/PduR/PduRRoutingPaths/PduRSrcPdu"
+                }
+              },
+              "PduRDefaultValue": {
+                "type": "object",
+                "properties": {
+                  "PduRDefaultValueElement": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "PduRDefaultValueElement": {
+                          "type": "integer",
+                          "description": "The default value consists of a number of elements. Each element is one byte long and the number of elements is specified by SduLength. The position of this parameter in the container is specified by the PduRElementBytePosition parameter.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "PduRDefaultValueElementBytePosition": {
+                          "type": "integer",
+                          "description": "This parameter specifies the byte position of the element within the default value",
+                          "minimum": 0,
+                          "maximum": 4294967294
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Each value element is represented by the element and the position in an array.",
+                      "required": [
+                        "PduRDefaultValueElement",
+                        "PduRDefaultValueElementBytePosition"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Specifies the default value of the I-PDU. Only required for gateway operation and if at least one PDU specified by PduRDestPdu uses TriggerTransmit Data provision. Represented as an array of IntegerParamDef."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container is a subcontainer of PduRRoutingTable and specifies the routing path of a PDU.",
+            "required": [
+              "PduRDestPduRRef",
+              "PduRSrcPduRRef"
+            ]
+          }
+        },
+        "PduRRoutingPathGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PduRIsEnabledAtInit": {
+                "type": "boolean",
+                "description": "If set to true this routing path group will be enabled after initializing the PDU Router module (i.e. enabled in the PduR_Init function)."
+              },
+              "PduRRoutingPathGroupId": {
+                "type": "integer",
+                "description": "Identification of the routing group. The identification will be used by the disable/enable API in the PDU Router module API.",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container groups routing paths. By this grouping, it is possible to switch all routings related to one network, or to one kind of PDUs. PduRRoutingPaths link one source with one destination. Enabling and disabling of routing path groups is done using the PduR API.",
+            "required": [
+              "PduRIsEnabledAtInit",
+              "PduRRoutingPathGroupId"
+            ]
+          }
+        },
+        "PduRSrcPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "PduRSourcePduBlockSize": {
+                "type": "integer",
+                "description": "Minimum amount of buffer space required by receiving transport protocol layer to continue reception.",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "PduRSourcePduHandleId": {
+                "type": "integer",
+                "description": "PDU identifier assigned by PDU Router.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "PduRSrcPduUpTxConf": {
+                "type": "boolean",
+                "description": "When enabled, the TxConfirmation will be forwarded to the upper layer. Prerequisites: Lower layer and upper layer support TxConfirmation.",
+                "default": true
+              },
+              "PduRSrcPduRef": {
+                "type": "string",
+                "description": "Source PDU reference; reference to unique PDU identifier which shall be used for the requested PDU Router operation.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container is a subcontainer of PduRRoutingPath and specifies the source of the PDU to be routed.",
+            "required": [
+              "PduRSourcePduHandleId",
+              "PduRSrcPduRef",
+              "PduRSrcPduUpTxConf"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Represents one table of routing paths. This routing table allows multiple configurations that can be used to create several routing tables in the same configuration. This is mainly used for post-build (e.g. post-build selectable) but can be used by pre-compile and link-time for variant handling.",
+      "required": [
+        "PduRConfigurationId"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the PduR (PDU Router) module.",
+  "required": [
+    "PduRGeneral",
+    "PduRRoutingPaths"
+  ]
+}

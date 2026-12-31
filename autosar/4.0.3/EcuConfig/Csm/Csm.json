@@ -1,0 +1,1194 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CsmAsymDecrypt": {
+      "type": "object",
+      "properties": {
+        "CsmAsymDecryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an asymmetrical decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymDecryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmAsymDecryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmAsymDecryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              },
+              "CsmCallbackAsymDecrypt": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymDecrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmAsymDecryptInitConfiguration",
+              "CsmAsymDecryptPrimitiveName",
+              "CsmCallbackAsymDecrypt"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymDecrypt primitives.",
+      "required": [
+        "CsmAsymDecryptMaxKeySize"
+      ]
+    },
+    "CsmAsymEncrypt": {
+      "type": "object",
+      "properties": {
+        "CsmAsymEncryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an asymmetrical encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymEncryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmAsymEncryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmAsymEncryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              },
+              "CsmCallbackAsymEncrypt": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymEncrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmAsymEncryptInitConfiguration",
+              "CsmAsymEncryptPrimitiveName",
+              "CsmCallbackAsymEncrypt"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymEncrypt primitives.",
+      "required": [
+        "CsmAsymEncryptMaxKeySize"
+      ]
+    },
+    "CsmAsymPrivateKeyExtract": {
+      "type": "object",
+      "properties": {
+        "CsmAsymPrivateKeyExtractMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an asymmetrical private key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymPrivateKeyExtractConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmAsymPrivateKeyExtractInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmAsymPrivateKeyExtractPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              },
+              "CsmCallbackAsymPrivateKeyExtract": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPrivateKeyExtract.",
+            "required": [
+              "CsmAsymPrivateKeyExtractInitConfiguration",
+              "CsmAsymPrivateKeyExtractPrimitiveName",
+              "CsmCallbackAsymPrivateKeyExtract"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPrivateKeyExtract primitives.",
+      "required": [
+        "CsmAsymPrivateKeyExtractMaxKeySize"
+      ]
+    },
+    "CsmAsymPrivateKeyWrapAsym": {
+      "type": "object",
+      "properties": {
+        "CsmAsymPrivateKeyWrapAsymMaxPrivKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private key types used in all CRY primitives which implement an asymmetrical private key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymPrivateKeyWrapAsymMaxPubKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all public key types used in all CRY primitives which implement an asymmetrical private key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymPrivateKeyWrapAsymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmAsymPrivateKeyWrapAsymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmAsymPrivateKeyWrapAsymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              },
+              "CsmCallbackAsymPrivateKeyWrapAsym": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyWrapAsym. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmAsymPrivateKeyWrapAsymInitConfiguration",
+              "CsmAsymPrivateKeyWrapAsymPrimitiveName",
+              "CsmCallbackAsymPrivateKeyWrapAsym"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPrivateKeyWrapSym primitives.",
+      "required": [
+        "CsmAsymPrivateKeyWrapAsymMaxPrivKeySize",
+        "CsmAsymPrivateKeyWrapAsymMaxPubKeySize"
+      ]
+    },
+    "CsmAsymPrivateKeyWrapSym": {
+      "type": "object",
+      "properties": {
+        "CsmAsymPrivateKeyWrapSymMaxPrivKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CRY primitives which implement an asymetric private key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymPrivateKeyWrapSymMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an asymetrical private key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymPrivateKeyWrapSymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmAsymPrivateKeyWrapSymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmAsymPrivateKeyWrapSymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              },
+              "CsmCallbackAsymPrivateKeyWrapSym": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPrivateKeyWrapSym. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmAsymPrivateKeyWrapSymInitConfiguration",
+              "CsmAsymPrivateKeyWrapSymPrimitiveName",
+              "CsmCallbackAsymPrivateKeyWrapSym"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPrivateKeyWrapSym primitives.",
+      "required": [
+        "CsmAsymPrivateKeyWrapSymMaxPrivKeySize",
+        "CsmAsymPrivateKeyWrapSymMaxSymKeySize"
+      ]
+    },
+    "CsmAsymPublicKeyExtract": {
+      "type": "object",
+      "properties": {
+        "CsmAsymPublicKeyExtractMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an asymmetrical public key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmAsymPublicKeyExtractConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmAsymPublicKeyExtractInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmAsymPublicKeyExtractPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              },
+              "CsmCallbackAsymPublicKeyExtract": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service AsymPublicKeyExtract.",
+            "required": [
+              "CsmAsymPublicKeyExtractInitConfiguration",
+              "CsmAsymPublicKeyExtractPrimitiveName",
+              "CsmCallbackAsymPublicKeyExtract"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of AsymPublicKeyExtract primitives.",
+      "required": [
+        "CsmAsymPublicKeyExtractMaxKeySize"
+      ]
+    },
+    "CsmChecksum": {
+      "type": "object",
+      "properties": {
+        "CsmChecksumConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackChecksum": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmChecksumInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmChecksumPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service Checksum. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackChecksum",
+              "CsmChecksumInitConfiguration",
+              "CsmChecksumPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of Checksum primitives."
+    },
+    "CsmDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "CSM_E_INIT_FAILED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Initialization of CSM module failed\" has occured."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+    },
+    "CsmGeneral": {
+      "type": "object",
+      "properties": {
+        "CsmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable development error detection."
+        },
+        "CsmUseInterruption": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable interruption of job processing."
+        },
+        "CsmUseSyncJobProcessing": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable synchronous job processing."
+        },
+        "CsmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable availability of the API Csm_GetVersionInfo(). True: API Csm_GetVersionInfo() is available.  False: API Csm_GetVersionInfo() is not available."
+        },
+        "CsmMaxAlignScalarType": {
+          "type": "string",
+          "description": "The scalar type which has the maximum alignment restrictions on the given platform."
+        },
+        "CsmMaximumBlockingTime": {
+          "type": "integer",
+          "description": "If interruption is turned on with the configuration option CsmUseInterruption, this option configures the maximum time in microseconds the main function shall be allowed to run before it must interrupt itself. The lowest allowed value for the option is implementation dependent.",
+          "minimum": 1,
+          "maximum": 4294967295
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for common configuration options.",
+      "required": [
+        "CsmDevErrorDetect",
+        "CsmMaxAlignScalarType",
+        "CsmMaximumBlockingTime",
+        "CsmUseInterruption",
+        "CsmUseSyncJobProcessing",
+        "CsmVersionInfoApi"
+      ]
+    },
+    "CsmHash": {
+      "type": "object",
+      "properties": {
+        "CsmHashConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackHash": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmHashInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmHashPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations for the Hash service. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackHash",
+              "CsmHashInitConfiguration",
+              "CsmHashPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of Hash primitives."
+    },
+    "CsmKeyDerive": {
+      "type": "object",
+      "properties": {
+        "CsmKeyDeriveMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a key derivation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyDeriveConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackKeyDerive": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmKeyDeriveInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmKeyDerivePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyDerive. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackKeyDerive",
+              "CsmKeyDeriveInitConfiguration",
+              "CsmKeyDerivePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyDerive primitives.",
+      "required": [
+        "CsmKeyDeriveMaxKeySize"
+      ]
+    },
+    "CsmKeyDeriveSymKey": {
+      "type": "object",
+      "properties": {
+        "CsmKeyDeriveSymKeyMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a key derivation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyDeriveSymKeyConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackKeyDeriveSymKey": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmKeyDeriveSymKeyInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmKeyDeriveSymKeyPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service CsmKeyDeriveSymKey. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackKeyDeriveSymKey",
+              "CsmKeyDeriveSymKeyInitConfiguration",
+              "CsmKeyDeriveSymKeyPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of CsmKeyDeriveSymKey primitives.",
+      "required": [
+        "CsmKeyDeriveSymKeyMaxSymKeySize"
+      ]
+    },
+    "CsmKeyExchangeCalcPubVal": {
+      "type": "object",
+      "properties": {
+        "CsmKeyExchangeCalcPubValMaxBaseTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all base types used in all CRY primitives which implement a public value calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcPubValMaxPrivateTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CRY primitives which implement a public value calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcPubValConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackKeyExchangeCalcPubVal": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmKeyExchangeCalcPubValInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmKeyExchangeCalcPubValPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyExchangeCalcPubVal. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackKeyExchangeCalcPubVal",
+              "CsmKeyExchangeCalcPubValInitConfiguration",
+              "CsmKeyExchangeCalcPubValPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyExchangeCalcPubVal primitives.",
+      "required": [
+        "CsmKeyExchangeCalcPubValMaxBaseTypeSize",
+        "CsmKeyExchangeCalcPubValMaxPrivateTypeSize"
+      ]
+    },
+    "CsmKeyExchangeCalcSecret": {
+      "type": "object",
+      "properties": {
+        "CsmKeyExchangeCalcSecretMaxBaseTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all base types used in all CRY primitives which implement a shared secret calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcSecretMaxPrivateTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CRY primitives which implement a shared secret calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcSecretConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackKeyExchangeCalcSecret": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmKeyExchangeCalcSecretInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmKeyExchangeCalcSecretPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyExchangeCalcSecret. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackKeyExchangeCalcSecret",
+              "CsmKeyExchangeCalcSecretInitConfiguration",
+              "CsmKeyExchangeCalcSecretPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyExchangeCalcSecret primitives.",
+      "required": [
+        "CsmKeyExchangeCalcSecretMaxBaseTypeSize",
+        "CsmKeyExchangeCalcSecretMaxPrivateTypeSize"
+      ]
+    },
+    "CsmKeyExchangeCalcSymKey": {
+      "type": "object",
+      "properties": {
+        "CsmKeyExchangeCalcSymKeyMaxBaseTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all base types used in all CRY primitives which implement a symmetrical key calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcSymKeyMaxPrivateTypeSize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all private information types used in all CRY primitives which implement a symmetrical key calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcSymKeyMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a symmetrical key calculation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmKeyExchangeCalcSymKeyConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackKeyExchangeCalcSymKey": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmKeyExchangeCalcSymKeyInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmKeyExchangeCalcSymKeyPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service KeyExchangeCalcSymKey. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackKeyExchangeCalcSymKey",
+              "CsmKeyExchangeCalcSymKeyInitConfiguration",
+              "CsmKeyExchangeCalcSymKeyPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of KeyExchangeCalcSymKey primitives.",
+      "required": [
+        "CsmKeyExchangeCalcSymKeyMaxBaseTypeSize",
+        "CsmKeyExchangeCalcSymKeyMaxPrivateTypeSize",
+        "CsmKeyExchangeCalcSymKeyMaxSymKeySize"
+      ]
+    },
+    "CsmMacGenerate": {
+      "type": "object",
+      "properties": {
+        "CsmMacGenerateMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a MAC generation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmMacGenerateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackMacGenerate": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmMacGenerateInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmMacGeneratePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configurations for the MacGenerate service. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackMacGenerate",
+              "CsmMacGenerateInitConfiguration",
+              "CsmMacGeneratePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of MacGenerate primitives.",
+      "required": [
+        "CsmMacGenerateMaxKeySize"
+      ]
+    },
+    "CsmMacVerify": {
+      "type": "object",
+      "properties": {
+        "CsmMacVerifyMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a MAC verification.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmMacVerifyConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackMacVerify": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmMacVerifyInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmMacVerifyPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service MacVerify. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackMacVerify",
+              "CsmMacVerifyInitConfiguration",
+              "CsmMacVerifyPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of MacVerify primitives.",
+      "required": [
+        "CsmMacVerifyMaxKeySize"
+      ]
+    },
+    "CsmRandomGenerate": {
+      "type": "object",
+      "properties": {
+        "CsmRandomGenerateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackRandomGenerate": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmRandomGenerateInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmRandomGeneratePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service RandomGenerate. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackRandomGenerate",
+              "CsmRandomGenerateInitConfiguration",
+              "CsmRandomGeneratePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of RandomGenerate primitives."
+    },
+    "CsmRandomSeed": {
+      "type": "object",
+      "properties": {
+        "CsmRandomSeedConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackRandomSeed": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmRandomSeedInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmRandomSeedPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service RandomSeed. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackRandomSeed",
+              "CsmRandomSeedInitConfiguration",
+              "CsmRandomSeedPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of RandomSeed primitives."
+    },
+    "CsmSignatureGenerate": {
+      "type": "object",
+      "properties": {
+        "CsmSignatureGenerateMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a signature generation.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSignatureGenerateConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSignatureGenerate": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSignatureGenerateInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSignatureGeneratePrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SignatureGenerate. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSignatureGenerate",
+              "CsmSignatureGenerateInitConfiguration",
+              "CsmSignatureGeneratePrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SignatureGenerate primitives",
+      "required": [
+        "CsmSignatureGenerateMaxKeySize"
+      ]
+    },
+    "CsmSignatureVerify": {
+      "type": "object",
+      "properties": {
+        "CsmSignatureVerifyMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a signature verification.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSignatureVerifyConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSignatureVerify": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSignatureVerifyInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSignatureVerifyPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SignatureVerify. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSignatureVerify",
+              "CsmSignatureVerifyInitConfiguration",
+              "CsmSignatureVerifyPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SignatureVerify primitives.",
+      "required": [
+        "CsmSignatureVerifyMaxKeySize"
+      ]
+    },
+    "CsmSymBlockDecrypt": {
+      "type": "object",
+      "properties": {
+        "CsmSymBlockDecryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a symmetrical block decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymBlockDecryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymBlockDecrypt": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymBlockDecryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymBlockDecryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymBlockDecrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSymBlockDecrypt",
+              "CsmSymBlockDecryptInitConfiguration",
+              "CsmSymBlockDecryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymBlockDecrypt primitives.",
+      "required": [
+        "CsmSymBlockDecryptMaxKeySize"
+      ]
+    },
+    "CsmSymBlockEncrypt": {
+      "type": "object",
+      "properties": {
+        "CsmSymBlockEncryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a symmetrical block encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymBlockEncryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymBlockEncrypt": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymBlockEncryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymBlockEncryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymBlockEncrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSymBlockEncrypt",
+              "CsmSymBlockEncryptInitConfiguration",
+              "CsmSymBlockEncryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymBlockEncrypt primitives.",
+      "required": [
+        "CsmSymBlockEncryptMaxKeySize"
+      ]
+    },
+    "CsmSymDecrypt": {
+      "type": "object",
+      "properties": {
+        "CsmSymDecryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a symmetrical decryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymDecryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymDecrypt": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymDecryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymDecryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymDecrypt.",
+            "required": [
+              "CsmCallbackSymDecrypt",
+              "CsmSymDecryptInitConfiguration",
+              "CsmSymDecryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymDecrypt primitives",
+      "required": [
+        "CsmSymDecryptMaxKeySize"
+      ]
+    },
+    "CsmSymEncrypt": {
+      "type": "object",
+      "properties": {
+        "CsmSymEncryptMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a symmetrical encryption.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymEncryptConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymEncrypt": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymBlockEncryptInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymEncryptPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymEncrypt. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSymEncrypt",
+              "CsmSymBlockEncryptInitConfiguration",
+              "CsmSymEncryptPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymEncrypt primitives.",
+      "required": [
+        "CsmSymEncryptMaxKeySize"
+      ]
+    },
+    "CsmSymKeyExtract": {
+      "type": "object",
+      "properties": {
+        "CsmSymKeyExtractMaxKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement a symmetrical key extraction.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymKeyExtractConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymKeyExtract": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymKeyExtractInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymKeyExtractPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyExtract. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSymKeyExtract",
+              "CsmSymKeyExtractInitConfiguration",
+              "CsmSymKeyExtractPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymKeyExtract primitives.",
+      "required": [
+        "CsmSymKeyExtractMaxKeySize"
+      ]
+    },
+    "CsmSymKeyWrapAsym": {
+      "type": "object",
+      "properties": {
+        "CsmSymKeyWrapAsymMaxPubKeySize": {
+          "type": "integer",
+          "description": "The maximum length, in bytes, of all public key  types used in all CRY primitives which implement an asymmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymKeyWrapAsymMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an asymmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymKeyWrapAsymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymKeyWrapAsym": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymKeyWrapAsymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymKeyWrapAsymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyWrapAsym. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSymKeyWrapAsym",
+              "CsmSymKeyWrapAsymInitConfiguration",
+              "CsmSymKeyWrapAsymPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymKeyWrapSym primitives.",
+      "required": [
+        "CsmSymKeyWrapAsymMaxPubKeySize",
+        "CsmSymKeyWrapAsymMaxSymKeySize"
+      ]
+    },
+    "CsmSymKeyWrapSym": {
+      "type": "object",
+      "properties": {
+        "CsmSymKeyWrapSymMaxSymKeySize": {
+          "type": "integer",
+          "description": "The maximum, in bytes, of all key lengths used in all CRY primitives which implement an symmetrical key wrapping.",
+          "minimum": 1,
+          "maximum": 4294967295
+        },
+        "CsmSymKeyWrapSymConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CsmCallbackSymKeyWrapSym": {
+                "type": "string",
+                "description": "Callback function to be called if service has finished."
+              },
+              "CsmSymKeyWrapSymInitConfiguration": {
+                "type": "string",
+                "description": "Name of a C symbol which contains the configuration of the underlying cryptographic primitive."
+              },
+              "CsmSymKeyWrapSymPrimitiveName": {
+                "type": "string",
+                "description": "Name of the cryptographic primitive to use."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for configuration of service SymKeyWrapSym. The container name serves as a symbolic name for the identifier of a service configuration.",
+            "required": [
+              "CsmCallbackSymKeyWrapSym",
+              "CsmSymKeyWrapSymInitConfiguration",
+              "CsmSymKeyWrapSymPrimitiveName"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for incorporation of SymKeyWrapSym primitives.",
+      "required": [
+        "CsmSymKeyWrapSymMaxSymKeySize"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Csm (CryptoServiceManager) module.",
+  "required": [
+    "CsmGeneral"
+  ]
+}

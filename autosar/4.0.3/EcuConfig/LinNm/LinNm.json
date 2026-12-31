@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinNmGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "LinNmBusSynchronizationEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling bus synchronization support of the LinNm. This feature is required for NM Coordinator nodes only."
+        },
+        "LinNmComControlEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the Communication Control support."
+        },
+        "LinNmComUserDataSupport": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the NM COM user data support"
+        },
+        "LinNmCoordinatorSyncSupport": {
+          "type": "boolean",
+          "description": "Enables/disables the coordinator synchronisation support."
+        },
+        "LinNmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling development error detection support."
+        },
+        "LinNmNodeDetectionEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the Node Detection feature."
+        },
+        "LinNmNodeIdEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling transmission of the source node identifier in NM messages."
+        },
+        "LinNmPassiveModeEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of the Passive Mode of the LinNm."
+        },
+        "LinNmRemoteSleepIndicationEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling Remote Sleep Indication support. This feature is required for NM Coordinator nodes only."
+        },
+        "LinNmStateChangeIndEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the Network Management state change notification."
+        },
+        "LinNmSynchronizationPointEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the Synchronize NM feature.",
+          "default": false
+        },
+        "LinNmUserDataEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling User Data support."
+        },
+        "LinNmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support."
+        },
+        "LinNmChannelConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinNmComMNetworkHandleRef": {
+                "type": "string",
+                "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the channel specific configuration parameter of the LinNm.",
+            "required": [
+              "LinNmComMNetworkHandleRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameter of the LinNm.",
+      "required": [
+        "LinNmBusSynchronizationEnabled",
+        "LinNmChannelConfig",
+        "LinNmComControlEnabled",
+        "LinNmComUserDataSupport",
+        "LinNmCoordinatorSyncSupport",
+        "LinNmDevErrorDetect",
+        "LinNmNodeDetectionEnabled",
+        "LinNmNodeIdEnabled",
+        "LinNmPassiveModeEnabled",
+        "LinNmRemoteSleepIndicationEnabled",
+        "LinNmStateChangeIndEnabled",
+        "LinNmSynchronizationPointEnabled",
+        "LinNmUserDataEnabled",
+        "LinNmVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration Parameters for the Lin Nm module.",
+  "required": [
+    "LinNmGlobalConfig"
+  ]
+}

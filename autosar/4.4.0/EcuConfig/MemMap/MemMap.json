@@ -1,0 +1,180 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "MemMapAddressingModeSet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MemMapSupportedAddressingMethodOption": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods. The attribute option of a swAddrMethod mapped via MemMapGenericMapping to this MemMapAddressingModeSet shall be equal to one of the configured MemMapSupportedAddressMethodOption's"
+            }
+          },
+          "MemMapSupportedSectionInitializationPolicy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods. The sectionIntializationPolicy attribute value of a swAddrMethod mapped via MemMapGenericMapping to this MemMapAddressingModeSet shall be equal to one of the configured MemMapSupportedSectionIntializationPolicy's. Please note that SectionInitializationPolicyType describes the intended initialization of MemorySections. The following values are standardized in AUTOSAR Methodology (see chapter 7.2.1): * INIT * CLEARED * POWER-ON-CLEARED Note: The values NO-INIT and POWER-ON-INIT are still supported but deprecated and will be removed in one of the next releases. Note: The values are defined similar to the representation of enumeration types in the XML schema to ensure backward compatibility."
+            }
+          },
+          "MemMapSupportedMemoryAllocationKeywordPolicy": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods. The attribute MemoryAllocationKeywordPolicy of a swAddrMethod mapped via MemMapGenericMapping to this MemMapAddressingModeSet shall be equal to one of the configured MemMapSupportedMemoryAllocationKeywordPolicy's",
+              "enum": [
+                "MEMMAP_ALLOCATION_KEYWORD_POLICY_ADDR_METHOD_SHORT_NAME",
+                "MEMMAP_ALLOCATION_KEYWORD_POLICY_ADDR_METHOD_SHORT_NAME_AND_ALIGNMENT"
+              ]
+            }
+          },
+          "MemMapSupportedSectionType": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This constrains the usage of this addressing mode set for Generic Mappings to swAddrMethods. The attribute sectionType of a swAddrMethod mapped via MemMapGenericMapping or MemMapSectionSpecificMapping to this MemMapAddressingModeSet shall be equal to one of the configured MemMapSupportedSectionType's.",
+              "enum": [
+                "MEMMAP_SECTION_TYPE_CAL_PRM",
+                "MEMMAP_SECTION_TYPE_CODE",
+                "MEMMAP_SECTION_TYPE_CONFIG_DATA",
+                "MEMMAP_SECTION_TYPE_CONST",
+                "MEMMAP_SECTION_TYPE_EXCLUDE_FROM_FLASH",
+                "MEMMAP_SECTION_TYPE_VAR"
+              ]
+            }
+          },
+          "MemMapAddressingMode": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapAddressingModeStart": {
+                  "type": "string",
+                  "description": "Defines a set of #pragma statements implementing the start of a section."
+                },
+                "MemMapAddressingModeStop": {
+                  "type": "string",
+                  "description": "Defines a set of #pragma statements implementing the start of a section."
+                },
+                "MemMapAlignmentSelector": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Defines a the alignments for which the MemMapAddressingMode applies. The to be used alignment is defined in the alignment attribute of the MemorySection. If the MemMapAlignmentSelector fits to alignment attribute of the MemorySection the set of #pragmas of the related MemMapAddressingMode shall be used to implement the start and the stop of a section. Please note that the same MemMapAddressingMode can be applicable for several alignments, e.g. \"8\" bit and \"UNSPECIFIED\"."
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines a addressing mode with a set of #pragma statements implementing the start and the stop of a section.",
+              "required": [
+                "MemMapAddressingModeStart",
+                "MemMapAddressingModeStop",
+                "MemMapAlignmentSelector"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines a set of addressing modes which might apply to a SwAddrMethod.",
+        "required": [
+          "MemMapAddressingMode"
+        ]
+      }
+    },
+    "MemMapAllocation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MemMapGenericMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapAddressingModeSetRef": {
+                  "type": "string",
+                  "description": "Reference to the MemMapAddressingModeSet which applies to the MemMapGenericMapping.",
+                  "$data": "/AUTOSAR/EcucDefs/MemMap/MemMapAddressingModeSet",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/MemMap/MemMapAddressingModeSet"
+                  }
+                },
+                "MemMapMappingSelectorRef": {
+                  "type": "string",
+                  "description": "Reference to a MemMapPrefixSelector. The owning MemMapGenericMapping is only effective for those memories where the MemMapMappingSelector matches.",
+                  "$data": "/AUTOSAR/EcucDefs/MemMap/MemMapAllocation/MemMapMappingSelector",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/MemMap/MemMapAllocation/MemMapMappingSelector"
+                  }
+                },
+                "MemMapSwAddressMethodRef": {
+                  "type": "string",
+                  "description": "Reference to the SwAddrMethod which applies to the MemMapGenericMapping.",
+                  "$data": "SW-ADDR-METHOD"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines which SwAddrMethod is implemented with which MemMapAddressingModeSet. The pragmas for the implementation of the MemorySelectorKeywords are taken from the MemMapAddressingModeStart and MemMapAddressingModeStop parameters of the MemMapAddressingModeSet for the individual alignments. That this mapping becomes valid requires matching MemMapSupportedSectionType's, MemMapSupportedSectionInitializationPolicy's and MemMapSupportedAddressingMethodOption's. The MemMapGenericMapping applies only if it is not overruled by an MemMapSectionSpecificMapping",
+              "required": [
+                "MemMapAddressingModeSetRef",
+                "MemMapSwAddressMethodRef"
+              ]
+            }
+          },
+          "MemMapMappingSelector": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapPrefixSelector": {
+                  "type": "string",
+                  "description": "The parameter MemMapPrefixSelector defines a regular expression which shall be applied to the <PREFIX> part of the memory allocation keywords. The mapping using this selector is only effective for those memories where the <PREFIX> part of the memory allocation keyword matches the regular expression. Note: This is in particular intended the restrict the usage of of a MemMapAddressingModeSet for a sub set of BSW Modules or Software Components or a subset of allocatable memory parts inside BSW Modules or Software Components."
+                }
+              },
+              "additionalProperties": false,
+              "description": "The container holds a section criteria reusable for MemMapGenericMappings."
+            }
+          },
+          "MemMapSectionSpecificMapping": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemMapAddressingModeSetRef": {
+                  "type": "string",
+                  "description": "Reference to the MemMapAddressingModeSet which applies to the MemMapModuleSectionSpecificMapping.",
+                  "$data": "/AUTOSAR/EcucDefs/MemMap/MemMapAddressingModeSet",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/MemMap/MemMapAddressingModeSet"
+                  }
+                },
+                "MemMapMemorySectionRef": {
+                  "type": "string",
+                  "description": "Reference to the MemorySection which applies to the MemMapSectionSpecificMapping.",
+                  "$data": "MEMORY-SECTION"
+                }
+              },
+              "additionalProperties": false,
+              "description": "Defines which MemorySection of a BSW Module or a Software Component is implemented with which MemMapAddressingModeSet. The pragmas for the implementation of the MemorySelectorKeywords are taken from the MemMapAddressingModeStart and MemMapAddressingModeStop parameters of the MemMapAddressingModeSet for the specific alignment of the MemorySection. The MemMapSectionSpecificMapping precedes a mapping defined by MemMapGenericMapping.",
+              "required": [
+                "MemMapAddressingModeSetRef",
+                "MemMapMemorySectionRef"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Defines which MemorySection of a BSW Module or a Software Component is implemented with which MemMapAddressingModeSet. This can either be specified for a set of MemorySections which refer to an identical SwAddrMethod (MemMapGenericMapping) or for individual MemorySections (MemMapSectionSpecificMapping). If both are defined for the same MemorySection the MemMapSectionSpecificMapping overrules the MemMapGenericMapping."
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Memory Mapping module."
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "GptChannelConfigSet": {
+      "type": "object",
+      "properties": {
+        "GptChannelConfiguration": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "GptChannelId": {
+                "type": "integer",
+                "description": "Channel Id of the GPT channel. This value will be assigned to the symbolic name derived of the GptChannelConfiguration container short name.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "GptChannelTickValueMax": {
+                "type": "integer",
+                "description": "Maximum value in ticks, the timer channel is able to count. With the next tick, the timer rolls over to zero.",
+                "minimum": 0,
+                "maximum": 18446744073709551615
+              },
+              "GptChannelMode": {
+                "type": "string",
+                "description": "Specifies the behaviour of the timer channel after the target time is reached.",
+                "enum": [
+                  "GPT_CH_MODE_CONTINUOUS",
+                  "GPT_CH_MODE_ONESHOT"
+                ]
+              },
+              "GptChannelTickFrequency": {
+                "type": "number",
+                "description": "Specifies the tick frequency of the timer channel in Hz.",
+                "minimum": 0
+              },
+              "GptEnableWakeup": {
+                "type": "boolean",
+                "description": "Enables wakeup capability of MCU for a channel."
+              },
+              "GptNotification": {
+                "type": "string",
+                "description": "Function pointer to callback function (for non-wakeup notification)"
+              },
+              "GptChannelClkSrcRef": {
+                "type": "string",
+                "description": "Reference to the GptClockReferencePoint from which the channel",
+                "$data": "/AUTOSAR/EcucDefs/Gpt/GptDriverConfiguration/GptClockReferencePoint"
+              },
+              "GptWakeupConfiguration": {
+                "type": "object",
+                "properties": {
+                  "GptWakeupSourceRef": {
+                    "type": "string",
+                    "description": "In case the wakeup-capability is true this value is transmitted to the Ecu State Manager."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Function pointer to callback function (for non-wakeup notification).",
+                "required": [
+                  "GptWakeupSourceRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an individual GPT channel.",
+            "required": [
+              "GptChannelClkSrcRef",
+              "GptChannelId",
+              "GptChannelMode",
+              "GptChannelTickFrequency",
+              "GptChannelTickValueMax",
+              "GptEnableWakeup"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is the base of a Configuration Set which contains the configured GPT channels. This way, different configuration sets can be defined for post-build process.",
+      "required": [
+        "GptChannelConfiguration"
+      ]
+    },
+    "GptConfigurationOfOptApiServices": {
+      "type": "object",
+      "properties": {
+        "GptDeinitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_DeInit() from the code."
+        },
+        "GptEnableDisableNotificationApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Gpt_EnableNotification() and Gpt_DisableNotification from the code."
+        },
+        "GptTimeElapsedApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_GetTimeElapsed() from the code"
+        },
+        "GptTimeRemainingApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_GetTimeRemaining() from the code."
+        },
+        "GptVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Gpt_GetVersionInfo() from the code."
+        },
+        "GptWakeupFunctionalityApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Gpt_SetMode(), Gpt_EnableWakeup() Gpt_DisableWakeup() and Gpt_CheckWakeup() from the code."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all configuration switches for configuring optional API services of the GPT driver.",
+      "required": [
+        "GptDeinitApi",
+        "GptEnableDisableNotificationApi",
+        "GptTimeElapsedApi",
+        "GptTimeRemainingApi",
+        "GptVersionInfoApi",
+        "GptWakeupFunctionalityApi"
+      ]
+    },
+    "GptDriverConfiguration": {
+      "type": "object",
+      "properties": {
+        "GptDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables/Disables development error detection."
+        },
+        "GptReportWakeupSource": {
+          "type": "boolean",
+          "description": "Enables/Disables wakeup source reporting."
+        },
+        "GptClockReferencePoint": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "GptClockReference": {
+                "type": "string",
+                "description": "Reference to a container of the type McuClockReferencePoint, to select an input clock.",
+                "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains a parameter, which represents a reference to a container of the type McuClockReferencePoint (defined in module MCU).",
+            "required": [
+              "GptClockReference"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the module-wide configuration (parameters) of the GPT Driver",
+      "required": [
+        "GptClockReferencePoint",
+        "GptDevErrorDetect",
+        "GptReportWakeupSource"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Gpt (General Purpose Timer) module.",
+  "required": [
+    "GptChannelConfigSet",
+    "GptConfigurationOfOptApiServices",
+    "GptDriverConfiguration"
+  ]
+}

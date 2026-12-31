@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ISO15118ChrgGeneral": {
+      "type": "object",
+      "properties": {
+        "ISO15118ChrgDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. Tags: atp.Status=draft * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "ISO15118ChrgVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables and disables the version info API. Tags: atp.Status=draft",
+          "default": false
+        },
+        "ISO15118ChrgMainFunctionCycleTime": {
+          "type": "number",
+          "description": "This parameter defines the cycle time in seconds of the periodic calling of ISO15118Chrg main function. Tags: atp.Status=draft",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of the ISO15118 module. Tags: atp.Status=draft",
+      "required": [
+        "ISO15118ChrgDevErrorDetect",
+        "ISO15118ChrgMainFunctionCycleTime",
+        "ISO15118ChrgVersionInfoApi"
+      ]
+    },
+    "ISO15118ChrgService": {
+      "type": "object",
+      "properties": {
+        "ISO15118ChrgSoAdSocketConnectionRef": {
+          "type": "string",
+          "description": "Reference to SoAdSocketConnection, which specifies the socket connection of the socket connection group. The ISO15118Chrg receives the SoConId for API calls between ISO15118Chrg and SoAd. The ISO15118Chrg shall use this parameter to access TLS information. Since the referenced SoAdSocketConnection is part of a SoAdSocketConnectionGroup the SoAdSocketTcpTlsConnectionRef of the same SoAdSocketConnectionGroup can be used to retrieve the TLS information. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup/SoAdSocketConnection"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration paramters to configure the ISO15118ChrgService Tags: atp.Status=draft",
+      "required": [
+        "ISO15118ChrgSoAdSocketConnectionRef"
+      ]
+    },
+    "ISO15118ChrgTimer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ISO15118ChrgV2gEvccMsgTimeout": {
+            "type": "number",
+            "description": "This parameter define the maximum time that is allowed between a request and its corresponding response message. Tags: atp.Status=draft"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of ISO15118Chrg Timers. Tags: atp.Status=draft",
+        "required": [
+          "ISO15118ChrgV2gEvccMsgTimeout"
+        ]
+      }
+    },
+    "ISO15118ChrgV2GTP": {
+      "type": "object",
+      "properties": {
+        "ISO15118ChrgV2GSrcTcpDataRef": {
+          "type": "string",
+          "description": "Reference to SoAdSocketConnectionGroup to access the local IP address and TCP port for building the endpoint option to send V2G messages. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+          }
+        },
+        "ISO15118ChrgV2GUdpSdpClientRef": {
+          "type": "string",
+          "description": "Reference to SoAdSocketConnectionGroup to access the local IP address and Udp port for building the endpoint option for SECC discovery process. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/SoAd/SoAdConfig/SoAdSocketConnectionGroup"
+          }
+        },
+        "ISO15118ChrgV2GTPPdu": {
+          "type": "object",
+          "properties": {
+            "ISO15118ChrgV2GTPPduHandleId": {
+              "type": "integer",
+              "description": "PDU identifier assigned by ISO15118Chrg module. Tags: atp.Status=draft The parameter is required by the API calls ISO15118_V2GTpRxIndication, ISO15118_V2GTpCopyRxData, ISO15118_V2GTpStartOfReception to receive I-PDUs from the PduR. For Tx-I-PDUs this handle Id is used for the APIs calls ISO15118_V2GTpTxConfirmation, ISO15118_V2GTpCopyTxData to transmit respectively confirm transmissions of I-PDUs.",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "ISO15118ChrgV2GTPPduPayloadType": {
+              "type": "integer",
+              "description": "This parameter contains the information about how to decode the payload following the V2GTP header. Tags: atp.Status=draft",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "ISO15118ChrgV2GTPPduProtocolVersion": {
+              "type": "integer",
+              "description": "This parameter specifies the protocol version of the V2GTP message that is transmitted in the Pdu. Tags: atp.Status=draft",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "ISO15118ChrgV2GTPPduRef": {
+              "type": "string",
+              "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Contains the configuration parameters of the ISO15118 module's Pdus that are exchanged between ISO15118 and the PduR. Tags: atp.Status=draft",
+          "required": [
+            "ISO15118ChrgV2GTPPduPayloadType",
+            "ISO15118ChrgV2GTPPduProtocolVersion",
+            "ISO15118ChrgV2GTPPduRef"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the Vehicle to Grid Transport Protocol Tags: atp.Status=draft",
+      "required": [
+        "ISO15118ChrgV2GSrcTcpDataRef"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the ISO15118 module. Tags: atp.Status=draft",
+  "required": [
+    "ISO15118ChrgGeneral",
+    "ISO15118ChrgService"
+  ]
+}

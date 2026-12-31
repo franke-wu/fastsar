@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CnV2xNetConfig": {
+      "type": "object",
+      "properties": {
+        "CnV2xNetDSMPprotocolVersion": {
+          "type": "integer",
+          "description": "DSMP protocol version as defined in chapter 4.3.3.1 [13] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 7,
+          "default": 0
+        },
+        "CnV2xNetDSMPSduSize": {
+          "type": "integer",
+          "description": "Maximum size of DSMP-SDU in [Byte] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 65535
+        },
+        "CnV2xNetEthIfRef": {
+          "type": "string",
+          "description": "This is represents the reference to the Ethernet interface taken to transmit the C-V2X packets to. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+          }
+        },
+        "CnV2xNetRxPdu": {
+          "type": "object",
+          "properties": {
+            "CnV2xNetRxPduId": {
+              "type": "integer",
+              "description": "PDU identifier used for RxIndication from LSduR. Tags: atp.Status=draft",
+              "minimum": 0,
+              "maximum": 65535,
+              "default": 0
+            },
+            "CnV2xNetRxPduRef": {
+              "type": "string",
+              "description": "Reference to the global PDU. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents the received PDU. This PDU is usually linked to the EthIf via LSduR. It consumes meta data items of the types BROADCAST_8 and ETHERNET_MAC_64. Tags: atp.Status=draft",
+          "required": [
+            "CnV2xNetRxPduId",
+            "CnV2xNetRxPduRef"
+          ]
+        },
+        "CnV2xNetTxPdu": {
+          "type": "object",
+          "properties": {
+            "CnV2xNetTxPduId": {
+              "type": "integer",
+              "description": "PDU identifier used for TxConfirmation from LSduR. Tags: atp.Status=draft",
+              "minimum": 0,
+              "maximum": 65535,
+              "default": 0
+            },
+            "CnV2xNetTxPduRef": {
+              "type": "string",
+              "description": "Reference to the global PDU. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Represents the transmitted PDU. This PDU is usually linked to the EthIf via LSduR. It produces meta data items of the type ETHERNET_MAC_64. Tags: atp.Status=draft",
+          "required": [
+            "CnV2xNetTxPduId",
+            "CnV2xNetTxPduRef"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the CnV2xNet module. Tags: atp.Status=draft",
+      "required": [
+        "CnV2xNetDSMPSduSize",
+        "CnV2xNetDSMPprotocolVersion",
+        "CnV2xNetEthIfRef",
+        "CnV2xNetRxPdu",
+        "CnV2xNetTxPdu"
+      ]
+    },
+    "CnV2xNetGeneral": {
+      "type": "object",
+      "properties": {
+        "CnV2xNetDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xNetTxConfirmation": {
+          "type": "boolean",
+          "description": "When enabled, transmission status information will be forwarded to the upper layer. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xNetVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the CnV2xNet Module. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xNetMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xNet_BsmBs_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.1
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters of the BSW module CnV2xNet. Tags: atp.Status=draft",
+      "required": [
+        "CnV2xNetDevErrorDetect",
+        "CnV2xNetMainFunctionPeriod",
+        "CnV2xNetTxConfirmation",
+        "CnV2xNetVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CnV2xNet module. Tags: atp.Status=draft",
+  "required": [
+    "CnV2xNetConfig",
+    "CnV2xNetGeneral"
+  ]
+}

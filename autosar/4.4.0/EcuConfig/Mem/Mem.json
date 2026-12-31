@@ -1,0 +1,204 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "MemGeneral": {
+      "type": "object",
+      "properties": {
+        "MemDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off."
+        },
+        "MemUseFuncPtrTable": {
+          "type": "boolean",
+          "description": "This parameter defines if the Mem driver functions are called using the Mem function pointer table API."
+        },
+        "MemIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 254
+        },
+        "MemInvocation": {
+          "type": "string",
+          "description": "Defines how the Mem driver services are accessed and how the Mem driver is scheduled and activated/initialized.",
+          "enum": [
+            "DIRECT_STATIC",
+            "INDIRECT_DYNAMIC",
+            "INDIRECT_STATIC"
+          ]
+        },
+        "MemMainFunctionPeriod": {
+          "type": "number",
+          "description": "This value specifies the fixed call cycle for Mem_MainFunction(). In case of indirect invocation the Mem_MainFunction will be triggered directly by MemAcc. Mem does not depend on a fixed cycle time; it can be triggered at arbitrary rates. Allow to configure the time for the MainFunction (in seconds). Please note: This configuration value shall be equal to the value in the ScheduleManager module.",
+          "minimum": 0,
+          "default": 0.005
+        },
+        "MemNamePrefix": {
+          "type": "string",
+          "description": "Depending on the UseMemFuncPtrTable configuration, this prefix is either used to reference the Mem driver header structure or the according Mem API function."
+        },
+        "MemEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the Mem driver to zero or multiple ECUC partition(s) to make the driver API available in these partition(s).",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for general configuration parameters of the Mem driver. These parameters are always pre-compile.",
+      "required": [
+        "MemDevErrorDetect",
+        "MemIndex",
+        "MemInvocation",
+        "MemMainFunctionPeriod",
+        "MemNamePrefix",
+        "MemUseFuncPtrTable"
+      ]
+    },
+    "MemInstance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MemInstanceId": {
+            "type": "integer",
+            "description": "This value specifies the unique numeric identifier which is used to reference a Mem driver instance in case multiple devices of the same type shall be addressed by one Mem driver. This value will be assigned to the symbolic name derived of the MemInstance container short name.",
+            "minimum": 0,
+            "maximum": 65535,
+            "default": 0
+          },
+          "MemSectorBatch": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemEraseSectorSize": {
+                  "type": "integer",
+                  "description": "Size of this sector in bytes. A sector is the smallest erasable unit.",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "MemMinReadSize": {
+                  "type": "integer",
+                  "description": "Smallest readable unit in bytes.",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "MemNumberOfSectors": {
+                  "type": "integer",
+                  "description": "Number of contiguous sectors with identical values for MemSectorSize and MemPageSize. If this parameter is configured to be greater than 1, the sectors are grouped in a sector batch.",
+                  "minimum": 1,
+                  "maximum": 4294967295,
+                  "default": 1
+                },
+                "MemSpecifiedEraseCycles": {
+                  "type": "integer",
+                  "description": "Number of erase cycles specified for the memory device (usually given in the device data sheet).",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "MemStartAddress": {
+                  "type": "integer",
+                  "description": "Physical start address of the sector (batch). In case of a sector batch, the physical start address is the address of the first sector. The physical start address of the other sectors can be calculated by the MemSectorSize parameter.",
+                  "minimum": 0,
+                  "maximum": 18446744073709552000
+                },
+                "MemWritePageSize": {
+                  "type": "integer",
+                  "description": "Size of a write page of this sector in bytes. A write page is the smallest writeable unit.",
+                  "minimum": 1,
+                  "maximum": 4294967295
+                },
+                "MemSectorBatchEcucPartitionRef": {
+                  "type": "string",
+                  "description": "Maps the memory area defined by the sector batch to zero or one ECUC partition.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                  }
+                },
+                "MemBurstSettings": {
+                  "type": "object",
+                  "properties": {
+                    "MemEraseBurstSize": {
+                      "type": "integer",
+                      "description": "Size of sector erase burst in bytes. A sector burst can be used for improved performance and is typically (a subset of) a sector batch. To make use of the sector erase burst feature, the physical start address of the sector batch must be aligned to the sector erase burst size.",
+                      "minimum": 1,
+                      "maximum": 4294967295
+                    },
+                    "MemMaxReadSize": {
+                      "type": "integer",
+                      "description": "This value specifies the maximum number of bytes the MemAcc module requests within one Mem read request.",
+                      "minimum": 1,
+                      "maximum": 4294967295
+                    },
+                    "MemWriteBurstSize": {
+                      "type": "integer",
+                      "description": "Size of page write/program burst in bytes. A sector burst can be used for improved performance and is typically (a subset of) a sector batch. To make use of the write burst feature, the physical start address must be aligned to the write burst size.",
+                      "minimum": 1,
+                      "maximum": 4294967295
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container for burst setting configuration parameters of the Mem driver. A sector burst can be used for improved performance.",
+                  "required": [
+                    "MemEraseBurstSize",
+                    "MemMaxReadSize",
+                    "MemWriteBurstSize"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "Configuration description of a programmable sector or sector batch. Sector batch means that homogenous and coherent sectors can be configured as one MemSector element. It is recommended to group as many identical sectors as possible together.",
+              "required": [
+                "MemEraseSectorSize",
+                "MemMinReadSize",
+                "MemNumberOfSectors",
+                "MemSpecifiedEraseCycles",
+                "MemStartAddress",
+                "MemWritePageSize"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container includes the Mem driver instance specific configuration parameters. Its multiplicity describes the number of Mem driver instances of this Mem driver. There will be one container for each Mem driver instance.",
+        "required": [
+          "MemInstanceId",
+          "MemSectorBatch"
+        ]
+      }
+    },
+    "MemPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "MemErasedValue": {
+          "type": "integer",
+          "description": "The contents of an erased memory cell.",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container. Note that these parameters do not have any configuration class setting, since they are published information.",
+      "required": [
+        "MemErasedValue"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Mem driver (internal or external memory driver) module. Its multiplicity describes the actual number of Mem drivers. There will be one container for each Mem driver.",
+  "required": [
+    "MemGeneral",
+    "MemInstance",
+    "MemPublishedInformation"
+  ]
+}

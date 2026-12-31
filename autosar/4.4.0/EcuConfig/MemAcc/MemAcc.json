@@ -1,0 +1,196 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "MemAccAddressAreaConfiguration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "MemAccAddressAreaId": {
+            "type": "integer",
+            "description": "This value specifies a unique identifier which is used to reference to an AddressArea. This identifier is used as parameter for MemAcc jobs in order to distinguish between several AddressAreas with the same logical addresses.",
+            "minimum": 0,
+            "maximum": 65535,
+            "default": 0
+          },
+          "MemAccAddressAreaPriority": {
+            "type": "integer",
+            "description": "This value specifies the priority of an AddressArea compared to other AddressAreas (0 = lowest priority, 65535 = highest priority). For each AddressArea only one job can be processed at a time. MemAcc processes the jobs priority based. In case a job with a higher priority is requested by an upper layer, the lower priority jobs are suspended until the higher priority job is completed.",
+            "minimum": 0,
+            "maximum": 65535,
+            "default": 0
+          },
+          "MemAccBufferAlignmentValue": {
+            "type": "integer",
+            "description": "Buffer alignment value inherited by MemAcc upper layer modules. The value must be a multiple of MinReadSize.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "MemAccJobEndNotificationName": {
+            "type": "string",
+            "description": "Job end notification function which is called after MemAcc job completion. If this parameter is left empty, no job end notification is triggered and the upper layer module needs to poll the job results."
+          },
+          "MemAccSubAddressAreaConfiguration": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "MemAccLogicalStartAddress": {
+                  "type": "integer",
+                  "description": "This value specifies the logical start address of the SubAddressArea.",
+                  "minimum": 0,
+                  "maximum": 18446744073709552000,
+                  "default": 0
+                },
+                "MemAccNumberOfEraseRetries": {
+                  "type": "integer",
+                  "description": "This value specifies the number of retries of a failed erase job. 0: No retry, a failed job will be aborted immediately > 0: Retry the number of times before aborting the job.",
+                  "minimum": 0,
+                  "maximum": 255,
+                  "default": 0
+                },
+                "MemAccNumberOfSectors": {
+                  "type": "integer",
+                  "description": "This value specifies the number of physical sectors of the SubAddressArea.",
+                  "minimum": 1,
+                  "maximum": 4294967295,
+                  "default": 1
+                },
+                "MemAccNumberOfWriteRetries": {
+                  "type": "integer",
+                  "description": "This value specifies the number of retries of a failed write job. 0: No retry, a failed job will be aborted immediately > 0: Retry the number of times before aborting the job.",
+                  "minimum": 0,
+                  "maximum": 255,
+                  "default": 0
+                },
+                "MemAccSectorOffset": {
+                  "type": "integer",
+                  "description": "This value specifies the sector offset of the SubAddressArea in case the SubAddressArea should not start with the first sector of the referenced MemSectorBatch.",
+                  "minimum": 0,
+                  "maximum": 4294967295,
+                  "default": 0
+                },
+                "MemAccUseEraseBurst": {
+                  "type": "boolean",
+                  "description": "This parameter enables erase bursting for the related sub address area.",
+                  "default": false
+                },
+                "MemAccUseWriteBurst": {
+                  "type": "boolean",
+                  "description": "This parameter enables write bursting for the related sub address area.",
+                  "default": false
+                },
+                "MemAccSectorBatchRef": {
+                  "type": "string",
+                  "description": "Reference to MemSectorBatch mapped to the SubAddressArea.",
+                  "$data": "/AUTOSAR/EcucDefs/Mem/MemInstance/MemSectorBatch",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/Mem/MemInstance/MemSectorBatch"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container includes the configuration parameters for a physically continuous area of memory.",
+              "required": [
+                "MemAccLogicalStartAddress",
+                "MemAccNumberOfEraseRetries",
+                "MemAccNumberOfSectors",
+                "MemAccNumberOfWriteRetries",
+                "MemAccSectorBatchRef",
+                "MemAccSectorOffset",
+                "MemAccUseEraseBurst",
+                "MemAccUseWriteBurst"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container includes the configuration of AddressArea specific parameters for the MemAcc module. An AddressArea is a logical area of memory. Upper layers only use logical addresses to access the address area. It is the job of MemAcc to map between logical and physical addresses. An AddressArea contains SubAddressAreas and each SubAddressArea is part of a physically continuous memory area (sector batch).",
+        "required": [
+          "MemAccAddressAreaId",
+          "MemAccAddressAreaPriority",
+          "MemAccBufferAlignmentValue",
+          "MemAccJobEndNotificationName",
+          "MemAccSubAddressAreaConfiguration"
+        ]
+      }
+    },
+    "MemAccGeneral": {
+      "type": "object",
+      "properties": {
+        "MemAcc64BitSupport": {
+          "type": "boolean",
+          "description": "If this option is selected, the address type shall be implemented in 64Bit.",
+          "default": false
+        },
+        "MemAccCompareApi": {
+          "type": "boolean",
+          "description": "This parameter enables/disables the function MemAcc_Compare(). This function allows to compare data stored in a buffer with data stored in memory.",
+          "default": false
+        },
+        "MemAccDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off."
+        },
+        "MemAccMainFunctionPeriod": {
+          "type": "number",
+          "description": "This value specifies the fixed call cycle for MemAcc_MainFunction(). Additionally, if a job is ongoing on a Mem, the underlying Mem_MainFunction will be triggered directly by MemAcc at this fixed call cycle. MemAcc does not depend on a fixed cycle time; in can be triggered at arbitrary rates.",
+          "minimum": 0.0001
+        },
+        "MemAccPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration parameters of the MemAcc.",
+      "required": [
+        "MemAcc64BitSupport",
+        "MemAccCompareApi",
+        "MemAccDevErrorDetect",
+        "MemAccMainFunctionPeriod"
+      ]
+    },
+    "MemAccSynchronizationGroupConfiguration": {
+      "type": "object",
+      "properties": {
+        "MemAccMSynchronizationGroupId": {
+          "type": "integer",
+          "description": "This value specifies an unique identifier which is used to reference to a synchronization group. The value is used within MemAcc internally.",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 0
+        },
+        "MemAccMSynchronizationSubAddressAreaRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "References to all SubAddressAreas relevant for this synchronization group.",
+            "$data": "/AUTOSAR/EcucDefs/MemAcc/MemAccAddressAreaConfiguration/MemAccSubAddressAreaConfiguration",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/MemAcc/MemAccAddressAreaConfiguration/MemAccSubAddressAreaConfiguration"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container represents one synchronization group. This container references sub address areas with same synchronization affiliation.",
+      "required": [
+        "MemAccMSynchronizationGroupId",
+        "MemAccMSynchronizationSubAddressAreaRef"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The MemAcc module shall only coordinate conflicting resource accesses. The access dependencies shall be configured based on MemAccSynchronizationGroupConfiguration. Note: Only relevant resource conflicts shall be coordinated to prevent any performance impact.",
+  "required": [
+    "MemAccAddressAreaConfiguration",
+    "MemAccGeneral"
+  ]
+}

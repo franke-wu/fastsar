@@ -1,0 +1,499 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "StbMFreshnessValueInformation": {
+      "type": "object",
+      "properties": {
+        "StbMGetRxFreshnessValueFuncName": {
+          "type": "string",
+          "description": "Function pointer to call within StbM_GetRxFreshness() context."
+        },
+        "StbMGetTxConfFreshnessValueFuncName": {
+          "type": "string",
+          "description": "Function pointer to call within StbM_SPduTxConfirmation() context."
+        },
+        "StbMGetTxFreshnessValueFuncName": {
+          "type": "string",
+          "description": "Function pointer to call within StbM_GetTxFreshness() context."
+        },
+        "StbMGetTxTruncFreshnessValueFuncName": {
+          "type": "string",
+          "description": "Function pointer to call within StbM_GetTxFreshnessTruncData() context."
+        },
+        "StbMQueryFreshnessValue": {
+          "type": "string",
+          "description": "This parameter specifies if the freshness value shall be determined through a C-function (CD) or a software component (SW-C).",
+          "enum": [
+            "CFUNC",
+            "NONE",
+            "SERVICE"
+          ]
+        },
+        "StbMFreshnessValue": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "StbMFreshnessValueId": {
+                "type": "integer",
+                "description": "This parameter defines the Id of the Freshness Value. The Freshness Value might be a normal counter or a time value.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "StbMFreshnessValueLength": {
+                "type": "integer",
+                "description": "This parameter defines the complete length in bits of the Freshness Value. As long as the key doesn't change the counter shall not overflow. The length of the counter shall be determined based on the expected life time of the corresponding key and frequency of usage of the counter.",
+                "minimum": 0,
+                "maximum": 64
+              },
+              "StbMFreshnessValueTruncLength": {
+                "type": "integer",
+                "description": "This parameter defines the length in bits of the Freshness Value to be included in the payload of the Secured Time Synchronization Messages. This length is specific to the least significant bits of the complete Freshness Counter. If the parameter is 0 no Freshness Value is included in the Secured Time Synchronization Messages.",
+                "minimum": 0,
+                "maximum": 64
+              },
+              "StbMProvideTxTruncatedFreshnessValue": {
+                "type": "boolean",
+                "description": "This parameter specifies if the FVM shall provide the truncated freshness value directly or if the FV shall be truncated by the StbM.",
+                "default": false
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container with the Freshness Value configurations",
+            "required": [
+              "StbMFreshnessValueId",
+              "StbMFreshnessValueLength",
+              "StbMFreshnessValueTruncLength",
+              "StbMProvideTxTruncatedFreshnessValue"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container with the Freshness Value configurations",
+      "required": [
+        "StbMQueryFreshnessValue"
+      ]
+    },
+    "StbMGeneral": {
+      "type": "object",
+      "properties": {
+        "StbMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "StbMTimeRecordingSupport": {
+          "type": "boolean",
+          "description": "Enables/Disables the usage of the recording functionality for Synchronized Time Bases for Global Time precision measurement purpose."
+        },
+        "StbMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API (StbM_GetVersionInfo). True: version information API activated False: version information API deactivated.",
+          "default": false
+        },
+        "StbMMainFunctionPeriod": {
+          "type": "number",
+          "description": "Schedule period of the main function StbM_MainFunction. Unit: [s].",
+          "minimum": 0
+        },
+        "StbMTimerStartThreshold": {
+          "type": "number",
+          "description": "This interval defines, when a GPT Timer shall be started for Time Notification Customers for which the corresponding Customer Timer is running [unit: seconds].",
+          "minimum": 0
+        },
+        "StbMEcucPartitionRef": {
+          "type": "string",
+          "description": "Reference to EcucPartition, where StbM module is assigned to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        },
+        "StbMGptTimerRef": {
+          "type": "string",
+          "description": "This represents an optional sub-container in case any Time Notification Customer is configured. The designated GPT timer has to be configured to have a tick duration of one micro second.",
+          "$data": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Gpt/GptChannelConfigSet/GptChannelConfiguration"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general parameters of the Synchronized Time-base Manager",
+      "required": [
+        "StbMDevErrorDetect",
+        "StbMMainFunctionPeriod",
+        "StbMTimeRecordingSupport",
+        "StbMVersionInfoApi"
+      ]
+    },
+    "StbMSynchronizedTimeBase": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "StbMAllowSystemWideGlobalTimeMaster": {
+            "type": "boolean",
+            "description": "For postbuild variant of the StbM this parameter has to be set to true for a Global Time Master that may act as a system-wide source of time. Otherwise no corresponding service ports/interfaces is provided. The Global Time Master functionality behind the service ports/interfaces has to be enabled/disabled separately via parameter StbMIsSystemWideGlobalTimeMaster."
+          },
+          "StbMIsSystemWideGlobalTimeMaster": {
+            "type": "boolean",
+            "description": "This parameter shall be set to true for a Global Time Master that acts as a system-wide source of time information with respect to Global Time. It is possible that several Global Time Masters exist that have set this parameter set to true because the Global Time Masters exist once per Global Time Domain and one ECU may own several Global Time Domains on different buses it is connected to."
+          },
+          "StbMClearTimeleapCount": {
+            "type": "integer",
+            "description": "This attribute describes the required number of updates to the Time Base where the time difference to the previous value has to remain below StbMTimeLeapPastThreshold/StbMTimeLeapFutureThreshold until the TIMELEAP_PAST/TIMELEAP_FUTURE bit within timeBaseStatus of the Time Base is cleared.",
+            "minimum": 1,
+            "maximum": 65535,
+            "default": 1
+          },
+          "StbMStatusNotificationMask": {
+            "type": "integer",
+            "description": "The parameter defines the initial value for NotificationMask mask, which defines the events for which the event notification callback function shall be called.",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "default": 0
+          },
+          "StbMSynchronizedTimeBaseIdentifier": {
+            "type": "integer",
+            "description": "Identification of a Synchronized Time Base via a unique identifier. Range: * 0 .. 127: Synchronized Time Bases and Pure Local Time Bases * 128 .. 65535: Reserved",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "StbMCyclicBackupInterval": {
+            "type": "number",
+            "description": "Time interval to calculate the \"backup\" time to be stored in NvM [unit: seconds].",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "StbMMaxProgressionMismatchThreshold": {
+            "type": "number",
+            "description": "This represents the maximum allowed difference between local time and fallback time of the time base [unit: seconds]. Tags: atp.Status=draft",
+            "minimum": 0
+          },
+          "StbMSyncLossTimeout": {
+            "type": "number",
+            "description": "This attribute describes the timeout for the situation that the time synchronization gets lost in the scope of the time domain. Unit: seconds",
+            "minimum": 0
+          },
+          "StbMTimeLeapFutureThreshold": {
+            "type": "number",
+            "description": "This represents the maximum allowed positive difference between a newly received Global Time Base value and the current Local Time Base value [unit: seconds].",
+            "minimum": 0
+          },
+          "StbMTimeLeapPastThreshold": {
+            "type": "number",
+            "description": "This represents the maximum allowed negative difference between the current Local Time Base value and a newly received Global Time Base value [unit: seconds].",
+            "minimum": 0
+          },
+          "StbMNotificationInterface": {
+            "type": "string",
+            "description": "The parameter defines what type of interface shall be used to notify a customer of a status event.",
+            "enum": [
+              "CALLBACK",
+              "CALLBACK_AND_SR_INTERFACE",
+              "NO_NOTIFICATION",
+              "SR_INTERFACE"
+            ]
+          },
+          "StbMStoreTimebaseNonVolatile": {
+            "type": "string",
+            "description": "This allows for specifying that the Time Base shall be stored in the NvRam.",
+            "enum": [
+              "NO_STORAGE",
+              "STORAGE"
+            ]
+          },
+          "StbMSynchronizedTimeBaseType": {
+            "type": "string",
+            "description": "Definition of the type of a Time Base. Tags: atp.Status=draft",
+            "enum": [
+              "TBTYPE_PURELOCAL",
+              "TBTYPE_SYNCHRONIZED"
+            ]
+          },
+          "StbMStatusNotificationCallback": {
+            "type": "string",
+            "description": "Name of the customer specific status notification callback function, which shall be called, if a non-masked status event occurs."
+          },
+          "StbMSourceTimeBase": {
+            "type": "string",
+            "description": "This is a reference to a Time Base, which the current Time Base is cloned from. This makes the referenced Time Base the source Time Base for cloning and the current Time the destination Time Base for cloning.",
+            "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+            }
+          },
+          "StbMDisciplinedClock": {
+            "type": "object",
+            "properties": {
+              "StbMDisciplinedClockHardwareRef": {
+                "type": "string",
+                "description": "Reference to the adjustable/disciplined hardware clock. Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/EthTSyn/EthTSynGlobalTimeDomain",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EthTSyn/EthTSynGlobalTimeDomain"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container holds parameters relevant for the adjustable/disciplined hardware clock of this Synchronized Time Base. Tags: atp.Status=draft",
+            "required": [
+              "StbMDisciplinedClockHardwareRef"
+            ]
+          },
+          "StbMFallbackTimeClock": {
+            "type": "object",
+            "properties": {
+              "StbMFallbackTimeClockFrequency": {
+                "type": "integer",
+                "description": "Represents the frequency [Hz] of the HW reference clock used by the StbM. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "StbMFallbackTimeClockPrescaler": {
+                "type": "integer",
+                "description": "Represents the prescaler to calculate the resulting frequency of the HW reference clock used by the StbM. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "StbMFallbackTimeHardware": {
+                "type": "string",
+                "description": "Reference to the local time hardware. Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "References the hardware reference clock of this Synchronized Time Base for fallback time feature. Tags: atp.Status=draft",
+            "required": [
+              "StbMFallbackTimeHardware"
+            ]
+          },
+          "StbMLocalTimeClock": {
+            "type": "object",
+            "properties": {
+              "StbMClockFrequency": {
+                "type": "integer",
+                "description": "Represents the frequency [Hz] of the HW reference clock used by the StbM.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "StbMClockPrescaler": {
+                "type": "integer",
+                "description": "Represents the prescaler to calculate the resulting frequency of the HW reference clock used by the StbM.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "StbMLocalTimeHardware": {
+                "type": "string",
+                "description": "Reference to the local time hardware."
+              }
+            },
+            "additionalProperties": false,
+            "description": "References the hardware reference clock of this Synchronized Time Base.",
+            "required": [
+              "StbMLocalTimeHardware"
+            ]
+          },
+          "StbMNotificationCustomer": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "StbMNotificationCustomerId": {
+                  "type": "integer",
+                  "description": "Identification of a event notification customer.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "StbMTimeNotificationCallback": {
+                  "type": "string",
+                  "description": "Name of the customer specific notification callback function, which shall be called, if the time previously set by the customer is reached."
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container holds the configuration of a notification customer, which is notified is informed about the occurance of a Time-base related event.",
+              "required": [
+                "StbMNotificationCustomerId"
+              ]
+            }
+          },
+          "StbMTimeCorrection": {
+            "type": "object",
+            "properties": {
+              "StbMAllowMasterRateCorrection": {
+                "type": "boolean",
+                "description": "This attribute describes whether the rate correction value of a Time Base can be set by StbM_SetRateCorrection(): * false: the rate correction value can not be set by StbM_SetRateCorrection() * true: the rate correction value can be set by StbM_SetRateCorrection()",
+                "default": false
+              },
+              "StbMMasterRateDeviationMax": {
+                "type": "integer",
+                "description": "This attribute describes the maximum allowed absolute value of the rate deviation value to be set by StbM_SetRateCorrection() [unit: ppm].",
+                "minimum": 0,
+                "maximum": 32000,
+                "default": 0
+              },
+              "StbMRateCorrectionsPerMeasurementDuration": {
+                "type": "integer",
+                "description": "Number of simultaneous rate measurements to determine the current rate deviation.",
+                "minimum": 1,
+                "maximum": 65535,
+                "default": 1
+              },
+              "StbMRateCorrectionThreshold": {
+                "type": "integer",
+                "description": "Threshold for rate correction calculation to determine whether the absolute value of the calculated rate deviation exceeds the accepted range. A value of 0 deactivates the check.",
+                "minimum": 0,
+                "maximum": 32000,
+                "default": 0
+              },
+              "StbMOffsetCorrectionAdaptionInterval": {
+                "type": "number",
+                "description": "Defines the interval during which the adaptive rate correction cancels out the rate- and time deviation [unit: seconds].",
+                "minimum": 0
+              },
+              "StbMOffsetCorrectionJumpThreshold": {
+                "type": "number",
+                "description": "Threshold for the correction method. Deviations below this value will be corrected by a linear reduction over a defined timespan. Values equal- and greater than this value will be corrected by immediately setting the correct time- and rate in form of a jump [unit: seconds].",
+                "minimum": 0
+              },
+              "StbMRateCorrectionMeasurementDuration": {
+                "type": "number",
+                "description": "Definition of the time span [s] which is used to calculate the rate deviation.",
+                "minimum": 0,
+                "default": 1
+              },
+              "StbMRateSource": {
+                "type": "string",
+                "description": "Selects which module does the rate measurement. Tags: atp.Status=draft",
+                "enum": [
+                  "RATE_SOURCE_STBM",
+                  "RATE_SOURCE_TIMESYNC_MODULE"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Collects the information relevant for the rate- and offset correction of a Time Base."
+          },
+          "StbMTimeRecording": {
+            "type": "object",
+            "properties": {
+              "StbMSyncTimeRecordBlockCallback": {
+                "type": "string",
+                "description": "Name of the customer specific callback function, which shall be called, if a measurement data for a Synchronized Time Base are available."
+              },
+              "StbMSyncTimeRecordTableBlockCount": {
+                "type": "integer",
+                "description": "Represents the number of Blocks used for queing time measurement events for the Synchronized Time Base Record Table.",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false,
+            "description": "Collects the information relevant for configuration of the precision measurement of a Time Base.",
+            "required": [
+              "StbMSyncTimeRecordTableBlockCount"
+            ]
+          },
+          "StbMTimeValidation": {
+            "type": "object",
+            "properties": {
+              "StbMPdelayValidationThreshold": {
+                "type": "number",
+                "description": "This represents the maximum allowed threshold of the Pdelay value of the time base [unit: seconds].",
+                "minimum": 0
+              },
+              "StbMRateJitterThreshold": {
+                "type": "number",
+                "description": "This represents the maximum allowed threshold for rate jitter.",
+                "minimum": 0
+              },
+              "StbMRateWanderThreshold": {
+                "type": "number",
+                "description": "This represents the maximum allowed threshold for rate wander.",
+                "minimum": 0
+              },
+              "StbMRateWanderIntervalWindow": {
+                "type": "integer",
+                "description": "This represents the window to take sample for calculation of rate wander.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "StbMTimeValidationRecordTableBlockCount": {
+                "type": "integer",
+                "description": "Size of record table for Time Validation (number of blocks).",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container with Time Validation configuration for Time Base.",
+            "required": [
+              "StbMTimeValidationRecordTableBlockCount"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Synchronized time.base collects the information about a specific time-base provider within the system.",
+        "required": [
+          "StbMIsSystemWideGlobalTimeMaster",
+          "StbMMaxProgressionMismatchThreshold",
+          "StbMNotificationInterface",
+          "StbMSynchronizedTimeBaseIdentifier",
+          "StbMSynchronizedTimeBaseType"
+        ]
+      }
+    },
+    "StbMTriggeredCustomer": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "StbMTriggeredCustomerPeriod": {
+            "type": "integer",
+            "description": "The triggering period of the triggered customer, called by the StbM_MainFunction. The period is documented in microseconds.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "StbMOSScheduleTableRef": {
+            "type": "string",
+            "description": "Mandatory reference to synchronized OS ScheduleTable, which will be explicitly synchronized by the StbM.",
+            "$data": "/AUTOSAR/EcucDefs/Os/OsScheduleTable",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Os/OsScheduleTable"
+            }
+          },
+          "StbMSynchronizedTimeBaseRef": {
+            "type": "string",
+            "description": "Mandatory reference to the required synchronized time-base.",
+            "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "The triggered customer is directly triggered by the Synchronized Time-base Manager by getting synchronized with the current (global) definition of time and passage of time.",
+        "required": [
+          "StbMOSScheduleTableRef",
+          "StbMSynchronizedTimeBaseRef",
+          "StbMTriggeredCustomerPeriod"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Synchronized Time-base Manager (StbM) module.",
+  "required": [
+    "StbMFreshnessValueInformation",
+    "StbMGeneral",
+    "StbMSynchronizedTimeBase"
+  ]
+}

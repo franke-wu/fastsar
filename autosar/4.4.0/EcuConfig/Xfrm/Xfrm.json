@@ -1,0 +1,183 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "XfrmGeneral": {
+      "type": "object",
+      "properties": {
+        "XfrmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "XfrmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API. * true: version information API activated * false: version information API deactivated",
+          "default": false
+        },
+        "XfrmInstanceId": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the module.",
+      "required": [
+        "XfrmDevErrorDetect",
+        "XfrmInstanceId",
+        "XfrmVersionInfoApi"
+      ]
+    },
+    "XfrmImplementationMapping": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "XfrmTransformerClassExtractProtocolHeaderFields": {
+            "type": "string",
+            "description": "Defines the transformerClass of the TransformationTechnology containing information in its protocol header that is required to distinguish between requests vs. responses and normal vs. error responses in C/S communication. Usually this shall be the TransformationTechnology with transformerClass equal to \"serializer\". Setting this parameter basically instructs the RTE to pass a pointer to the Mip_ExtractProtocolHeaderFields() function of the respective transformer as an additional argument to the called transformer function. E.g., if the serializing transformer in the transformer chain is SomeIpXf and this parameter is set to SERIALIZER, then SomeIpXf_ExtractProtocolHeaderFields() will be passed as additional argument.",
+            "enum": [
+              "SAFETY",
+              "SECURITY",
+              "SERIALIZER"
+            ]
+          },
+          "XfrmCSTransactionHandleImplementationDataTypeRef": {
+            "type": "string",
+            "description": "Reference to the ImplementationDataType with category STRUCTURE which defines the type of the C/S transaction handle. Setting this parameter basically instructs the RTE to pass a reference to a variable of exactly this ImplementationDataType as an additional argument to the called transformer function.",
+            "$data": "IMPLEMENTATION-DATA-TYPE"
+          },
+          "XfrmInvTransformerBswModuleEntryRef": {
+            "type": "string",
+            "description": "Reference to the BswModuleEntry which implements the referenced inverse transformer on the receiving/called side.",
+            "$data": "BSW-MODULE-ENTRY"
+          },
+          "XfrmTransformationTechnologyRef": {
+            "type": "string",
+            "description": "Reference to the TransformationTechnology in the DataTransformation of the system description for which the implementation (BswModuleEntry) shall be mapped.",
+            "$data": "TRANSFORMATION-TECHNOLOGY"
+          },
+          "XfrmTransformerBswModuleEntryRef": {
+            "type": "string",
+            "description": "Reference to the BswModuleEntry which implements the referenced transformer on the sending/calling side.",
+            "$data": "BSW-MODULE-ENTRY"
+          },
+          "XfrmVariableDataPrototypeInstanceRef": {
+            "type": "object",
+            "properties": {
+              "ValueIref": {
+                "type": "object",
+                "properties": {
+                  "ContextElementRef": {
+                    "type": "array",
+                    "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "TargetRef": {
+                    "type": "string",
+                    "description": "Target element of the instance reference."
+                  }
+                },
+                "required": [
+                  "TargetRef"
+                ]
+              }
+            },
+            "required": [
+              "ValueIref"
+            ],
+            "description": "Instance Reference to a VariableDataPrototype in case a dedicated transformer BswModuleEntry is required per VariableDataPrototype access.",
+            "$instanceRef": {
+              "destinationContext": [
+                "SW-COMPONENT-PROTOTYPE",
+                "PORT-PROTOTYPE"
+              ],
+              "destinationType": "VARIABLE-DATA-PROTOTYPE"
+            }
+          },
+          "XfrmDemEventParameterRefs": {
+            "type": "object",
+            "properties": {
+              "XFRM_E_MALFORMED_MESSAGE": {
+                "type": "string",
+                "description": "Reference to configured DEM event to report if malformed messages were received by the transformer.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+          },
+          "XfrmSignal": {
+            "type": "object",
+            "properties": {
+              "XfrmSignalChoice": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "Choice whether an ISignal or an ISignalGroup shall be referenced.",
+                "oneOf": [
+                  {
+                    "title": "XfrmISignalGroupRefChoice",
+                    "type": "object",
+                    "properties": {
+                      "XfrmISignalGroupRef": {
+                        "type": "string",
+                        "description": "Reference to the ISignalGroup in the system description that transports the transformed data.",
+                        "$data": "I-SIGNAL-GROUP"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Reference to the ISignalGroup in the system description that transports the transformed data. Choice whether an ISignal or an ISignalGroup shall be referenced.",
+                    "required": [
+                      "XfrmISignalGroupRef"
+                    ]
+                  },
+                  {
+                    "title": "XfrmISignalRefChoice",
+                    "type": "object",
+                    "properties": {
+                      "XfrmISignalRef": {
+                        "type": "string",
+                        "description": "Reference to the ISignal in the system description that transports the transformed data.",
+                        "$data": "I-SIGNAL"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Reference to the ISignal in the system description that transports the transformed data. Choice whether an ISignal or an ISignalGroup shall be referenced.",
+                    "required": [
+                      "XfrmISignalRef"
+                    ]
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Reference to the signal in the system description that transports the transformed data.",
+            "required": [
+              "XfrmSignalChoice"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "For each transformer (TransformationTechnology) in a transformer chain (DataTransformation) which is applied to an ISignal it is necessary to specify the BswModuleEntry which implements it. This is the container to hold these mappings.",
+        "required": [
+          "XfrmTransformationTechnologyRef"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Xfrm module.",
+  "required": [
+    "XfrmGeneral",
+    "XfrmImplementationMapping"
+  ]
+}

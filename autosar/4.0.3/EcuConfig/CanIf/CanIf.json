@@ -1,0 +1,790 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanIfCtrlDrvCfg": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CanIfCtrlDrvTxCancellation": {
+            "type": "boolean",
+            "description": "Selects whether transmit cancellation is supported and if the appropriate callback will be provided to the CAN Driver module."
+          },
+          "CanIfCtrlDrvInitHohConfigRef": {
+            "type": "string",
+            "description": "Reference to the Init Hoh Configuration",
+            "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfInitCfg/CanIfInitHohCfg"
+          },
+          "CanIfCtrlDrvNameRef": {
+            "type": "string",
+            "description": "CAN Interface Driver Reference.",
+            "$data": "/AUTOSAR/EcucDefs/Can/CanGeneral"
+          },
+          "CanIfCtrlCfg": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "CanIfCtrlId": {
+                  "type": "integer",
+                  "description": "This parameter abstracts from the CAN Driver specific parameter Controller. Each controller of all connected CAN Driver modules shall be assigned to one specific ControllerId of the CanIf.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "CanIfCtrlWakeupSupport": {
+                  "type": "boolean",
+                  "description": "This parameter defines if a respective controller of the referenced CAN Driver modules is queriable for wake up events.",
+                  "default": false
+                },
+                "CanIfCtrlCanCtrlRef": {
+                  "type": "string",
+                  "description": "This parameter references to the logical handle of the underlying CAN controller from the CAN Driver module to be served by the CAN Interface module. The following parameters of CanController config container shall be referenced by this link: CanControllerId, CanWakeupSourceRef"
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration (parameters) of an adressed CAN controller by an underlying CAN Driver module. This container is configurable per CAN controller.",
+              "required": [
+                "CanIfCtrlCanCtrlRef",
+                "CanIfCtrlId",
+                "CanIfCtrlWakeupSupport"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration parameters for all the underlying CAN Driver modules are aggregated under this container. For each CAN Driver module a seperate instance of this container has to be provided.",
+        "required": [
+          "CanIfCtrlCfg",
+          "CanIfCtrlDrvInitHohConfigRef",
+          "CanIfCtrlDrvNameRef",
+          "CanIfCtrlDrvTxCancellation"
+        ]
+      }
+    },
+    "CanIfDispatchCfg": {
+      "type": "object",
+      "properties": {
+        "CanIfDispatchUserCheckTrcvWakeFlagIndicationName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_ClearTrcvWufFlagIndication>."
+        },
+        "CanIfDispatchUserClearTrcvWufFlagIndicationName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_ClearTrcvWufFlagIndication>."
+        },
+        "CanIfDispatchUserConfirmPnAvailabilityName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_ConfirmPnAvailability>. If CANIF_DISPATCH_USERCONFIRMPNAVAILABILITY_UL equals CAN_SM the name of <User_ConfirmPnAvailability> is fixed. If it equals CDD, the name is selectable. If CANIF_PUBLIC_PN_SUPPORT equals False, this parameter shall not be configurable."
+        },
+        "CanIfDispatchUserCtrlBusOffName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_ControllerBusOff>."
+        },
+        "CanIfDispatchUserCtrlModeIndicationName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_ControllerModeIndication>."
+        },
+        "CanIfDispatchUserTrcvModeIndicationName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_TrcvModeIndication>."
+        },
+        "CanIfDispatchUserValidateWakeupEventName": {
+          "type": "string",
+          "description": "This parameter defines the name of <User_ValidateWakeupEvent>. This"
+        },
+        "CanIfDispatchUserCheckTrcvWakeFlagIndicationUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer module to which the CheckTrcvWakeFlagIndication from the Driver modules have to be routed.",
+          "enum": [
+            "CAN_SM",
+            "CDD"
+          ]
+        },
+        "CanIfDispatchUserClearTrcvWufFlagIndicationUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer module to which the ClearTrcvWufFlagIndication from the Driver modules have to be routed.",
+          "enum": [
+            "CAN_SM",
+            "CDD"
+          ]
+        },
+        "CanIfDispatchUserConfirmPnAvailabilityUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer module to which the ConfirmPnAvailability notification from the Driver modules have to be routed. If CANIF_PUBLIC_PN_SUPPORT equals False, this parameter shall not be configurable.",
+          "enum": [
+            "CAN_SM",
+            "CDD"
+          ]
+        },
+        "CanIfDispatchUserCtrlBusOffUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer (UL) module to which the notifications of all ControllerBusOff events from the CAN Driver modules have to be routed via <User_ControllerBusOff>.",
+          "enum": [
+            "CAN_SM",
+            "CDD"
+          ]
+        },
+        "CanIfDispatchUserCtrlModeIndicationUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer (UL) module to which the notifications of all ControllerTransition events from the CAN Driver modules have to be routed",
+          "enum": [
+            "CAN_SM",
+            "CDD"
+          ]
+        },
+        "CanIfDispatchUserTrcvModeIndicationUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer (UL) module to which the notifications of all TransceiverTransition events from the CAN Transceiver Driver modules have to be routed via <User_TrcvModeIndication>. If no UL module is configured, no upper layer callback function will be called.",
+          "enum": [
+            "CAN_SM",
+            "CDD"
+          ]
+        },
+        "CanIfDispatchUserValidateWakeupEventUL": {
+          "type": "string",
+          "description": "This parameter defines the upper layer (UL) module to which the notifications about positive former requested wake up sources have to be routed via <User_ValidateWakeupEvent>. If parameter CANIF_WAKEUP_CHECK_VALIDATION_API is disabled, this parameter cannot be configured.",
+          "enum": [
+            "CDD",
+            "ECUM"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Callback functions provided by upper layer modules of the CanIf. The callback functions defined in this container are common to all configured CAN Driver / CAN Transceiver Driver modules.",
+      "required": [
+        "CanIfDispatchUserConfirmPnAvailabilityName",
+        "CanIfDispatchUserConfirmPnAvailabilityUL",
+        "CanIfDispatchUserCtrlBusOffUL",
+        "CanIfDispatchUserCtrlModeIndicationUL"
+      ]
+    },
+    "CanIfInitCfg": {
+      "type": "object",
+      "properties": {
+        "CanIfInitCfgSet": {
+          "type": "string",
+          "description": "Selects the CAN Interface specific configuration setup. This type of the external data structure shall contain the post build initialization data for the CAN Interface for all underlying CAN Dirvers."
+        },
+        "CanIfBufferCfg": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanIfBufferSize": {
+                "type": "integer",
+                "description": "This parameter defines the number of CanIf Tx L-PDUs which can be buffered in one Txbuffer. If this value equals 0, the CanIf does not perform Txbuffering for the CanIf Tx L-PDUs which are assigned to this Txbuffer. If CanIfPublicTxBuffering equals False, this parameter equals 0 for all TxBuffer. If the CanHandleType of the referred HTH equals FULL, this parameter equals 0 for this TxBuffer.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 0
+              },
+              "CanIfBufferHthRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "Reference to HTH, that defines the hardware object or the pool of hardware objects configured for transmission. All the CanIf Tx L-PDUs refer via the CanIfBufferCfg and this parameter to the HTHs if TxBuffering is enabled, or not.",
+                  "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfInitCfg/CanIfInitHohCfg/CanIfHthCfg"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the Txbuffer configuration. Multiple buffers with different sizes could be configured. If CanIfBufferSize (CANIF834_Conf) equals 0, the CanIf Tx L-PDU only refers via this CanIfBufferCfg the corresponding CanIfHthCfg.",
+            "required": [
+              "CanIfBufferHthRef",
+              "CanIfBufferSize"
+            ]
+          }
+        },
+        "CanIfInitHohCfg": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanIfInitRefCfgSet": {
+                "type": "string",
+                "description": "Selects the CAN Interface specific configuration setup. This type of external data structure shall contain the post build initialization data for the CAN Interface for all underlying CAN Drivers.",
+                "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet"
+              },
+              "CanIfHrhCfg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanIfHrhSoftwareFilter": {
+                      "type": "boolean",
+                      "description": "Selects the hardware receive objects by using the HRH range/list from CAN Driver configuration to define, for which HRH a software filtering has to be performed at during receive processing.",
+                      "default": true
+                    },
+                    "CanIfHrhCanCtrlIdRef": {
+                      "type": "string",
+                      "description": "Reference to controller Id to which the HRH belongs to. A controller can contain one or more HRHs.",
+                      "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg"
+                    },
+                    "CanIfHrhCanHandleTypeRef": {
+                      "type": "string",
+                      "description": "The parameter refers to a particular HRH object in the CAN Driver Module configuration. The type of the HRH can either be Full-CAN or Basic-CAN. The type of HRHs is defined in the CAN Driver Module and hence it is derived from CAN Driver Configuration of a Hardware Object. If BasicCAN is configured, software filtering is enabled."
+                    },
+                    "CanIfHrhIdSymRef": {
+                      "type": "string",
+                      "description": "The parameter refers to a particular HRH object in the CanDrv configuration (see CanHardwareObject CAN324_Conf)."
+                    },
+                    "CanIfHrhRangeCfg": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "CanIfHrhRangeRxPduLowerCanId": {
+                            "type": "integer",
+                            "description": "Lower CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids shall pass the software filtering.",
+                            "minimum": 0,
+                            "maximum": 536870911
+                          },
+                          "CanIfHrhRangeRxPduUpperCanId": {
+                            "type": "integer",
+                            "description": "Upper CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids shall pass the software filtering.",
+                            "minimum": 0,
+                            "maximum": 536870911
+                          },
+                          "CanIfHrhRangeRxPduRangeCanIdType": {
+                            "type": "string",
+                            "description": "Specifies whether a configured Range of CAN Ids shall only consider standard CAN Ids or extended CAN Ids.",
+                            "enum": [
+                              "EXTENDED",
+                              "STANDARD"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Defines the parameters required for configurating multiple CANID ranges for a given same HRH.",
+                        "required": [
+                          "CanIfHrhRangeRxPduLowerCanId",
+                          "CanIfHrhRangeRxPduRangeCanIdType",
+                          "CanIfHrhRangeRxPduUpperCanId"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains configuration parameters for each hardware receive object (HRH).",
+                  "required": [
+                    "CanIfHrhCanCtrlIdRef",
+                    "CanIfHrhIdSymRef",
+                    "CanIfHrhSoftwareFilter"
+                  ]
+                }
+              },
+              "CanIfHthCfg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanIfHthCanCtrlIdRef": {
+                      "type": "string",
+                      "description": "Reference to controller Id to which the HTH belongs to. A controller can contain one or more HTHs.",
+                      "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfCtrlDrvCfg/CanIfCtrlCfg"
+                    },
+                    "CanIfHthCanHandleTypeRef": {
+                      "type": "string",
+                      "description": "The parameter refers to a particular HTH object in the CAN Driver Module configuration. The type of the HTH can either be Full-CAN or Basic-CAN. The type of HTHs is defined in the CAN Driver Module and hence it is derived from CAN Driver Configuration of a Hardware Object."
+                    },
+                    "CanIfHthIdSymRef": {
+                      "type": "string",
+                      "description": "The parameter refers to a particular HTH object in the CanDrv configuration (see CanHardwareObject CAN324_Conf)."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains parameters related to each HTH.",
+                  "required": [
+                    "CanIfHthCanCtrlIdRef",
+                    "CanIfHthIdSymRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the references to the configuration setup of each underlying CAN Driver.",
+            "required": [
+              "CanIfInitRefCfgSet"
+            ]
+          }
+        },
+        "CanIfRxPduCfg": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanIfRxPduCanId": {
+                "type": "integer",
+                "description": "CAN Identifier of Receive CAN L-PDUs used by the CAN Interface. Exa: Software Filtering. This parameter is used if exactly one Can Identifier is assigned to the Pdu. If a range is assigned then the CanIfRxPduCanIdRange parameter shall be used.",
+                "minimum": 0,
+                "maximum": 536870911
+              },
+              "CanIfRxPduDlc": {
+                "type": "integer",
+                "description": "Data Length code of received CAN L-PDUs used by the CAN Interface. Exa: DLC check.",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "CanIfRxPduId": {
+                "type": "integer",
+                "description": "ECU wide unique, symbolic handle for receive CAN L-PDU. The CanIfRxPduId is configurable at pre-compile and post-built time. It shall fulfill ANSI/AUTOSAR definitions for constant defines.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CanIfRxPduCanIdType": {
+                "type": "string",
+                "description": "CAN Identifier of receive CAN L-PDUs used by the CAN Driver for CAN L-PDU reception.",
+                "enum": [
+                  "EXTENDED_CAN",
+                  "STANDARD_CAN"
+                ]
+              },
+              "CanIfRxPduUserRxIndicationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the indication",
+                "enum": [
+                  "CAN_NM",
+                  "CAN_TP",
+                  "CDD",
+                  "J1939TP",
+                  "PDUR",
+                  "XCP"
+                ]
+              },
+              "CanIfRxPduReadData": {
+                "type": "boolean",
+                "description": "Enables and disables the Rx buffering for reading of received L-PDU data.",
+                "default": false
+              },
+              "CanIfRxPduReadNotifyStatus": {
+                "type": "boolean",
+                "description": "Enables and disables receive indication for each receive CAN L-PDU for reading its notification status.",
+                "default": false
+              },
+              "CanIfRxPduUserRxIndicationName": {
+                "type": "string",
+                "description": "This parameter defines the name of the <User_RxIndication>."
+              },
+              "CanIfRxPduBswSchExclAreaIdRef": {
+                "type": "string",
+                "description": "Reference to an exclusive area Id defined within the BSW Scheduler.",
+                "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance/RteBswExclusiveAreaImpl"
+              },
+              "CanIfRxPduHrhIdRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "The HRH to which Rx L-PDU belongs to, is referred through this parameter.",
+                  "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfInitCfg/CanIfInitHohCfg/CanIfHrhCfg"
+                }
+              },
+              "CanIfRxPduRef": {
+                "type": "string",
+                "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+              },
+              "CanIfRxPduCanIdRange": {
+                "type": "object",
+                "properties": {
+                  "CanIfRxPduCanIdRangeLowerCanId": {
+                    "type": "integer",
+                    "description": "Lower CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids are mapped to one PduId.",
+                    "minimum": 0,
+                    "maximum": 536870911
+                  },
+                  "CanIfRxPduCanIdRangeUpperCanId": {
+                    "type": "integer",
+                    "description": "Upper CAN Identifier of a receive CAN L-PDU for identifier range definition, in which all CAN Ids are mapped to one PduId.",
+                    "minimum": 0,
+                    "maximum": 536870911
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Optional container that allows to map a range of CAN Ids to one PduId.",
+                "required": [
+                  "CanIfRxPduCanIdRangeLowerCanId",
+                  "CanIfRxPduCanIdRangeUpperCanId"
+                ]
+              },
+              "CanIfTTRxFrameTriggering": {
+                "type": "object",
+                "properties": {
+                  "CanTTRxJoblistTimeMark": {
+                    "type": "integer",
+                    "description": "Defines the point in time, when the joblist execution funciton (JLEF) shall be called for the referenced rx trigger. Value is given in cycle time. This parameter is only configurable if a joblist is enabled by parameter CanIfTTJobList.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanIfTTRxHwObjectTriggerIdRef": {
+                    "type": "string",
+                    "description": "This parameter refers to a particular TTCAN hardware receive object Trigger of a hardware object in the TTCAN Driver Module,  which is referred via plain CAN parameter CANIF_HRH_HANDLETYPE_REF. This parameter is only configurable if a joblist is enabled by parameter CanIfTTJobList.",
+                    "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanHardwareObject/CanTTHardwareObjectTrigger"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container is only included and valid if TTCAN Interface SWS is used and TTCAN is enabled.",
+                "required": [
+                  "CanIfTTRxHwObjectTriggerIdRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) of each receive CAN L-PDU.",
+            "required": [
+              "CanIfRxPduBswSchExclAreaIdRef",
+              "CanIfRxPduCanIdType",
+              "CanIfRxPduDlc",
+              "CanIfRxPduHrhIdRef",
+              "CanIfRxPduId",
+              "CanIfRxPduReadData",
+              "CanIfRxPduReadNotifyStatus",
+              "CanIfRxPduRef"
+            ]
+          }
+        },
+        "CanIfTxPduCfg": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanIfTxPduCanId": {
+                "type": "integer",
+                "description": "CAN Identifier of transmit CAN L-PDUs used by the CAN Driver for CAN L-PDU transmission.",
+                "minimum": 0,
+                "maximum": 536870911
+              },
+              "CanIfTxPduDlc": {
+                "type": "integer",
+                "description": "Data length code (in bytes) of transmit CAN L-PDUs used by the CAN Driver for CAN L-PDU transmission.",
+                "minimum": 0,
+                "maximum": 8
+              },
+              "CanIfTxPduId": {
+                "type": "integer",
+                "description": "ECU wide unique, symbolic handle for transmit CAN L-PDU. The CanIfTxPduId is configurable at pre-compile and post-built time.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "CanIfTxPduCanIdType": {
+                "type": "string",
+                "description": "Type of CAN Identifier of the transmit CAN L-PDU used by the CAN Driver module for CAN L-PDU transmission.",
+                "enum": [
+                  "EXTENDED_CAN",
+                  "STANDARD_CAN"
+                ]
+              },
+              "CanIfTxPduType": {
+                "type": "string",
+                "description": "Defines the type of each transmit CAN L-PDU.",
+                "enum": [
+                  "DYNAMIC",
+                  "STATIC"
+                ]
+              },
+              "CanIfTxPduUserTxConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the successfully transmitted CANTXPDUID has to be routed via the <User_TxConfirmation>.",
+                "enum": [
+                  "CAN_NM",
+                  "CAN_TP",
+                  "CDD",
+                  "J1939TP",
+                  "PDUR",
+                  "XCP"
+                ]
+              },
+              "CanIfTxPduPnFilterPdu": {
+                "type": "boolean",
+                "description": "If CanIfPublicPnFilterSupport is enabled, by this parameter PDUs could be configured which will pass the CanIfPnFilter.",
+                "default": false
+              },
+              "CanIfTxPduReadNotifyStatus": {
+                "type": "boolean",
+                "description": "Enables and disables transmit confirmation for each transmit CAN L-PDU for reading its notification status.",
+                "default": false
+              },
+              "CanIfTxPduUserTxConfirmationName": {
+                "type": "string",
+                "description": "This parameter defines the name of the <User_TxConfirmation>. This"
+              },
+              "CanIfTxPduBswSchExclAreaIdRef": {
+                "type": "string",
+                "description": "Reference to an exclusive area Id defined within the BSW Scheduler.",
+                "$data": "/AUTOSAR/EcucDefs/Rte/RteBswModuleInstance/RteBswExclusiveAreaImpl"
+              },
+              "CanIfTxPduBufferRef": {
+                "type": "string",
+                "description": "Configurable reference to a CanIf buffer configuration.",
+                "$data": "/AUTOSAR/EcucDefs/CanIf/CanIfInitCfg/CanIfBufferCfg"
+              },
+              "CanIfTxPduRef": {
+                "type": "string",
+                "description": "Reference to the \"global\" Pdu structure to allow harmonization of handle IDs in the COM-Stack.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+              },
+              "CanIfTTTxFrameTriggering": {
+                "type": "object",
+                "properties": {
+                  "CanIfTTTxJoblistTimeMark": {
+                    "type": "integer",
+                    "description": "Defines the point in time, when the joblist execution funciton (JLEF) shall be called for the referenced tx frame trigger.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanIfTTTxHwObjectTriggerIdRef": {
+                    "type": "string",
+                    "description": "This parameter refers to a particular TTCAN hardware transmit object Trigger of a hardware object in the TTCAN Driver Module,",
+                    "$data": "/AUTOSAR/EcucDefs/Can/CanConfigSet/CanHardwareObject/CanTTHardwareObjectTrigger"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container is only included and valid if TTCAN Interface SWS is used and TTCAN is enabled.",
+                "required": [
+                  "CanIfTTTxHwObjectTriggerIdRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) of a transmit CAN L-PDU. It has to be configured as often as a transmit CAN L-PDU is needed.",
+            "required": [
+              "CanIfTxPduBswSchExclAreaIdRef",
+              "CanIfTxPduBufferRef",
+              "CanIfTxPduCanId",
+              "CanIfTxPduCanIdType",
+              "CanIfTxPduDlc",
+              "CanIfTxPduId",
+              "CanIfTxPduReadNotifyStatus",
+              "CanIfTxPduRef",
+              "CanIfTxPduType"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the init parameters of the CAN Interface.",
+      "required": [
+        "CanIfInitCfgSet"
+      ]
+    },
+    "CanIfPrivateCfg": {
+      "type": "object",
+      "properties": {
+        "CanIfPrivateDlcCheck": {
+          "type": "boolean",
+          "description": "Selects whether the DLC check is supported.",
+          "default": true
+        },
+        "CanIfSupportTTCAN": {
+          "type": "boolean",
+          "description": "Defines whether TTCAN is supported.",
+          "default": false
+        },
+        "CanIfPrivateSoftwareFilterType": {
+          "type": "string",
+          "description": "Selects the desired software filter mechanism for reception only.",
+          "enum": [
+            "BINARY",
+            "INDEX",
+            "LINEAR",
+            "TABLE"
+          ]
+        },
+        "CanIfTTGeneral": {
+          "type": "object",
+          "properties": {
+            "CanIfTTJoblist": {
+              "type": "boolean",
+              "description": "Defines whether TTCAN is processed via a joblist.",
+              "default": false
+            },
+            "CanIfTTMaxIsrDelay": {
+              "type": "integer",
+              "description": "Defines the maximum delay for the execution of the joblist execution function JLEF. This parameter is only configurable if a joblist is enabled by parameter CanIfTTJobList.",
+              "minimum": 0,
+              "maximum": 65535
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container is only included and valid if TTCAN Interface SWS is used and TTCAN is enabled.",
+          "required": [
+            "CanIfTTJoblist",
+            "CanIfTTMaxIsrDelay"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the private configuration (parameters) of the CAN Interface.",
+      "required": [
+        "CanIfPrivateDlcCheck",
+        "CanIfPrivateSoftwareFilterType",
+        "CanIfSupportTTCAN"
+      ]
+    },
+    "CanIfPublicCfg": {
+      "type": "object",
+      "properties": {
+        "CanIfPublicCancelTransmitSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable dummy API for upper layer modules which allows to request the cancellation of an I-PDU."
+        },
+        "CanIfPublicChangeBaudrateSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable the API to change the baudrate of a CAN controller.",
+          "default": false
+        },
+        "CanIfPublicDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables and disables the development error detection and notification mechanism.",
+          "default": true
+        },
+        "CanIfPublicMultipleDrvSupport": {
+          "type": "boolean",
+          "description": "Selects support for multiple CAN Drivers.",
+          "default": true
+        },
+        "CanIfPublicPnSupport": {
+          "type": "boolean",
+          "description": "Selects support of Partial Network features in CanIf.",
+          "default": false
+        },
+        "CanIfPublicReadRxPduDataApi": {
+          "type": "boolean",
+          "description": "Enables / Disables the API CanIf_ReadRxPduData() for reading received L-PDU data.",
+          "default": false
+        },
+        "CanIfPublicReadRxPduNotifyStatusApi": {
+          "type": "boolean",
+          "description": "Enables and disables the API for reading the received L-PDU data.",
+          "default": false
+        },
+        "CanIfPublicReadTxPduNotifyStatusApi": {
+          "type": "boolean",
+          "description": "Enables and disables the API for reading the notification status of transmit and receive L-PDUs.",
+          "default": false
+        },
+        "CanIfPublicSetDynamicTxIdApi": {
+          "type": "boolean",
+          "description": "Enables and disables the API for reconfiguration of the CAN Identifier for each Transmit L-PDU.",
+          "default": false
+        },
+        "CanIfPublicTxBuffering": {
+          "type": "boolean",
+          "description": "Enables and disables the buffering of transmit L-PDUs (rejected by the CanDrv) within the CAN Interface module.",
+          "default": false
+        },
+        "CanIfPublicTxConfirmPollingSupport": {
+          "type": "boolean",
+          "description": "Configuration parameter to enable/disable the API to poll for Tx Confirmation state."
+        },
+        "CanIfPublicVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables and disables the API  for reading the version information about the CAN Interface.",
+          "default": true
+        },
+        "CanIfPublicWakeupCheckValidByNM": {
+          "type": "boolean",
+          "description": "If enabled, only NM messages shall validate a detected wake-up event",
+          "default": false
+        },
+        "CanIfPublicWakeupCheckValidSupport": {
+          "type": "boolean",
+          "description": "Selects support for wake up validation",
+          "default": false
+        },
+        "CanIfPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        },
+        "CanIfPublicHandleTypeEnum": {
+          "type": "string",
+          "description": "This parameter is used to configure the Can_HwHandleType. The Can_HwHandleType represents the hardware object handles of a CAN hardware unit. For CAN hardware units with more than 255 HW objects the extended range shall be used (UINT16).",
+          "enum": [
+            "UINT16",
+            "UINT8"
+          ]
+        },
+        "CanIfPublicNumberOfCanHwUnits": {
+          "type": "integer",
+          "description": "Number of served CAN hardware units.",
+          "minimum": 1,
+          "maximum": 255,
+          "default": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the public configuration (parameters) of the CAN Interface.",
+      "required": [
+        "CanIfPublicCancelTransmitSupport",
+        "CanIfPublicChangeBaudrateSupport",
+        "CanIfPublicDevErrorDetect",
+        "CanIfPublicHandleTypeEnum",
+        "CanIfPublicMultipleDrvSupport",
+        "CanIfPublicNumberOfCanHwUnits",
+        "CanIfPublicPnSupport",
+        "CanIfPublicReadRxPduDataApi",
+        "CanIfPublicReadRxPduNotifyStatusApi",
+        "CanIfPublicReadTxPduNotifyStatusApi",
+        "CanIfPublicSetDynamicTxIdApi",
+        "CanIfPublicTxBuffering",
+        "CanIfPublicTxConfirmPollingSupport",
+        "CanIfPublicVersionInfoApi",
+        "CanIfPublicWakeupCheckValidSupport"
+      ]
+    },
+    "CanIfTrcvDrvCfg": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "CanIfTrcvCfg": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "CanIfTrcvId": {
+                  "type": "integer",
+                  "description": "This parameter abstracts from the CAN Transceiver Driver specific parameter Transceiver. Each transceiver of all connected CAN Transceiver Driver modules shall be assigned to one specific TransceiverId of the CanIf.",
+                  "minimum": 0,
+                  "maximum": 65535
+                },
+                "CanIfTrcvWakeupSupport": {
+                  "type": "boolean",
+                  "description": "This parameter defines if a respective transceiver of the referenced CAN Transceiver Driver modules is queriable for wake up events.",
+                  "default": false
+                },
+                "CanIfTrcvCanTrcvRef": {
+                  "type": "string",
+                  "description": "This parameter references to the logical handle of the underlying CAN"
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container contains the configuration (parameters) of one addressed CAN transceiver by the underlying CAN Transceiver Driver module. For each CAN transceiver a seperate instance of this container has to be provided.",
+              "required": [
+                "CanIfTrcvCanTrcvRef",
+                "CanIfTrcvId",
+                "CanIfTrcvWakeupSupport"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the configuration (parameters) of all addressed CAN transceivers by each underlying CAN Transceiver Driver module. For each CAN transceiver Driver a seperate instance of this container shall be provided.",
+        "required": [
+          "CanIfTrcvCfg"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "This container includes all necessary configuration sub-containers according the CAN Interface configuration structure.",
+  "required": [
+    "CanIfCtrlDrvCfg",
+    "CanIfDispatchCfg",
+    "CanIfInitCfg",
+    "CanIfPrivateCfg",
+    "CanIfPublicCfg"
+  ]
+}

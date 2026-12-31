@@ -1,0 +1,675 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EcuMConfiguration": {
+      "type": "object",
+      "properties": {
+        "EcuMCommonConfiguration": {
+          "type": "object",
+          "properties": {
+            "EcuMConfigConsistencyHash": {
+              "type": "integer",
+              "description": "In the pre-compile and link-time configuration phase a hash value is generated across all pre-compile and link-time parameters of all BSW modules. In the post-build phase a hash value is generated across all pre-compile and link-time parameters, except for parameters located in EcucParamConfContainerDef instances or subContainers which have been introduced at post-build configuration time. This hash value is compared against each other and allows checking the consistency of the entire configuration. Note: In systems which do not make use of post-build configurations this parameter can be omitted.",
+              "minimum": 0,
+              "maximum": 18446744073709552000
+            },
+            "EcuMIgnoreWakeupEvValOffPreOS": {
+              "type": "boolean",
+              "description": "Defines the wakeup events that must be considered in OffPreOS true: only wakeup events which do not need validation shall be considered false: wakeup events which do not need validation and pending wakeup events that need validation.",
+              "default": false
+            },
+            "EcuMDefaultAppMode": {
+              "type": "string",
+              "description": "The default application mode loaded when the ECU comes out of reset.",
+              "$data": "/AUTOSAR/EcucDefs/Os/OsAppMode",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Os/OsAppMode"
+              }
+            },
+            "EcuMOSResource": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "This parameter is a reference to a OS resource which is used to bring the ECU into sleep mode. In case of multi core each core shall have an own OsResource.",
+                "$data": "/AUTOSAR/EcucDefs/Os/OsResource",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Os/OsResource"
+                }
+              }
+            },
+            "EcuMDefaultShutdownTarget": {
+              "type": "object",
+              "properties": {
+                "EcuMDefaultShutdownTarget": {
+                  "type": "string",
+                  "description": "This parameter describes the state part of the default shutdown target selected when the ECU comes out of reset. If EcuMShutdownTargetSleep is selected, the parameter EcuMDefaultSleepModeRef selects the specific sleep mode.",
+                  "enum": [
+                    "EcuMShutdownTargetOff",
+                    "EcuMShutdownTargetReset",
+                    "EcuMShutdownTargetSleep"
+                  ]
+                },
+                "EcuMDefaultResetModeRef": {
+                  "type": "string",
+                  "description": "If EcuMDefaultShutdownTarget is EcuMShutdownTargetReset, this parameter selects the default reset mode. Otherwise this parameter may be ignored.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMResetMode",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMResetMode"
+                  }
+                },
+                "EcuMDefaultSleepModeRef": {
+                  "type": "string",
+                  "description": "If EcuMDefaultShutdownTarget is EcuMShutdownTargetSleep, this parameter selects the default sleep mode. Otherwise this parameter may be ignored.",
+                  "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMSleepMode"
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container describes the default shutdown target to be selected by EcuM. The actual shutdown target may be overridden by the EcuM_SelectShutdownTarget service.",
+              "required": [
+                "EcuMDefaultResetModeRef",
+                "EcuMDefaultShutdownTarget",
+                "EcuMDefaultSleepModeRef"
+              ]
+            },
+            "EcuMDriverInitListOne": {
+              "type": "object",
+              "properties": {
+                "EcuMDriverInitItem": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "EcuMModuleParameter": {
+                        "type": "string",
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "enum": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ]
+                      },
+                      "EcuMModuleService": {
+                        "type": "string",
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default."
+                      },
+                      "EcuMEcucCoreDefinitionRef": {
+                        "type": "string",
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition"
+                        }
+                      },
+                      "EcuMModuleRef": {
+                        "type": "string",
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "required": [
+                      "EcuMModuleParameter",
+                      "EcuMModuleRef"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Container for Init Block I. This container holds a list of modules to be initialized. Each module in the list will be called for initialization in the list order. All modules in this list are initialized before the OS is started and so these modules require no OS support.",
+              "required": [
+                "EcuMDriverInitItem"
+              ]
+            },
+            "EcuMDriverInitListZero": {
+              "type": "object",
+              "properties": {
+                "EcuMDriverInitItem": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "EcuMModuleParameter": {
+                        "type": "string",
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "enum": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ]
+                      },
+                      "EcuMModuleService": {
+                        "type": "string",
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default."
+                      },
+                      "EcuMEcucCoreDefinitionRef": {
+                        "type": "string",
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition"
+                        }
+                      },
+                      "EcuMModuleRef": {
+                        "type": "string",
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "required": [
+                      "EcuMModuleParameter",
+                      "EcuMModuleRef"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Container for Init Block 0. This container holds a list of modules to be initialized. Each module in the list will be called for initialization in the list order. All modules in this list are initialized before the post-build configuration has been loaded and the OS is initialized. Therefore, these modules may not use post-build configuration.",
+              "required": [
+                "EcuMDriverInitItem"
+              ]
+            },
+            "EcuMDriverRestartList": {
+              "type": "object",
+              "properties": {
+                "EcuMDriverInitItem": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "EcuMModuleParameter": {
+                        "type": "string",
+                        "description": "Definition of the function prototype and the parameter passed to the function.",
+                        "enum": [
+                          "NULL_PTR",
+                          "POSTBUILD_PTR",
+                          "VOID"
+                        ]
+                      },
+                      "EcuMModuleService": {
+                        "type": "string",
+                        "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default."
+                      },
+                      "EcuMEcucCoreDefinitionRef": {
+                        "type": "string",
+                        "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition"
+                        }
+                      },
+                      "EcuMModuleRef": {
+                        "type": "string",
+                        "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                        "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "These containers describe the entries in a driver init list.",
+                    "required": [
+                      "EcuMModuleParameter",
+                      "EcuMModuleRef"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "List of modules to be initialized.",
+              "required": [
+                "EcuMDriverInitItem"
+              ]
+            },
+            "EcuMSleepMode": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMSleepModeId": {
+                    "type": "integer",
+                    "description": "This ID identifies this sleep mode in services like EcuM_SelectShutdownTarget.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "EcuMSleepModeSuspend": {
+                    "type": "boolean",
+                    "description": "Flag, which is set true, if the CPU is suspended, halted, or powered off in the sleep mode. If the CPU keeps running in this sleep mode, then this flag must be set to false."
+                  },
+                  "EcuMSleepModeMcuModeRef": {
+                    "type": "string",
+                    "description": "This parameter is a reference to the corresponding MCU mode for this sleep mode.",
+                    "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuModeSettingConf",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuModeSettingConf"
+                    }
+                  },
+                  "EcuMWakeupSourceMask": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "These parameters are references to the wakeup sources that shall be enabled for this sleep mode.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "These containers describe the configured sleep modes. The names of these containers specify the symbolic names of the different sleep modes.",
+                "required": [
+                  "EcuMSleepModeId",
+                  "EcuMSleepModeMcuModeRef",
+                  "EcuMSleepModeSuspend",
+                  "EcuMWakeupSourceMask"
+                ]
+              }
+            },
+            "EcuMWakeupSource": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMCheckWakeupTimeout": {
+                    "type": "number",
+                    "description": "This Parameter is the initial Value for the Time of the EcuM to delay shut down of the ECU if the check of the Wakeup Source is done asynchronously (CheckWakeupTimer). The unit is in seconds.",
+                    "minimum": 0,
+                    "maximum": 10,
+                    "default": 0
+                  },
+                  "EcuMValidationTimeout": {
+                    "type": "number",
+                    "description": "The validation timeout (period for which the ECU State Manager will wait for the validation of a wakeup event) can be defined for each wakeup source independently. The timeout is specified in seconds. When the timeout is not instantiated, there is no validation routine and the ECU Manager shall not validate the wakeup source.",
+                    "minimum": 0
+                  },
+                  "EcuMWakeupSourceId": {
+                    "type": "integer",
+                    "description": "This parameter defines the identifier of this wakeup source. The first five bits are reserved values from the EcuM_WakeupSourceType.",
+                    "minimum": 5,
+                    "maximum": 31
+                  },
+                  "EcuMWakeupSourcePolling": {
+                    "type": "boolean",
+                    "description": "This parameter describes if the wakeup source needs polling."
+                  },
+                  "EcuMComMChannelRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "This parameter could reference multiple Networks (channels) defined in the Communication Manager. No reference indicates that the wakeup source is not a communication channel.",
+                      "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                      }
+                    }
+                  },
+                  "EcuMComMPNCRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "This is a reference to a one or more PNC's defined in the Communication Manager. No reference indicates that the wakeup source is not assigned to a partial network.",
+                      "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMPnc",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMPnc"
+                      }
+                    }
+                  },
+                  "EcuMResetReasonRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "This parameter describes the mapping of reset reasons detected by the MCU driver into wakeup sources.",
+                      "$data": "/AUTOSAR/EcucDefs/Mcu/McuPublishedInformation/McuResetReasonConf",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Mcu/McuPublishedInformation/McuResetReasonConf"
+                      }
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "These containers describe the configured wakeup sources.",
+                "required": [
+                  "EcuMWakeupSourceId",
+                  "EcuMWakeupSourcePolling"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains the common configuration (parameters) of the ECU State Manager.",
+          "required": [
+            "EcuMDefaultAppMode",
+            "EcuMDefaultShutdownTarget",
+            "EcuMIgnoreWakeupEvValOffPreOS",
+            "EcuMOSResource",
+            "EcuMSleepMode",
+            "EcuMWakeupSource"
+          ]
+        },
+        "EcuMFlexConfiguration": {
+          "type": "object",
+          "properties": {
+            "EcuMNormalMcuModeRef": {
+              "type": "string",
+              "description": "This parameter is a reference to the normal MCU mode to be restored after a sleep.",
+              "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuModeSettingConf",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuModeSettingConf"
+              }
+            },
+            "EcuMPartitionRef": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Reference denotes the partition a EcuM shall run inside. Please note that in case of a multicore ECU this reference is mandatory.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              }
+            },
+            "EcuMAlarmClock": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMAlarmClockId": {
+                    "type": "integer",
+                    "description": "This ID identifies this alarmclock.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "EcuMAlarmClockTimeOut": {
+                    "type": "number",
+                    "description": "This parameter allows to define a timeout for this alarm clock.",
+                    "minimum": 0
+                  },
+                  "EcuMAlarmClockUser": {
+                    "type": "string",
+                    "description": "This parameter allows an alarm to be assigned to a user.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "These containers describe the configured alarm clocks. The name of these conatiners allows giving a symbolic name to one alarm clock.",
+                "required": [
+                  "EcuMAlarmClockId",
+                  "EcuMAlarmClockTimeOut",
+                  "EcuMAlarmClockUser"
+                ]
+              }
+            },
+            "EcuMDriverInitListBswM": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMDriverInitItem": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EcuMModuleParameter": {
+                          "type": "string",
+                          "description": "Definition of the function prototype and the parameter passed to the function.",
+                          "enum": [
+                            "NULL_PTR",
+                            "POSTBUILD_PTR",
+                            "VOID"
+                          ]
+                        },
+                        "EcuMModuleService": {
+                          "type": "string",
+                          "description": "The service to be called to initialize that module, e.g. Init, PreInit, Start etc. If nothing is defined \"Init\" is taken by default."
+                        },
+                        "EcuMEcucCoreDefinitionRef": {
+                          "type": "string",
+                          "description": "Reference denotes the core the EcuM AUTOSAR services shall be offered on.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucHardware/EcucCoreDefinition"
+                          }
+                        },
+                        "EcuMModuleRef": {
+                          "type": "string",
+                          "description": "Foreign reference to the configuration of a module instance which shall be initialized by EcuM",
+                          "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "These containers describe the entries in a driver init list.",
+                      "required": [
+                        "EcuMModuleParameter",
+                        "EcuMModuleRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container holds a list of modules to be initialized by the BswM.",
+                "required": [
+                  "EcuMDriverInitItem"
+                ]
+              }
+            },
+            "EcuMFlexUserConfig": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMFlexUser": {
+                    "type": "integer",
+                    "description": "Parameter used to identify one user.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "EcuMFlexEcucPartitionRef": {
+                    "type": "string",
+                    "description": "Denotes in which \"EcucPartition\" the user of the EcuM is executed.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "These containers describe the identifiers that are needed to refer to a software component or another appropriate entity in the system which uses the EcuMFlex Interfaces.",
+                "required": [
+                  "EcuMFlexUser"
+                ]
+              }
+            },
+            "EcuMGoDownAllowedUsers": {
+              "type": "object",
+              "properties": {
+                "EcuMGoDownAllowedUserRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "This references an allowed user.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container describes the collection of allowed users which are allowed to call the EcuM_GoDownHaltPoll API (only applies in the case that the previously set shutdown target is TARGET_RESET or TARGET_OFF).",
+              "required": [
+                "EcuMGoDownAllowedUserRef"
+              ]
+            },
+            "EcuMResetMode": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMResetModeId": {
+                    "type": "integer",
+                    "description": "This ID identifies this reset mode in services like EcuM_SelectShutdownTarget.",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                },
+                "additionalProperties": false,
+                "description": "These containers describe the configured reset modes. The name of these containers allows one of the following symbolic names to be given to the different reset modes: * ECUM_RESET_MCU * ECUM_RESET_WDG * ECUM_RESET_IO.",
+                "required": [
+                  "EcuMResetModeId"
+                ]
+              }
+            },
+            "EcuMSetClockAllowedUsers": {
+              "type": "object",
+              "properties": {
+                "EcuMSetClockAllowedUserRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "These parameters describe the references to the users which are allowed to call the EcuM_SetClock API.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMFlexConfiguration/EcuMFlexUserConfig"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "This container describes the collection of allowed users which are allowed to call the EcuM_SetClock API.",
+              "required": [
+                "EcuMSetClockAllowedUserRef"
+              ]
+            },
+            "EcuMShutdownCause": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "EcuMShutdownCauseId": {
+                    "type": "integer",
+                    "description": "This ID identifies this shut down cause.",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                },
+                "additionalProperties": false,
+                "description": "These containers describe the configured shut down or reset causes. The name of these containers allows to give one of the following symbolic names to the different shut down causes: * ECUM_CAUSE_ECU_STATE - ECU state machine entered a state for shutdown, * ECUM_CAUSE_WDGM - WdgM detected failure, * ECUM_CAUSE_DCM - Dcm requests shutdown (split into UDS services?), * and values from configuration.",
+                "required": [
+                  "EcuMShutdownCauseId"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains the configuration (parameters) of the EcuMFlex. Only applicable if EcuMFlex is implemented.",
+          "required": [
+            "EcuMFlexUserConfig",
+            "EcuMNormalMcuModeRef",
+            "EcuMResetMode",
+            "EcuMShutdownCause"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration (parameters) of the ECU State Manager.",
+      "required": [
+        "EcuMCommonConfiguration"
+      ]
+    },
+    "EcuMFlexGeneral": {
+      "type": "object",
+      "properties": {
+        "EcuMAlarmClockPresent": {
+          "type": "boolean",
+          "description": "This flag indicates whether the optional AlarmClock feature is present."
+        },
+        "EcuMModeHandling": {
+          "type": "boolean",
+          "description": "If false, Run Request Protocol is not performed."
+        },
+        "EcuMResetLoopDetection": {
+          "type": "boolean",
+          "description": "If false, no reset loop detection is performed. If this configuration parameter exists and is set to true, the callout \"EcuM_LoopDetection\" is called during startup of EcuM (during StartPreOS)."
+        },
+        "EcuMSetProgrammableInterrupts": {
+          "type": "boolean",
+          "description": "If this configuration parameter exists and is to true, the callout \"EcuM_AL_SetProgrammableInterrupts\" is called during startup of EcuM (during StartPreOS)."
+        },
+        "EcuMAlarmWakeupSource": {
+          "type": "string",
+          "description": "This parameter describes the reference to the EcuMWakeupSource being used for the EcuM AlarmClock.",
+          "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general, pre-compile configuration parameters for the EcuMFlex. Only applicable if EcuMFlex is implemented.",
+      "required": [
+        "EcuMAlarmClockPresent"
+      ]
+    },
+    "EcuMGeneral": {
+      "type": "object",
+      "properties": {
+        "EcuMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EcuMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the version info API on or off",
+          "default": false
+        },
+        "EcuMMainFunctionPeriod": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of EcuM_MainFunction. Unit: [s]",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general, pre-compile configuration parameters.",
+      "required": [
+        "EcuMDevErrorDetect",
+        "EcuMMainFunctionPeriod",
+        "EcuMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the EcuM (ECU State Manager) module.",
+  "required": [
+    "EcuMConfiguration",
+    "EcuMGeneral"
+  ]
+}

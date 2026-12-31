@@ -1,0 +1,213 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CnV2xMsgConfig": {
+      "type": "object",
+      "properties": {
+        "CnV2xMsgV2xDmServiceConfig": {
+          "type": "boolean",
+          "description": "Enable/disables the messages reception service via V2xDm. - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xMsgDmMsgConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CnV2xMsgDmAid": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "When message is processed by the V2X Data Manager Tags: atp.Status=draft (CnV2xMsgV2xDmServiceConfig is enabled), this configuration is used to indicate the type of message.",
+                  "enum": [
+                    "CNV2XMSG_AID_DYNAMIC_RSI",
+                    "CNV2XMSG_AID_EMERGENCY_EVENTTRIGGERED_BSM",
+                    "CNV2XMSG_AID_EMERGENCY_REGULAR_BSM",
+                    "CNV2XMSG_AID_MAP",
+                    "CNV2XMSG_AID_NONEMERGENCY_EVENTTRIGGERED_BSM",
+                    "CNV2XMSG_AID_NONEMERGENCY_REGULAR_BSM",
+                    "CNV2XMSG_AID_RSM",
+                    "CNV2XMSG_AID_SEMIDYNAMIC_RSI",
+                    "CNV2XMSG_AID_SPAT",
+                    "CNV2XMSG_AID_STATIC_RSI",
+                    "CNV2XMSG_AID_V2X_TERMINAL_AFTERMARKET"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration of all messages that are passed on to the V2x Data Manager. Tags: atp.Status=draft"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters of the BSW module CnV2xMsg. Tags: atp.Status=draft",
+      "required": [
+        "CnV2xMsgDmMsgConfig",
+        "CnV2xMsgV2xDmServiceConfig"
+      ]
+    },
+    "CnV2xMsgGeneral": {
+      "type": "object",
+      "properties": {
+        "CnV2xMsgBsmBsMainFunction": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xMsg_BsmBs_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.1
+        },
+        "Cnv2xMsgCRsiSMainFunction": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xMsg_RsiS_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "CnV2xMsgMapSMainFunction": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xMsg_MapS_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "CnV2xMsgMgtMainFunction": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xMsg_Mgt_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.1
+        },
+        "CnV2xMsgRsmSMainFunction": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xMsg_RsmS_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "CnV2xMsgSpatSMainFunction": {
+          "type": "number",
+          "description": "This parameter defines the schedule period of CnV2xMsg_SpatS_MainFunction.Unit:[s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "default": 0.1
+        },
+        "CnV2xMsgvPPredTransitionTime": {
+          "type": "number",
+          "description": "The transition time from a constant radius of curvature (R1) to a new constant radius of curvature (R2), unit: [s] Tags: atp.Status=draft",
+          "default": 4
+        },
+        "CnV2xMsgDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xMsgVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the CnV2xMsg Module. Tags: atp.Status=draft - true: enabled (ON) - false: disabled (OFF)",
+          "default": false
+        },
+        "CnV2xMsgVehicleClass": {
+          "type": "string",
+          "description": "This configuration value defines the Vehicle Class information, Road Side Unit not supported by AUTOSAR. Tags: atp.Status=draft",
+          "enum": [
+            "CNV2XMSG_VC_BUS",
+            "CNV2XMSG_VC_EM_AMBULANCE",
+            "CNV2XMSG_VC_EM_ENGINEERING",
+            "CNV2XMSG_VC_EM_FIRETRUCK_HEAVY",
+            "CNV2XMSG_VC_EM_FIRETRUCK_LIGHT",
+            "CNV2XMSG_VC_EM_NURSING",
+            "CNV2XMSG_VC_EM_POLICE_HEAVY",
+            "CNV2XMSG_VC_EM_POLICE_LIGHT",
+            "CNV2XMSG_VC_GOODS_LIGHT",
+            "CNV2XMSG_VC_GOODS_SEMITRAILER",
+            "CNV2XMSG_VC_PASSENGER",
+            "CNV2XMSG_VC_SPECIAL",
+            "CNV2XMSG_VC_UNKNOWN"
+          ]
+        },
+        "CnV2xMsgvMaxCurveRadius": {
+          "type": "integer",
+          "description": "The maximum Curve Radius Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 2500
+        },
+        "CnV2xMsgvMaxPHistDistance": {
+          "type": "integer",
+          "description": "The Maximum distance between the first and last path history point along the vehicle path), Unit:[m] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 300
+        },
+        "CnV2xMsgvMaxPHistPoints": {
+          "type": "integer",
+          "description": "Maximum number of path history points in a BSM packet Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 15
+        },
+        "CnV2xMsgvMinCurveRadius": {
+          "type": "integer",
+          "description": "The minimum Curve Radius Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 100
+        },
+        "CnV2xMsgvMinPHistDistance": {
+          "type": "integer",
+          "description": "The Minimum distance between the first and last path history point along the vehicle path), Unit:[m] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 200
+        },
+        "CnV2xMsgvPathPerpendicularDist": {
+          "type": "integer",
+          "description": "The perpendicular distance between any point on the vehicle path and the straight line connecting two adjacent path history points, unit:[m] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 200
+        },
+        "CnV2xMsgvPPredRadiusError": {
+          "type": "integer",
+          "description": "The error from the actual radius, Unit:[%] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 2
+        },
+        "CnV2xMsgvStationarySpeedThresh": {
+          "type": "integer",
+          "description": "The threshold of vehicle speed, unit:[m/s] Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 18446744073709552000,
+          "default": 1
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the AUTOSAR CnV2xMsg module. Tags: atp.Status=draft",
+      "required": [
+        "CnV2xMsgBsmBsMainFunction",
+        "CnV2xMsgDevErrorDetect",
+        "CnV2xMsgMapSMainFunction",
+        "CnV2xMsgMgtMainFunction",
+        "CnV2xMsgRsmSMainFunction",
+        "CnV2xMsgSpatSMainFunction",
+        "CnV2xMsgVehicleClass",
+        "CnV2xMsgVersionInfoApi",
+        "CnV2xMsgvMaxCurveRadius",
+        "CnV2xMsgvMaxPHistDistance",
+        "CnV2xMsgvMaxPHistPoints",
+        "CnV2xMsgvMinCurveRadius",
+        "CnV2xMsgvMinPHistDistance",
+        "CnV2xMsgvPPredRadiusError",
+        "CnV2xMsgvPPredTransitionTime",
+        "CnV2xMsgvPathPerpendicularDist",
+        "CnV2xMsgvStationarySpeedThresh",
+        "Cnv2xMsgCRsiSMainFunction"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CnV2xMsg module. Tags: atp.Status=draft",
+  "required": [
+    "CnV2xMsgConfig",
+    "CnV2xMsgGeneral"
+  ]
+}

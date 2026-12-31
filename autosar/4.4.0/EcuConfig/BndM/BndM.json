@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "BndMBlockDescriptor": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "BndMBlockIdentifier": {
+            "type": "integer",
+            "description": "Unique identification of the block.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "BndMBlockDescriptor": {
+            "type": "string",
+            "description": "This parameter defines the data structure of the block.",
+            "$data": "IMPLEMENTATION-DATA-TYPE"
+          },
+          "BndMCallbackRef": {
+            "type": "string",
+            "description": "Reference to the block-specific callback function.",
+            "$data": "/AUTOSAR/EcucDefs/BndM/BndMCallbackBlock",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/BndM/BndMCallbackBlock"
+            }
+          },
+          "BndMDeviceIndex": {
+            "type": "string",
+            "description": "Reference to the FLS device this block is stored in. Tags: atp.Status=obsolete",
+            "$data": "/AUTOSAR/EcucDefs/Fls/FlsGeneral",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Fls/FlsGeneral"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Each container defines a Bulk NV Block which can be individually accessed.",
+        "required": [
+          "BndMBlockDescriptor",
+          "BndMBlockIdentifier"
+        ]
+      }
+    },
+    "BndMCallbackBlock": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "BndMWriteBlockFinishFnc": {
+            "type": "string",
+            "description": "Callback function for the WriteBlockFinish callback."
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the block-specific callbacks.",
+        "required": [
+          "BndMWriteBlockFinishFnc"
+        ]
+      }
+    },
+    "BndMCallbackGeneral": {
+      "type": "object",
+      "properties": {
+        "BndMWriteFinalizeFinishFnc": {
+          "type": "string",
+          "description": "Callback function for the WriteFinalizeFinish callback."
+        },
+        "BndMWriteStartFinishFnc": {
+          "type": "string",
+          "description": "Callback function for the WriteStartFinish callback."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general callbacks",
+      "required": [
+        "BndMWriteFinalizeFinishFnc",
+        "BndMWriteStartFinishFnc"
+      ]
+    },
+    "BndMGeneral": {
+      "type": "object",
+      "properties": {
+        "BndMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "BndMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information. true: Version info API enabled. false: Version info API disabled.",
+          "default": false
+        },
+        "BndMMainFunctionPeriod": {
+          "type": "number",
+          "description": "The period between successive calls to the main function in seconds.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for common configuration options.",
+      "required": [
+        "BndMDevErrorDetect",
+        "BndMMainFunctionPeriod",
+        "BndMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the BulkNvDataManager module.",
+  "required": [
+    "BndMGeneral"
+  ]
+}

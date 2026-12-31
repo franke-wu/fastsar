@@ -1,0 +1,334 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "AdcConfigSet": {
+      "type": "object",
+      "properties": {
+        "AdcHwUnit": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "AdcClockSource": {
+                "type": "string",
+                "description": "The ADC module specific clock input for the conversion  unit can",
+                "enum": []
+              },
+              "AdcHwUnitId": {
+                "type": "string",
+                "description": "Description: Numeric ID of the HW Unit. This symbolic name allows accessing Hw Unit data. Enumeration literals are defined vendor specific.",
+                "enum": []
+              },
+              "AdcPrescale": {
+                "type": "integer",
+                "description": "Optional ADC module specific clock prescale factor, if supported by hardware.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "AdcChannel": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "AdcChannelConvTime": {
+                      "type": "integer",
+                      "description": "Configuration of conversion time, i.e. the time during which the analogue value is converted into digital representation, (in clock cycles) for each channel, if supported by hardware.",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "AdcChannelHighLimit": {
+                      "type": "integer",
+                      "description": "High limit - used for limit checking.",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "AdcChannelId": {
+                      "type": "integer",
+                      "description": "This parameter defines the assignment of the channel to the physical ADC  hardware channel.",
+                      "minimum": 0,
+                      "maximum": 1024
+                    },
+                    "AdcChannelLowLimit": {
+                      "type": "integer",
+                      "description": "Low limit - used for limit checking.",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "AdcChannelResolution": {
+                      "type": "integer",
+                      "description": "Channel resolution in bits.",
+                      "minimum": 1,
+                      "maximum": 63
+                    },
+                    "AdcChannelSampTime": {
+                      "type": "integer",
+                      "description": "Configuration of sampling time, i.e. the time during which the value is sampled, (in clock cycles) for each channel, if supported by hardware.",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "AdcChannelLimitCheck": {
+                      "type": "boolean",
+                      "description": "Enables or disables limit checking for an ADC channel."
+                    },
+                    "AdcChannelRangeSelect": {
+                      "type": "string",
+                      "description": "In case of active limit checking: defines which conversion values are taken into account related to the boarders defined with AdcChannelLowLimit and AdcChannelHighLimit.",
+                      "enum": [
+                        "ADC_RANGE_ALWAYS",
+                        "ADC_RANGE_BETWEEN",
+                        "ADC_RANGE_NOT_BETWEEN",
+                        "ADC_RANGE_NOT_OVER_HIGH",
+                        "ADC_RANGE_NOT_UNDER_LOW",
+                        "ADC_RANGE_OVER_HIGH",
+                        "ADC_RANGE_UNDER_LOW"
+                      ]
+                    },
+                    "AdcChannelRefVoltsrcHigh": {
+                      "type": "string",
+                      "description": "Upper reference voltage source for each channel.",
+                      "enum": []
+                    },
+                    "AdcChannelRefVoltsrcLow": {
+                      "type": "string",
+                      "description": "Lower reference voltage source for each channel.",
+                      "enum": []
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the channel configuration (parameters) depending on the hardware capability.",
+                  "required": [
+                    "AdcChannelId"
+                  ]
+                }
+              },
+              "AdcGroup": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "AdcGroupAccessMode": {
+                      "type": "string",
+                      "description": "Type of access mode to group conversion results.",
+                      "enum": [
+                        "ADC_ACCESS_MODE_SINGLE",
+                        "ADC_ACCESS_MODE_STREAMING"
+                      ]
+                    },
+                    "AdcGroupConversionMode": {
+                      "type": "string",
+                      "description": "Type of conversion mode supported by the driver.",
+                      "enum": [
+                        "ADC_CONV_MODE_CONTINUOUS",
+                        "ADC_CONV_MODE_ONESHOT"
+                      ]
+                    },
+                    "AdcGroupReplacement": {
+                      "type": "string",
+                      "description": "Replacement mechanism, which is used on ADC group level, if a group conversion is interrupted by a group which has a higher priority.",
+                      "enum": [
+                        "ADC_GROUP_REPL_ABORT_RESTART",
+                        "ADC_GROUP_REPL_SUSPEND_RESUME"
+                      ]
+                    },
+                    "AdcGroupTriggSrc": {
+                      "type": "string",
+                      "description": "Type of source event that starts a group conversion.",
+                      "enum": [
+                        "ADC_TRIGG_SRC_HW",
+                        "ADC_TRIGG_SRC_SW"
+                      ]
+                    },
+                    "AdcHwTrigSignal": {
+                      "type": "string",
+                      "description": "Configures on which edge of the hardware trigger signal the driver should react, i.e. start the conversion (only if supported by the ADC hardware).",
+                      "enum": [
+                        "ADC_HW_TRIG_BOTH_EDGES",
+                        "ADC_HW_TRIG_FALLING_EDGE",
+                        "ADC_HW_TRIG_RISING_EDGE"
+                      ]
+                    },
+                    "AdcStreamingBufferMode": {
+                      "type": "string",
+                      "description": "Configure streaming buffer as \"linear buffer\" (i.e. the ADC Driver stops the conversion as soon as the stream buffer is full) or as \"ring buffer\" (wraps around if the end of the stream buffer is reached).",
+                      "enum": [
+                        "ADC_STREAM_BUFFER_CIRCULAR",
+                        "ADC_STREAM_BUFFER_LINEAR"
+                      ]
+                    },
+                    "AdcGroupId": {
+                      "type": "integer",
+                      "description": "Numeric ID of the group. This parameter is the symbolic name to be used on the API. This symbolic name allows accessing Channel Group data. This value will be assigned to the symbolic name derived of the AdcGroup container shortName.",
+                      "minimum": 0,
+                      "maximum": 1023
+                    },
+                    "AdcGroupPriority": {
+                      "type": "integer",
+                      "description": "Priority level of the AdcGroup.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "AdcHwTrigTimer": {
+                      "type": "integer",
+                      "description": "Reload value of the ADC module embedded timer (only if supported by ADC hardware).",
+                      "minimum": 0,
+                      "maximum": 18446744073709551615
+                    },
+                    "AdcStreamingNumSamples": {
+                      "type": "integer",
+                      "description": "Number of ADC values to be acquired per channel in streaming access mode.",
+                      "minimum": 1,
+                      "maximum": 255,
+                      "default": 1
+                    },
+                    "AdcNotification": {
+                      "type": "string",
+                      "description": "Callback function for each group"
+                    },
+                    "AdcGroupDefinition": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Assignment of AdcChannels to a AdcGroups.",
+                        "$data": "/AUTOSAR/EcucDefs/Adc/AdcConfigSet/AdcHwUnit/AdcChannel"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the Group configuration (parameters).",
+                  "required": [
+                    "AdcGroupAccessMode",
+                    "AdcGroupConversionMode",
+                    "AdcGroupDefinition",
+                    "AdcGroupId",
+                    "AdcGroupTriggSrc",
+                    "AdcStreamingBufferMode",
+                    "AdcStreamingNumSamples"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the Driver configuration (parameters) depending on grouping of channels",
+            "required": [
+              "AdcChannel",
+              "AdcGroup",
+              "AdcHwUnitId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This is the base container that contains the post-build selectable configuration parameters",
+      "required": [
+        "AdcHwUnit"
+      ]
+    },
+    "AdcGeneral": {
+      "type": "object",
+      "properties": {
+        "AdcDeInitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Adc_DeInit() from the code."
+        },
+        "AdcDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF."
+        },
+        "AdcEnableLimitCheck": {
+          "type": "boolean",
+          "description": "Enables or disables limit checking feature in the ADC driver."
+        },
+        "AdcEnableQueuing": {
+          "type": "boolean",
+          "description": "Determines, if the queuing mechanism is active in case of priority mechanism disabled."
+        },
+        "AdcEnableStartStopGroupApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Adc_StartGroupConversion() and Adc_StopGroupConversion() from the code."
+        },
+        "AdcGrpNotifCapability": {
+          "type": "boolean",
+          "description": "Determines, if the group notification mechanism (the functions to enable and disable the notifications) is available at runtime."
+        },
+        "AdcHwTriggerApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Adc_EnableHardwareTrigger() and Adc_DisableHardwareTrigger() from the code."
+        },
+        "AdcReadGroupApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Adc_ReadGroup() and from the code."
+        },
+        "AdcVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Adc_GetVersionInfo() from the code."
+        },
+        "AdcPriorityImplementation": {
+          "type": "string",
+          "description": "Determines whether a priority mechanism is available for prioritization of the conversion requests and if available, the type of prioritization mechanism. The selection applies for groups with trigger source software and trigger source hardware. Two",
+          "enum": [
+            "ADC_PRIORITY_HW",
+            "ADC_PRIORITY_HW_SW",
+            "ADC_PRIORITY_NONE"
+          ]
+        },
+        "AdcResultAlignment": {
+          "type": "string",
+          "description": "Alignment of ADC raw results in ADC result buffer (left/right alignment).",
+          "enum": [
+            "ADC_ALIGN_LEFT",
+            "ADC_ALIGN_RIGHT"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration (parameters) of the ADC Driver software module.",
+      "required": [
+        "AdcDeInitApi",
+        "AdcDevErrorDetect",
+        "AdcEnableLimitCheck",
+        "AdcEnableQueuing",
+        "AdcEnableStartStopGroupApi",
+        "AdcGrpNotifCapability",
+        "AdcHwTriggerApi",
+        "AdcPriorityImplementation",
+        "AdcReadGroupApi",
+        "AdcResultAlignment",
+        "AdcVersionInfoApi"
+      ]
+    },
+    "AdcPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "AdcChannelValueSigned": {
+          "type": "boolean",
+          "description": "Information whether the result value of the ADC driver has sign information (true) or not (false). If the result shall be interpreted as signed value it shall apply to C-language rules."
+        },
+        "AdcGroupFirstChannelFixed": {
+          "type": "boolean",
+          "description": "Information whether the first channel of an ADC Channel group can be configured (false) or is fixed (true) to a value determined by the ADC HW Unit."
+        },
+        "AdcMaxChannelResolution": {
+          "type": "integer",
+          "description": "Maximum Channel resolution in bits (does not specify accuracy).",
+          "minimum": 1,
+          "maximum": 63
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container.",
+      "required": [
+        "AdcChannelValueSigned",
+        "AdcGroupFirstChannelFixed",
+        "AdcMaxChannelResolution"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Adc (Analog Digital Conversion) module.",
+  "required": [
+    "AdcConfigSet",
+    "AdcGeneral",
+    "AdcPublishedInformation"
+  ]
+}

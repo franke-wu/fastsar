@@ -1,0 +1,550 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DbgBuffering": {
+      "type": "object",
+      "properties": {
+        "DbgBufferSize": {
+          "type": "integer",
+          "description": "Size in bytes of the RAM for the ring buffer. A size of 0 means that no buffer exists. All data records are directly transferred.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "DbgBufferStrategy": {
+          "type": "string",
+          "description": "Strategy of buffer operations when it is full: overwrite oldest entries or stop the storage.",
+          "enum": [
+            "OverwriteOldestEntries",
+            "StopStorage"
+          ]
+        },
+        "DbgBufferTransmission": {
+          "type": "string",
+          "description": "Automatic or requested transmission of the buffer.",
+          "enum": [
+            "StartAfterInitialization",
+            "StartOnHostRequest"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the parameters to manage the storage of debugging data in RAM.",
+      "required": [
+        "DbgBufferSize",
+        "DbgBufferStrategy",
+        "DbgBufferTransmission"
+      ]
+    },
+    "DbgCommunication": {
+      "type": "object",
+      "properties": {
+        "DbgRxPdu": {
+          "type": "object",
+          "properties": {
+            "DbgRxPduId": {
+              "type": "integer",
+              "description": "Handle Id to be used by the PduR to indicate the reception of the DbgRxPdu to the Dbg module. The actual value of this parameter is fixed to 0 since there is only one RxPdu for the Dbg module.",
+              "minimum": 0,
+              "maximum": 65535,
+              "default": 0
+            },
+            "DbgReceiveIPduRef": {
+              "type": "string",
+              "description": "Reference to the receive I-PDU.",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container holds configuration parameters for the receive-pdu.",
+          "required": [
+            "DbgReceiveIPduRef",
+            "DbgRxPduId"
+          ]
+        },
+        "DbgTxPdu": {
+          "type": "object",
+          "properties": {
+            "DbgTxConfirmationPduId": {
+              "type": "integer",
+              "description": "Handle Id to be used by the PduR to confirm the transmission of the DbgTxPdu to the Dbg module. The actual value of this parameter is fixed to 0 since there is only one TxPdu for the Dbg module.",
+              "minimum": 0,
+              "maximum": 65535,
+              "default": 0
+            },
+            "DbgSendIPduRef": {
+              "type": "string",
+              "description": "Reference to the send I-PDU.",
+              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container holds configuration parameters for the transmit-pdu.",
+          "required": [
+            "DbgSendIPduRef",
+            "DbgTxConfirmationPduId"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds all configuration parameters for communication.",
+      "required": [
+        "DbgRxPdu",
+        "DbgTxPdu"
+      ]
+    },
+    "DbgGeneral": {
+      "type": "object",
+      "properties": {
+        "DbgDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables/Disables development error detection."
+        },
+        "DbgVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API (Dbg_GetVersionInfo). True: version information API activated False: version information API deactivated."
+        },
+        "DbgHeaderFileInclusion": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Name of the header file(s) to be included by the Dbg module."
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general parameters of the debugging module.",
+      "required": [
+        "DbgDevErrorDetect",
+        "DbgVersionInfoApi"
+      ]
+    },
+    "DbgMultipleConfigurationContainer": {
+      "type": "object",
+      "properties": {
+        "DbgMaxDynamicDID": {
+          "type": "integer",
+          "description": "Maximum number of dynamic DIDs. This value is only needed to reserve memory for dynamic DIDs added by the host at runtime. If this parameter is not supplied it is automatically set to the configured number of static DIDs.",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "DbgMaxStaticDID": {
+          "type": "integer",
+          "description": "Maximum number of static DIDs. This value is only needed to reserve memory for static DIDs added at post-build time. If this parameter is not supplied it is automatically set to the configured number of static DIDs. Static DIDs are zero based and consecutive.",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "DbgPredefinedDID": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DbgPredefinedDIDActivation": {
+                "type": "boolean",
+                "description": "Activation or not of the DID for debugging.",
+                "default": false
+              },
+              "DbgPredefinedDIDBuffering": {
+                "type": "boolean",
+                "description": "Buffer the data or transmit directly.",
+                "default": false
+              },
+              "DbgPredefinedDIDTimeStampActivation": {
+                "type": "boolean",
+                "description": "Using or not of time stamp.",
+                "default": false
+              },
+              "DbgPredefinedDIDName": {
+                "type": "string",
+                "description": "List of possible names for predefined DIDs.",
+                "enum": [
+                  "Dbg_PostTaskHook",
+                  "Dbg_PreTaskHook",
+                  "Dbg_TraceDetCall",
+                  "Dbg_TraceFunctionEntry",
+                  "Dbg_TraceFunctionExit",
+                  "Dbg_TraceRTECall",
+                  "Dbg_TraceRTEComCallback",
+                  "Dbg_TraceRTEComSignalIv",
+                  "Dbg_TraceRTEComSignalRx",
+                  "Dbg_TraceRTEComSignalTx",
+                  "Dbg_TraceRTEVfbSignalReceive",
+                  "Dbg_TraceRTEVfbSignalSend",
+                  "Dbg_TraceRunnableStart",
+                  "Dbg_TraceRunnableTermination",
+                  "Dbg_TraceTimestamps"
+                ]
+              },
+              "DbgPredefinedDIDAddInfo": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false,
+                  "description": "Additional information in case the Predefined DID needs further configuration parameters.",
+                  "oneOf": [
+                    {
+                      "title": "DbgAddInfoComSignal",
+                      "type": "object",
+                      "properties": {
+                        "DbgComSignalName": {
+                          "type": "string",
+                          "description": "Optional name of the traced signal. If present it shall be used in the display of the debugging tool."
+                        },
+                        "DbgBswModuleEntryRef": {
+                          "type": "string",
+                          "description": "Foreign reference to the BSWModuleEntry describing the trace function implementation.",
+                          "$data": "BSW-MODULE-ENTRY"
+                        },
+                        "DbgComSignalRef": {
+                          "type": "string",
+                          "description": "Reference to the ComSignal which shall be traced.",
+                          "$data": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Additional information for DIDs with the DbgPredefinedDIDName set to:",
+                      "required": [
+                        "DbgBswModuleEntryRef",
+                        "DbgComSignalRef"
+                      ]
+                    },
+                    {
+                      "title": "DbgAddInfoRteCall",
+                      "type": "object",
+                      "properties": {
+                        "DbgCallComponentId": {
+                          "type": "integer",
+                          "description": "Id used to identify the SW-Component Type.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "DbgCallInstanceId": {
+                          "type": "integer",
+                          "description": "Id used to identify the SW-Component Instance.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgCallPortId": {
+                          "type": "integer",
+                          "description": "Id used to identify the Port.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "DbgCallServiceId": {
+                          "type": "integer",
+                          "description": "Id used to identify the OperationProtoype.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgBswModuleEntryRef": {
+                          "type": "string",
+                          "description": "Foreign reference to the BSWModuleEntry describing the trace function implementation.",
+                          "$data": "BSW-MODULE-ENTRY"
+                        },
+                        "DbgServiceInstanceRef": {
+                          "type": "string",
+                          "description": "Reference to the actual OperationPrototype which shall be traced.",
+                          "$data": "CLIENT-SERVER-OPERATION"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Additional information for DIDs with the DbgPredefinedDIDName set to:",
+                      "required": [
+                        "DbgBswModuleEntryRef",
+                        "DbgCallComponentId",
+                        "DbgCallInstanceId",
+                        "DbgCallPortId",
+                        "DbgCallServiceId",
+                        "DbgServiceInstanceRef"
+                      ]
+                    },
+                    {
+                      "title": "DbgAddInfoRunnable",
+                      "type": "object",
+                      "properties": {
+                        "DbgRunnableComponentId": {
+                          "type": "integer",
+                          "description": "Id used to identify the SW-Component Type.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "DbgRunnableId": {
+                          "type": "integer",
+                          "description": "Id used to identify the RunnableEntity.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgRunnableInstanceId": {
+                          "type": "integer",
+                          "description": "Id used to identify the SW-Component Instance.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgBswModuleEntryRef": {
+                          "type": "string",
+                          "description": "Foreign reference to the BSWModuleEntry describing the trace function implementation.",
+                          "$data": "BSW-MODULE-ENTRY"
+                        },
+                        "DbgRunnableEntityRef": {
+                          "type": "string",
+                          "description": "Reference to the actual RunnableEntity which shall be traced.",
+                          "$data": "RUNNABLE-ENTITY"
+                        },
+                        "DbgSoftwareComponentInstanceRef": {
+                          "type": "string",
+                          "description": "Reference to the SW-ComponentProtoype which shall be traced.",
+                          "$data": "SW-COMPONENT-PROTOTYPE"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Additional information for DIDs with the DbgPredefinedDIDName set to:",
+                      "required": [
+                        "DbgBswModuleEntryRef",
+                        "DbgRunnableComponentId",
+                        "DbgRunnableEntityRef",
+                        "DbgRunnableId",
+                        "DbgRunnableInstanceId",
+                        "DbgSoftwareComponentInstanceRef"
+                      ]
+                    },
+                    {
+                      "title": "DbgAddInfoVfbSignal",
+                      "type": "object",
+                      "properties": {
+                        "DbgVfbComponentId": {
+                          "type": "integer",
+                          "description": "Id used to identify the SW-Component Type.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "DbgVfbDataElementId": {
+                          "type": "integer",
+                          "description": "Id used to identify the DataElementPrototype.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgVfbInstanceId": {
+                          "type": "integer",
+                          "description": "Id used to identify the SW-Component Instance.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgVfbPortId": {
+                          "type": "integer",
+                          "description": "Id used to identify the Port.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "DbgBswModuleEntryRef": {
+                          "type": "string",
+                          "description": "Foreign reference to the BSWModuleEntry describing the trace function implementation.",
+                          "$data": "BSW-MODULE-ENTRY"
+                        },
+                        "DbgDataElementInstanceRef": {
+                          "type": "string",
+                          "description": "Reference to the actual DataElementPrototype which shall be traced.",
+                          "$data": "VARIABLE-DATA-PROTOTYPE"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Additional information for DIDs with the DbgPredefinedDIDName set to:",
+                      "required": [
+                        "DbgBswModuleEntryRef",
+                        "DbgDataElementInstanceRef",
+                        "DbgVfbComponentId",
+                        "DbgVfbDataElementId",
+                        "DbgVfbInstanceId",
+                        "DbgVfbPortId"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container holds all configuration parameters for predefined DIDs. For predefined DIDs, only certain values can be changed.",
+            "required": [
+              "DbgPredefinedDIDActivation",
+              "DbgPredefinedDIDBuffering",
+              "DbgPredefinedDIDName",
+              "DbgPredefinedDIDTimeStampActivation"
+            ]
+          }
+        },
+        "DbgStaticDID": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DbgAutomaticCollectionFrequency": {
+                "type": "integer",
+                "description": "Cycle time of collection in DataCollectionTicks. A value of \"0\" indicates that the collection takes place only on request.",
+                "minimum": 0,
+                "maximum": 65535,
+                "default": 0
+              },
+              "DbgStaticDIDActivation": {
+                "type": "boolean",
+                "description": "Activation or not of the DID for debugging.",
+                "default": false
+              },
+              "DbgStaticDIDBuffering": {
+                "type": "boolean",
+                "description": "Buffer the data or transmit directly.",
+                "default": false
+              },
+              "DbgStaticTimeStampActivation": {
+                "type": "boolean",
+                "description": "Using or not of time stamp.",
+                "default": false
+              },
+              "DbgStaticDIDNameRef": {
+                "type": "string",
+                "description": "Name of the DID, translated by the configuration/generation tool into consecutive DID numbers starting from 0."
+              },
+              "DbgStaticDIDData": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": false,
+                  "description": "Choice how the DID is to be configured.",
+                  "oneOf": [
+                    {
+                      "title": "DbgAddressSizePair",
+                      "type": "object",
+                      "properties": {
+                        "DbgASAbsoluteAddress": {
+                          "type": "integer",
+                          "description": "Absolute address of memory location to be debugged.",
+                          "minimum": 0,
+                          "maximum": 4294967295
+                        },
+                        "DbgASSize": {
+                          "type": "integer",
+                          "description": "Absolute size in Bytes of memory location to be debugged.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DbgASNameRef": {
+                          "type": "string",
+                          "description": "Symbolic name of the variable, translated by the configuration/generation tool into the address and size of the variable."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container describes address/size pairs. It is used for static DIDs and dynamic DIDs."
+                    },
+                    {
+                      "title": "DbgDebugData",
+                      "type": "object",
+                      "properties": {
+                        "DbgDebugDataRef": {
+                          "type": "string",
+                          "description": "Reference to staticMemory used for Debug Data.",
+                          "$data": "VARIABLE-DATA-PROTOTYPE"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Reference to staticMemory used for Debug Data.",
+                      "required": [
+                        "DbgDebugDataRef"
+                      ]
+                    },
+                    {
+                      "title": "DbgLocalDebugData",
+                      "type": "object",
+                      "properties": {
+                        "DbgLocalDebugDataRef": {
+                          "type": "string",
+                          "description": "Reference to a localDebugData.",
+                          "$data": "IMPLEMENTATION-DATA-TYPE-ELEMENT"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Reference to a localDebugData.",
+                      "required": [
+                        "DbgLocalDebugDataRef"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container holds all configuration parameters for static DIDs. For predefined DIDs, only certain values can be changed.",
+            "required": [
+              "DbgAutomaticCollectionFrequency",
+              "DbgStaticDIDActivation",
+              "DbgStaticDIDBuffering",
+              "DbgStaticDIDData",
+              "DbgStaticDIDNameRef",
+              "DbgStaticTimeStampActivation"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DbgPeriodicDataCollection": {
+      "type": "object",
+      "properties": {
+        "DbgDataCollectionTick": {
+          "type": "integer",
+          "description": "Number of OS counter ticks to be used as data collection tick. The OS alarm used for periodic collection of DIDs is set with this value.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "DbgAlarmReference": {
+          "type": "string",
+          "description": "Reference to the OS alarm used for periodic collection of DIDs.",
+          "$data": "/AUTOSAR/EcucDefs/Os/OsAlarm"
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the parameters to manage the time base of the debugging module.",
+      "required": [
+        "DbgAlarmReference",
+        "DbgDataCollectionTick"
+      ]
+    },
+    "DbgTimestampConfiguration": {
+      "type": "object",
+      "properties": {
+        "DbgGlobalTimestampActivation": {
+          "type": "string",
+          "description": "Initial value for timestamp collection.",
+          "enum": [
+            "TimestampOff",
+            "TimestampOn"
+          ]
+        },
+        "DbgTimeStampSize": {
+          "type": "string",
+          "description": "Memory size used for the time stamps of all DIDs.",
+          "enum": [
+            "TimeStampSize_16Bit",
+            "TimeStampSize_32Bit"
+          ]
+        },
+        "DbgGptChannel": {
+          "type": "string",
+          "description": "Reference to the hardware free running timer of the GPT module for time stamps (if no HWFRT is applied, calls to add timestamps are ignored)"
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the parameters to manage the time stamps of the debugging module.",
+      "required": [
+        "DbgGlobalTimestampActivation",
+        "DbgGptChannel",
+        "DbgTimeStampSize"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the debugging module.",
+  "required": [
+    "DbgGeneral",
+    "DbgMultipleConfigurationContainer"
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "NmChannelConfig": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "NmActiveCoordinator": {
+            "type": "boolean",
+            "description": "This parameter indicates whether a NM channel - part of a Nm Coordination cluster - will be coordinated actively (NmActiveCoordinator = TRUE) or passively (NmActiveCoordinator = FALSE)."
+          },
+          "NmChannelSleepMaster": {
+            "type": "boolean",
+            "description": "This parameter shall be set to indicate if the sleep of this network can be absolutely decided by the local node only and that no other nodes can oppose that decision. If this parameter is set to TRUE, the Nm shall assume that the channel is always ready to go to sleep and that no calls to Nm_RemoteSleepIndication or Nm_RemoteSleepCancellation will be made from the <Bus>Nm representing this channel. If this parameter is set to FALSE, the Nm shall not assume that the network is ready to sleep until a call has been made to Nm_RemoteSleepCancellation."
+          },
+          "NmComUserDataSupport": {
+            "type": "boolean",
+            "description": "This parameter indicates whether on a NM channel user data is accessed via Com signals or by SetUserData API.",
+            "default": false
+          },
+          "NmDynamicPncToChannelMappingEnabled": {
+            "type": "boolean",
+            "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature. Tags: atp.Status=draft False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled",
+            "default": false
+          },
+          "NmPassiveModeEnabled": {
+            "type": "boolean",
+            "description": "This parameter indicates whether a NM channel is active,e.g. can request communication and keep the bus awake, or passive, e.g. can just be woken up and kept awake by other ECUs."
+          },
+          "NmPnEnabled": {
+            "type": "boolean",
+            "description": "If this parameter is true, then this NM channel supports Partial Networking.",
+            "default": false
+          },
+          "NmPnEraCalcEnabled": {
+            "type": "boolean",
+            "description": "Specifies if NmIf calculates the PN request information for external requests. (ERA)",
+            "default": false
+          },
+          "NmStateReportEnabled": {
+            "type": "boolean",
+            "description": "Specifies if the NMS shall be set for the corresponding network. false: No NMS shall be set true: The NMS shall be set"
+          },
+          "NmSynchronizingNetwork": {
+            "type": "boolean",
+            "description": "If this parameter is true, then this network is a synchronizing network for the NM coordination cluster which it belongs to. The network is expected to call Nm_SynchronizationPoint() at regular intervals."
+          },
+          "NmCoordClusterIndex": {
+            "type": "integer",
+            "description": "If this parameter is undefined for a channel, the corresponding bus does not belong to an NM coordination cluster.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "NmPncBitVectorLength": {
+            "type": "integer",
+            "description": "Parameter to configure the length of the PNC bit request information in bytes, which is transmitted within NM PDU by the corresponding <Bus>Nm.",
+            "minimum": 0,
+            "maximum": 63,
+            "default": 0
+          },
+          "NmComMChannelRef": {
+            "type": "string",
+            "description": "Reference to the corresponding ComM Channel.",
+            "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+            }
+          },
+          "NmStateReportSignalRef": {
+            "type": "string",
+            "description": "Reference to the signal for setting the NMS by calling Com_SendSignal for the respective channel.",
+            "$data": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal"
+            }
+          },
+          "NmBusType": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "title": "NmGenericBusNmConfig",
+                "type": "object",
+                "properties": {
+                  "NmGenericBusNmPrefix": {
+                    "type": "string",
+                    "description": "The prefix which identifies the generic <Bus>Nm. This will be used to determine the API name to be called by Nm for the provided interfaces of the <Bus>Nm. This string will used for the module prefix before the \"_\" character in the API call name."
+                  },
+                  "NmGenericBusNmShutdownTime": {
+                    "type": "number",
+                    "description": "This parameter shall be used to calculate shutdown delay time.",
+                    "minimum": 0
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "NmGenericBusNmPrefix",
+                  "NmGenericBusNmShutdownTime"
+                ]
+              },
+              {
+                "title": "NmStandardBusNmConfig",
+                "type": "object",
+                "properties": {
+                  "NmStandardBusType": {
+                    "type": "string",
+                    "description": "Identifies the bus type of the channel for standard AUTOSAR <Bus>Nms and is used to determine which set of API calls to be called by Nm for the <Bus>Nms. Note: The Ethernet bus' NM is UdpNm !",
+                    "enum": [
+                      "NM_BUSNM_CANNM",
+                      "NM_BUSNM_FRNM",
+                      "NM_BUSNM_J1939NM",
+                      "NM_BUSNM_LOCALNM",
+                      "NM_BUSNM_UDPNM"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "NmStandardBusType"
+                ]
+              }
+            ]
+          },
+          "NmPnFilterMaskByte": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "NmPnFilterMaskByteIndex": {
+                  "type": "integer",
+                  "description": "Index of the filter mask byte. Specifies the position within the filter mask byte array.",
+                  "minimum": 0,
+                  "maximum": 62
+                },
+                "NmPnFilterMaskByteValue": {
+                  "type": "integer",
+                  "description": "Parameter to configure the filter mask byte.",
+                  "minimum": 0,
+                  "maximum": 255,
+                  "default": 0
+                }
+              },
+              "additionalProperties": false,
+              "description": "Information for the filter of the PNC bit vector.",
+              "required": [
+                "NmPnFilterMaskByteIndex",
+                "NmPnFilterMaskByteValue"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the configuration (parameters) of the bus channel(s). The channel parameter shall be harmonized within the whole communication stack.",
+        "required": [
+          "NmBusType",
+          "NmChannelSleepMaster",
+          "NmComMChannelRef",
+          "NmPassiveModeEnabled",
+          "NmPncBitVectorLength",
+          "NmStateReportEnabled",
+          "NmSynchronizingNetwork"
+        ]
+      }
+    },
+    "NmGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "NmEcucPartitionRef": {
+          "type": "string",
+          "description": "Reference to EcucPartition, where Nm module is assigned to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        },
+        "NmGlobalConstants": {
+          "type": "object",
+          "properties": {
+            "NmNumberOfChannels": {
+              "type": "integer",
+              "description": "Number of NM channels allowed within one ECU.",
+              "minimum": 1,
+              "maximum": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NmNumberOfChannels"
+          ]
+        },
+        "NmGlobalFeatures": {
+          "type": "object",
+          "properties": {
+            "NmBusSynchronizationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling bus synchronization support of the <Bus>Nms. This feature is required for NM Coordinator nodes only."
+            },
+            "NmCarWakeUpRxEnabled": {
+              "type": "boolean",
+              "description": "Enables or disables CWU detection. FALSE - CarWakeUp not supported TRUE - CarWakeUp supported",
+              "default": false
+            },
+            "NmComControlEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Communication Control support."
+            },
+            "NmCoordinatorSupportEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling NM Coordinator support.",
+              "default": false
+            },
+            "NmCoordinatorSyncSupport": {
+              "type": "boolean",
+              "description": "Enables/disables the coordinator synchronisation support."
+            },
+            "NmDynamicPncToChannelMappingSupport": {
+              "type": "boolean",
+              "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling. Tags: atp.Status=draft False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled"
+            },
+            "NmPartialNetworkSupportEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Nm Partial Network support.",
+              "default": false
+            },
+            "NmPduRxIndicationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the PDU Rx Indication."
+            },
+            "NmRemoteSleepIndEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling Remote Sleep Indication support. This feature is required for a Gateway or Nm Coordinator functionality. Note that this feature should not be used if all NM channels have Passive Mode enabled."
+            },
+            "NmStateChangeIndEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Network Management state change notification."
+            },
+            "NmSynchronizedPncShutdownEnabled": {
+              "type": "boolean",
+              "description": "Enables or disables support of synchronized PNC shutdown. FALSE: synchronized PNC shutdown is disabled TRUE: synchronized PNC shutdown is enabled",
+              "default": false
+            },
+            "NmUserDataEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling User Data support."
+            },
+            "NmCarWakeUpCallout": {
+              "type": "string",
+              "description": "Name of the callout function to be called if Nm_CarWakeUpIndication() is called. If this parameter is not configured, the Nm will call BswM_Nm_CarWakeUpIndication."
+            },
+            "NmGlobalCoordinatorTime": {
+              "type": "number",
+              "description": "This parameter defines the maximum shutdown time of a connected and coordinated NM-Cluster. Note:This includes nested connections.",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NmBusSynchronizationEnabled",
+            "NmCarWakeUpRxEnabled",
+            "NmComControlEnabled",
+            "NmCoordinatorSupportEnabled",
+            "NmCoordinatorSyncSupport",
+            "NmDynamicPncToChannelMappingSupport",
+            "NmPduRxIndicationEnabled",
+            "NmRemoteSleepIndEnabled",
+            "NmStateChangeIndEnabled",
+            "NmUserDataEnabled"
+          ]
+        },
+        "NmGlobalProperties": {
+          "type": "object",
+          "properties": {
+            "NmCycletimeMainFunction": {
+              "type": "number",
+              "description": "The period between successive calls to the Main Function of the NM Interface in seconds.",
+              "minimum": 0
+            },
+            "NmPnResetTime": {
+              "type": "number",
+              "description": "Specifies the runtime of the reset time in seconds. This reset time is valid for the reset of PNC requests in the EIRA and in the ERA. The value shall be the same for every channel. Thus it is a global config parameter.",
+              "minimum": 0.001,
+              "maximum": 65535
+            },
+            "NmPnShutdownMessageRetransmissionDuration": {
+              "type": "number",
+              "description": "Specifies the duration in seconds of the retransmission phase of a PN shutdown message. A retransmission shall be performed per affected NM channel, as long as the PN shutdown message could not be successfully sent and the retransmission timer is running. The value shall be a multiple integral NmMainFunctionPeriod.",
+              "minimum": 0.001,
+              "maximum": 65.535
+            },
+            "NmDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "NmPnEiraCalcEnabled": {
+              "type": "boolean",
+              "description": "Specifies if NmIf calculates the PNC request information for internal and external requests (EIRA) true: PN request are calculated false: PN request are not calculated Note: A PNC coordinator (NmPnEraCalcEnabled set to TRUE) has always set NmPnEiraCalcEnabled to TRUE.",
+              "default": false
+            },
+            "NmVersionInfoApi": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling Version Info API support.",
+              "default": false
+            },
+            "NmPncBitVectorOffset": {
+              "type": "integer",
+              "description": "Parameter to configure the offset in bytes of the PNC bit vector that contains the PNC requests, which is transmitted within NM PDU by the corresponding <Bus>Nm.",
+              "minimum": 0,
+              "maximum": 63,
+              "default": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NmDevErrorDetect",
+            "NmVersionInfoApi"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all global configuration parameters of the Nm Interface.",
+      "required": [
+        "NmGlobalConstants",
+        "NmGlobalFeatures",
+        "NmGlobalProperties"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The Generic Network Management Interface module",
+  "required": [
+    "NmChannelConfig",
+    "NmGlobalConfig"
+  ]
+}

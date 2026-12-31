@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CnV2xSecGeneral": {
+      "type": "object",
+      "properties": {
+        "CnV2xSecHashConfigRef": {
+          "type": "string",
+          "description": "Select Csm service configuration that is used for hash. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+          }
+        },
+        "CnV2xSecNvMBlockDescriptorLongTermCertificateRef": {
+          "type": "string",
+          "description": "Reference to NVRAM block containing the none volatile data of long term certificates Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        },
+        "CnV2xSecNvMBlockDescriptorPseudonymCertificateRef": {
+          "type": "string",
+          "description": "Reference to NVRAM block containing the none volatile data of pseudonym certificates. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        },
+        "CnV2xSecNvMBlockDescriptorRef": {
+          "type": "string",
+          "description": "Reference to NVRAM block containing the none volatile data. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+          }
+        },
+        "CnV2xSecSignatureGenerationConfigRef": {
+          "type": "string",
+          "description": "Select Csm service configuration that is used for signature generation. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+          }
+        },
+        "CnV2xSecSignatureVerifyConfigRef": {
+          "type": "string",
+          "description": "Select Csm service configuration that is used for signature verification Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters of the security module CnV2xSec. Tags: atp.Status=draft",
+      "required": [
+        "CnV2xSecHashConfigRef",
+        "CnV2xSecNvMBlockDescriptorLongTermCertificateRef",
+        "CnV2xSecNvMBlockDescriptorPseudonymCertificateRef",
+        "CnV2xSecNvMBlockDescriptorRef",
+        "CnV2xSecSignatureGenerationConfigRef",
+        "CnV2xSecSignatureVerifyConfigRef"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CnV2xSec module. Tags: atp.Status=draft",
+  "required": [
+    "CnV2xSecGeneral"
+  ]
+}

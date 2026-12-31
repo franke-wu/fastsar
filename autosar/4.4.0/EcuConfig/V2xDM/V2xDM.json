@@ -1,0 +1,777 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "V2xDMConfigSet": {
+      "type": "object",
+      "properties": {
+        "V2xDMCatalogItem": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "V2xDMCatalogItemTypeRef": {
+                "type": "string",
+                "description": "Reference to the base type of this catalog item.",
+                "$data": "SW-BASE-TYPE"
+              },
+              "V2xDMConnection": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "V2xDMConnectionSource": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "V2xDMConnectionSourceOperator": {
+                            "type": "string",
+                            "description": "Selects the source type of the operator.",
+                            "enum": [
+                              "V2XDM_CONN_SRC_OP_EXISTS",
+                              "V2XDM_CONN_SRC_OP_LENGTH"
+                            ]
+                          },
+                          "V2xDMConnectionSourceTargetRef": {
+                            "type": "string",
+                            "description": "Links to the simple type of a V2x message.",
+                            "$data": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMStack/V2xDMMessage/V2xDMSimpleType",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMStack/V2xDMMessage/V2xDMSimpleType"
+                            }
+                          },
+                          "V2xDMConnectionSourceContext": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "V2xDMConnectionSourceContextIndex": {
+                                  "type": "integer",
+                                  "description": "Index to the SequenceOf element that the SourceContextRef references to.",
+                                  "minimum": 0,
+                                  "maximum": 65535
+                                },
+                                "V2xDMConnectionSourceContextRef": {
+                                  "type": "string",
+                                  "description": "Reference to the SequenceOf element of a V2x message.",
+                                  "$data": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMStack/V2xDMMessage/V2xDMStructuredType/V2xDMStructuredTypeSequenceOf",
+                                  "$reference": {
+                                    "type": "EcucReferenceDef",
+                                    "destinationRef": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMStack/V2xDMMessage/V2xDMStructuredType/V2xDMStructuredTypeSequenceOf"
+                                  }
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Contains information to uniquely address a V2X message element. I.e. the V2x message element can be contained in a SequenceOf. In that case the index inside the SequenceOf must be provided to avoid an ambiguous reference.",
+                              "required": [
+                                "V2xDMConnectionSourceContextIndex",
+                                "V2xDMConnectionSourceContextRef"
+                              ]
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Contains definition for the connected sources of V2x message items.",
+                        "required": [
+                          "V2xDMConnectionSourceTargetRef"
+                        ]
+                      }
+                    },
+                    "V2xDMConversion": {
+                      "type": "object",
+                      "properties": {
+                        "V2xDMConversionFunc": {
+                          "type": "string",
+                          "description": "This parameter provides the function name for the callback <V2xDM_ItemConversionFunc>.It is used to convert the simple type information into the data catalog item value and its base type."
+                        },
+                        "V2xDMConversionFunction": {
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "Defines the conversion function container that shall be applied to convert the V2x message element into the unified data catalog item.",
+                          "oneOf": [
+                            {
+                              "title": "V2xDMConversionFunctionLinear",
+                              "type": "object",
+                              "properties": {
+                                "V2xDMConversionFunctionLinearConstant": {
+                                  "type": "number",
+                                  "description": "This parameter defines the offset to the linear conversion function"
+                                },
+                                "V2xDMConversionFunctionLinearFactor": {
+                                  "type": "number",
+                                  "description": "This defines the scale factor for the linear conversion function."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "This container defines th parameter for the linear conversion routine. Defines the conversion function container that shall be applied to convert the V2x message element into the unified data catalog item.",
+                              "required": [
+                                "V2xDMConversionFunctionLinearConstant",
+                                "V2xDMConversionFunctionLinearFactor"
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Allows to define a conversion routine to adapt V2x simple item(s) to the data catalog element.",
+                      "required": [
+                        "V2xDMConversionFunc"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Collects all connection information for this catalog item.",
+                  "required": [
+                    "V2xDMConnectionSource"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains all catalog items of the V2x DataManager",
+            "required": [
+              "V2xDMCatalogItemTypeRef"
+            ]
+          }
+        },
+        "V2xDMLink": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "V2xDMLinkCatalogItemRef": {
+                "type": "string",
+                "description": "References to the catalog item that is used for this link.",
+                "$data": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMCatalogItem",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/V2xDM/V2xDMConfigSet/V2xDMCatalogItem"
+                }
+              },
+              "V2xDMLinkV2xObjectElementInstanceRef": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "ValueIref": {
+                      "type": "object",
+                      "properties": {
+                        "ContextElementRef": {
+                          "type": "array",
+                          "description": "Context element(s) of the instance reference, from scope root to the owning element.",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "TargetRef": {
+                          "type": "string",
+                          "description": "Target element of the instance reference."
+                        }
+                      },
+                      "required": [
+                        "TargetRef"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ValueIref"
+                  ],
+                  "description": "This container references to the port prototype and VariableDataPrototype as a V2x object.",
+                  "$instanceRef": {
+                    "destinationContext": [
+                      "ROOT-SW-COMPOSITION-PROTOTYPE",
+                      "SW-COMPONENT-PROTOTYPE",
+                      "PORT-PROTOTYPE",
+                      "AUTOSAR-DATA-PROTOTYPE",
+                      "IMPLEMENTATION-DATA-TYPE-ELEMENT"
+                    ],
+                    "destinationType": "IMPLEMENTATION-DATA-TYPE-ELEMENT"
+                  }
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Defines the links between the VariableDataPrototypes of the V2x object to the V2x catalog items.",
+            "required": [
+              "V2xDMLinkCatalogItemRef",
+              "V2xDMLinkV2xObjectElementInstanceRef"
+            ]
+          }
+        },
+        "V2xDMMsgQueue": {
+          "type": "object",
+          "properties": {
+            "V2xDMMsgQueueElementSize": {
+              "type": "integer",
+              "description": "Size of a queue entry in bytes. All queue entries have the same size. The value shall be large enough to store the largest V2x message.",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "V2xDMMsgQueueNumberOfEntries": {
+              "type": "integer",
+              "description": "Specifies the number of Queue entries for incoming V2x messages. One entry per V2x message. A number of 0 in this field disables the queue and actions are performed only in the V2xDM_RxIndication.",
+              "minimum": 0,
+              "maximum": 255,
+              "default": 0
+            }
+          },
+          "additionalProperties": false,
+          "description": "Specifies a message queue for incoming V2x messages of the data manager. If this container is not present, no queue is used for incoming V2x messages. If it is present, the elements of the container specifies the queue depth and its elements.",
+          "required": [
+            "V2xDMMsgQueueElementSize",
+            "V2xDMMsgQueueNumberOfEntries"
+          ]
+        },
+        "V2xDMStack": {
+          "type": "object",
+          "properties": {
+            "V2xDMMessage": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "V2xDMMsgId": {
+                    "type": "integer",
+                    "description": "Identifier of the message. The set of V2x message identifiers shall be consecutive and gapless.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "V2xDMMsgRootRef": {
+                    "type": "string",
+                    "description": "This element links to the first structured element within the V2x message."
+                  },
+                  "V2xDMPdu": {
+                    "type": "object",
+                    "properties": {
+                      "V2xDMPduDirection": {
+                        "type": "string",
+                        "description": "Defines the direction of the PDU: V2XDM_PDU_SEND - V2xDM passes on the V2x message as raw data to the PduR. V2XDM_PDU_RECEIVE - V2xDM receives the V2x message through the PduR (no V2x stack present in the ECU).",
+                        "enum": [
+                          "V2XDM_PDU_RECEIVE",
+                          "V2XDM_PDU_SEND"
+                        ]
+                      },
+                      "V2xDMPduId": {
+                        "type": "integer",
+                        "description": "The numerical value used as the ID of this I-PDU. The ComIPduHandleId is required by the API calls PduR_V2xDMRxIndication to receive I-PDUs from the PduR (ComIP-duDirection: Receive) For Tx-I-PDUs (ComIPduDirection: Send), this handle Id is used for the APIs call PduR_V2xDMTransmit to transmit I-PDUs.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "V2xDMPduRef": {
+                        "type": "string",
+                        "description": "Reference to the global Pdu structure.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Container for parameters that are necessary for the configuration of the V2xDM to serve as the UpperLayer of the PDU-Router module.",
+                    "required": [
+                      "V2xDMPduDirection",
+                      "V2xDMPduId",
+                      "V2xDMPduRef"
+                    ]
+                  },
+                  "V2xDMSimpleType": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Definition of simple types within a V2x message as a choice of simple types.",
+                      "oneOf": [
+                        {
+                          "title": "V2xDMSimpleTypeBitString",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMSimpleTypeBitStringIsExtensible": {
+                              "type": "boolean",
+                              "description": "Defines if the item is extensible in future releases."
+                            },
+                            "V2xDMSimpleTypeBitStringConstr": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMSimpleTypeBitStringConstrMax": {
+                                    "type": "integer",
+                                    "description": "Max length of the BitString parameter.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  },
+                                  "V2xDMSimpleTypeBitStringConstrMin": {
+                                    "type": "integer",
+                                    "description": "Min length of the BitString parameter.",
+                                    "minimum": 0,
+                                    "maximum": 4294967295
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Container defines the constraints for the length of the bit string (Min/Max)."
+                              }
+                            },
+                            "V2xDMSimpleTypeBitStringItem": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMSimpleTypeBitStringItemIdentifier": {
+                                    "type": "string",
+                                    "description": "Defines the name for the Key-Pair-Values for the BitString."
+                                  },
+                                  "V2xDMSimpleTypeBitStringItemValue": {
+                                    "type": "integer",
+                                    "description": "Defines the value representation for the Key-Pair-Values for the BitString.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Defines item values as Key-Pair-Values for the BitString.",
+                                "required": [
+                                  "V2xDMSimpleTypeBitStringItemIdentifier",
+                                  "V2xDMSimpleTypeBitStringItemValue"
+                                ]
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Definition of the ASN.1 Bit String Definition of simple types within a V2x message as a choice of simple types.",
+                          "required": [
+                            "V2xDMSimpleTypeBitStringIsExtensible"
+                          ]
+                        },
+                        {
+                          "title": "V2xDMSimpleTypeBoolean",
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "Definition of the ASN.1 boolean type Definition of simple types within a V2x message as a choice of simple types."
+                        },
+                        {
+                          "title": "V2xDMSimpleTypeCharString",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMSimpleTypeCharStringAlphabet": {
+                              "type": "string",
+                              "description": "Defines the character set that is used and allowed for this CharString."
+                            },
+                            "V2xDMSimpleTypeCharStringIsExtensible": {
+                              "type": "boolean",
+                              "description": "Defines if future extensions of this parameter shall be considered."
+                            },
+                            "V2xDMSimpleTypeCharStringType": {
+                              "type": "string",
+                              "description": "Defines the type of CharString SimpleType.",
+                              "enum": [
+                                "V2XDM_SIMPLETYPE_CHARSTR_IA5",
+                                "V2XDM_SIMPLETYPE_CHARSTR_NUMERIC",
+                                "V2XDM_SIMPLETYPE_CHARSTR_UTF8"
+                              ]
+                            },
+                            "V2xDMSimpleTypeCharStringConstr": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMSimpleTypeCharStringConstrMax": {
+                                    "type": "integer",
+                                    "description": "Max number of values for the char string parameter.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  },
+                                  "V2xDMSimpleTypeCharStringConstrMin": {
+                                    "type": "integer",
+                                    "description": "Min number of values for the char string parameter.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Container defines the constraints for the character string (Min/Max)."
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Definition of the ASN.1 type character string Definition of simple types within a V2x message as a choice of simple types.",
+                          "required": [
+                            "V2xDMSimpleTypeCharStringIsExtensible",
+                            "V2xDMSimpleTypeCharStringType"
+                          ]
+                        },
+                        {
+                          "title": "V2xDMSimpleTypeEnum",
+                          "type": "object",
+                          "properties": {
+                            "V2XDMSimpleTypeEnumerationIsExtensible": {
+                              "type": "boolean",
+                              "description": "Defines if the enumeration can be extended in future releases (...)."
+                            },
+                            "V2XDMSimpleTypeEnumerationItem": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2XDMSimpleTypeEnumerationItemName": {
+                                    "type": "string",
+                                    "description": "Defines the name of the enumeration item."
+                                  },
+                                  "V2XDMSimpleTypeEnumerationItemValue": {
+                                    "type": "integer",
+                                    "description": "Definition of the item value of the enumeration.",
+                                    "minimum": 0,
+                                    "maximum": 255
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Parameter description for the enumeration simple type.",
+                                "required": [
+                                  "V2XDMSimpleTypeEnumerationItemName",
+                                  "V2XDMSimpleTypeEnumerationItemValue"
+                                ]
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Definition of the ASN.1 enumeration type Definition of simple types within a V2x message as a choice of simple types.",
+                          "required": [
+                            "V2XDMSimpleTypeEnumerationIsExtensible",
+                            "V2XDMSimpleTypeEnumerationItem"
+                          ]
+                        },
+                        {
+                          "title": "V2xDMSimpleTypeInteger",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMSimpleTypeIntegerIsExtensible": {
+                              "type": "boolean",
+                              "description": "Indicates if data for the integer simple types can be extended in the future (...)."
+                            },
+                            "V2xDMSimpleTypeIntegerConstr": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMSimpleTypeIntegerConstrMax": {
+                                    "type": "integer",
+                                    "description": "Defines the max value for this integer simple type.",
+                                    "minimum": 0,
+                                    "maximum": 4398046511103
+                                  },
+                                  "V2xDMSimpleTypeIntegerConstrMin": {
+                                    "type": "integer",
+                                    "description": "Defines the min value for this integer simple type.",
+                                    "minimum": -4398046511104,
+                                    "maximum": 0
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Defines the constraints for the integer simple type",
+                                "required": [
+                                  "V2xDMSimpleTypeIntegerConstrMax"
+                                ]
+                              }
+                            },
+                            "V2xDMSimpleTypeIntegerItem": {
+                              "type": "object",
+                              "properties": {
+                                "V2xDMSimpleTypeIntegerItemName": {
+                                  "type": "string",
+                                  "description": "Provide a name for this integer item."
+                                },
+                                "V2xDMSimpleTypeIntegerItemValue": {
+                                  "type": "integer",
+                                  "description": "The default value for this integer",
+                                  "minimum": -4398046511104,
+                                  "maximum": 4398046511103
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Descriptor parameters of the simple type integer item.",
+                              "required": [
+                                "V2xDMSimpleTypeIntegerItemName",
+                                "V2xDMSimpleTypeIntegerItemValue"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Definition of the ASN.1 integer type Definition of simple types within a V2x message as a choice of simple types.",
+                          "required": [
+                            "V2xDMSimpleTypeIntegerIsExtensible",
+                            "V2xDMSimpleTypeIntegerItem"
+                          ]
+                        },
+                        {
+                          "title": "V2xDMSimpleTypeOctetString",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMSimpleTypeOctetStringIsExtensible": {
+                              "type": "boolean",
+                              "description": "Defines if the octet string can be extended in future releases (...)."
+                            },
+                            "V2xDMSimpleTypeOctetStringConstr": {
+                              "type": "object",
+                              "properties": {
+                                "V2xDMSimpleTypeOctetStringConstrMax": {
+                                  "type": "integer",
+                                  "description": "Defines the max length for the octet string.",
+                                  "minimum": 0,
+                                  "maximum": 65535
+                                },
+                                "V2xDMSimpleTypeOctetStringConstrMin": {
+                                  "type": "integer",
+                                  "description": "Defines the min length for the octet string.",
+                                  "minimum": 0,
+                                  "maximum": 65535
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Defines the constraint for the octet string as simple type according to ASN.1."
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Definition of the ASN.1 Octet String. Definition of simple types within a V2x message as a choice of simple types.",
+                          "required": [
+                            "V2xDMSimpleTypeOctetStringIsExtensible"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "V2xDMStructuredType": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Definition of structured types in a V2x message",
+                      "oneOf": [
+                        {
+                          "title": "V2xDMStructuredTypeChoice",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMStructuredTypeChoiceCallbackEnabled": {
+                              "type": "boolean",
+                              "description": "Enables a callback when the structure has been decoded."
+                            },
+                            "V2xDMStructuredTypeChoiceIsExtensible": {
+                              "type": "boolean",
+                              "description": "Indicates if the choice container can be extended in future releases (marked with '...' in ASN.1)",
+                              "default": false
+                            },
+                            "V2xDMStructuredTypeChoiceOption": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMStructuredTypeChoiceOptionIndex": {
+                                    "type": "integer",
+                                    "description": "Defines the order of elements inside the choice container.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  },
+                                  "V2xDMStructuredTypeChoiceOptionType": {
+                                    "type": "string",
+                                    "description": "Define a link to a simple or structured type that is present in this choice container."
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Defines the reference and order of types in this choice element.",
+                                "required": [
+                                  "V2xDMStructuredTypeChoiceOptionIndex",
+                                  "V2xDMStructuredTypeChoiceOptionType"
+                                ]
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines a choice of elements within a V2x message. Definition of structured types in a V2x message",
+                          "required": [
+                            "V2xDMStructuredTypeChoiceCallbackEnabled",
+                            "V2xDMStructuredTypeChoiceOption"
+                          ]
+                        },
+                        {
+                          "title": "V2xDMStructuredTypeSequence",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMStructuredTypeSequenceCallbackEnabled": {
+                              "type": "boolean",
+                              "description": "Enables a callback when the structure has been decoded."
+                            },
+                            "V2xDMStructuredTypeSequenceIsExtensible": {
+                              "type": "boolean",
+                              "description": "Defines if this sequence can be extended in the future (typically declared in ASN.1 with '...').",
+                              "default": false
+                            },
+                            "V2xDMStructuredTypeSequenceChild": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMStructuredTypeSequenceChildAttribute": {
+                                    "type": "string",
+                                    "description": "Select the attribute of a sequence element.",
+                                    "enum": [
+                                      "V2XDM_STRUCTURED_TYPE_SEQUENCE_CHILD_ATTRIBUTE_DEFAULT",
+                                      "V2XDM_STRUCTURED_TYPE_SEQUENCE_CHILD_ATTRIBUTE_NONE",
+                                      "V2XDM_STRUCTURED_TYPE_SEQUENCE_CHILD_ATTRIBUTE_OPTIONAL"
+                                    ]
+                                  },
+                                  "V2xDMStructuredTypeSequenceChildDefault": {
+                                    "type": "string",
+                                    "description": "Default values of the structure."
+                                  },
+                                  "V2xDMStructuredTypeSequenceChildIndex": {
+                                    "type": "integer",
+                                    "description": "Define the index of the element within the structure.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  },
+                                  "V2xDMStructuredTypeSequenceChildType": {
+                                    "type": "string",
+                                    "description": "Reference to the child element in the structure as a simple or structured type."
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Declares all attributes for a child element in the ASN.1 structured type sequence element.",
+                                "required": [
+                                  "V2xDMStructuredTypeSequenceChildAttribute",
+                                  "V2xDMStructuredTypeSequenceChildIndex",
+                                  "V2xDMStructuredTypeSequenceChildType"
+                                ]
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines a sequence of elements within a V2x message. Definition of structured types in a V2x message",
+                          "required": [
+                            "V2xDMStructuredTypeSequenceCallbackEnabled",
+                            "V2xDMStructuredTypeSequenceChild",
+                            "V2xDMStructuredTypeSequenceIsExtensible"
+                          ]
+                        },
+                        {
+                          "title": "V2xDMStructuredTypeSequenceOf",
+                          "type": "object",
+                          "properties": {
+                            "V2xDMStructuredTypeSequenceOfCallbackEnabled": {
+                              "type": "boolean",
+                              "description": "Enables a generated callback when the structure is decoded."
+                            },
+                            "V2xDMStructuredTypeSequenceOfIsExtensible": {
+                              "type": "boolean",
+                              "description": "Defines if the SequenceOf is extensible in the future (marked as '...' in ASN.1)",
+                              "default": false
+                            },
+                            "V2xDMStructuredTypeSequenceOfType": {
+                              "type": "string",
+                              "description": "Reference to the next structured or simple type."
+                            },
+                            "V2xDMStructuredTypeSequenceOfConstr": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "V2xDMStructuredTypeSequenceOfConstrMax": {
+                                    "type": "integer",
+                                    "description": "Defines the max. number of SequenceOf values.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  },
+                                  "V2xDMStructuredTypeSequenceOfConstrMin": {
+                                    "type": "integer",
+                                    "description": "Defines the minimum number of the SequenceOf container.",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "This container defines the constraints of the SequenceOf parent container."
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines a list of elements within a V2x message. Comparable to an array. Definition of structured types in a V2x message",
+                          "required": [
+                            "V2xDMStructuredTypeSequenceOfCallbackEnabled",
+                            "V2xDMStructuredTypeSequenceOfType"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Definition of a V2x message and its layout",
+                "required": [
+                  "V2xDMMsgId",
+                  "V2xDMMsgRootRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Holds the V2x stack specific container and parameter.",
+          "required": [
+            "V2xDMMessage"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container contains all configuration items for the V2xDM",
+      "required": [
+        "V2xDMStack"
+      ]
+    },
+    "V2xDMGeneral": {
+      "type": "object",
+      "properties": {
+        "V2xDMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Default Error Tracer (Det) detection and notification ON or OFF. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xDMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enable/disables the API for reading the version information of the V2xDM Module. * true: enabled (ON) * false: disabled (OFF)",
+          "default": false
+        },
+        "V2xDMMainFunctionPeriod": {
+          "type": "number",
+          "description": "Specifies the period of main function V2xDM_MainFunction in seconds.",
+          "minimum": 0,
+          "default": 0.01
+        },
+        "V2xDMEcucPartitionRef": {
+          "type": "string",
+          "description": "Reference to EcucPartition, where V2x Data Manager module is assigned to.",
+          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the Vehicle-2-X Data Manager.",
+      "required": [
+        "V2xDMDevErrorDetect",
+        "V2xDMMainFunctionPeriod",
+        "V2xDMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the V2XDM module",
+  "required": [
+    "V2xDMConfigSet",
+    "V2xDMGeneral"
+  ]
+}

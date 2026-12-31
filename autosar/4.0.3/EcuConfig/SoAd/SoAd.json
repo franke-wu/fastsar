@@ -1,0 +1,528 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SoAdDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "SOAD_E_INTR": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Interrupted system call\" has occured."
+        },
+        "SOAD_E_IO": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Input/output error\" has occured."
+        },
+        "SOAD_E_UPPERBUFF": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"No buffer available in upper layer\" has occured."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+    },
+    "SoAdDoIpConfig": {
+      "type": "object",
+      "properties": {
+        "SoAdDoIpAliveCheckResponseTime": {
+          "type": "number",
+          "description": "This parameter specifies the maximum time that a DoIP entity shall wait for an Alive Check Response after sending an Alive Check Request.",
+          "minimum": 0
+        },
+        "SoAdDoIpControlTimeout": {
+          "type": "number",
+          "description": "This parameter specifies the maximum time that the test equipment waits for a response to a previously sent control command.",
+          "minimum": 0
+        },
+        "SoAdDoIpGenericInactiveTime": {
+          "type": "number",
+          "description": "This parameter specifies the maximum time of inactivity on a TCP_DATA socket before it is closed.",
+          "minimum": 0
+        },
+        "SoAdDoIpInitialInactiveTime": {
+          "type": "number",
+          "description": "This parameter specifies the maximum time of inactivity directly after a TCP_DATA socket was established. After the specified time without Routing Activation, the TCP_DATA socket is closed.",
+          "minimum": 0
+        },
+        "SoAdDoIpResponseTimeout": {
+          "type": "number",
+          "description": "This parameter specifies the maximum time after which a DoIP information request must have been processed and the corresponding response must have been sent by the DoIP entity, otherwise the request or the response must be considered lost.",
+          "minimum": 0
+        },
+        "SoAdDoIpVidAnnounceInterval": {
+          "type": "number",
+          "description": "This timing parameter specifies the time between the Vehicle Announcement Messages that are sent by DoIP entities after a valid IP address was configured.",
+          "minimum": 0
+        },
+        "SoAdDoIpVidAnnounceMaxWait": {
+          "type": "number",
+          "description": "Describes the maximum time a DoIP entity shall wait before sending an Vehicle Identification Response.",
+          "minimum": 0
+        },
+        "SoAdDoIpVidAnnounceMinWait": {
+          "type": "number",
+          "description": "Describes the minimum time a DoIP entity shall wait before sending an Vehicle Identification Response.",
+          "minimum": 0
+        },
+        "SoAdDoIpHostNameOpt": {
+          "type": "string",
+          "description": "Defines the <manufacturer specific> part of the \"host name option\"."
+        },
+        "SoAdDoIpVidAnnounceNum": {
+          "type": "integer",
+          "description": "Specifies the number of Vehicle Announcement messages, which the DoIP entity sends after a valid IP address has been configured.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "SoAdDoIpEid": {
+          "type": "object",
+          "properties": {
+            "SoAdDoIpEidByte": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "SoAdDoIpEidByteIndex": {
+                    "type": "integer",
+                    "description": "Index of the Eid byte array.",
+                    "minimum": 0,
+                    "maximum": 5
+                  },
+                  "SoAdDoIpEidByteValue": {
+                    "type": "integer",
+                    "description": "Byte Value at the SoAdDoIpEidByteIndex position in the Eid byte array.",
+                    "minimum": 0,
+                    "maximum": 255
+                  }
+                },
+                "additionalProperties": false,
+                "description": "One byte of the DoIp Entity Identification (EID).",
+                "required": [
+                  "SoAdDoIpEidByteIndex",
+                  "SoAdDoIpEidByteValue"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "A unique 6-byte DoIp Entity Identification (EID)",
+          "required": [
+            "SoAdDoIpEidByte"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all global configuration parameters of the DoIP plug-in.",
+      "required": [
+        "SoAdDoIpAliveCheckResponseTime",
+        "SoAdDoIpControlTimeout",
+        "SoAdDoIpEid",
+        "SoAdDoIpGenericInactiveTime",
+        "SoAdDoIpHostNameOpt",
+        "SoAdDoIpInitialInactiveTime",
+        "SoAdDoIpResponseTimeout",
+        "SoAdDoIpVidAnnounceInterval",
+        "SoAdDoIpVidAnnounceMaxWait",
+        "SoAdDoIpVidAnnounceMinWait",
+        "SoAdDoIpVidAnnounceNum"
+      ]
+    },
+    "SoAdDoIpRoute": {
+      "type": "object",
+      "properties": {
+        "SoAdDoIpSourceAddress": {
+          "type": "integer",
+          "description": "The logical DoIP address of the source entitiy.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "SoAdDoIpTargetAddress": {
+          "type": "integer",
+          "description": "The logical DoIP address of the target entity.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "SoAdDoIpSocketConnectionRef": {
+          "type": "string",
+          "description": "Reference to the used socket connection.",
+          "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdSocketConnection"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A SoAd_DoIP_Route allocates a PDU ID to a combination of a DoIP source and a DoIP target address.",
+      "required": [
+        "SoAdDoIpSocketConnectionRef",
+        "SoAdDoIpSourceAddress",
+        "SoAdDoIpTargetAddress"
+      ]
+    },
+    "SoAdGeneral": {
+      "type": "object",
+      "properties": {
+        "SoAdBufferMemorySize": {
+          "type": "integer",
+          "description": "Memory size reserved for SoAd buffers.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "SoAdMaxOpenSockets": {
+          "type": "integer",
+          "description": "Specifies the number of sockets that will be open at any one time.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "SoAdSocketCount": {
+          "type": "integer",
+          "description": "Number of entries in the Socket connection table.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "SoAdCallbackApi": {
+          "type": "boolean",
+          "description": "True if the TCP/IP stack supports the AUTOSAR Call-back API in addition to the Berkeley Socket API."
+        },
+        "SoAdDevErrorDetect": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling development error detection support."
+        },
+        "SoAdDoIpActive": {
+          "type": "boolean",
+          "description": "True if a DoIP protocol plug-in is available."
+        },
+        "SoAdDoIpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the DoIP_GetVersionInfo() API ON or OFF."
+        },
+        "SoAdIPv6AddressEnabled": {
+          "type": "boolean",
+          "description": "Allows for increased memory allocation to store IPv6 addresses."
+        },
+        "SoAdTcpIpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activates the TCPIP_GetVersionInfo API."
+        },
+        "SoAdUdpNmApiEnabled": {
+          "type": "boolean",
+          "description": "Activates the configurable interfaces to be used by UdpNm."
+        },
+        "SoAdVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activates the SoAd_GetVersionInfo() API."
+        },
+        "SoAdXcpApiEnabled": {
+          "type": "boolean",
+          "description": "Activates the configurable interfaces to be used by Xcp."
+        },
+        "SoAdMainFunctionPeriod": {
+          "type": "number",
+          "description": "Determines the frequency at which the SoAd_MainFunction() is called in [s].",
+          "minimum": 0
+        },
+        "SoAdPollingInterval": {
+          "type": "number",
+          "description": "Specifies the interval at which the SoAd shall poll the TCP/IP stack for new information in [s].",
+          "minimum": 0
+        },
+        "SoAdTcpIpMainFunctionPeriod": {
+          "type": "number",
+          "description": "Determines the frequency at which the TcpIp_MainFunctionCyclic() is called in [s].",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all global configuration parameters of SoAd configured from the Pdu Router Module perspective.",
+      "required": [
+        "SoAdBufferMemorySize",
+        "SoAdCallbackApi",
+        "SoAdDevErrorDetect",
+        "SoAdDoIpActive",
+        "SoAdDoIpVersionInfoApi",
+        "SoAdIPv6AddressEnabled",
+        "SoAdMainFunctionPeriod",
+        "SoAdMaxOpenSockets",
+        "SoAdPollingInterval",
+        "SoAdSocketCount",
+        "SoAdTcpIpMainFunctionPeriod",
+        "SoAdTcpIpVersionInfoApi",
+        "SoAdUdpNmApiEnabled",
+        "SoAdVersionInfoApi",
+        "SoAdXcpApiEnabled"
+      ]
+    },
+    "SoAdPduRoute": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SoAdDestinationId": {
+            "type": "integer",
+            "description": "ID to be sent on the TCP/IP connection if the PDU header option is enabled.",
+            "minimum": 0,
+            "maximum": 4294967296
+          },
+          "SoAdSourcePduId": {
+            "type": "integer",
+            "description": "PDU ID of the PDU coming from the PDU Router.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SoAdSourceSduLength": {
+            "type": "integer",
+            "description": "Length in bytes of the SDU to be sent over the TCP/IP stack.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SoAdTxConfirmationUL": {
+            "type": "string",
+            "description": "This optional parameter defines the name of the <User_TxConfirmation> in case that SoAdUserTxConfirmationUL is configured to Cdd. If SoAdUserTxConfirmationUL equals PduR, Xcp or UdpNm, the name of the <User_TxConfirmation> is fixed and this parameter is skipped. If SoAdUserTxConfirmationUL equals Cdd, the name of the <User_TxConfirmation> is selectable."
+          },
+          "SoAdUserTxConfirmationUL": {
+            "type": "string",
+            "description": "This parameter defines the upper layer (UL) module to which the confirmation of the successfully transmitted SoAdSourcePduId has to be routed via the <User_SoAdTxConfirmation>.",
+            "enum": [
+              "Cdd",
+              "PduR",
+              "UdpNm",
+              "Xcp"
+            ]
+          },
+          "SoAdDestinationSocketRef": {
+            "type": "string",
+            "description": "Connection on which the PDU is to be sent on, references the appropriate entry in the Socket Connection Table.",
+            "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdSocketConnection"
+          },
+          "SoAdSourcePduRef": {
+            "type": "string",
+            "description": "Reference to the global PDU structure",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Describes the path of a PDU from the PDU Router to the socket in the TCP/IP stack for transmission.",
+        "required": [
+          "SoAdDestinationId",
+          "SoAdDestinationSocketRef",
+          "SoAdSourcePduId",
+          "SoAdSourcePduRef",
+          "SoAdSourceSduLength",
+          "SoAdUserTxConfirmationUL"
+        ]
+      }
+    },
+    "SoAdSocketConnection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SoAdAutosarConnector": {
+            "type": "string",
+            "description": "Connection point within the AUTOSAR stack for this socket connection",
+            "enum": [
+              "Cdd",
+              "DoIP",
+              "PduR",
+              "Xcp"
+            ]
+          },
+          "SoAdSocketProtocol": {
+            "type": "string",
+            "description": "Specifies the transport protocol (UDP or TCP).",
+            "enum": [
+              "TCP",
+              "UDP"
+            ]
+          },
+          "SoAdPduHeaderEnable": {
+            "type": "boolean",
+            "description": "Enables the transmission of the PDU header (ID, length) on this TCP/IP connection."
+          },
+          "SoAdPduProvideBufferEnable": {
+            "type": "boolean",
+            "description": "Enables the use of TP style API towards the PDU Router for this PDU. Will trigger the calls to ProvideRxBuffer and ProvideTxBuffer respectively."
+          },
+          "SoAdResourceManagementEnable": {
+            "type": "boolean",
+            "description": "Enables the resource management option for this socket."
+          },
+          "SoAdSocketAutosarApi": {
+            "type": "boolean",
+            "description": "Enables the use of the AUTOSAR call-back API for this connection."
+          },
+          "SoAdSocketTcpInitiate": {
+            "type": "boolean",
+            "description": "Specifies the initiator for this TCP connection."
+          },
+          "SoAdSocketTcpNoDelay": {
+            "type": "boolean",
+            "description": "Specifies not to use the congestion control mechanism for this connection. This parameter is only relevant for TCP connections. It will not be defined for UDP sockets."
+          },
+          "SoAdSocketUdpListenOnly": {
+            "type": "boolean",
+            "description": "Used to disable the transmit functionality on this UDP port. This parameter is only relevant for UDP connections."
+          },
+          "SoAdSocketId": {
+            "type": "integer",
+            "description": "The Socket ID is used as a reference to a particular connection when transferring data to and from the PDU Router.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SoAdSocketLocalPort": {
+            "type": "integer",
+            "description": "Local UDP or TCP port used for this connection.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SoAdSocketRemotePort": {
+            "type": "integer",
+            "description": "Remote UDP or TCP port used for this connection.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SoAdSocketLocalIpAddress": {
+            "type": "string",
+            "description": "Local IP address used for this connection."
+          },
+          "SoAdSocketRemoteIpAddress": {
+            "type": "string",
+            "description": "IP address where NM packets are being sent to."
+          },
+          "SoAdDemEventConnectionParameterRefs": {
+            "type": "object",
+            "properties": {
+              "SOAD_E_AGAIN": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Resource temporarily unavailable\" has occured."
+              },
+              "SOAD_E_CONNABORTED": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Software caused connection abort\" has occured."
+              },
+              "SOAD_E_CONNREFUSED": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Connection refused\" has occured."
+              },
+              "SOAD_E_CONNRESET": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Connection reset by peer\" has occured."
+              },
+              "SOAD_E_HOSTDOWN": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Host is down\" has occured."
+              },
+              "SOAD_E_HOSTUNREACH": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Host is down\" has occured."
+              },
+              "SOAD_E_NETDOWN": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Network is down\" has occured."
+              },
+              "SOAD_E_NETRESET": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Network dropped connection on reset\" has occured."
+              },
+              "SOAD_E_NETUNREACH": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Network is unreachable\" has occured."
+              },
+              "SOAD_E_NOTCONN": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Socket is not connected\" has occured."
+              },
+              "SOAD_E_PIPE": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Broken pipe\" has occured."
+              },
+              "SOAD_E_SDULENGTH": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"SDU length mismatch\" has occured."
+              },
+              "SOAD_E_TIMEDOUT": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Operation timed out\" has occured."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Information required to receive and transmit data via the TCP/IP stack on a particular connection.",
+        "required": [
+          "SoAdAutosarConnector",
+          "SoAdPduHeaderEnable",
+          "SoAdPduProvideBufferEnable",
+          "SoAdResourceManagementEnable",
+          "SoAdSocketAutosarApi",
+          "SoAdSocketId",
+          "SoAdSocketLocalIpAddress",
+          "SoAdSocketProtocol",
+          "SoAdSocketRemoteIpAddress"
+        ]
+      }
+    },
+    "SoAdSocketRoute": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SoAdDestinationSduLength": {
+            "type": "integer",
+            "description": "Length in bytes of the data contained in the PDU.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SoAdSourceId": {
+            "type": "integer",
+            "description": "ID contained in the packet received on the TCP/IP connection if the PDU header option is enabled.",
+            "minimum": 0,
+            "maximum": 4294967296
+          },
+          "SoAdRxIndicationUL": {
+            "type": "string",
+            "description": "This parameter defines the name of the <User_RxIndication> in case that SoAdUserRxIndicationUL is configured to Cdd. If SoAdUserRxIndicationUL equals PduR, Xcp or UdpNm, the name of the <User_RxIndication> is fixed and this parameter is skipped. If SoAdUserRxIndicationUL equals CDD the name of the <User_RxIndication> is selectable."
+          },
+          "SoAdUserRxIndicationUL": {
+            "type": "string",
+            "description": "This parameter defines the upper layer (UL) module to which the indication of the successfully received SoAd PDU has to be routed via <User_SoAdRxIndication>. This <User_SoAdRxIndication> has to be invoked when the RX indication is received by the EthIf module.",
+            "enum": [
+              "Cdd",
+              "PduR",
+              "UdpNm",
+              "Xcp"
+            ]
+          },
+          "SoAdDestinationPduRef": {
+            "type": "string",
+            "description": "Reference to the global PDU structure",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+          },
+          "SoAdSourceSocketRef": {
+            "type": "string",
+            "description": "Connection on which the PDU was received. This references an entry in the Socket Connection Table.",
+            "$data": "/AUTOSAR/EcucDefs/SoAd/SoAdSocketConnection"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Describes the path of a PDU from a socket in the TCP/IP stack to the PDU Router after reception in the TCP/IP Stack.",
+        "required": [
+          "SoAdDestinationPduRef",
+          "SoAdDestinationSduLength",
+          "SoAdSourceId",
+          "SoAdSourceSocketRef",
+          "SoAdUserRxIndicationUL"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the SoAd (Socket Adaptor) module.",
+  "required": [
+    "SoAdDoIpConfig",
+    "SoAdDoIpRoute",
+    "SoAdGeneral",
+    "SoAdPduRoute",
+    "SoAdSocketConnection",
+    "SoAdSocketRoute"
+  ]
+}

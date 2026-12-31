@@ -1,0 +1,508 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "J1939TpConfiguration": {
+      "type": "object",
+      "properties": {
+        "J1939TpRxChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939TpRxCancellationSupport": {
+                "type": "boolean",
+                "description": "Enable receive cancellation using the API J1939Tp_CancelReceive() for this channel.",
+                "default": false
+              },
+              "J1939TpRxDynamicBlockCalculation": {
+                "type": "boolean",
+                "description": "Enable dynamic calculation of \"number of packets that can be sent\" value in TP.CM_CTS, based on the size of buffers in upper layers reported via StartOfReception and PduR_J1939TpCopyRxData.",
+                "default": false
+              },
+              "J1939TpRxRetrySupport": {
+                "type": "boolean",
+                "description": "Enable support for triggering repetition of failed transmission using TP.CM_CTS with a packet number that has already been sent. Retransmission is triggered when a sequence number is missing or a timeout occurs during reception.",
+                "default": false
+              },
+              "J1939TpRxDa": {
+                "type": "integer",
+                "description": "Destination address (DA) of this channel. This parameter is only required for channels with fixed DA which use N-PDUs with MetaData containing the DA.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "J1939TpRxDynamicBufferRatio": {
+                "type": "integer",
+                "description": "Percentage of available buffer that shall be used for retry. This parameter is only applicable when \"J1939TpRxRetrySupport\" and \"J1939TpRxDynamicBlockCalculation\" are enabled.",
+                "minimum": 0,
+                "maximum": 100,
+                "default": 80
+              },
+              "J1939TpRxPacketsPerBlock": {
+                "type": "integer",
+                "description": "Number of TP.DT frames the receiving J1939Tp module allows the sender to send before waiting for another TP.CM_CTS. This parameter is transmitted in the TP.CM_CTS frame, and is thus only relevant for reception of messages via CMDT. When J1939TpRxDynamicBlockCalculation is enabled, this parameter specifies a maximum for the calculated value. For further details on this parameter value see SAE J1939/21.",
+                "minimum": 1,
+                "maximum": 255,
+                "default": 16
+              },
+              "J1939TpRxSa": {
+                "type": "integer",
+                "description": "Source address (SA) of this channel. This parameter is only required for channels with fixed SA which use N-PDUs with MetaData containing the SA.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "J1939TpRxProtocolType": {
+                "type": "string",
+                "description": "Protocol type used by this channel. This parameter is only required for channels with fixed destination address.",
+                "enum": [
+                  "J1939TP_PROTOCOL_BAM",
+                  "J1939TP_PROTOCOL_CMDT"
+                ]
+              },
+              "J1939TpRxChannelComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Reference to the channel defined by the ComMChannel providing access to the unique channel index ComMChannelId.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "J1939TpRxCmNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpRxCmNPduId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for communication with LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpRxCmNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame of a J1939 transport protocol session. TP.CM is used both by BAM and CMDT to initialize the connection. For CMDT, it is also used to abort the connection. This N-PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939TpRxCmNPduId",
+                  "J1939TpRxCmNPduRef"
+                ]
+              },
+              "J1939TpRxDtNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpRxDtNPduId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for communication with LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpRxDtNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.DT frame of a J1939 transport protocol session. TP.DT is used both by BAM and CMDT to transfer the contents of an N-SDU. This N-PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939TpRxDtNPduId",
+                  "J1939TpRxDtNPduRef"
+                ]
+              },
+              "J1939TpRxPg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939TpRxPgDynLength": {
+                      "type": "boolean",
+                      "description": "This flag is set to TRUE when the N-SDU refers to a PGN with variable length. Please note: When this attribute is TRUE, the sub container J1939TpRxDirectNPdu is required."
+                    },
+                    "J1939TpRxPgPGN": {
+                      "type": "integer",
+                      "description": "PGN of the referenced N-SDUs.",
+                      "minimum": 0,
+                      "maximum": 262143
+                    },
+                    "J1939TpRxDirectNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939TpRxDirectNPduId": {
+                          "type": "integer",
+                          "description": "The N-PDU identifier used for communication with LSduR.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939TpRxDirectNPduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the N-PDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This N-PDU represents the short frame that is used for a dynamic length PGN when it has a length of less that 8 bytes. This N-PDU consumes a meta data item of type CAN_ID_32. Please note: This sub container is only necessary when J1939TpRxPgDynLength is TRUE.",
+                      "required": [
+                        "J1939TpRxDirectNPduId",
+                        "J1939TpRxDirectNPduRef"
+                      ]
+                    },
+                    "J1939TpRxNSdu": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "J1939TpRxNSduId": {
+                            "type": "integer",
+                            "description": "This is a unique identifier for a received N-SDU. This Id is used in the CancelReceive and ChangeParameter API call.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "J1939TpRxNSduRef": {
+                            "type": "string",
+                            "description": "Reference to the Pdu object representing the N-SDU.",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container describes the parameters that are relevant for the reception of a specific N-SDU. This N-SDU produces meta data items of type SOURCE_ADDRESS_16, TARGET_ADDRESS_16, and PRIORITY_8.",
+                        "required": [
+                          "J1939TpRxNSduId",
+                          "J1939TpRxNSduRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Parameter group received by the J1939 transport layer.",
+                  "required": [
+                    "J1939TpRxNSdu",
+                    "J1939TpRxPgDynLength",
+                    "J1939TpRxPgPGN"
+                  ]
+                }
+              },
+              "J1939TpTxFcNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpTxFcNPduTxConfId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for Tx confirmation from LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpTxFcNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU. Please note: When two channels have identical but exchanged source and destination addresses, the Pdu referenced by this parameter is shared with J1939TpTxCmNPduRef of the corresponding J1939TpTxChannel.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame that is used in reverse direction for a J1939 transport protocol session using the CMDT protocol type. TP.CM in reverse direction is used for intermediate and final acknowledgement of received data and to abort the connection. This N-PDU produces a meta data item of type CAN_ID_32. Please note: This sub container is only required when J1939TpRxProtocolType is J1939TP_PROTOCOL_CMDT or when it is not configured at all.",
+                "required": [
+                  "J1939TpTxFcNPduRef",
+                  "J1939TpTxFcNPduTxConfId"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container describes a reception channel of the J1939Tp module. A channel referencing N-PDUs without MetaData is used for all N-SDUs that share the same source address (SA) and the same destination address (BAM: DA = 0xFF, CMDT: DA != 0xFF). A channel with N-PDUs with MetaData is used for all possible source and destination addresses.",
+            "required": [
+              "J1939TpRxChannelComMNetworkHandleRef",
+              "J1939TpRxCmNPdu",
+              "J1939TpRxDtNPdu",
+              "J1939TpRxPg"
+            ]
+          }
+        },
+        "J1939TpTxChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939TpTxCancellationSupport": {
+                "type": "boolean",
+                "description": "Enable transmit cancellation using the API J1939Tp_CancelTransmit() for this channel.",
+                "default": false
+              },
+              "J1939TpTxDynamicBlockCalculation": {
+                "type": "boolean",
+                "description": "Enable dynamic calculation of \"maximum number of packets that can be sent\" value in TP.CM_RTS, based on the available amount of data in upper layers reported via PduR_J1939TpCopyTxData.",
+                "default": false
+              },
+              "J1939TpTxRetrySupport": {
+                "type": "boolean",
+                "description": "Enable support for repetition of failed transmission using TP.CM_CTS with a packet number that has already been sent. Retransmission is handled via the retry feature of PduR_J1939TpCopyTxData.",
+                "default": false
+              },
+              "J1939TpTxDa": {
+                "type": "integer",
+                "description": "Destination address (DA) of this channel. This parameter is only required for channels with fixed DA which use N-PDUs with MetaData containing the DA.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "J1939TpTxMaxPacketsPerBlock": {
+                "type": "integer",
+                "description": "Maximum number of TP.DT frames the transmitting J1939Tp module is ready to send before waiting for another TP.CM_CTS. This parameter is transmitted in the TP.CM_RTS frame, and is thus only relevant for transmission of messages via CMDT. When J1939TpTxDynamicBlockCalculation is enabled, this parameter specifies a maximum for the calculated value. For further details on this parameter value see SAE J1939/21.",
+                "minimum": 1,
+                "maximum": 255,
+                "default": 255
+              },
+              "J1939TpTxSa": {
+                "type": "integer",
+                "description": "Source address (SA) of this channel. This parameter is only required for channels with fixed SA which use N-PDUs with MetaData containing the SA.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "J1939TpTxProtocolType": {
+                "type": "string",
+                "description": "Protocol type used by this channel. This parameter is only required for channels with fixed destination address.",
+                "enum": [
+                  "J1939TP_PROTOCOL_BAM",
+                  "J1939TP_PROTOCOL_CMDT"
+                ]
+              },
+              "J1939TpTxChannelComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Reference to the channel defined by the ComMChannel providing access to the unique channel index ComMChannelId.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "J1939TpRxFcNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpRxFcNPduId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for communication with LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpRxFcNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU. Please note: When two channels have identical but exchanged source and destination addresses, the Pdu referenced by this parameter is shared with J1939TpRxCmNPduRef of the corresponding J1939TpRxChannel.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame that is used in reverse direction for a J1939 transport protocol session using the CMDT protocol type. TP.CM in reverse direction is used for intermediate and final acknowledgement of received data and to abort the connection. This N-PDU consumes a meta data item of type CAN_ID_32. Please note: This sub container is only required when J1939TpTxProtocolType is J1939TP_PROTOCOL_CMDT or when it is not configured at all.",
+                "required": [
+                  "J1939TpRxFcNPduId",
+                  "J1939TpRxFcNPduRef"
+                ]
+              },
+              "J1939TpTxCmNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpTxCmNPduTxConfId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for Tx confirmation from LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpTxCmNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame of a J1939 transport protocol session. TP.CM is used both by BAM and CMDT to initialize the connection. For CMDT, it is also used to abort the connection. This N-PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939TpTxCmNPduRef",
+                  "J1939TpTxCmNPduTxConfId"
+                ]
+              },
+              "J1939TpTxDtNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpTxDtNPduTxConfId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for Tx confirmation from LSduR.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpTxDtNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.DT frame of a J1939 transport protocol session. TP.DT is used both by BAM and CMDT to transfer the contents of an N-SDU. This N-PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939TpTxDtNPduRef",
+                  "J1939TpTxDtNPduTxConfId"
+                ]
+              },
+              "J1939TpTxPg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939TpTxPgDynLength": {
+                      "type": "boolean",
+                      "description": "This flag is set to TRUE when the N-SDU refers to a PGN with variable length. Please note: When this attribute is TRUE, the sub container J1939TpTxDirectNPdu is required."
+                    },
+                    "J1939TpTxPgPGN": {
+                      "type": "integer",
+                      "description": "PGN of the referenced N-SDUs.",
+                      "minimum": 0,
+                      "maximum": 262143
+                    },
+                    "J1939TpTxDirectNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939TpTxDirectNPduTxConfId": {
+                          "type": "integer",
+                          "description": "The N-PDU identifier used for Tx confirmation from LSduR.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939TpTxDirectNPduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the N-PDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This N-PDU represents the short frame that is used for a dynamic length PGN when it has a length of less that 8 bytes. This N-PDU produces a meta data item of type CAN_ID_32. Please note: This sub container is only necessary when J1939TpTxPgDynLength is TRUE.",
+                      "required": [
+                        "J1939TpTxDirectNPduRef",
+                        "J1939TpTxDirectNPduTxConfId"
+                      ]
+                    },
+                    "J1939TpTxNSdu": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "J1939TpTxNSduId": {
+                            "type": "integer",
+                            "description": "The N-SDU identifier used for communication with PduR.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "J1939TpTxNSduRef": {
+                            "type": "string",
+                            "description": "Reference to the Pdu object representing the N-SDU.",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container describes the parameters that are relevant for the transmission of a specific N-SDU. This N-SDU consumes meta data items of type SOURCE_ADDRESS_16, TARGET_ADDRESS_16, and PRIORITY_8.",
+                        "required": [
+                          "J1939TpTxNSduId",
+                          "J1939TpTxNSduRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Parameter group transmitted by the J1939 transport layer.",
+                  "required": [
+                    "J1939TpTxNSdu",
+                    "J1939TpTxPgDynLength",
+                    "J1939TpTxPgPGN"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container describes a transmission channel of the J1939Tp module. A channel referencing N-PDUs without MetaData is used for all N-SDUs that share the same source address (SA) and the same destination address (BAM: DA = 0xFF, CMDT: DA != 0xFF). A channel with N-PDUs with MetaData is used for all possible source and destination addresses.",
+            "required": [
+              "J1939TpTxChannelComMNetworkHandleRef",
+              "J1939TpTxCmNPdu",
+              "J1939TpTxDtNPdu",
+              "J1939TpTxPg"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the J1939Tp module that define the communication paths."
+    },
+    "J1939TpGeneral": {
+      "type": "object",
+      "properties": {
+        "J1939TpCancellationSupport": {
+          "type": "boolean",
+          "description": "Enable transmit and receive cancellation. The APIs J1939Tp_CancelTransmit() and J1939Tp_CancelReceive() will only be available when this parameter is enabled.",
+          "default": false
+        },
+        "J1939TpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "J1939TpVersionInfoApi": {
+          "type": "boolean",
+          "description": "The function J1939Tp_GetVersionInfo is configurable (On/Off) by this configuration parameter.",
+          "default": false
+        },
+        "J1939TpMainFunctionPeriod": {
+          "type": "number",
+          "description": "Allow to configure the time for the MainFunction (in seconds). Please note: This configuration value shall be equal to the value in the ScheduleManager module.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container describes the general configuration parameters of the J1939Tp module.",
+      "required": [
+        "J1939TpDevErrorDetect",
+        "J1939TpMainFunctionPeriod",
+        "J1939TpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the J1939Tp (J1939 Transport Protocol) module.",
+  "required": [
+    "J1939TpConfiguration",
+    "J1939TpGeneral"
+  ]
+}

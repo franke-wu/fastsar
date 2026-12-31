@@ -1,0 +1,392 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanNmGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "CanNmBusLoadReductionEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling busload reduction support."
+        },
+        "CanNmBusSynchronizationEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling bus synchronization support. This feature is required for gateway nodes only."
+        },
+        "CanNmComControlEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the Communication Control support."
+        },
+        "CanNmComUserDataSupport": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Tx path of Com User Data. Use case: Setting of NMUserData via SWC."
+        },
+        "CanNmCoordinatorSyncSupport": {
+          "type": "boolean",
+          "description": "Enables/disables the coordinator synchronization support."
+        },
+        "CanNmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "CanNmDynamicPncToChannelMappingSupport": {
+          "type": "boolean",
+          "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling. False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled"
+        },
+        "CanNmGlobalPnSupport": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling partial networking support globally.",
+          "default": false
+        },
+        "CanNmImmediateRestartEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the immediate transmission of a NM PDU upon bus-communication request in Prepare-Bus-Sleep mode."
+        },
+        "CanNmImmediateTxconfEnabled": {
+          "type": "boolean",
+          "description": "Enable/disable the immediate tx confirmation."
+        },
+        "CanNmPassiveModeEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of the Passive Mode."
+        },
+        "CanNmPduRxIndicationEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the PDU Rx Indication."
+        },
+        "CanNmRemoteSleepIndEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling remote sleep indication support. This feature is required for gateway nodes only."
+        },
+        "CanNmStateChangeIndEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the CAN NM state change notification."
+        },
+        "CanNmUserDataEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling user data support."
+        },
+        "CanNmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support.",
+          "default": false
+        },
+        "CanNmMainFunctionPeriod": {
+          "type": "number",
+          "description": "Call cycle in seconds of CanNm_MainFunction.",
+          "minimum": 0
+        },
+        "CanNmChannelConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanNmActiveWakeupBitEnabled": {
+                "type": "boolean",
+                "description": "Enables/Disables the handling of the Active Wakeup Bit in the CanNm module.",
+                "default": false
+              },
+              "CanNmAllNmMessagesKeepAwake": {
+                "type": "boolean",
+                "description": "Specifies if CanNm drops irrelevant NM PDUs. false: Only NM PDUs with a PNI bit = true and containing a PN request for this ECU triggers the standard RX indication handling true: Every NM PDU triggers the standard RX indication handling",
+                "default": false
+              },
+              "CanNmBusLoadReductionActive": {
+                "type": "boolean",
+                "description": "This parameter defines if bus load reduction for the respective NM channel is active or not."
+              },
+              "CanNmCarWakeUpFilterEnabled": {
+                "type": "boolean",
+                "description": "If CWU filtering is supported, only the CWU bit within the NM PDU with source node identifier CanNmCarWakeUpFilterNodeId is considered as CWU request. FALSE - CWU filtering is not supported TRUE - CWU filtering is supported",
+                "default": false
+              },
+              "CanNmCarWakeUpRxEnabled": {
+                "type": "boolean",
+                "description": "Enables or disables support of CarWakeUp bit evaluation in received NM PDUs. FALSE - CarWakeUp not supported TRUE - CarWakeUp supported",
+                "default": false
+              },
+              "CanNmDynamicPncToChannelMappingEnabled": {
+                "type": "boolean",
+                "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature. False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled",
+                "default": false
+              },
+              "CanNmNodeDetectionEnabled": {
+                "type": "boolean",
+                "description": "Precompile time switch to enable the node detection feature."
+              },
+              "CanNmNodeIdEnabled": {
+                "type": "boolean",
+                "description": "Pre-processor switch for enabling the source node identifier."
+              },
+              "CanNmPnEnabled": {
+                "type": "boolean",
+                "description": "Enables or disables support of partial networking. false: Partial networking Range not supported true: Partial networking supported",
+                "default": false
+              },
+              "CanNmPnHandleMultipleNetworkRequests": {
+                "type": "boolean",
+                "description": "Specifies if CanNm performs an additional transition from Network Mode to Repeat Message State (true) or not (false).",
+                "default": false
+              },
+              "CanNmRepeatMsgIndEnabled": {
+                "type": "boolean",
+                "description": "Enable/disable the notification that a RepeatMessageRequest bit has been received."
+              },
+              "CanNmStayInPbsEnabled": {
+                "type": "boolean",
+                "description": "If this parameter is disabled Prepare Bus-Sleep Mode is left after CanNmWaitBusSleepTime. If this parameter is enabled Prepare Bus-Sleep Mode can only be left if ECU is powered off or any restart reason applies.",
+                "default": false
+              },
+              "CanNmSynchronizedPncShutdownEnabled": {
+                "type": "boolean",
+                "description": "Specifies if CanNm handle PN shutdown messages to support a synchronized PNC shutdown across a PN topology. This is only used for ECUs in the role of a top-level PNC coordinator or intermediate PNC coordinator. Thus, the PNC gateway functionality is enabled and therefore ERA calculation is used. FALSE: synchronized PNC shutdown is disabled TRUE: synchronized PNC shutdown is enabled",
+                "default": false
+              },
+              "CanNmCarWakeUpBitPosition": {
+                "type": "integer",
+                "description": "Specifies the Bit position of the CWU within the NM PDU.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "CanNmCarWakeUpBytePosition": {
+                "type": "integer",
+                "description": "Specifies the Byte position of the CWU within the NM PDU.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "CanNmCarWakeUpFilterNodeId": {
+                "type": "integer",
+                "description": "Source node identifier for CWU filtering. If CWU filtering is supported, only the CWU bit within the NM PDU with source node identifier CanNmCarWakeUpFilterNodeId is considered as CWU request.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanNmImmediateNmTransmissions": {
+                "type": "integer",
+                "description": "Defines the number of immediate NM PDUs which shall be transmitted. If the value is zero no immediate NM PDUs are transmitted. The cycle time of immeditate NM PDUs is defined by CanNmImmediateNmCycleTime.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanNmNodeId": {
+                "type": "integer",
+                "description": "Node identifier of local node.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanNmImmediateNmCycleTime": {
+                "type": "number",
+                "description": "Defines the immediate NM PDU cycle time in seconds which is used for CanNmImmediateNmTransmissions NM PDU transmissions.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "CanNmMsgCycleOffset": {
+                "type": "number",
+                "description": "Time offset in the periodic transmission node. It determines the start delay of the transmission. Specified in seconds.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "CanNmMsgCycleTime": {
+                "type": "number",
+                "description": "Period of a NM PDU in seconds. It determines the periodic rate in the \"periodic transmission mode with bus load reduction\" and is the basis for transmit scheduling in the \"periodic transmission mode without bus load reduction\".",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "CanNmMsgReducedTime": {
+                "type": "number",
+                "description": "Node specific bus cycle time in the periodic transmission mode with bus load reduction. Specified in seconds.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "CanNmMsgTimeoutTime": {
+                "type": "number",
+                "description": "When using Partial Network and this timeout is defined then CanNm monitors that a NM-PDU is transmitted successfully within this Transmission Timeout Time and provides an error notification otherwise.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "CanNmRemoteSleepIndTime": {
+                "type": "number",
+                "description": "Timeout for Remote Sleep Indication. It defines the time in seconds how long it shall take to recognize that all other nodes are ready to sleep.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "CanNmRepeatMessageTime": {
+                "type": "number",
+                "description": "Timeout for Repeat Message State. It defines the time in seconds how long the NM shall stay in the Repeat Message State.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "CanNmTimeoutTime": {
+                "type": "number",
+                "description": "If NM is in Ready Sleep State it denotes the time in seconds how long after the last NM PDU transmission or reception state transition into the Prepare Bus-Sleep Mode is initiated. If NM is in Repeat Message or Normal Operation state and no NM PDU can be transmitted or received within this time, a run-time error is raised.",
+                "minimum": 0.002,
+                "maximum": 65.535
+              },
+              "CanNmWaitBusSleepTime": {
+                "type": "number",
+                "description": "Timeout for bus calm down phase. It denotes the time in seconds how long the NM shall stay in the Prepare Bus-Sleep Mode before transition into Bus-Sleep Mode shall take place.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "CanNmPduCbvPosition": {
+                "type": "string",
+                "description": "Defines the position of the control bit vector within the NM PDU. The value of the parameter represents the location of the Control Bit Vector in the NM PDU (CanNmPduByte0 means byte 0, CanNmPduByte1 means byte 1, CanNmPduOff means source node identifier is not part of the NM PDU) ImplementationType: CanNm_PduPositionType",
+                "enum": [
+                  "CANNM_PDU_BYTE_0",
+                  "CANNM_PDU_BYTE_1",
+                  "CANNM_PDU_OFF"
+                ]
+              },
+              "CanNmPduNidPosition": {
+                "type": "string",
+                "description": "Defines the position of the source node identifier within the NM PDU. The value of the parameter represents the location of the source node identifier in the NM PDU (CANNM_PDU_BYTE_0 means byte 0, CANNM_PDU_BYTE_1 means byte 1, CANNM_PDU_OFF means source node identifier is not part of the NM PDU) ImplementationType: CanNm_PduPositionType",
+                "enum": [
+                  "CANNM_PDU_BYTE_0",
+                  "CANNM_PDU_BYTE_1",
+                  "CANNM_PDU_OFF"
+                ]
+              },
+              "CanNmComMNetworkHandleRef": {
+                "type": "string",
+                "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "CanNmRxPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanNmRxPduId": {
+                      "type": "integer",
+                      "description": "This parameter defines the Rx PDU ID of the CanIf L-PDU range that is associated with this CanNm channel.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanNmRxPduRef": {
+                      "type": "string",
+                      "description": "Reference to the global PDU that is used by this CanNm channel.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container is used to configure the Rx PDU properties that are used for the CanNm Channel.",
+                  "required": [
+                    "CanNmRxPduId",
+                    "CanNmRxPduRef"
+                  ]
+                }
+              },
+              "CanNmTxPdu": {
+                "type": "object",
+                "properties": {
+                  "CanNmTxConfirmationPduId": {
+                    "type": "integer",
+                    "description": "Handle Id to be used by the Lower Layer to confirm the transmission of the CanNmTxPdu to the LowerLayer.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanNmTxPduRef": {
+                    "type": "string",
+                    "description": "The reference to the common PDU structure.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the CanNmTxConfirmationPduId and the CanNmTxPduRef.",
+                "required": [
+                  "CanNmTxConfirmationPduId",
+                  "CanNmTxPduRef"
+                ]
+              },
+              "CanNmUserDataTxPdu": {
+                "type": "object",
+                "properties": {
+                  "CanNmTxUserDataPduId": {
+                    "type": "integer",
+                    "description": "This parameter defines the Handle ID of the NM User Data I-PDU.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "CanNmTxUserDataPduRef": {
+                    "type": "string",
+                    "description": "Reference to the NM User Data I-PDU in the global PDU collection.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This optional container is used to configure the UserNm PDU. This container is only available if CanNmComUserDataSupport is enabled.",
+                "required": [
+                  "CanNmTxUserDataPduId",
+                  "CanNmTxUserDataPduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the channel specific configuration parameter of the CanNm.",
+            "required": [
+              "CanNmBusLoadReductionActive",
+              "CanNmCarWakeUpRxEnabled",
+              "CanNmComMNetworkHandleRef",
+              "CanNmImmediateNmTransmissions",
+              "CanNmMsgCycleOffset",
+              "CanNmMsgCycleTime",
+              "CanNmMsgReducedTime",
+              "CanNmNodeDetectionEnabled",
+              "CanNmNodeId",
+              "CanNmNodeIdEnabled",
+              "CanNmPduCbvPosition",
+              "CanNmPduNidPosition",
+              "CanNmRepeatMessageTime",
+              "CanNmRepeatMsgIndEnabled",
+              "CanNmRxPdu",
+              "CanNmStayInPbsEnabled",
+              "CanNmTimeoutTime"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameter of the CanNm. The parameters and the parameters of the sub containers shall be mapped to the C data type CanNm_ConfigType (for parameters where it is possible) which is passed to the CanNm_Init function.",
+      "required": [
+        "CanNmBusLoadReductionEnabled",
+        "CanNmBusSynchronizationEnabled",
+        "CanNmChannelConfig",
+        "CanNmComControlEnabled",
+        "CanNmComUserDataSupport",
+        "CanNmCoordinatorSyncSupport",
+        "CanNmDevErrorDetect",
+        "CanNmDynamicPncToChannelMappingSupport",
+        "CanNmGlobalPnSupport",
+        "CanNmImmediateRestartEnabled",
+        "CanNmImmediateTxconfEnabled",
+        "CanNmMainFunctionPeriod",
+        "CanNmPassiveModeEnabled",
+        "CanNmPduRxIndicationEnabled",
+        "CanNmRemoteSleepIndEnabled",
+        "CanNmStateChangeIndEnabled",
+        "CanNmUserDataEnabled",
+        "CanNmVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration Parameters for the Can Nm module.",
+  "required": [
+    "CanNmGlobalConfig"
+  ]
+}

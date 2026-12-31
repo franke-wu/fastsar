@@ -1,0 +1,854 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SecOCGeneral": {
+      "type": "object",
+      "properties": {
+        "SecOCDefaultAuthenticationInformationPattern": {
+          "type": "integer",
+          "description": "The parameter describes the behaviour of SecOC when authentication build counter has reached the configuration value SecOCAuthenticationBuildAttempts, or the query of the freshness function returns E_NOT_OK or the calculation of the authenticator has returned a non-recoverable error such as returning E_NOT_OK or KEY_FAILURE. If the configuration parameter is not present, SecOC module shall remove the Authentic I-PDU from its internal buffer and cancel the transmission request If the configuration parameter is present, SecOC will use this value for each byte of Freshness Value and Authenticator when building the Authentication Information, and will not cancel the transmission request.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "SecOCMaxTransmitRetries": {
+          "type": "integer",
+          "description": "Maximum number of retries to send a secured I-PDU in case PduR_SecOCTransmit returns E_NOT_OK.",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 10
+        },
+        "SecOCDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "SecOCEnableForcedPassOverride": {
+          "type": "boolean",
+          "description": "When this configuration option is set to TRUE then the functionality inside the function SecOC_VerifyStatusOverride to send I-PDUs to upper layer independent of the verification result is enabled.",
+          "default": false
+        },
+        "SecOCEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: Tags: atp.Status=draft - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "SecOCIgnoreVerificationResult": {
+          "type": "boolean",
+          "description": "The result of the authentication process (e.g. MAC Verify) is ignored after the first try and the SecOC proceeds like the result was a success. The calculation of the authenticator is still done, only its result will be ignored. * true: enabled (verification result is ignored). * false: disabled (verification result is NOT ignored).",
+          "default": false
+        },
+        "SecOCOverrideStatusWithDataId": {
+          "type": "boolean",
+          "description": "This option defines if the parameter \"ValueId\" of the function SecOC_VerifyStatusOverride() accepts the freshness value (as a collection of one or more Secured I-PDUs to freshness) or the dataID for individual Secured I-PDUs. * true: Function SecOC_VerifyStatusOverride accepts SecOCDataId as parameter. * false: Function SecOC_VerifyStatusOverride accepts SecOCFreshnessValueId as parameter.",
+          "default": false
+        },
+        "SecOCPropagateOnlyFinalVerificationStatus": {
+          "type": "boolean",
+          "description": "This parameter Is used to specify if the verification status shall be reported only after the final determination of the verification status (TRUE) or on every verification attempt (FALSE).",
+          "default": false
+        },
+        "SecOCVersionInfoApi": {
+          "type": "boolean",
+          "description": "If true the SecOC_GetVersionInfo API is available.",
+          "default": false
+        },
+        "SecOCMaxAlignScalarType": {
+          "type": "string",
+          "description": "The scalar type which has the maximum alignment restrictions on the given platform. This type can be e.g. uint8, uint16 or uint32."
+        },
+        "SecOCQueryFreshnessValue": {
+          "type": "string",
+          "description": "This parameter specifies if the freshness value shall be determined through a C-function (CD) or a software component (SW-C).",
+          "enum": [
+            "CFUNC",
+            "RTE"
+          ]
+        },
+        "SecOCVerificationStatusCallout": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Entry address of the customer specific call out routine which shall be invoked in case of a verification attempt."
+          }
+        },
+        "SecOCSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_SECOC_FRESHNESS_NOT_AVAILABLE": {
+              "type": "string",
+              "description": "Failed to get freshness value from FvM. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_SECOC_MAC_VERIFICATION_FAILED": {
+              "type": "string",
+              "description": "MAC verification of a received PDU failed. Tags: atp.Status=draft",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the SecOC module shall report to the IdsM in case the coresponding security related event occurs (and if SecOCEnableSecurityEventReporting is set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events. Tags: atp.Status=draft"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of the SecOC module.",
+      "required": [
+        "SecOCDevErrorDetect",
+        "SecOCEnableForcedPassOverride",
+        "SecOCEnableSecurityEventReporting",
+        "SecOCIgnoreVerificationResult",
+        "SecOCMaxAlignScalarType",
+        "SecOCMaxTransmitRetries",
+        "SecOCPropagateOnlyFinalVerificationStatus",
+        "SecOCQueryFreshnessValue",
+        "SecOCVersionInfoApi"
+      ]
+    },
+    "SecOCMainFunctionRx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SecOCMainFunctionPeriodRx": {
+            "type": "number",
+            "description": "Allows to configure the time for the respective MainFunction instance of the Rx path (as float in seconds).",
+            "minimum": 0
+          },
+          "SecOCMainFunctionRxPartitionRef": {
+            "type": "string",
+            "description": "Reference to EcucPartition, where the according SecOC_MainFunction instance is assigned to.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Each element of this container defines one instance of SecOC_MainFunctionRx.",
+        "required": [
+          "SecOCMainFunctionPeriodRx",
+          "SecOCMainFunctionRxPartitionRef"
+        ]
+      }
+    },
+    "SecOCMainFunctionTx": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SecOCMainFunctionPeriodTx": {
+            "type": "number",
+            "description": "Allows to configure the time for the respective MainFunction instance of the Tx path (as float in seconds).",
+            "minimum": 0
+          },
+          "SecOCMainFunctionTxPartitionRef": {
+            "type": "string",
+            "description": "Reference to EcucPartition, where the according SecOC_MainFunction instance is assigned to.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Each element of this container defines one instance of SecOC_MainFunctionTx.",
+        "required": [
+          "SecOCMainFunctionPeriodTx",
+          "SecOCMainFunctionTxPartitionRef"
+        ]
+      }
+    },
+    "SecOCRxPduProcessing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SecOCAuthDataFreshnessLen": {
+            "type": "integer",
+            "description": "The length of the external authentic PDU data in bits (uint16).",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCAuthDataFreshnessStartPosition": {
+            "type": "integer",
+            "description": "This value determines the start position in bits (uint16) of the Authentic PDU that shall be passed on to the Freshness SWC. The bit counting is done according to TPS_SYST_01068 and the bit ordering is done according to TPS_SYST_01069.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCAuthenticationBuildAttempts": {
+            "type": "integer",
+            "description": "This parameter specifies the number of authentication build attempts.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCAuthenticationVerifyAttempts": {
+            "type": "integer",
+            "description": "This parameter specifies the number of authentication verify attempts that are to be carried out when the verification of the authentication information failed for a given Secured I-PDU. If zero is set, then only one authentication verification attempt is done.",
+            "minimum": 0,
+            "maximum": 65535,
+            "default": 0
+          },
+          "SecOCAuthInfoTruncLength": {
+            "type": "integer",
+            "description": "This parameter defines the length in bits of the authentication code to be included in the payload of the Secured I-PDU.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "SecOCDataId": {
+            "type": "integer",
+            "description": "This parameter defines a unique numerical identifier for the Secured I-PDU.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCFreshnessValueId": {
+            "type": "integer",
+            "description": "This parameter defines the Id of the Freshness Value. The Freshness Value might be a normal counter or a time value.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCFreshnessValueLength": {
+            "type": "integer",
+            "description": "This parameter defines the complete length in bits of the Freshness Value. As long as the key doesn't change the counter shall not overflow. The length of the counter shall be determined based on the expected life time of the corresponding key and frequency of usage of the counter.",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "SecOCFreshnessValueTruncLength": {
+            "type": "integer",
+            "description": "This parameter defines the length in bits of the Freshness Value to be included in the payload of the Secured I-PDU. This length is specific to the least significant bits of the complete Freshness Counter. If the parameter is 0 no Freshness Value is included in the Secured I-PDU.",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "SecOCReceptionQueueSize": {
+            "type": "integer",
+            "description": "This parameter defines the queue size in case the overflow strategy for receiving PDUs is set to QUEUE.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "SecOCClientServerVerificationStatusPropagationMode": {
+            "type": "string",
+            "description": "This parameter is used to determine the propagation of the verification status through the client/server interface to an SW-C.",
+            "enum": [
+              "BOTH",
+              "FAILURE_ONLY",
+              "NONE"
+            ]
+          },
+          "SecOCReceptionOverflowStrategy": {
+            "type": "string",
+            "description": "This parameter defines the overflow strategy for receiving PDUs",
+            "enum": [
+              "QUEUE",
+              "REJECT",
+              "REPLACE"
+            ]
+          },
+          "SecOCVerificationStatusPropagationMode": {
+            "type": "string",
+            "description": "This parameter is used to describe the propagation of the status of each verification attempt from the SecOC module to SWCs.",
+            "enum": [
+              "BOTH",
+              "FAILURE_ONLY",
+              "NONE"
+            ]
+          },
+          "SecOCDynamicRuntimeLengthHandling": {
+            "type": "boolean",
+            "description": "Defines whether the length information for handling this received Pdu is taken from the configuration or from the actually provided length information during runtime. true: SecuredIPdu length information is taken from the actually provided length information during runtime. false: SecuredIPdu length information is taken from parameter PduLength of the Pdu."
+          },
+          "SecOCUseAuthDataFreshness": {
+            "type": "boolean",
+            "description": "A Boolean value that indicates if a part of the Authentic-PDU shall be passed on to the SWC that verifies and generates the Freshness. If it is set to TRUE, the values SecOCAuthDataFreshnessStartPosition and SecOCAuthDataFreshnessLen must be set to specify the bit position and length within the Authentic-PDU.",
+            "default": false
+          },
+          "SecOCRxAuthServiceConfigRef": {
+            "type": "string",
+            "description": "This reference is used to define which crypto service function is called for authentication. If PDUs with a dynamic length are used (e.g. CanTP or Dynamic Length PDUs) a MAC algorithm has to be chosen, that is not vulnerable to length extension attack (e.g. CMAC/HMAC).",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          },
+          "SecOCRxPduMainFunctionRef": {
+            "type": "string",
+            "description": "Reference to the SecOC_MainFunctionRx this PDU belongs to. Mandatory, if multiple main functions are defined.",
+            "$data": "/AUTOSAR/EcucDefs/SecOC/SecOCMainFunctionRx",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/SecOC/SecOCMainFunctionRx"
+            }
+          },
+          "SecOCSameBufferPduRef": {
+            "type": "string",
+            "description": "This reference is used to collect Pdus that are using the same SecOC buffer.",
+            "$data": "/AUTOSAR/EcucDefs/SecOC/SecOCSameBufferPduCollection",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/SecOC/SecOCSameBufferPduCollection"
+            }
+          },
+          "SecOCRxAuthenticPduLayer": {
+            "type": "object",
+            "properties": {
+              "SecOCPduType": {
+                "type": "string",
+                "description": "This parameter defines API Type to use for communication with PduR.",
+                "enum": [
+                  "SECOC_IFPDU",
+                  "SECOC_TPPDU"
+                ]
+              },
+              "SecOCRxAuthenticLayerPduId": {
+                "type": "integer",
+                "description": "PDU identifier assigned by SecOC module. Used by PduR for SecOC_TpCancelReceive.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "SecOCRxAuthenticLayerPduRef": {
+                "type": "string",
+                "description": "Reference to the global Pdu.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies the Pdu that is transmitted by the SecOC module to the PduR after the Mac was verified.",
+            "required": [
+              "SecOCPduType",
+              "SecOCRxAuthenticLayerPduId",
+              "SecOCRxAuthenticLayerPduRef"
+            ]
+          },
+          "SecOCRxPduSecuredArea": {
+            "type": "object",
+            "properties": {
+              "SecOCSecuredRxPduLength": {
+                "type": "integer",
+                "description": "This parameter defines the length (in bytes) of the area within the Pdu which is secured",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "SecOCSecuredRxPduOffset": {
+                "type": "integer",
+                "description": "This parameter defines the start position (offset in bytes) of the area within the Pdu which is secured",
+                "minimum": 0,
+                "maximum": 4294967295,
+                "default": 0
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies an area in the Authentic I-Pdu that will be the input to the Authenticator verification algorithm. If this container does not exist in the configuration the complete Authentic I-Pdu will be the input to the Authenticator verification algorithm.",
+            "required": [
+              "SecOCSecuredRxPduLength",
+              "SecOCSecuredRxPduOffset"
+            ]
+          },
+          "SecOCRxSecuredPduLayer": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "This container specifies the Pdu that is received by the SecOC module from the PduR. For this Pdu the Mac verification is provided.",
+            "oneOf": [
+              {
+                "title": "SecOCRxSecuredPdu",
+                "type": "object",
+                "properties": {
+                  "SecOCAuthPduHeaderLength": {
+                    "type": "integer",
+                    "description": "This parameter indicates the length (in bytes) of the Secured I-PDU Header in the Secured I-PDU. The length of zero means there's no header in the PDU.",
+                    "minimum": 0,
+                    "maximum": 4,
+                    "default": 0
+                  },
+                  "SecOCRxSecuredLayerPduId": {
+                    "type": "integer",
+                    "description": "PDU identifier assigned by SecOC module. Used by PduR for <nowiki>SecOC_[If|Tp]RxIndication</nowiki>.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "SecOCSecuredRxPduVerification": {
+                    "type": "boolean",
+                    "description": "This parameter defines whether the signature authentication or MAC verification shall be performed on this Secured I-PDU. If set to false, the SecOC module extracts the Authentic I-PDU from the Secured I-PDU without verification.",
+                    "default": false
+                  },
+                  "SecOCRxSecuredLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the global Pdu.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the Pdu that is received by the SecOC module from the PduR. For this Pdu the Mac verification is provided.",
+                "required": [
+                  "SecOCRxSecuredLayerPduId",
+                  "SecOCRxSecuredLayerPduRef",
+                  "SecOCSecuredRxPduVerification"
+                ]
+              },
+              {
+                "title": "SecOCRxSecuredPduCollection",
+                "type": "object",
+                "properties": {
+                  "SecOCSecuredRxPduVerification": {
+                    "type": "boolean",
+                    "description": "This parameter defines whether the signature authentication or MAC verification shall be performed on this Secured I-PDU. If set to false, the SecOC module extracts the Authentic I-PDU from the Secured I-PDU without verification.",
+                    "default": false
+                  },
+                  "SecOCRxAuthenticPdu": {
+                    "type": "object",
+                    "properties": {
+                      "SecOCAuthPduHeaderLength": {
+                        "type": "integer",
+                        "description": "This parameter indicates the length (in bytes) of the Secured I-PDU Header in the Secured I-PDU. The length of zero means there's no header in the PDU.",
+                        "minimum": 0,
+                        "maximum": 4,
+                        "default": 0
+                      },
+                      "SecOCRxAuthenticPduId": {
+                        "type": "integer",
+                        "description": "PDU identifier of the Authentic I-PDU assigned by SecOC module. Used by PduR for SecOC_IfRxIndication.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "SecOCRxAuthenticPduRef": {
+                        "type": "string",
+                        "description": "Reference to the global Pdu.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container specifies the PDU (that is received by the SecOC module from the PduR) which contains the Secured I-PDU Header and the Authentic I-PDU.",
+                    "required": [
+                      "SecOCRxAuthenticPduId",
+                      "SecOCRxAuthenticPduRef"
+                    ]
+                  },
+                  "SecOCRxCryptographicPdu": {
+                    "type": "object",
+                    "properties": {
+                      "SecOCRxCryptographicPduId": {
+                        "type": "integer",
+                        "description": "PDU identifier of the Cryptographic I-PDU assigned by SecOC module. Used by PduR for SecOC_IfRxIndication.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "SecOCRxCryptographicPduRef": {
+                        "type": "string",
+                        "description": "Reference to the global Pdu.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container specifies the Cryptographic Pdu that is received by the SecOC module from the PduR.",
+                    "required": [
+                      "SecOCRxCryptographicPduId",
+                      "SecOCRxCryptographicPduRef"
+                    ]
+                  },
+                  "SecOCUseMessageLink": {
+                    "type": "object",
+                    "properties": {
+                      "SecOCMessageLinkLen": {
+                        "type": "integer",
+                        "description": "Length of the Message Linker inside the Authentic I-PDU in bits.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "SecOCMessageLinkPos": {
+                        "type": "integer",
+                        "description": "The position of the Message Linker inside the Authentic I-PDU in bits. The bit counting is done according to 01068 and the bit ordering is done according to TPS_SYST_01069.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "SecOC links an Authentic I-PDU and Cryptographic I-PDU together by repeating a specific part (Message Linker) of the Authentic I-PDU in the Cryptographic I-PDU.",
+                    "required": [
+                      "SecOCMessageLinkLen",
+                      "SecOCMessageLinkPos"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies two Pdus that are received by the SecOC module from the PduR and a message linking between them. SecOCRxAuthenticPdu contains the original Authentic I-PDU, i.e. the secured data, and the SecOCRxCryptographicPdu contains the Authenticator, i.e. the actual Authentication Information. This container specifies the Pdu that is received by the SecOC module from the PduR. For this Pdu the Mac verification is provided.",
+                "required": [
+                  "SecOCRxAuthenticPdu",
+                  "SecOCRxCryptographicPdu",
+                  "SecOCSecuredRxPduVerification"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains the parameters to configure the RxPdus to be verified by the SecOC module.",
+        "required": [
+          "SecOCAuthInfoTruncLength",
+          "SecOCClientServerVerificationStatusPropagationMode",
+          "SecOCDataId",
+          "SecOCFreshnessValueId",
+          "SecOCFreshnessValueLength",
+          "SecOCFreshnessValueTruncLength",
+          "SecOCReceptionOverflowStrategy",
+          "SecOCRxAuthServiceConfigRef",
+          "SecOCRxAuthenticPduLayer",
+          "SecOCRxSecuredPduLayer",
+          "SecOCUseAuthDataFreshness",
+          "SecOCVerificationStatusPropagationMode"
+        ]
+      }
+    },
+    "SecOCSameBufferPduCollection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SecOCBufferLength": {
+            "type": "integer",
+            "description": "This parameter defines the Buffer in bytes that is used by the SecOC module.",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        },
+        "additionalProperties": false,
+        "description": "SecOCBuffer configuration that may be used by a collection of Pdus.",
+        "required": [
+          "SecOCBufferLength"
+        ]
+      }
+    },
+    "SecOCTxPduProcessing": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "SecOCAuthenticationBuildAttempts": {
+            "type": "integer",
+            "description": "This parameter specifies the number of authentication build attempts.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCAuthInfoTruncLength": {
+            "type": "integer",
+            "description": "This parameter defines the length in bits of the authentication code to be included in the payload of the Secured I-PDU.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "SecOCDataId": {
+            "type": "integer",
+            "description": "This parameter defines a unique numerical identifier for the Secured I-PDU.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCFreshnessValueId": {
+            "type": "integer",
+            "description": "This parameter defines the Id of the Freshness Value. The Freshness Value might be a normal counter or a time value.",
+            "minimum": 0,
+            "maximum": 65535
+          },
+          "SecOCFreshnessValueLength": {
+            "type": "integer",
+            "description": "This parameter defines the complete length in bits of the Freshness Value. As long as the key doesn't change the counter shall not overflow. The length of the counter shall be determined based on the expected life time of the corresponding key and frequency of usage of the counter.",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "SecOCFreshnessValueTruncLength": {
+            "type": "integer",
+            "description": "This parameter defines the length in bits of the Freshness Value to be included in the payload of the Secured I-PDU. This length is specific to the least significant bits of the complete Freshness Counter. If the parameter is 0 no Freshness Value is included in the Secured I-PDU.",
+            "minimum": 0,
+            "maximum": 64
+          },
+          "SecOCTxPduUnusedAreasDefault": {
+            "type": "integer",
+            "description": "The AUTOSAR SecOC module fills not used areas of a transmitted Secured Pdu or a transmitted Cryptographic Pdu with this byte pattern. This attribute is mandatory to avoid undefined behavior.",
+            "minimum": 0,
+            "maximum": 255,
+            "default": 0
+          },
+          "SecOCProvideTxTruncatedFreshnessValue": {
+            "type": "boolean",
+            "description": "This parameter specifies if the Tx query freshness function provides the truncated freshness info instead of generating this by SecOC In this case, SecOC shall add this data to the Authentic PDU instead of truncating the freshness value.",
+            "default": false
+          },
+          "SecOCReAuthenticateAfterTriggerTransmit": {
+            "type": "boolean",
+            "description": "This parameter specifies if the authentication information of the Secured PDU is updated after the successful transmission of a triggered transmission was confirmed. TRUE if the authentication information shall be updated after triggered transmission. FALSE if the authentication information shall not be updated after triggered transmission. Note: This parameter should only be set to FALSE if the upper layer SecOC_IfTransmit have the same or a higher frequency than the SecOC_TriggerTransmit calls.",
+            "default": true
+          },
+          "SecOCUseTxConfirmation": {
+            "type": "boolean",
+            "description": "A Boolean value that indicates if the function SecOC_SPduTxConfirmation shall be called for this PDU.",
+            "default": false
+          },
+          "SecOCSameBufferPduRef": {
+            "type": "string",
+            "description": "This reference is used to collect Pdus that are using the same SecOC buffer.",
+            "$data": "/AUTOSAR/EcucDefs/SecOC/SecOCSameBufferPduCollection",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/SecOC/SecOCSameBufferPduCollection"
+            }
+          },
+          "SecOCTxAuthServiceConfigRef": {
+            "type": "string",
+            "description": "This reference is used to define which crypto service function is called for authentication. If PDUs with a dynamic length are used (e.g. CanTP or Dynamic Length PDUs) a MAC algorithm has to be chosen, that is not vulnerable to length extension attack (e.g. CMAC/HMAC).",
+            "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+            }
+          },
+          "SecOCTxPduMainFunctionRef": {
+            "type": "string",
+            "description": "Reference to the SecOC_MainFunctionTx this PDU belongs to. Mandatory, if multiple main functions are defined.",
+            "$data": "/AUTOSAR/EcucDefs/SecOC/SecOCMainFunctionTx",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/SecOC/SecOCMainFunctionTx"
+            }
+          },
+          "SecOCTxAuthenticPduLayer": {
+            "type": "object",
+            "properties": {
+              "SecOCPduType": {
+                "type": "string",
+                "description": "This parameter defines API Type to use for communication with PduR.",
+                "enum": [
+                  "SECOC_IFPDU",
+                  "SECOC_TPPDU"
+                ]
+              },
+              "SecOCTxAuthenticLayerPduId": {
+                "type": "integer",
+                "description": "PDU identifier assigned by SecOC module. Used by PduR for <nowiki>SecOC_[If|Tp]Transmit</nowiki>.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "SecOCTxAuthenticLayerPduRef": {
+                "type": "string",
+                "description": "Reference to the global Pdu.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies the Pdu that is received by the SecOC module from the PduR. For this Pdu the Mac generation is provided.",
+            "required": [
+              "SecOCPduType",
+              "SecOCTxAuthenticLayerPduId",
+              "SecOCTxAuthenticLayerPduRef"
+            ]
+          },
+          "SecOCTxPduSecuredArea": {
+            "type": "object",
+            "properties": {
+              "SecOCSecuredTxPduLength": {
+                "type": "integer",
+                "description": "This parameter defines the length (in bytes) of the area within the Pdu which shall be secured",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "SecOCSecuredTxPduOffset": {
+                "type": "integer",
+                "description": "This parameter defines the start position (offset in bytes) of the area within the Pdu which shall be secured",
+                "minimum": 0,
+                "maximum": 4294967295,
+                "default": 0
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container specifies an area in the Authentic I-Pdu that will be the input to the Authenticator generation algorithm. If this container does not exist in the configuration the complete Authentic I-Pdu will be the input to the Authenticator generation algorithm.",
+            "required": [
+              "SecOCSecuredTxPduLength",
+              "SecOCSecuredTxPduOffset"
+            ]
+          },
+          "SecOCTxSecuredPduLayer": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "This container specifies the Pdu that is transmitted by the SecOC module to the PduR after the Mac was generated.",
+            "oneOf": [
+              {
+                "title": "SecOCTxSecuredPdu",
+                "type": "object",
+                "properties": {
+                  "SecOCAuthPduHeaderLength": {
+                    "type": "integer",
+                    "description": "This parameter indicates the length (in bytes) of the Secured I-PDU Header in the Secured I-PDU. The length of zero means there's no header in the PDU.",
+                    "minimum": 0,
+                    "maximum": 4,
+                    "default": 0
+                  },
+                  "SecOCTxSecuredLayerPduId": {
+                    "type": "integer",
+                    "description": "PDU identifier assigned by SecOC module. Used by PduR for confirmation (<nowiki>SecOC_[If|Tp]TxConfirmation</nowiki>) and for TriggerTransmit.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "SecOCTxSecuredLayerPduRef": {
+                    "type": "string",
+                    "description": "Reference to the global Pdu.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies one Pdu that is transmitted by the SecOC module to the PduR after the Mac was generated. This Pdu contains the cryptographic information. This container specifies the Pdu that is transmitted by the SecOC module to the PduR after the Mac was generated.",
+                "required": [
+                  "SecOCTxSecuredLayerPduId",
+                  "SecOCTxSecuredLayerPduRef"
+                ]
+              },
+              {
+                "title": "SecOCTxSecuredPduCollection",
+                "type": "object",
+                "properties": {
+                  "SecOCTxAuthenticPdu": {
+                    "type": "object",
+                    "properties": {
+                      "SecOCAuthPduHeaderLength": {
+                        "type": "integer",
+                        "description": "This parameter indicates the length (in bytes) of the Secured I-PDU Header in the Secured I-PDU. The length of zero means there's no header in the PDU.",
+                        "minimum": 0,
+                        "maximum": 4,
+                        "default": 0
+                      },
+                      "SecOCTxAuthenticPduId": {
+                        "type": "integer",
+                        "description": "PDU identifier of the Authentic I-PDU assigned by SecOC module. Used by PduR for confirmation (SecOC_IfTxConfirmation) and for TriggerTransmit.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "SecOCTxAuthenticPduRef": {
+                        "type": "string",
+                        "description": "Reference to the global Pdu.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container specifies the PDU (that is transmitted by the SecOC module to the PduR) which contains the Secured I-PDU Header and the Authentic I-PDU.",
+                    "required": [
+                      "SecOCTxAuthenticPduId",
+                      "SecOCTxAuthenticPduRef"
+                    ]
+                  },
+                  "SecOCTxCryptographicPdu": {
+                    "type": "object",
+                    "properties": {
+                      "SecOCTxCryptographicPduId": {
+                        "type": "integer",
+                        "description": "PDU identifier of the Cryptographic I-PDU assigned by SecOC module. Used by PduR for confirmation (SecOC_IfTxConfirmation) and for TriggerTransmit.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "SecOCTxCryptographicPduRef": {
+                        "type": "string",
+                        "description": "Reference to the global Pdu.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container specifies the Cryptographic Pdu that is transmitted by the SecOC module to the PduR after the Mac was generated.",
+                    "required": [
+                      "SecOCTxCryptographicPduId",
+                      "SecOCTxCryptographicPduRef"
+                    ]
+                  },
+                  "SecOCUseMessageLink": {
+                    "type": "object",
+                    "properties": {
+                      "SecOCMessageLinkLen": {
+                        "type": "integer",
+                        "description": "Length of the Message Linker inside the Authentic I-PDU in bits.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "SecOCMessageLinkPos": {
+                        "type": "integer",
+                        "description": "The position of the Message Linker inside the Authentic I-PDU in bits. The bit counting is done according to 01068 and the bit ordering is done according to TPS_SYST_01069.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "SecOC links an Authentic I-PDU and Cryptographic I-PDU together by repeating a specific part (Message Linker) of the Authentic I-PDU in the Cryptographic I-PDU.",
+                    "required": [
+                      "SecOCMessageLinkLen",
+                      "SecOCMessageLinkPos"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies the Pdu that is transmitted by the SecOC module to the PduR after the Mac was generated. Two separate Pdus are transmitted to the PduR: Authentic I-PDU and Cryptographic I-PDU. This container specifies the Pdu that is transmitted by the SecOC module to the PduR after the Mac was generated.",
+                "required": [
+                  "SecOCTxAuthenticPdu",
+                  "SecOCTxCryptographicPdu"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "Contains the parameters to configure the TxPdus to be secured by the SecOC module.",
+        "required": [
+          "SecOCAuthInfoTruncLength",
+          "SecOCDataId",
+          "SecOCFreshnessValueId",
+          "SecOCFreshnessValueLength",
+          "SecOCFreshnessValueTruncLength",
+          "SecOCProvideTxTruncatedFreshnessValue",
+          "SecOCReAuthenticateAfterTriggerTransmit",
+          "SecOCTxAuthServiceConfigRef",
+          "SecOCTxAuthenticPduLayer",
+          "SecOCTxPduUnusedAreasDefault",
+          "SecOCTxSecuredPduLayer"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the SecOC (SecureOnboardCommunication) module.",
+  "required": [
+    "SecOCGeneral"
+  ]
+}

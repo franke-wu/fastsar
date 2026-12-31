@@ -1,0 +1,336 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FlsConfigSet": {
+      "type": "object",
+      "properties": {
+        "FlsAcErase": {
+          "type": "integer",
+          "description": "Address offset in RAM to which the erase flash access code shall be loaded.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcWrite": {
+          "type": "integer",
+          "description": "Address offset in RAM to which the write flash access code shall be loaded.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxReadFastMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to read or compare in one cycle of the flash driver's job processing function in fast mode.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxReadNormalMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to read or compare in one cycle of the flash driver's job processing function in normal mode.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxWriteFastMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to write in one cycle of the flash driver's job processing function in fast mode.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsMaxWriteNormalMode": {
+          "type": "integer",
+          "description": "The maximum number of bytes to write in one cycle of the flash driver's job processing function in normal mode.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsProtection": {
+          "type": "integer",
+          "description": "Erase/write protection settings. Only relevant if supported by hardware.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsCallCycle": {
+          "type": "number",
+          "description": "Cycle time of calls of the flash driver's main function (in seconds).",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "FlsDefaultMode": {
+          "type": "string",
+          "description": "This parameter is the default FLS device mode after initialization.",
+          "enum": [
+            "MEMIF_MODE_FAST",
+            "MEMIF_MODE_SLOW"
+          ]
+        },
+        "FlsJobEndNotification": {
+          "type": "string",
+          "description": "Mapped to the job end notification routine provided by some upper layer module, typically the Fee module."
+        },
+        "FlsJobErrorNotification": {
+          "type": "string",
+          "description": "Mapped to the job error notification routine provided by some upper layer module, typically the Fee module."
+        },
+        "FlsDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "FLS_E_COMPARE_FAILED": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Flash compare failed (HW)\" has occurred."
+            },
+            "FLS_E_ERASE_FAILED": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Flash erase failed (HW)\" has occurred."
+            },
+            "FLS_E_READ_FAILED": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Flash read failed (HW)\" has occurred."
+            },
+            "FLS_E_UNEXPECTED_FLASH_ID": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Expected hardware ID not matched\" has occurred."
+            },
+            "FLS_E_WRITE_FAILED": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Flash write failed (HW)\" has occurred."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be invoked using the Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+        },
+        "FlsExternalDriver": {
+          "type": "object",
+          "properties": {
+            "FlsSpiReference": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Reference to SPI sequence (required for external Flash drivers)."
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container is present for external Flash drivers only. Internal Flash drivers do not use the parameter listed in this container, hence its multiplicity is 0 for internal drivers.",
+          "required": [
+            "FlsSpiReference"
+          ]
+        },
+        "FlsSectorList": {
+          "type": "object",
+          "properties": {
+            "FlsSector": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "FlsNumberOfSectors": {
+                    "type": "integer",
+                    "description": "Number of continuous sectors with identical values for FlsSectorSize and",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FlsPageSize": {
+                    "type": "integer",
+                    "description": "Size of one page of this sector.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsSectorSize": {
+                    "type": "integer",
+                    "description": "Size of this sector.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "FlsSectorStartaddress": {
+                    "type": "integer",
+                    "description": "Start address of this sector.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration description of a flashable sector",
+                "required": [
+                  "FlsNumberOfSectors",
+                  "FlsPageSize",
+                  "FlsSectorSize",
+                  "FlsSectorStartaddress"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "List of flashable sectors and pages.",
+          "required": [
+            "FlsSector"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for runtime configuration parameters of the flash driver.",
+      "required": [
+        "FlsAcErase",
+        "FlsAcWrite",
+        "FlsCallCycle",
+        "FlsDefaultMode",
+        "FlsMaxReadFastMode",
+        "FlsMaxReadNormalMode",
+        "FlsMaxWriteFastMode",
+        "FlsMaxWriteNormalMode",
+        "FlsProtection",
+        "FlsSectorList"
+      ]
+    },
+    "FlsGeneral": {
+      "type": "object",
+      "properties": {
+        "FlsAcLoadOnJobStart": {
+          "type": "boolean",
+          "description": "The flash driver shall load the flash access code to RAM whenever an erase or write job is started and unload (overwrite) it after that job has been finished or canceled.",
+          "default": false
+        },
+        "FlsCancelApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_Cancel function."
+        },
+        "FlsCompareApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_Compare function."
+        },
+        "FlsDevErrorDetect": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable development error detection (see FLS077).",
+          "default": true
+        },
+        "FlsGetJobResultApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_GetJobResult function."
+        },
+        "FlsGetStatusApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_GetStatus function."
+        },
+        "FlsSetModeApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable and disable the Fls_SetMode function."
+        },
+        "FlsUseInterrupts": {
+          "type": "boolean",
+          "description": "Job processing triggered by hardware interrupt.",
+          "default": false
+        },
+        "FlsVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information."
+        },
+        "FlsBaseAddress": {
+          "type": "integer",
+          "description": "The flash memory start address (see also FLS208 and FLS209).",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsDriverIndex": {
+          "type": "integer",
+          "description": "Index of the driver, used by FEE.",
+          "minimum": 0,
+          "maximum": 254
+        },
+        "FlsTotalSize": {
+          "type": "integer",
+          "description": "The total amount of flash memory in bytes (see also FLS208 and FLS209).",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for general parameters of the flash driver. These parameters are always pre-compile.",
+      "required": [
+        "FlsAcLoadOnJobStart",
+        "FlsBaseAddress",
+        "FlsCancelApi",
+        "FlsCompareApi",
+        "FlsDevErrorDetect",
+        "FlsDriverIndex",
+        "FlsGetJobResultApi",
+        "FlsGetStatusApi",
+        "FlsSetModeApi",
+        "FlsTotalSize",
+        "FlsUseInterrupts",
+        "FlsVersionInfoApi"
+      ]
+    },
+    "FlsPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "FlsAcLocationErase": {
+          "type": "integer",
+          "description": "Position in RAM, to which the erase flash access code has to be loaded.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcLocationWrite": {
+          "type": "integer",
+          "description": "Position in RAM, to which the write flash access code has to be loaded.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcSizeErase": {
+          "type": "integer",
+          "description": "Number of bytes in RAM needed for the erase flash access code.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsAcSizeWrite": {
+          "type": "integer",
+          "description": "Number of bytes in RAM needed for the write flash access code.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsErasedValue": {
+          "type": "integer",
+          "description": "The contents of an erased flash memory cell.",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsSpecifiedEraseCycles": {
+          "type": "integer",
+          "description": "Number of erase cycles specified for the flash device (usually given in the device data sheet).",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "FlsEraseTime": {
+          "type": "number",
+          "description": "Maximum time to erase one complete flash sector.",
+          "minimum": 0
+        },
+        "FlsWriteTime": {
+          "type": "number",
+          "description": "Maximum time to program one complete flash page.",
+          "minimum": 0
+        },
+        "FlsExpectedHwId": {
+          "type": "string",
+          "description": "Unique identifier of the hardware device that is expected by this driver (the device for which this driver has been implemented)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container.",
+      "required": [
+        "FlsAcLocationErase",
+        "FlsAcLocationWrite",
+        "FlsAcSizeErase",
+        "FlsAcSizeWrite",
+        "FlsEraseTime",
+        "FlsErasedValue",
+        "FlsExpectedHwId",
+        "FlsSpecifiedEraseCycles",
+        "FlsWriteTime"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Fls (internal or external flash driver) module.",
+  "required": [
+    "FlsConfigSet",
+    "FlsGeneral",
+    "FlsPublishedInformation"
+  ]
+}

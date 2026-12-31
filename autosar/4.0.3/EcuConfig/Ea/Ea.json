@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EaBlockConfiguration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "EaBlockNumber": {
+            "type": "integer",
+            "description": "Block identifier (handle).",
+            "minimum": 1,
+            "maximum": 65534
+          },
+          "EaBlockSize": {
+            "type": "integer",
+            "description": "Size of a logical block in bytes.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "EaNumberOfWriteCycles": {
+            "type": "integer",
+            "description": "Number of write cycles required for this block.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "EaImmediateData": {
+            "type": "boolean",
+            "description": "Marker for high priority data."
+          },
+          "EaDeviceIndex": {
+            "type": "string",
+            "description": "Device index (handle)."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of block specific parameters for the EEPROM abstraction module.",
+        "required": [
+          "EaBlockNumber",
+          "EaBlockSize",
+          "EaDeviceIndex",
+          "EaImmediateData",
+          "EaNumberOfWriteCycles"
+        ]
+      }
+    },
+    "EaGeneral": {
+      "type": "object",
+      "properties": {
+        "EaDevErrorDetect": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable development error detection."
+        },
+        "EaPollingMode": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable the polling mode for this module."
+        },
+        "EaSetModeSupported": {
+          "type": "boolean",
+          "description": "Compile switch to enable / disable the function Ea_SetMode.",
+          "default": true
+        },
+        "EaVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information."
+        },
+        "EaIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 254
+        },
+        "EaVirtualPageSize": {
+          "type": "integer",
+          "description": "The size in bytes to which logical blocks shall be aligned.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EaNvmJobEndNotification": {
+          "type": "string",
+          "description": "Mapped to the job end notification routine provided by the upper layer module (NvM_JobEndNotification)."
+        },
+        "EaNvmJobErrorNotification": {
+          "type": "string",
+          "description": "Mapped to the job error notification routine provided by the upper layer module (NvM_JobErrorNotification)."
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of the EEPROM abstraction module. This container lists block independent configuration parameters.",
+      "required": [
+        "EaDevErrorDetect",
+        "EaIndex",
+        "EaPollingMode",
+        "EaSetModeSupported",
+        "EaVersionInfoApi",
+        "EaVirtualPageSize"
+      ]
+    },
+    "EaPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "EaBlockOverhead": {
+          "type": "integer",
+          "description": "Management overhead per logical block in bytes.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EaPageOverhead": {
+          "type": "integer",
+          "description": "Management overhead per page in bytes.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EaMaximumBlockingTime": {
+          "type": "number",
+          "description": "The maximum time the EA module's API routines shall be blocked (delayed) by internal operations. (EA070)",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container.",
+      "required": [
+        "EaBlockOverhead",
+        "EaMaximumBlockingTime",
+        "EaPageOverhead"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Ea (EEPROM Abstraction) module.",
+  "required": [
+    "EaBlockConfiguration",
+    "EaGeneral",
+    "EaPublishedInformation"
+  ]
+}

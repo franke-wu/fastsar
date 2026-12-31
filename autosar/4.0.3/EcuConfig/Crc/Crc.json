@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CrcGeneral": {
+      "type": "object",
+      "properties": {
+        "Crc16Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 16-bit (CCITT) calculation methods",
+          "enum": [
+            "CRC_16_HARDWARE",
+            "CRC_16_RUNTIME",
+            "CRC_16_TABLE"
+          ]
+        },
+        "Crc32Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 32-bit (IEEE-802.3 CRC32 Ethernet Standard) calculation methods",
+          "enum": [
+            "CRC_32_HARDWARE",
+            "CRC_32_RUNTIME",
+            "CRC_32_TABLE"
+          ]
+        },
+        "Crc8H2FMode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 8-bit (2Fh polynomial) calculation methods",
+          "enum": [
+            "CRC_8H2F_HARDWARE",
+            "CRC_8H2F_RUNTIME",
+            "CRC_8H2F_TABLE"
+          ]
+        },
+        "Crc8Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 8-bit (SAE J1850) calculation methods",
+          "enum": [
+            "CRC_8_HARDWARE",
+            "CRC_8_RUNTIME",
+            "CRC_8_TABLE"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of CRC module"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Crc (Crc routines) module.",
+  "required": [
+    "CrcGeneral"
+  ]
+}

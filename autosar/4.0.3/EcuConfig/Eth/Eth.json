@@ -1,0 +1,133 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthConfigSet": {
+      "type": "object",
+      "properties": {
+        "EthCtrlConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "EthCtrlEnableMii": {
+                "type": "boolean",
+                "description": "Enables / Disables Media Independent Interface (MII) for transceiver access"
+              },
+              "EthCtrlEnableRxInterrupt": {
+                "type": "boolean",
+                "description": "Enables / Disables receive interrupt"
+              },
+              "EthCtrlEnableTxInterrupt": {
+                "type": "boolean",
+                "description": "Enables / Disables transmit interrupt"
+              },
+              "EthCtrlIdx": {
+                "type": "integer",
+                "description": "Specifies the instance ID of the configured controller.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthCtrlRxBufLenByte": {
+                "type": "integer",
+                "description": "Limits the maximum receive buffer length (frame length) in bytes.",
+                "minimum": 0,
+                "maximum": 1522
+              },
+              "EthCtrlTxBufLenByte": {
+                "type": "integer",
+                "description": "Limits the maximum transmit buffer length (frame length) in bytes.",
+                "minimum": 0,
+                "maximum": 1522
+              },
+              "EthRxBufTotal": {
+                "type": "integer",
+                "description": "Configures the number of receive buffers.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthTxBufTotal": {
+                "type": "integer",
+                "description": "Configures the number of transmit buffers.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "EthDemEventParameterRefs": {
+                "type": "object",
+                "properties": {
+                  "ETH_E_ACCESS": {
+                    "type": "string",
+                    "description": "Reference to the DemEventParameter which shall be issued when the error \"Controller access failed\" has occured."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of the individual controller",
+            "required": [
+              "EthCtrlEnableMii",
+              "EthCtrlEnableRxInterrupt",
+              "EthCtrlEnableTxInterrupt",
+              "EthCtrlIdx",
+              "EthCtrlRxBufLenByte",
+              "EthCtrlTxBufLenByte",
+              "EthRxBufTotal",
+              "EthTxBufTotal"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "All included containers and parameters that may be part of a multiple configuration set.",
+      "required": [
+        "EthCtrlConfig"
+      ]
+    },
+    "EthGeneral": {
+      "type": "object",
+      "properties": {
+        "EthDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables / Disables development error detection."
+        },
+        "EthVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API"
+        },
+        "EthVersionInfoApiMacro": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API macro implementation"
+        },
+        "EthIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "EthMaxCtrlsSupported": {
+          "type": "integer",
+          "description": "Limits the total number of supported controllers.",
+          "minimum": 1,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of Ethernet Driver module",
+      "required": [
+        "EthDevErrorDetect",
+        "EthIndex",
+        "EthMaxCtrlsSupported",
+        "EthVersionInfoApi",
+        "EthVersionInfoApiMacro"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Eth (Ethernet Driver) module.",
+  "required": [
+    "EthConfigSet",
+    "EthGeneral"
+  ]
+}

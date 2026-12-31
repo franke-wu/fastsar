@@ -1,0 +1,157 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "WdgDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "WDG_E_DISABLE_REJECTED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Initialization or mode switch failed because it would disable the watchdog\" has occurred."
+        },
+        "WDG_E_MODE_FAILED": {
+          "type": "string",
+          "description": "Reference to the DemEventParameter which shall be issued when the error \"Setting a watchdog mode failed (during initialization or mode switch)\" has occurred."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value."
+    },
+    "WdgGeneral": {
+      "type": "object",
+      "properties": {
+        "WdgDevErrorDetect": {
+          "type": "boolean",
+          "description": "Compile switch to enable / disable development error detection for this module."
+        },
+        "WdgDisableAllowed": {
+          "type": "boolean",
+          "description": "Compile switch to allow / forbid disabling the watchdog driver during runtime."
+        },
+        "WdgVersionInfoApi": {
+          "type": "boolean",
+          "description": "Compile switch to enable / disable the version information API"
+        },
+        "WdgIndex": {
+          "type": "integer",
+          "description": "Represents the watchdog driver's ID so that it can be referenced by the watchdog interface.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "WdgInitialTimeout": {
+          "type": "number",
+          "description": "The initial timeout (sec) for the trigger condition to be initialized during Init function. It shall be not larger than WdgMaxTimeout.",
+          "minimum": 0,
+          "maximum": 65.535
+        },
+        "WdgMaxTimeout": {
+          "type": "number",
+          "description": "The maximum timeout (sec) to which the watchdog trigger condition can be initialized.",
+          "minimum": 0,
+          "maximum": 65.535
+        },
+        "WdgRunArea": {
+          "type": "string",
+          "description": "Represents the watchdog driver execution area is either from ROM(Flash) or RAM as required with the particular microcontroller.",
+          "enum": [
+            "RAM",
+            "ROM"
+          ]
+        },
+        "WdgTriggerLocation": {
+          "type": "string",
+          "description": "Location (memory address) of the watchdog trigger routine."
+        }
+      },
+      "additionalProperties": false,
+      "description": "All general parameters of the watchdog driver are collected here.",
+      "required": [
+        "WdgDevErrorDetect",
+        "WdgDisableAllowed",
+        "WdgIndex",
+        "WdgInitialTimeout",
+        "WdgMaxTimeout",
+        "WdgRunArea",
+        "WdgTriggerLocation",
+        "WdgVersionInfoApi"
+      ]
+    },
+    "WdgPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "WdgTriggerMode": {
+          "type": "string",
+          "description": "Watchdog trigger mode (toggle/window/both)",
+          "enum": [
+            "WDG_BOTH",
+            "WDG_TOGGLE",
+            "WDG_WINDOW"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container holding all Wdg specific published information parameters",
+      "required": [
+        "WdgTriggerMode"
+      ]
+    },
+    "WdgSettingsConfig": {
+      "type": "object",
+      "properties": {
+        "WdgDefaultMode": {
+          "type": "string",
+          "description": "Default mode for watchdog driver initialization.",
+          "enum": [
+            "WDGIF_FAST_MODE",
+            "WDGIF_OFF_MODE",
+            "WDGIF_SLOW_MODE"
+          ]
+        },
+        "WdgExternalConfiguration": {
+          "type": "object",
+          "properties": {
+            "WdgExternalContainerRef": {
+              "type": "string",
+              "description": "Reference to either"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Configuration items for an external watchdog hardware"
+        },
+        "WdgSettingsFast": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "description": "Hardware dependent settings for the watchdog driver's \"fast\" mode."
+        },
+        "WdgSettingsOff": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "description": "Hardware dependent settings for the watchdog driver's \"off\" mode."
+        },
+        "WdgSettingsSlow": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false,
+          "description": "Hardware dependent settings for the watchdog driver's \"slow\" mode."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration items for the different watchdog settings, including those for external watchdog hardware.",
+      "required": [
+        "WdgDefaultMode",
+        "WdgSettingsFast",
+        "WdgSettingsOff",
+        "WdgSettingsSlow"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Wdg (Watchdog driver) module.",
+  "required": [
+    "WdgGeneral",
+    "WdgPublishedInformation",
+    "WdgSettingsConfig"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "HTMSSConfigSet": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "description": "This is the base container that contains the configuration parameters & sub containers of HTMSS module."
+      }
+    },
+    "HTMSSGeneral": {
+      "type": "object",
+      "properties": {
+        "HTMSSDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switch for enabling the DET.",
+          "default": false
+        },
+        "HTMSSVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general parameters of the HTMSS module.",
+      "required": [
+        "HTMSSDevErrorDetect",
+        "HTMSSVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Hardware Test Management start up and shutdown (HTMSS) module.",
+  "required": [
+    "HTMSSConfigSet",
+    "HTMSSGeneral"
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrNmChannelConfig": {
+      "type": "object",
+      "properties": {
+        "FrNmChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrNmChannelIdentifiers": {
+                "type": "object",
+                "properties": {
+                  "FrNmActiveWakeupBitEnabled": {
+                    "type": "boolean",
+                    "description": "Enables/Disables the handling of the Active Wakeup Bit in the FrNm module.",
+                    "default": false
+                  },
+                  "FrNmCarWakeUpFilterEnabled": {
+                    "type": "boolean",
+                    "description": "If CWU filtering is supported, only the CWU bit within the NM message with source node identifier FrNmCarWakeUpFilterNodeId is considered as CWU request. FALSE - CWU Filtering is not supported TRUE - CWU Filtering is supported"
+                  },
+                  "FrNmCarWakeUpRxEnabled": {
+                    "type": "boolean",
+                    "description": "Enables or disables support of CarWakeUp bit evaluation in received NM messages. FALSE - CarWakeUp not supported TRUE - CarWakeUp supported"
+                  },
+                  "FrNmDynamicPncToChannelMappingEnabled": {
+                    "type": "boolean",
+                    "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature. Tags: atp.Status=draft False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled",
+                    "default": false
+                  },
+                  "FrNmNodeDetectionEnabled": {
+                    "type": "boolean",
+                    "description": "This parameter is used to enable or disable node detection support for a FrNm Channel."
+                  },
+                  "FrNmPnEnabled": {
+                    "type": "boolean",
+                    "description": "Enables or disables support of partial networking. false: Partial networking Range not supported true: Partial networking supported",
+                    "default": false
+                  },
+                  "FrNmRepeatMsgIndEnabled": {
+                    "type": "boolean",
+                    "description": "Enable/disable the notification that a RepeatMessageRequest bit has been received. Tags: atp.Status=draft"
+                  },
+                  "FrNmSourceNodeIdentifierEnabled": {
+                    "type": "boolean",
+                    "description": "This parameter is used to enable or disable SourceNodeIdentifier support for a FrNm Channel."
+                  },
+                  "FrNmSynchronizationPointEnabled": {
+                    "type": "boolean",
+                    "description": "This parameter defines if this channel shall provide the synchronization point indication to the NM Interface."
+                  },
+                  "FrNmSynchronizedPncShutdownEnabled": {
+                    "type": "boolean",
+                    "description": "Specifies if FrNm handle PN shutdown messages to support a synchronized PNC shutdown across a PN topology. This is only used for ECUs in the role of a top-level PNC coordinator or intermediate PNC coordinator. Thus, the PNC gateway functionality is enabled and therefore ERA calculation is used. FALSE: synchronized PNC shutdown is disabled TRUE: synchronized PNC shutdown is enabled.",
+                    "default": false
+                  },
+                  "FrNmCarWakeUpBitPosition": {
+                    "type": "integer",
+                    "description": "Specifies the Bit position of the CWU within the NM-Message.",
+                    "minimum": 0,
+                    "maximum": 7
+                  },
+                  "FrNmCarWakeUpBytePosition": {
+                    "type": "integer",
+                    "description": "Specifies the Byte position of the CWU within the NM-Message.",
+                    "minimum": 2,
+                    "maximum": 7
+                  },
+                  "FrNmCarWakeUpFilterNodeId": {
+                    "type": "integer",
+                    "description": "Source node identifier for CWU filtering. If CWU filtering is supported, only the CWU bit within the NM message with source node identifier FrNmCarWakeUpFilterNodeId is considered as CWU request.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FrNmNodeId": {
+                    "type": "integer",
+                    "description": "NM node identifier configured for the respective FlexRay Channel. It is used for identifying the respective NM node in the NM-cluster. It must be unique for each NM node within one NM cluster.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "FrNmPduScheduleVariant": {
+                    "type": "string",
+                    "description": "This parameter defines the PDU scheduling variant that should be used for this channel. Option 1 NM-Vote and NM-Data in static segment (one PDU) Option 2 NM-Vote and NM-Data in dynamic segment (one PDU) Option 3 NM-Vote and NM-Data in static segment (separate PDU) Option 4 NM-Vote in static segment and NM-Data in dynamic segment Option 5 NM-Vote in dynamic segment and NM-Data in static segment Option 6 NM-Vote and NM-Data in dynamic segment (separate PDU) Option 7 Combined NM-Vote and CBV in static segment and NM-Data in dynamic segment",
+                    "enum": [
+                      "FRNM_PDU_SCHEDULE_VARIANT_1",
+                      "FRNM_PDU_SCHEDULE_VARIANT_2",
+                      "FRNM_PDU_SCHEDULE_VARIANT_3",
+                      "FRNM_PDU_SCHEDULE_VARIANT_4",
+                      "FRNM_PDU_SCHEDULE_VARIANT_5",
+                      "FRNM_PDU_SCHEDULE_VARIANT_6",
+                      "FRNM_PDU_SCHEDULE_VARIANT_7"
+                    ]
+                  },
+                  "FrNmChannelHandle": {
+                    "type": "string",
+                    "description": "Channel identifier configured for the respective instance of the NM. The FrNmChannelHandle shall be encoded in the FrNmRxPduId parameter which is passed to FrNm_RxIndication() function called by the LSduR.",
+                    "$data": "/AUTOSAR/EcucDefs/FrIf/FrIfConfig/FrIfCluster",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/FrIf/FrIfConfig/FrIfCluster"
+                    }
+                  },
+                  "FrNmComMNetworkHandleRef": {
+                    "type": "string",
+                    "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId.",
+                    "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                    }
+                  },
+                  "FrNmRxPdu": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "FrNmRxPduContainsData": {
+                          "type": "boolean",
+                          "description": "This parameter defines if the PDU contains NM Data."
+                        },
+                        "FrNmRxPduContainsVote": {
+                          "type": "boolean",
+                          "description": "This parameter defines if the PDU contains NM Vote information."
+                        },
+                        "FrNmRxPduId": {
+                          "type": "integer",
+                          "description": "PDU identifier configured for the respective FlexRay Channel. It is used for referring to the FlexRay Interface receive function. It must be consistent with the value configured in the FlexRay Interface. This ID is used for the combined reception of NM Vote and NM Data or for the reception of the NM Vote if NM Data is received in a separate PDU. ImplementationType: PduIdType",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "FrNmRxPduRef": {
+                          "type": "string",
+                          "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the LSduR module to derive the PDU Id.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container describes the FlexRay NM RX PDU:s.",
+                      "required": [
+                        "FrNmRxPduContainsData",
+                        "FrNmRxPduContainsVote",
+                        "FrNmRxPduId",
+                        "FrNmRxPduRef"
+                      ]
+                    }
+                  },
+                  "FrNmTxPdu": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "FrNmTxConfirmationPduId": {
+                          "type": "integer",
+                          "description": "Handle Id used by the Lower Layer when calling FrNm_TriggerTransmit() or FrNm_TxConfirmation().",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "FrNmTxPduContainsData": {
+                          "type": "boolean",
+                          "description": "This parameted defines if the PDU contains NM Data."
+                        },
+                        "FrNmTxPduContainsVote": {
+                          "type": "boolean",
+                          "description": "This parameted defines if the PDU contains NM Vote information."
+                        },
+                        "FrNmTxPduRef": {
+                          "type": "string",
+                          "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference is used to derive the PDU Id that is defined by the LSduR module.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container describes the FlexRay NM TX PDU:s.",
+                      "required": [
+                        "FrNmTxConfirmationPduId",
+                        "FrNmTxPduContainsData",
+                        "FrNmTxPduContainsVote",
+                        "FrNmTxPduRef"
+                      ]
+                    }
+                  },
+                  "FrNmUserDataTxPdu": {
+                    "type": "object",
+                    "properties": {
+                      "FrNmTxUserDataPduId": {
+                        "type": "integer",
+                        "description": "This parameter defines the Handle ID of the NM User Data I-PDU.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "FrNmTxUserDataPduRef": {
+                        "type": "string",
+                        "description": "Reference to the NM User Data I-PDU in the global PDU collection.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This optional container is used to configure the UserNm PDU. This container is only available if FrNmComUserDataSupport is enabled.",
+                    "required": [
+                      "FrNmTxUserDataPduId",
+                      "FrNmTxUserDataPduRef"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains instance specific identifiers related to the respective FlexRay Channel.",
+                "required": [
+                  "FrNmCarWakeUpRxEnabled",
+                  "FrNmChannelHandle",
+                  "FrNmComMNetworkHandleRef",
+                  "FrNmNodeDetectionEnabled",
+                  "FrNmNodeId",
+                  "FrNmPduScheduleVariant",
+                  "FrNmPnEnabled",
+                  "FrNmRepeatMsgIndEnabled",
+                  "FrNmRxPdu",
+                  "FrNmSourceNodeIdentifierEnabled",
+                  "FrNmSynchronizationPointEnabled"
+                ]
+              },
+              "FrNmChannelTiming": {
+                "type": "object",
+                "properties": {
+                  "FrNmDataCycle": {
+                    "type": "string",
+                    "description": "Number of FlexRay Schedule Cycles needed to transmit the NM Data of all ECUs on the FlexRay bus",
+                    "enum": [
+                      "FRNM_CYCLE_VALUE_1",
+                      "FRNM_CYCLE_VALUE_16",
+                      "FRNM_CYCLE_VALUE_2",
+                      "FRNM_CYCLE_VALUE_32",
+                      "FRNM_CYCLE_VALUE_4",
+                      "FRNM_CYCLE_VALUE_64",
+                      "FRNM_CYCLE_VALUE_8"
+                    ]
+                  },
+                  "FrNmRepetitionCycle": {
+                    "type": "string",
+                    "description": "Number of Flexray Schedule Cycles used to repeat the transmission of the Nm vote of all ECUs on the Flexray Bus.",
+                    "enum": [
+                      "FRNM_CYCLE_VALUE_1",
+                      "FRNM_CYCLE_VALUE_16",
+                      "FRNM_CYCLE_VALUE_2",
+                      "FRNM_CYCLE_VALUE_32",
+                      "FRNM_CYCLE_VALUE_4",
+                      "FRNM_CYCLE_VALUE_64",
+                      "FRNM_CYCLE_VALUE_8"
+                    ]
+                  },
+                  "FrNmVotingCycle": {
+                    "type": "string",
+                    "description": "Number of FlexRay Schedule Cycles needed to transmit the Nm vote of all ECUs on the FlexRay Bus.",
+                    "enum": [
+                      "FRNM_CYCLE_VALUE_1",
+                      "FRNM_CYCLE_VALUE_16",
+                      "FRNM_CYCLE_VALUE_2",
+                      "FRNM_CYCLE_VALUE_32",
+                      "FRNM_CYCLE_VALUE_4",
+                      "FRNM_CYCLE_VALUE_64",
+                      "FRNM_CYCLE_VALUE_8"
+                    ]
+                  },
+                  "FrNmMainFunctionPeriod": {
+                    "type": "number",
+                    "description": "This parameter defines the processing cycle of the main function of FrNm module in seconds.",
+                    "minimum": 0
+                  },
+                  "FrNmRemoteSleepIndTime": {
+                    "type": "number",
+                    "description": "Timeout for Remote Sleep Indication. It defines the time in seconds how long it shall take to recognize that all other nodes are ready to sleep. The value \"0\" denotes that no Remote Sleep Indication functionality is configured.",
+                    "minimum": 0,
+                    "maximum": 65.535
+                  },
+                  "FrNmRepeatMessageTime": {
+                    "type": "number",
+                    "description": "Timeout for Repeat Message State. Defines the time in seconds how long the NM shall stay in the Repeat Message State. The value \"0\" denotes that no Repeat Message State is configured, which means that Repeat Message State is transient and implies that it is left immediately after entry and consequently no startup stability is guaranteed and no node detection procedure is possible.",
+                    "minimum": 0,
+                    "maximum": 65.535
+                  },
+                  "FrNmReadySleepCnt": {
+                    "type": "integer",
+                    "description": "FrNm switches to bus sleep mode at the end of the FrNmReadySleepCnt+1 repetition cycle without any NM vote. E.g. on a value of \"1\", the NM-State Machine will leave the Ready Sleep State after two NM Repetition Cycles with no \"keep awake\" votes.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrNmVoteInhibitionEnabled": {
+                    "type": "boolean",
+                    "description": "Pre-processor switch for enabling the inhibition of vote changes from the next-to-last repetition cycle to the last repetition cycle before the Ready Sleep Counter expires."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains instance-specific timing related to the respective FlexRay Channel.",
+                "required": [
+                  "FrNmDataCycle",
+                  "FrNmMainFunctionPeriod",
+                  "FrNmReadySleepCnt",
+                  "FrNmRemoteSleepIndTime",
+                  "FrNmRepeatMessageTime",
+                  "FrNmRepetitionCycle",
+                  "FrNmVoteInhibitionEnabled",
+                  "FrNmVotingCycle"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration parameters for a FlexRay NM Channel.",
+            "required": [
+              "FrNmChannelIdentifiers",
+              "FrNmChannelTiming"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters for all FlexRay NM channels.",
+      "required": [
+        "FrNmChannel"
+      ]
+    },
+    "FrNmGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "FrNmGlobalFeatures": {
+          "type": "object",
+          "properties": {
+            "FrNmBusSynchronizationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the bus synchronization."
+            },
+            "FrNmComUserDataSupport": {
+              "type": "boolean",
+              "description": "Preprocessor switch for enabling the Tx path of Com User Data. Use case: Setting of NMUserData via SWC."
+            },
+            "FrNmCoordinatorSyncSupport": {
+              "type": "boolean",
+              "description": "Enables/disables the coordinator synchronization support."
+            },
+            "FrNmCycleCounterEmulation": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the cycle counter emulation."
+            },
+            "FrNmDualChannelPduEnable": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the support of dual channel transmission and reception of NM messages."
+            },
+            "FrNmDynamicPncToChannelMappingSupport": {
+              "type": "boolean",
+              "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling. False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled"
+            },
+            "FrNmHwVoteEnable": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the processing of FlexRay Hardware aggregated NM-Votes. This switch enables/disables the optional API FrIf_GetNmVector."
+            },
+            "FrNmPassiveModeEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling Passive Node Configuration support."
+            },
+            "FrNmPduRxIndicationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling PDU reception indication."
+            },
+            "FrNmRemoteSleepIndicationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling remote sleep indication. calculationFormula = If (FrNmPassiveModeEnabled == True) then Equal(False) else Equal(False or True)"
+            },
+            "FrNmStateChangeIndicationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling state change indication."
+            },
+            "FrNmUserDataEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling user data support."
+            },
+            "FrNmVotingNextToLastRepetitionCycleDisable": {
+              "type": "boolean",
+              "description": "Pre-processor switch for disabling vote changes in the last two repetition cycles before the Ready Sleep Counter expires."
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains module features related to the FlexRay NM functionality.",
+          "required": [
+            "FrNmBusSynchronizationEnabled",
+            "FrNmComUserDataSupport",
+            "FrNmCoordinatorSyncSupport",
+            "FrNmCycleCounterEmulation",
+            "FrNmDualChannelPduEnable",
+            "FrNmDynamicPncToChannelMappingSupport",
+            "FrNmHwVoteEnable",
+            "FrNmPassiveModeEnabled",
+            "FrNmPduRxIndicationEnabled",
+            "FrNmRemoteSleepIndicationEnabled",
+            "FrNmStateChangeIndicationEnabled",
+            "FrNmUserDataEnabled",
+            "FrNmVotingNextToLastRepetitionCycleDisable"
+          ]
+        },
+        "FrNmGlobalProperties": {
+          "type": "object",
+          "properties": {
+            "FrNmDevErrorDetect": {
+              "type": "boolean",
+              "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+              "default": false
+            },
+            "FrNmMainAcrossFrCycle": {
+              "type": "boolean",
+              "description": "If the FlexRay NM MainFunction is executed completely within the FlexRay communication cycle where the last NM vote of the current vote cycle is received, the FrNmMainAcrossFrCycle shall be configured to FALSE. If the FlexRay NM MainFunction is executed completely within the FlexRay communication cycle subsequent to the one where the last NM vote of the current vote cycle is received, the FrNmMainAcrossFrCycle shall be configured to TRUE."
+            },
+            "FrNmVersionInfoApi": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling version info API support.",
+              "default": false
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains module properties related to the FlexRay NM functionality.",
+          "required": [
+            "FrNmDevErrorDetect",
+            "FrNmMainAcrossFrCycle",
+            "FrNmVersionInfoApi"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all global configuration parameters for the FrNm module.",
+      "required": [
+        "FrNmGlobalFeatures",
+        "FrNmGlobalProperties"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The Flexray Nm module",
+  "required": [
+    "FrNmChannelConfig",
+    "FrNmGlobalConfig"
+  ]
+}

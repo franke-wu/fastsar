@@ -1,0 +1,369 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "UdpNmGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "UdpNmBusSynchronizationEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling bus synchronization support. This feature is required for gateway nodes only. It must not be defined if UdpNmPassiveModeEnabled==true. This parameter shall be derived from NmBusSynchronizationEnabled."
+        },
+        "UdpNmComControlEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the Communication Control support."
+        },
+        "UdpNmComUserDataSupport": {
+          "type": "boolean",
+          "description": "Enable/disable the user data support."
+        },
+        "UdpNmCoordinatorSyncSupport": {
+          "type": "boolean",
+          "description": "Enables/disables the coordinator synchronization support."
+        },
+        "UdpNmDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "UdpNmDynamicPncToChannelMappingSupport": {
+          "type": "boolean",
+          "description": "Precompile time switch to enable the dynamic PNC-to-channel-mapping handling. Tags: atp.Status=draft False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled"
+        },
+        "UdpNmImmediateRestartEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the immediate transmission of a NM PACKET upon bus-communication request in Prepare-Bus-Sleep mode. Must not be defined if UdpNmPassiveModeEnabled== true."
+        },
+        "UdpNmPassiveModeEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling support of the Passive Mode."
+        },
+        "UdpNmPduRxIndicationEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the PDU Rx Indication. This parameter shall be derived from NmPduRxIndicationEnabled."
+        },
+        "UdpNmRemoteSleepIndEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling remote sleep indication support. This feature is required for gateway nodes only. It must not be defined if UdpNmPassiveModeEnabled==true. This parameter shall be derived from NmRemoteSleepIndEnabled."
+        },
+        "UdpNmStateChangeIndEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling the UDP NM state change notification. This parameter shall be derived from NmStateChangeIndEnabled."
+        },
+        "UdpNmUserDataEnabled": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling user data support. This parameter shall be derived from NmUserDataEnabled."
+        },
+        "UdpNmVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch for enabling version info API support.",
+          "default": false
+        },
+        "UdpNmNumberOfChannels": {
+          "type": "integer",
+          "description": "Number of NM channels allowed within one ECU.",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "UdpNmChannelConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "UdpNmActiveWakeupBitEnabled": {
+                "type": "boolean",
+                "description": "Enables/Disables the handling of the Active Wakeup Bit in the UdpNm module.",
+                "default": false
+              },
+              "UdpNmAllNmMessagesKeepAwake": {
+                "type": "boolean",
+                "description": "Specifies if UdpNm drops irrelevant NM PDUs. false: Only NM PDUs with a PNI bit = true and containing a PN request for this ECU triggers the standard RX indication handling true: Every NM PDU triggers the standard RX indication handling",
+                "default": false
+              },
+              "UdpNmCarWakeUpFilterEnabled": {
+                "type": "boolean",
+                "description": "If CWU filtering is supported, only the CWU bit within the NM PDU with source node identifier UdpNmCarWakeUpFilterNodeId is considered as CWU request. FALSE - CWU filtering is not supported TRUE - CWU filtering is supported.",
+                "default": false
+              },
+              "UdpNmCarWakeUpRxEnabled": {
+                "type": "boolean",
+                "description": "Enables or disables support of CarWakeUp bit evaluation in received NM PDUs. FALSE - CarWakeUp not supported. TRUE - CarWakeUp supported.",
+                "default": false
+              },
+              "UdpNmDynamicPncToChannelMappingEnabled": {
+                "type": "boolean",
+                "description": "Channel-specific parameter to enable the dynamic PNC-to-channel-mapping feature. Tags: atp.Status=draft False: Dynamic PNC-to-channel-mapping is disabled True: Dynamic PNC-to-channel-mapping is enabled",
+                "default": false
+              },
+              "UdpNmNodeDetectionEnabled": {
+                "type": "boolean",
+                "description": "Pre-processor switch for enabling the node detection support. This parameter shall be derived from NmNodeDetectionEnabled. This parameter shall only be enabled if UdpNmNodeIdEnabled == true. If(UdpNmPduCbvPosition != UDPNM_PDU_OFF) then Equal(NmNodeDetectionEnabled) else Equal(False)."
+              },
+              "UdpNmNodeIdEnabled": {
+                "type": "boolean",
+                "description": "Pre-processor switch for enabling the source node identifier. This parameter shall be derived from NmNodeIdEnabled."
+              },
+              "UdpNmPnEnabled": {
+                "type": "boolean",
+                "description": "Enables or disables support of partial networking. false: Partial networking Range not supported true: Partial networking supported",
+                "default": false
+              },
+              "UdpNmPnHandleMultipleNetworkRequests": {
+                "type": "boolean",
+                "description": "false: UdpNm_NetworkRequest is ignored in NO. true: UdpNm_NetworkRequest triggers a change from NO to RM.",
+                "default": false
+              },
+              "UdpNmRepeatMsgIndEnabled": {
+                "type": "boolean",
+                "description": "Enable/disable the notification that a RepeatMessageRequest bit has been received."
+              },
+              "UdpNmRetryFirstMessageRequest": {
+                "type": "boolean",
+                "description": "Specifies if first message request in UdpNm is repeated until accepted by SoAd."
+              },
+              "UdpNmStayInPbsEnabled": {
+                "type": "boolean",
+                "description": "If this parameter is disabled Prepare Bus-Sleep Mode is left after UdpNmWaitBusSleepTime. If this parameter is enabled Prepare Bus-Sleep Mode can only be left if ECU is powered off or any restart reason applies.",
+                "default": false
+              },
+              "UdpNmSynchronizedPncShutdownEnabled": {
+                "type": "boolean",
+                "description": "Specifies if UdpNm handle PN shutdown messages to support a synchronized PNC shutdown across a PN topology. This is only used for ECUs in the role of a top-level PNC coordinator or intermediate PNC coordinator. Thus, the PNC gateway functionality is enabled and therefore ERA calculation is used. FALSE: synchronized PNC shutdown is disabled TRUE: synchronized PNC shutdown is enabled",
+                "default": false
+              },
+              "UdpNmCarWakeUpBitPosition": {
+                "type": "integer",
+                "description": "Specifies the Bit position of the CWU within the NM PDU.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "UdpNmCarWakeUpBytePosition": {
+                "type": "integer",
+                "description": "Specifies the Byte position of the CWU within the NM PDU.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "UdpNmCarWakeUpFilterNodeId": {
+                "type": "integer",
+                "description": "Source node identifier for CWU filtering. If CWU filtering is supported, only the CWU bit within the NM PDU with source node identifier UdpNmCarWakeUpFilterNodeId is considered as CWU request.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "UdpNmImmediateNmTransmissions": {
+                "type": "integer",
+                "description": "Defines the number of immediate NM PDUs which shall be transmitted. If the value is zero no immediate NM PDUs are transmitted. The cycle time of immeditate NM PDUs is defined by UdpNmImmediateNmCycleTime.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "UdpNmNodeId": {
+                "type": "integer",
+                "description": "Node identifier of local node.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "UdpNmImmediateNmCycleTime": {
+                "type": "number",
+                "description": "Defines the immediate NM PDU cycle time in seconds which is used for UdpNmImmediateNmTransmissions NM PDU transmissions.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "UdpNmMainFunctionPeriod": {
+                "type": "number",
+                "description": "Call cycle of UdpNm_MainFunction_x for the respective instance in [s].",
+                "minimum": 0
+              },
+              "UdpNmMsgCycleOffset": {
+                "type": "number",
+                "description": "Time offset in the periodic transmission node. It determines the start delay of the transmission. < UdpNmMsgCycleTime This parameter is only valid if UdpNmPassiveModeEnabled is disabled.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "UdpNmMsgCycleTime": {
+                "type": "number",
+                "description": "Period of a NM-message. It determines the periodic rate and is the basis for transmit scheduling. NmTimeoutTime = n * UdpNmMsgCycleTime This parameter is only valid if UdpNmPassiveModeEnabled is disabled.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "UdpNmRemoteSleepIndTime": {
+                "type": "number",
+                "description": "Timeout for Remote Sleep Indication. It defines the time in [s] how long it shall take to recognize that all other nodes are ready to sleep. Typically it should be equal to: n * UdpNmMsgCycleTime, where n denotes the number of NM packets that are normally sent before Remote Sleep Indication is detected. The value of n decremented by one determines the amount of lost NM packets that can be tolerated by the Remote Sleep Indication procedure.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "UdpNmRepeatMessageTime": {
+                "type": "number",
+                "description": "Timeout for Repeat Message State. It defines the time in seconds how long the NM shall stay in the Repeat Message State.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "UdpNmTimeoutTime": {
+                "type": "number",
+                "description": "Network Timeout for NM packets. It denotes the time in [s] how long the NM shall stay in the Network Mode before transition into Prepare Bus-Sleep Mode shall take place. It shall be equal for all nodes in the cluster. It shall be greater than UdpNmMsgCycleTime. Typically, it should be equal to: x * UdpNmMsgCycleTime, where n denotes the number of NM PACKET cycle times in the Ready Sleep State before transition into the Bus-Sleep Mode is initiated. The value of n decremented by one determines the amount of lost NM packets that can be tolerated by the coordination algorithm.",
+                "minimum": 0.002,
+                "maximum": 65.535
+              },
+              "UdpNmWaitBusSleepTime": {
+                "type": "number",
+                "description": "Timeout for bus calm down phase. It denotes the time in [s] how long the NM shall stay in the Prepare Bus-Sleep Mode before transition into Bus-Sleep Mode shall take place. It shall be equal for all nodes in the cluster. It shall be long enough to empty all Tx-buffer empty.",
+                "minimum": 0.001,
+                "maximum": 65.535
+              },
+              "UdpNmPduCbvPosition": {
+                "type": "string",
+                "description": "Defines the position of the control bit vector within the NM PACKET. The value of the parameter represents the location of the control bit vector in the NM PACKET (UDPNM_PDU_BYTE_0 means byte 0, UDPNM_PDU_BYTE_1 means byte 1, UDPNM_PDU_OFF means the control bit vector is not part of the NM PACKET) See also UdpNmPduNidPosition if (UdpNmPduCbvPosition != UDPNM_PDU_OFF && UdpNmPduNidPosition != UDPNM_PDU_OFF) then UdpNmPduCbvPosition != UdpNmPduNidPosition if (UdpNmPduCbvPosition != UDPNM_PDU_OFF && UdpNmPduNidPosition == UDPNM_PDU_OFF) then UdpNmPduCbvPosition = UDPNM_PDU_BYTE0",
+                "enum": [
+                  "UDPNM_PDU_BYTE_0",
+                  "UDPNM_PDU_BYTE_1",
+                  "UDPNM_PDU_OFF"
+                ]
+              },
+              "UdpNmPduNidPosition": {
+                "type": "string",
+                "description": "Defines the position of the source node identifier within the NM PACKET. ImplementationType: UdpNm_PduPositionType The value of the parameter represents the location of the source node identifier in the NM PACKET (UDPNM_PDU_BYTE_0 means byte 0, UDPNM_PDU_BYTE_1 means byte 1, UDPNM_PDU_OFF means source node identifier is not part of the NM PACKET) See also UdpNmPduCbvPosition if (UdpNmPduNidPosition!= UDPNM_PDU_OFF && UdpNmPduCbvPosition != UDPNM_PDU_OFF) then UdpNmPduNidPosition != UdpNmPduCbvPosition if (UdpNmPduNidPosition != UDPNM_PDU_OFF && UdpNmPduCbvPosition == UDPNM_PDU_OFF) then UdpNmPduNidPosition = UDPNM_PDU_BYTE0",
+                "enum": [
+                  "UDPNM_PDU_BYTE_0",
+                  "UDPNM_PDU_BYTE_1",
+                  "UDPNM_PDU_OFF"
+                ]
+              },
+              "UdpNmComMNetworkHandleRef": {
+                "type": "string",
+                "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "UdpNmRxPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "UdpNmRxPduId": {
+                      "type": "integer",
+                      "description": "ID of the RxPdu that will be used by a RxIndication of the lower layer.",
+                      "minimum": 0,
+                      "maximum": 4294967296
+                    },
+                    "UdpNmRxPduRef": {
+                      "type": "string",
+                      "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the UdpNm module to derive the PDU Id.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container describes the UdpNm RX PDU's.",
+                  "required": [
+                    "UdpNmRxPduId",
+                    "UdpNmRxPduRef"
+                  ]
+                }
+              },
+              "UdpNmTxPdu": {
+                "type": "object",
+                "properties": {
+                  "UdpNmTxConfirmationPduId": {
+                    "type": "integer",
+                    "description": "Id of the TxPdu that will be used by a TxConfirmation from the lower layer.",
+                    "minimum": 0,
+                    "maximum": 4294967296
+                  },
+                  "UdpNmTxPduRef": {
+                    "type": "string",
+                    "description": "The reference to a PDU in the global PDU structure described in the AUTOSAR ECU Configuration Specification. This reference will be used by the UdpNm module to derive the PDU Id.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container describes the UdpNm TX PDU's.",
+                "required": [
+                  "UdpNmTxConfirmationPduId",
+                  "UdpNmTxPduRef"
+                ]
+              },
+              "UdpNmUserDataTxPdu": {
+                "type": "object",
+                "properties": {
+                  "UdpNmTxUserDataPduId": {
+                    "type": "integer",
+                    "description": "This parameter defines the Handle ID of the NM User Data I-PDU.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "UdpNmTxUserDataPduRef": {
+                    "type": "string",
+                    "description": "Reference to the NM User Data I-PDU in the global PDU collection.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Preprocessor switch for enabling the Tx path of Com User Data. Use case: Setting of NMUserData via SWC.",
+                "required": [
+                  "UdpNmTxUserDataPduId",
+                  "UdpNmTxUserDataPduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the channel-specific configuration parameters of the UdpNm.",
+            "required": [
+              "UdpNmCarWakeUpRxEnabled",
+              "UdpNmComMNetworkHandleRef",
+              "UdpNmImmediateNmTransmissions",
+              "UdpNmMainFunctionPeriod",
+              "UdpNmMsgCycleOffset",
+              "UdpNmMsgCycleTime",
+              "UdpNmNodeDetectionEnabled",
+              "UdpNmNodeIdEnabled",
+              "UdpNmPduCbvPosition",
+              "UdpNmPduNidPosition",
+              "UdpNmRemoteSleepIndTime",
+              "UdpNmRepeatMessageTime",
+              "UdpNmRepeatMsgIndEnabled",
+              "UdpNmRxPdu",
+              "UdpNmStayInPbsEnabled",
+              "UdpNmTimeoutTime"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all global configuration parameters of UDP NM. The parameters and the parameters of the sub containers shall be mapped to the C data type UdpNm_ConfigType (for parameters where it is possible) which is passed to the UdpNm_Init function.",
+      "required": [
+        "UdpNmBusSynchronizationEnabled",
+        "UdpNmChannelConfig",
+        "UdpNmComControlEnabled",
+        "UdpNmComUserDataSupport",
+        "UdpNmCoordinatorSyncSupport",
+        "UdpNmDevErrorDetect",
+        "UdpNmDynamicPncToChannelMappingSupport",
+        "UdpNmImmediateRestartEnabled",
+        "UdpNmNumberOfChannels",
+        "UdpNmPassiveModeEnabled",
+        "UdpNmPduRxIndicationEnabled",
+        "UdpNmRemoteSleepIndEnabled",
+        "UdpNmStateChangeIndEnabled",
+        "UdpNmUserDataEnabled",
+        "UdpNmVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the UdpNm module.",
+  "required": [
+    "UdpNmGlobalConfig"
+  ]
+}

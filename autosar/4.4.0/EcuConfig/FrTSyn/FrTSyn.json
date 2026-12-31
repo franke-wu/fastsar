@@ -1,0 +1,436 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrTSynGeneral": {
+      "type": "object",
+      "properties": {
+        "FrTSynDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "FrTSynEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "FrTSynTimeValidationSupport": {
+          "type": "boolean",
+          "description": "Switches support for Time Validation on or off. * true: Time Validation is enabled. * false:Time Validation is disabled.",
+          "default": false
+        },
+        "FrTSynVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API (FrTSyn_GetVersionInfo). True: version information API activated False: version information API deactivated.",
+          "default": false
+        },
+        "FrTSynMainFunctionPeriod": {
+          "type": "number",
+          "description": "Schedule period of the main function FrTSyn_MainFunction. Unit: [s].",
+          "minimum": 0
+        },
+        "FrTSynSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_TSYN_FR_FRESHNESS_NOT_AVAILABLE": {
+              "type": "string",
+              "description": "FV not available from FVM. Context data provides the respective domain ID.",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_TSYN_FR_ICV_GENERATION_FAILED": {
+              "type": "string",
+              "description": "ICV generation for SYNC message failed. Context data provides the respective domain ID",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_TSYN_FR_ICV_VERIFICATION_FAILED": {
+              "type": "string",
+              "description": "ICV verification for SYNC message failed. Context data provides the respective domain ID.",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the FrTSyn module shall report to the IdsM in case the coresponding security related event occurs (and if FrTSynEnableSecurityEventReporting is set to true). The standardized security events in this container can be extended by vendor-specific security events."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general parameters of the Flexray-specific Synchronized Time-base Manager",
+      "required": [
+        "FrTSynDevErrorDetect",
+        "FrTSynEnableSecurityEventReporting",
+        "FrTSynMainFunctionPeriod",
+        "FrTSynTimeValidationSupport",
+        "FrTSynVersionInfoApi"
+      ]
+    },
+    "FrTSynGlobalTimeDomain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FrTSynEnableTimeValidation": {
+            "type": "boolean",
+            "description": "Enables/disables time recording for Time Validation for a specific Time Domain."
+          },
+          "FrTSynGlobalTimeDomainId": {
+            "type": "integer",
+            "description": "The global time domain ID.",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "FrTSynGlobalTimeNetworkSegmentId": {
+            "type": "integer",
+            "description": "This represents the numerical identifier of the network on system level scope where this Global Time has been communicated on.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "FrTSynSynchronizedTimeBaseRef": {
+            "type": "string",
+            "description": "Mandatory reference to the required synchronized time-base.",
+            "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+            }
+          },
+          "FrTSynGlobalTimeMaster": {
+            "type": "object",
+            "properties": {
+              "FrTSynCyclicMsgResumeTime": {
+                "type": "number",
+                "description": "Defines the time where the 1st regular cycle time based message transmission takes place, after an immediate transmission before. Unit: seconds",
+                "minimum": 0
+              },
+              "FrTSynGlobalTimeDebounceTime": {
+                "type": "number",
+                "description": "This represents the configuration of a TX debounce time for SYNC messages compared to a message before with the same PDU. Unit: seconds",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "FrTSynGlobalTimeTxPeriod": {
+                "type": "number",
+                "description": "This represents the TX period. Unit: seconds",
+                "minimum": 0
+              },
+              "FrTSynGlobalTimeTxCrcSecured": {
+                "type": "string",
+                "description": "This represents the configuration of whether or not CRC is supported.",
+                "enum": [
+                  "CRC_NOT_SUPPORTED",
+                  "CRC_SUPPORTED"
+                ]
+              },
+              "FrTSynGlobalTimeTxIcvSecured": {
+                "type": "string",
+                "description": "This parameter controls whether or not ICV generation shall be supported.",
+                "enum": [
+                  "ICV_NOT_SUPPORTED",
+                  "ICV_SUPPORTED"
+                ]
+              },
+              "FrTSynImmediateTimeSync": {
+                "type": "boolean",
+                "description": "Enables/Disables the cyclic polling of StbM_GetTimeBaseUpdateCounter() within FrTSyn_MainFunction()."
+              },
+              "FrTSynGlobalTimeMasterPdu": {
+                "type": "object",
+                "properties": {
+                  "FrTSynGlobalTimeMasterHandleId": {
+                    "type": "integer",
+                    "description": "This represents the handle ID of the PDU that contains the global time information.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrTSynGlobalTimePduRef": {
+                    "type": "string",
+                    "description": "This represents the reference to the Pdu taken to transmit the global time information. The global time master of a global time domain acts as the sender of the Pdu while all the time slaves are supposed to receive the Pdu.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container carries all properties required to configure the PDU sent by the global time master for the given global time domain.",
+                "required": [
+                  "FrTSynGlobalTimeMasterHandleId",
+                  "FrTSynGlobalTimePduRef"
+                ]
+              },
+              "FrTSynGlobalTimeTxIcvGeneration": {
+                "type": "object",
+                "properties": {
+                  "FrTSynIcvGenerationBase": {
+                    "type": "string",
+                    "description": "Symmetric or asymmetric cryptography selection for the ICV generation",
+                    "enum": [
+                      "ICV_MAC",
+                      "ICV_SIGNATURE"
+                    ]
+                  },
+                  "FrTSynIcvGenerationTimeout": {
+                    "type": "number",
+                    "description": "Timeout of ICV generation (respective CSM job completion in asynchronous behavior). A value of 0 disables the ICV timeout monitoring. Unit: Seconds",
+                    "minimum": 0
+                  },
+                  "FrTSynIcvTxLength": {
+                    "type": "integer",
+                    "description": "Length of ICV to be transmitted within Sync Message on the bus.",
+                    "minimum": 0,
+                    "maximum": 236
+                  },
+                  "FrTSynTxAuthenticationBuildAttempts": {
+                    "type": "integer",
+                    "description": "This parameter specifies the number of authentication build attempts that are to be carried out when the generation of the ICV failed for a given SYNC message. If zero is set, then only one ICV generation attempt is done.",
+                    "minimum": 0,
+                    "maximum": 65535,
+                    "default": 0
+                  },
+                  "FrTSynIcvGenerationFvIdRef": {
+                    "type": "string",
+                    "description": "This represents the reference to the FV taken to generate the ICV generation.",
+                    "$data": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue"
+                    }
+                  },
+                  "FrTSynIcvGenerationJobRef": {
+                    "type": "string",
+                    "description": "This represents the reference to the CSM job to fetch the CSM job ID.",
+                    "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container collects configuration that shall be used for ICV generation.",
+                "required": [
+                  "FrTSynIcvGenerationBase",
+                  "FrTSynIcvGenerationJobRef",
+                  "FrTSynIcvGenerationTimeout",
+                  "FrTSynIcvTxLength",
+                  "FrTSynTxAuthenticationBuildAttempts"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of the global time master. Each global time domain is required to have exactly one global time master. This master may or may not exist on the configured ECU.",
+            "required": [
+              "FrTSynCyclicMsgResumeTime",
+              "FrTSynGlobalTimeDebounceTime",
+              "FrTSynGlobalTimeMasterPdu",
+              "FrTSynGlobalTimeTxCrcSecured",
+              "FrTSynGlobalTimeTxIcvSecured",
+              "FrTSynGlobalTimeTxPeriod",
+              "FrTSynImmediateTimeSync"
+            ]
+          },
+          "FrTSynGlobalTimeSlave": {
+            "type": "object",
+            "properties": {
+              "FrTSynGlobalTimeSequenceCounterHysteresis": {
+                "type": "integer",
+                "description": "FrTSynGlobalTimeSequenceCounterHysteresis specifies the number of consecutive valid SYNC messages that are required by the Time Slave while being in Timeout state until a Time Tuple is forwarded to the StbM.",
+                "minimum": 0,
+                "maximum": 15,
+                "default": 0
+              },
+              "FrTSynGlobalTimeSequenceCounterJumpWidth": {
+                "type": "integer",
+                "description": "The SequenceCounterJumpWidth specifies the maximum allowed gap of the Sequence Counter between two SYNC messages.",
+                "minimum": 0,
+                "maximum": 15,
+                "default": 0
+              },
+              "FrTSynRxCrcValidated": {
+                "type": "string",
+                "description": "This parameter controls whether or not CRC validation shall be supported.",
+                "enum": [
+                  "CRC_IGNORED",
+                  "CRC_NOT_VALIDATED",
+                  "CRC_OPTIONAL",
+                  "CRC_VALIDATED"
+                ]
+              },
+              "FrTSynRxIcvVerificationType": {
+                "type": "string",
+                "description": "This parameter controls whether or not ICV verification shall be supported.",
+                "enum": [
+                  "ICV_IGNORED",
+                  "ICV_NOT_VERIFIED",
+                  "ICV_OPTIONAL",
+                  "ICV_VERIFIED"
+                ]
+              },
+              "FrTSynGlobalTimeRxIcvVerification": {
+                "type": "object",
+                "properties": {
+                  "FrTSynIcvRxLength": {
+                    "type": "integer",
+                    "description": "Length of ICV to be used for verification of received ICV within Sync Message.",
+                    "minimum": 0,
+                    "maximum": 236
+                  },
+                  "FrTSynIcvVerificationAttempts": {
+                    "type": "integer",
+                    "description": "This parameter specifies the number of ICV verification attempts that are to be carried out when the verification of the ICV failed for a given secured SYNC message. If zero is set, then only one ICV verification attempt is done.",
+                    "minimum": 0,
+                    "maximum": 65535,
+                    "default": 0
+                  },
+                  "FrTSynRxAuthenticationBuildAttempts": {
+                    "type": "integer",
+                    "description": "This parameter specifies the number of authentication build attempts that are to be carried out when the verification of the ICV failed for a given SYNC message. If zero is set, then only one ICV verification attempt is done.",
+                    "minimum": 0,
+                    "maximum": 65535,
+                    "default": 0
+                  },
+                  "FrTSynIcvVerificationBase": {
+                    "type": "string",
+                    "description": "Symmetric or asymmetric cryptography selection for the ICV verification.",
+                    "enum": [
+                      "ICV_MAC",
+                      "ICV_SIGNATURE"
+                    ]
+                  },
+                  "FrTSynIcvVerificationTimeout": {
+                    "type": "number",
+                    "description": "Timeout of ICV verification (respective CSM job completion in asynchronous behaviour). A value of 0 disables the ICV timeout monitoring. Unit: Seconds",
+                    "minimum": 0
+                  },
+                  "FrTSynIcvVerificationFvIdRef": {
+                    "type": "string",
+                    "description": "This represents the reference to the FV taken to generate the ICV generation.",
+                    "$data": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue"
+                    }
+                  },
+                  "FrTSynIcvVerificationJobRef": {
+                    "type": "string",
+                    "description": "This represents the reference to the CSM job to fetch the CSM job ID.",
+                    "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container collects configuration required for ICV verification.",
+                "required": [
+                  "FrTSynIcvRxLength",
+                  "FrTSynIcvVerificationAttempts",
+                  "FrTSynIcvVerificationBase",
+                  "FrTSynIcvVerificationJobRef",
+                  "FrTSynIcvVerificationTimeout",
+                  "FrTSynRxAuthenticationBuildAttempts"
+                ]
+              },
+              "FrTSynGlobalTimeSlavePdu": {
+                "type": "object",
+                "properties": {
+                  "FrTSynGlobalTimeSlaveHandleId": {
+                    "type": "integer",
+                    "description": "This represents the handle ID of the PDU that contains the global time information.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrTSynGlobalTimePduRef": {
+                    "type": "string",
+                    "description": "This represents the reference to the Pdu taken to transmit the global time information. The global time master of a global time domain acts as the sender of the Pdu while all the time slaves are supposed to receive the Pdu.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container carries all properties required to configure the PDU received by the time slave for the given global time domain. Supported MetaData entry: TIMETUPLE_TYPE_PTR",
+                "required": [
+                  "FrTSynGlobalTimePduRef",
+                  "FrTSynGlobalTimeSlaveHandleId"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This represents the time slave for the enclosing global time domain.",
+            "required": [
+              "FrTSynGlobalTimeSequenceCounterHysteresis",
+              "FrTSynGlobalTimeSequenceCounterJumpWidth",
+              "FrTSynGlobalTimeSlavePdu",
+              "FrTSynRxCrcValidated",
+              "FrTSynRxIcvVerificationType"
+            ]
+          },
+          "FrTSynGlobalTimeSyncDataIDList": {
+            "type": "object",
+            "properties": {
+              "FrTSynGlobalTimeSyncDataIDListElement": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrTSynGlobalTimeSyncDataIDListIndex": {
+                      "type": "integer",
+                      "description": "Index of the DataIDList for SYNC messages ensures the identification of data elements due to CRC calculation and message authentication process.",
+                      "minimum": 0,
+                      "maximum": 15
+                    },
+                    "FrTSynGlobalTimeSyncDataIDListValue": {
+                      "type": "integer",
+                      "description": "Value of the DataIDList for SYNC messages ensures the identification of data elements due to CRC calculation and message authentication process.",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Element of the DataIDList for SYNC messages ensures the identification of data elements due to CRC calculation and message authentication process.",
+                  "required": [
+                    "FrTSynGlobalTimeSyncDataIDListIndex",
+                    "FrTSynGlobalTimeSyncDataIDListValue"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "The DataIDList for SYNC messages ensures the identification of data elements due to CRC calculation and message authentication process.",
+            "required": [
+              "FrTSynGlobalTimeSyncDataIDListElement"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "This represents the existence of a global time domain on Flexray. The FrTSyn module can administrate several global time domains at the same time that in itself form a hierarchy of domains and sub-domains. If the FrTSyn exists it is assumed that at least one global time domain exists.",
+        "required": [
+          "FrTSynGlobalTimeDomainId",
+          "FrTSynSynchronizedTimeBaseRef"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "This represents the specific configuration variant for the TSyn on Flexray.",
+  "required": [
+    "FrTSynGeneral",
+    "FrTSynGlobalTimeDomain"
+  ]
+}

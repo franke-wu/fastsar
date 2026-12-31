@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinGeneral": {
+      "type": "object",
+      "properties": {
+        "LinDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF."
+        },
+        "LinVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the Lin_GetVersionInfo function ON or OFF."
+        },
+        "LinIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "LinTimeoutDuration": {
+          "type": "integer",
+          "description": "Specifies the maximum number of loops for blocking function until a timeout is raised in short term wait loops",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the parameters related to each LIN Driver Unit.",
+      "required": [
+        "LinDevErrorDetect",
+        "LinIndex",
+        "LinTimeoutDuration",
+        "LinVersionInfoApi"
+      ]
+    },
+    "LinGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "LinChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinChannelBaudRate": {
+                "type": "integer",
+                "description": "Specifies the baud rate of the LIN channel",
+                "minimum": 1000,
+                "maximum": 20000
+              },
+              "LinChannelId": {
+                "type": "integer",
+                "description": "Identifies the LIN channel. Replaces LIN_CHANNEL_INDEX_NAME from the LIN SWS.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinChannelWakeupSupport": {
+                "type": "boolean",
+                "description": "Specifies if the LIN hardware channel supports wake up functionality"
+              },
+              "LinClockRef": {
+                "type": "string",
+                "description": "Reference to the LIN clock source configuration, which is set in the MCU driver configuration.",
+                "$data": "/AUTOSAR/EcucDefs/Mcu/McuModuleConfiguration/McuClockSettingConfig/McuClockReferencePoint"
+              },
+              "LinChannelEcuMWakeupSource": {
+                "type": "string",
+                "description": "This parameter contains a reference to the Wakeup Source for this controller as defined in the ECU State Manager."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) of the LIN Controller(s).",
+            "required": [
+              "LinChannelBaudRate",
+              "LinChannelId",
+              "LinChannelWakeupSupport",
+              "LinClockRef"
+            ]
+          }
+        },
+        "LinDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "LIN_E_TIMEOUT": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued when the error \"Timeout caused by hardware error\" has occured. If the reference is not configured the error shall be reported as DET error."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_ReportErrorStatus API in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId value. The standardized errors are provided in the container and can be extended by vendor specific error references."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameter of the Lin driver. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exit once per configuration set.",
+      "required": [
+        "LinChannel"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Lin (LIN driver) module.",
+  "required": [
+    "LinGeneral",
+    "LinGlobalConfig"
+  ]
+}

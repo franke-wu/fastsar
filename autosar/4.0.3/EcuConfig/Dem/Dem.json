@@ -1,0 +1,1287 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "DemConfigSet": {
+      "type": "object",
+      "properties": {
+        "DemDTCClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemDTCFunctionalUnit": {
+                "type": "integer",
+                "description": "DTCFuncitonalUnit is a 1-byte value which identifies the corresponding basic vehicle / system function which reports the DTC. This parameter is necessary for the report of severity informations.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "DemObdDTC": {
+                "type": "integer",
+                "description": "Unique Diagnostic Trouble Code value for OBD",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "DemUdsDTC": {
+                "type": "integer",
+                "description": "Unique Diagnostic Trouble Code value for UDS",
+                "minimum": 1,
+                "maximum": 16777214
+              },
+              "DemDTCSeverity": {
+                "type": "string",
+                "description": "DTC severity",
+                "enum": [
+                  "DEM_DTC_SEV_CHECK_AT_NEXT_HALT",
+                  "DEM_DTC_SEV_IMMEDIATELY",
+                  "DEM_DTC_SEV_MAINTENANCE_ONLY",
+                  "DEM_DTC_SEV_NO_SEVERITY"
+                ]
+              },
+              "DemImmediateNvStorage": {
+                "type": "boolean",
+                "description": "Switch to enable immediate storage triggering of an according event memory entriy persistently to NVRAM."
+              },
+              "DemCallbackInitMForF": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DemCallbackInitMForFFnc": {
+                      "type": "string",
+                      "description": "Function name of prototype \"InitMonitorForFunction\"."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The presence of this container indicates, that the Dem has access to an \"InitMonitorForFunction\" callback, which the Dem will call to initialize a monitor."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for DTCClass.",
+            "required": [
+              "DemDTCFunctionalUnit",
+              "DemImmediateNvStorage"
+            ]
+          }
+        },
+        "DemEventParameter": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemEventId": {
+                "type": "integer",
+                "description": "Unique identifier of a diagnostic event.",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "DemMaxNumberFreezeFrameRecords": {
+                "type": "integer",
+                "description": "This parameter defines the number of according freeze frame records, which can maximal be stored for this event. Therefore all these freeze frame records have the same freeze frame class.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "DemEventKind": {
+                "type": "string",
+                "description": "This parameter is used to distinguish between SW-C and BSW events. SW-C events are reported by Dem_SetEventStatus API and BSW events are reported by Dem_ReportErrorStatus API.",
+                "enum": [
+                  "DEM_EVENT_KIND_BSW",
+                  "DEM_EVENT_KIND_SWC"
+                ]
+              },
+              "DemDTCClassRef": {
+                "type": "string",
+                "description": "This parameter defines the DTC configuration associated with the diagnostic event.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemDTCClass"
+              },
+              "DemExtendedDataClassRef": {
+                "type": "string",
+                "description": "This reference defines the link to an extended data class sampler.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemExtendedDataClass"
+              },
+              "DemFreezeFrameClassRef": {
+                "type": "string",
+                "description": "These references define the links to a freeze frame class sampler.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemFreezeFrameClass"
+              },
+              "DemFreezeFrameRecNumClassRef": {
+                "type": "string",
+                "description": "This parameter defines the list of dedicated freeze frame record numbers associated with the diagnostic event. These record numbers are assigned to the freeze frame records (instead of calculated record numbers).",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemFreezeFrameRecNumClass"
+              },
+              "DemCallbackClearEventAllowed": {
+                "type": "object",
+                "properties": {
+                  "DemCallbackClearEventAllowedFnc": {
+                    "type": "string",
+                    "description": "Function name of prototype \"ClearEventAllowed\"."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The presence of this container indicates that the Dem has access to a \"ClearEventAllowed\" callback."
+              },
+              "DemCallbackEventDataChanged": {
+                "type": "object",
+                "properties": {
+                  "DemCallbackEventDataChangedFnc": {
+                    "type": "string",
+                    "description": "Function name of prototype \"EventDataChanged\""
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The presence of this container indicates that the Dem has access to an \"EventDataChanged\" callback."
+              },
+              "DemCallbackEventStatusChanged": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DemCallbackEventStatusChangedFnc": {
+                      "type": "string",
+                      "description": "Function name of prototype \"EventStatusChanged\""
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The presence of this container indicates, that the Dem has access to an \"EventStatusChanged\" callback, which the Dem will call to notify other components about the change in the status of an event."
+                }
+              },
+              "DemCallbackInitMForE": {
+                "type": "object",
+                "properties": {
+                  "DemCallbackInitMForEFnc": {
+                    "type": "string",
+                    "description": "Function name of prototype \"InitMonitorForEvent\"."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The presence of this container indicates, that the Dem has access to an \"InitMonitorForEvent\" callback, which the Dem will call to initialize a monitor."
+              },
+              "DemEventClass": {
+                "type": "object",
+                "properties": {
+                  "DemAgingAllowed": {
+                    "type": "boolean",
+                    "description": "Switch to allow aging/unlearning of the event or not."
+                  },
+                  "DemConsiderPtoStatus": {
+                    "type": "boolean",
+                    "description": "This parameter is TRUE, when the event is affected by the Dem PTO handling."
+                  },
+                  "DemFFPrestorageSupported": {
+                    "type": "boolean",
+                    "description": "If this parameter is set to true, then the Prestorage of FreezeFrames is supported by the assigned event. This parameter is useful to calculate the buffer size."
+                  },
+                  "DemAgingCycleCounterThreshold": {
+                    "type": "integer",
+                    "description": "Number ot aging cycles needed to unlearn/delete the event.",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "DemEventFailureCycleCounterThreshold": {
+                    "type": "integer",
+                    "description": "Defines the number of failure cycles for the event based fault confirmation.",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "DemEventPriority": {
+                    "type": "integer",
+                    "description": "Priority of the event, in view of full event buffer.",
+                    "minimum": 1,
+                    "maximum": 256
+                  },
+                  "DemEventDestination": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "The event destination assigns events to none, one or multiple origins.",
+                      "enum": [
+                        "DEM_DTC_ORIGIN_MIRROR_MEMORY",
+                        "DEM_DTC_ORIGIN_PRIMARY_MEMORY",
+                        "DEM_DTC_ORIGIN_SECONDARY_MEMORY"
+                      ]
+                    }
+                  },
+                  "DemEventOBDReadinessGroup": {
+                    "type": "string",
+                    "description": "This parameter specifies the Event OBD Readiness group for PID $01 and PID $41 computation.",
+                    "enum": [
+                      "DEM_OBD_RDY_AC",
+                      "DEM_OBD_RDY_BOOSTPR",
+                      "DEM_OBD_RDY_CAT",
+                      "DEM_OBD_RDY_CMPRCMPT",
+                      "DEM_OBD_RDY_EGSENS",
+                      "DEM_OBD_RDY_ERG",
+                      "DEM_OBD_RDY_EVAP",
+                      "DEM_OBD_RDY_FLSYS",
+                      "DEM_OBD_RDY_HCCAT",
+                      "DEM_OBD_RDY_HTCAT",
+                      "DEM_OBD_RDY_MISF",
+                      "DEM_OBD_RDY_NONE",
+                      "DEM_OBD_RDY_NOXCAT",
+                      "DEM_OBD_RDY_O2SENS",
+                      "DEM_OBD_RDY_O2SENSHT",
+                      "DEM_OBD_RDY_PMFLT",
+                      "DEM_OBD_RDY_SECAIR"
+                    ]
+                  },
+                  "DemEventSignificance": {
+                    "type": "string",
+                    "description": "Significance of the event, which indicates additional information concerning fault classification and resolution.",
+                    "enum": [
+                      "DEM_EVENT_SIGNIFICANCE_FAULT",
+                      "DEM_EVENT_SIGNIFICANCE_OCCURRENCE"
+                    ]
+                  },
+                  "DemAgingCycleRef": {
+                    "type": "string",
+                    "description": "Reference to the cycle which is triggering the aging of the event. This can either be the same as the operation cycle of the event, or a separate aging cycle reported via API Dem_SetAgingCycleState. If external aging is configured (refer to DemAgingCycleCounterProcessing), this parameter is not used."
+                  },
+                  "DemEnableConditionGroupRef": {
+                    "type": "string",
+                    "description": "References an enable condition group.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemEnableConditionGroup"
+                  },
+                  "DemEventFailureCycleRef": {
+                    "type": "string",
+                    "description": "Kind of failure cycle for the event based fault confirmation.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemOperationCycle"
+                  },
+                  "DemOperationCycleRef": {
+                    "type": "string",
+                    "description": "Kind of operation cycle for the event (e.g. power cycle, driving cycle, ...)",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemOperationCycle"
+                  },
+                  "DemStorageConditionGroupRef": {
+                    "type": "string",
+                    "description": "References a storage condition group.",
+                    "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemStorageConditionGroup"
+                  },
+                  "DemDebounceAlgorithmClass": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false,
+                    "description": "Debounce algorithm class: counter based, time based, or monitor internal.",
+                    "oneOf": [
+                      {
+                        "title": "DemDebounceCounterBased",
+                        "type": "object",
+                        "properties": {
+                          "DemDebounceCounterDecrementStepSize": {
+                            "type": "integer",
+                            "description": "Defines the step size for decrementation of the internal fault detection counter (PREPASSED).",
+                            "minimum": 0,
+                            "maximum": 32768
+                          },
+                          "DemDebounceCounterFailedThreshold": {
+                            "type": "integer",
+                            "description": "Defines the value of the internal fault detection counter, which indicates the failed status.",
+                            "minimum": 0,
+                            "maximum": 32767
+                          },
+                          "DemDebounceCounterIncrementStepSize": {
+                            "type": "integer",
+                            "description": "Defines the step size for incrementation of the internal fault detection counter (PREFAILED).",
+                            "minimum": 0,
+                            "maximum": 32767
+                          },
+                          "DemDebounceCounterJumpDownValue": {
+                            "type": "integer",
+                            "description": "Jump-Down value of the internal fault detection counter.",
+                            "minimum": -32768,
+                            "maximum": 32767
+                          },
+                          "DemDebounceCounterJumpUpValue": {
+                            "type": "integer",
+                            "description": "Jump-Up value of the internal fault detection counter.",
+                            "minimum": -32768,
+                            "maximum": 32767
+                          },
+                          "DemDebounceCounterPassedThreshold": {
+                            "type": "integer",
+                            "description": "Defines the value of the internal fault detection counter, which indicates the passed status.",
+                            "minimum": -32768,
+                            "maximum": 0
+                          },
+                          "DemDebounceCounterJumpDown": {
+                            "type": "boolean",
+                            "description": "Switch for the activation of Jump-Down."
+                          },
+                          "DemDebounceCounterJumpUp": {
+                            "type": "boolean",
+                            "description": "Switch for the activation of Jump-Up."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container contains the configuration (parameters) for counter based debouncing.",
+                        "required": [
+                          "DemDebounceCounterDecrementStepSize",
+                          "DemDebounceCounterFailedThreshold",
+                          "DemDebounceCounterIncrementStepSize",
+                          "DemDebounceCounterJumpDown",
+                          "DemDebounceCounterJumpDownValue",
+                          "DemDebounceCounterJumpUp",
+                          "DemDebounceCounterJumpUpValue",
+                          "DemDebounceCounterPassedThreshold"
+                        ]
+                      },
+                      {
+                        "title": "DemDebounceMonitorInternal",
+                        "type": "object",
+                        "properties": {
+                          "DemCallbackGetFDC": {
+                            "type": "object",
+                            "properties": {
+                              "DemCallbackGetFDCFnc": {
+                                "type": "string",
+                                "description": "Function name of prototype \"GetFaultDetectionCounter\"."
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "The presence of this container indicates, that the Dem has access to a \"GetFaultDetectionCounter\" callback, which the Dem will call to obtain the value of the fault detection counter."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container contains the configuration (parameters) for monitor internal debouncing.",
+                        "required": [
+                          "DemCallbackGetFDC"
+                        ]
+                      },
+                      {
+                        "title": "DemDebounceTimeBase",
+                        "type": "object",
+                        "properties": {
+                          "DemDebounceTimeFailedThreshold": {
+                            "type": "number",
+                            "description": "Defines the time out duration for \"Event Failed\" qualification.",
+                            "minimum": 0,
+                            "maximum": 3600
+                          },
+                          "DemDebounceTimePassedThreshold": {
+                            "type": "number",
+                            "description": "Defines the time out duration for \"Event Passed\" qualification.",
+                            "minimum": 0,
+                            "maximum": 3600
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container contains the configuration (parameters) for time based debouncing.",
+                        "required": [
+                          "DemDebounceTimeFailedThreshold",
+                          "DemDebounceTimePassedThreshold"
+                        ]
+                      }
+                    ]
+                  },
+                  "DemIndicatorAttribute": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "DemIndicatorBehaviour": {
+                          "type": "string",
+                          "description": "Behaviour of the linked indicator",
+                          "enum": [
+                            "DEM_INDICATOR_BLINKING",
+                            "DEM_INDICATOR_BLINK_CONT",
+                            "DEM_INDICATOR_CONTINUOUS"
+                          ]
+                        },
+                        "DemIndicatorFailureCycleSource": {
+                          "type": "string",
+                          "description": "This parameter defines, which failure cycle is used for the WarningIndicatorOnCriteria handling.",
+                          "enum": [
+                            "DEM_FAILURE_CYCLE_EVENT",
+                            "DEM_FAILURE_CYCLE_INDICATOR"
+                          ]
+                        },
+                        "DemIndicatorFailureCycleCounterThreshold": {
+                          "type": "integer",
+                          "description": "Defines the number of failure cycles for the WarningIndicatorOnCriteria.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DemIndicatorHealingCycleCounterThreshold": {
+                          "type": "integer",
+                          "description": "Defines the number of healing cycles for the WarningIndicatorOffCriteria.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "DemIndicatorFailureCycleRef": {
+                          "type": "string",
+                          "description": "Kind of failure cycle for the indicator controlled by the according event used for the WarningIndicatorOnCriteria.",
+                          "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemOperationCycle"
+                        },
+                        "DemIndicatorHealingCycleRef": {
+                          "type": "string",
+                          "description": "Kind of healing cycle for the indicator controlled by the according event used for the WarningIndicatorOffCriteria.",
+                          "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemOperationCycle"
+                        },
+                        "DemIndicatorRef": {
+                          "type": "string",
+                          "description": "Reference to the used indicator.",
+                          "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemIndicator"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the event specific configuration of Indicators.",
+                      "required": [
+                        "DemIndicatorBehaviour",
+                        "DemIndicatorFailureCycleSource",
+                        "DemIndicatorHealingCycleCounterThreshold",
+                        "DemIndicatorHealingCycleRef",
+                        "DemIndicatorRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuaration (parameters) for EventClass",
+                "required": [
+                  "DemAgingAllowed",
+                  "DemConsiderPtoStatus",
+                  "DemDebounceAlgorithmClass",
+                  "DemEventOBDReadinessGroup",
+                  "DemEventPriority",
+                  "DemFFPrestorageSupported",
+                  "DemOperationCycleRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuaration (parameters) for events.",
+            "required": [
+              "DemEventClass",
+              "DemEventId",
+              "DemEventKind",
+              "DemFreezeFrameRecNumClassRef",
+              "DemMaxNumberFreezeFrameRecords"
+            ]
+          }
+        },
+        "DemPidClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemPidIdentifier": {
+                "type": "integer",
+                "description": "identifier of the PID",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "DemPidDataElement": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "DemPidDataElementClassRef": {
+                      "type": "string",
+                      "description": "This reference contains the link to a data element class."
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container contains the different data elements contained in the specific PID.",
+                  "required": [
+                    "DemPidDataElementClassRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the different PIDs for the single global OBD relevant freeze frame class. It is assembled out of one or several data elements.",
+            "required": [
+              "DemPidDataElement",
+              "DemPidIdentifier"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the Dem module supporting multiple configuration sets. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exist once per configuration set.",
+      "required": [
+        "DemEventParameter"
+      ]
+    },
+    "DemGeneral": {
+      "type": "object",
+      "properties": {
+        "DemAgingCycleCounterProcessing": {
+          "type": "string",
+          "description": "This configuration switch defines, whether the aging counter is calculated Dem-internally or provided via Dem_SetAgingCycleCounterValue.",
+          "enum": [
+            "DEM_PROCESS_AGINGCTR_EXTERN",
+            "DEM_PROCESS_AGINGCTR_INTERN"
+          ]
+        },
+        "DemClearDTCBehavior": {
+          "type": "string",
+          "description": "Defines the clearing process of diagnostic information for volatile and non-volatile memory and the positive response handling for the Dcm module.",
+          "enum": [
+            "DEM_CLRRESP_NONVOLATILE_FINISH",
+            "DEM_CLRRESP_NONVOLATILE_TRIGGER",
+            "DEM_CLRRESP_VOLATILE"
+          ]
+        },
+        "DemEventCombinationSupport": {
+          "type": "string",
+          "description": "This parameter defines the type of event combination supported by the Dem.",
+          "enum": [
+            "DEM_EVCOMB_DISABLED",
+            "DEM_EVCOMB_TYPE1",
+            "DEM_EVCOMB_TYPE2"
+          ]
+        },
+        "DemExtendedDataCapture": {
+          "type": "string",
+          "description": "This parameter defines the point in time, when the extended data collection is done for the initial event memory entry.",
+          "enum": [
+            "DEM_TRIGGER_EVENT_MEMORY_STORAGE",
+            "DEM_TRIGGER_TESTFAILED"
+          ]
+        },
+        "DemFreezeFrameCapture": {
+          "type": "string",
+          "description": "This parameter defines the point in time, when the freeze frame data collection is done for the initial event memory entry.",
+          "enum": [
+            "DEM_TRIGGER_EVENT_MEMORY_STORAGE",
+            "DEM_TRIGGER_TESTFAILED"
+          ]
+        },
+        "DemOccurrenceCounterProcessing": {
+          "type": "string",
+          "description": "This configuration switch defines the consideration of the fault confirmation process for the occurrence counter. For OBD and mixed systems (OBD/non OBD, refer to DemOBDSupport) the fault confirmation process must not be considered.",
+          "enum": [
+            "DEM_PROCESS_OCCCTR_CDTC",
+            "DEM_PROCESS_OCCCTR_TF"
+          ]
+        },
+        "DemOperationCycleProcessing": {
+          "type": "string",
+          "description": "This configuration switch defines, whether the operation cycles are triggered by DEM_CYCLE_STATE_START or collecting an external counter value, which results in respective state changes.",
+          "enum": [
+            "DEM_PROCESS_OPCYC_COUNTER",
+            "DEM_PROCESS_OPCYC_STATE"
+          ]
+        },
+        "DemStatusBitHandlingTestFailedSinceLastClear": {
+          "type": "string",
+          "description": "This configuration switch defines, whether the aging and displacement mechanism shall be applied to the \"TestFailedSinceLastClear\" status bits.",
+          "enum": [
+            "DEM_STATUS_BIT_AGING_AND_DISPLACEMENT",
+            "DEM_STATUS_BIT_NORMAL"
+          ]
+        },
+        "DemTypeOfDTCSupported": {
+          "type": "string",
+          "description": "This parameter defines the format returned by Dem_GetTranslationType and does not relate to/influence the supported Dem functionality.",
+          "enum": [
+            "DEM_DTC_TRANSLATION_ISO11992_4",
+            "DEM_DTC_TRANSLATION_ISO14229_1",
+            "DEM_DTC_TRANSLATION_ISO15031_6",
+            "DEM_DTC_TRANSLATION_SAEJ1939_73"
+          ]
+        },
+        "DemTypeOfFreezeFrameRecordNumeration": {
+          "type": "string",
+          "description": "This parameter defines the type of assigning freeze frame record numbers for event-specific freeze frame records.",
+          "enum": [
+            "DEM_FF_RECNUM_CALCULATED",
+            "DEM_FF_RECNUM_CONFIGURED"
+          ]
+        },
+        "DemBswErrorBufferSize": {
+          "type": "integer",
+          "description": "Maximum number of elements in buffer for handling of BSW errors (ref. to Dem107).",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "DemDtcStatusAvailabilityMask": {
+          "type": "integer",
+          "description": "Mask for the supported DTC status bits by the Dem. This mask is used by UDS service 0x19.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "DemImmediateNvStorageLimit": {
+          "type": "integer",
+          "description": "This parameter defines the maximum number of occurrences, a specific event memory entry is allowed, to be stored in NVRAM immediately (refer to DemImmediateNvStorage).",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "DemMaxNumberEventEntryMirror": {
+          "type": "integer",
+          "description": "Maximum number of events which can be stored in the mirror memory",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "DemMaxNumberEventEntryPermanent": {
+          "type": "integer",
+          "description": "Maximum number of events which can be stored in the permanent memory.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "DemMaxNumberEventEntryPrimary": {
+          "type": "integer",
+          "description": "Maximum number of events which can be stored in the primary memory",
+          "minimum": 1,
+          "maximum": 255
+        },
+        "DemMaxNumberEventEntrySecondary": {
+          "type": "integer",
+          "description": "Maximum number of events which can be stored in the secondary memory",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "DemMaxNumberPrestoredFF": {
+          "type": "integer",
+          "description": "Defines the maximum number for prestored freeze frames.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "DemDTCSuppressionSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether support for DTC suppression is enabled or not."
+        },
+        "DemDebounceCounterBasedSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether support for counter based debouncing is enabled or not."
+        },
+        "DemDebounceTimeBasedSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether support for time based debouncing is enabled or not."
+        },
+        "DemDevErrorDetect": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the Development Error Detection and Notification."
+        },
+        "DemEnableConditionSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether support for enable conditions is enabled or not."
+        },
+        "DemEventDisplacementSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether support for event displacement is enabled or not."
+        },
+        "DemOBDSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines whether OBD is supported or not"
+        },
+        "DemOperationCycleStatusStorage": {
+          "type": "boolean",
+          "description": "Defines if the operation cycle state is available over the power cycle (stored non-volatile) or not."
+        },
+        "DemPTOSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether PTO support (and therefore PID $1E support) is enabled or not."
+        },
+        "DemStatusBitStorageTestFailed": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the permanent storage of the \"TestFailed\" status bits."
+        },
+        "DemStorageConditionSupport": {
+          "type": "boolean",
+          "description": "This configuration switch defines, whether support for storage conditions is enabled or not."
+        },
+        "DemTriggerDcmReports": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the notification to the Diagnostic Communication Manager for ROE processing."
+        },
+        "DemTriggerDltReports": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the notification to the Diagnostic Log and Trace."
+        },
+        "DemTriggerFiMReports": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the notification to the Funciton Inhibition Manager."
+        },
+        "DemTriggerMonitorInitBeforeClearOk": {
+          "type": "boolean",
+          "description": "Defines if the monitor re-initialization has to be triggered before or after the Dem module returns DEM_CLEAR_OK."
+        },
+        "DemVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API."
+        },
+        "DemHeaderFileInclusion": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Name of the header file(s) to be included by the Dem module containing the used C-callback declarations."
+          }
+        },
+        "DemTaskTime": {
+          "type": "number",
+          "description": "Allow to configure the time for the periodic cyclic task. Please note: This configuration value shall be equal to the value in the Basic Software Scheduler configuration of the RTE module.",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "DemMILIndicatorRef": {
+          "type": "string",
+          "description": "This parameter defines the indicator representing the MIL.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemIndicator"
+        },
+        "DemAgingCycle": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "Note that this container definition does not explicitly define a symbolic name parameter. Instead, the short name of the container will be used in the Ecu Configuration Description to specify the symbolic name of the aging cycle name. These aging cycles are reported via API Dem_SetAgingCycleState only."
+          }
+        },
+        "DemCallbackDTCStatusChanged": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemCallbackDTCStatusChangedFnc": {
+                "type": "string",
+                "description": "Function name of prototype \"DTCStatusChanged\"."
+              }
+            },
+            "additionalProperties": false,
+            "description": "The presence of this container indicates, that the Dem has access to a \"DTCStatusChanged\" callback, which the Dem will call to notify other components about the change in the status of a DTC."
+          }
+        },
+        "DemDidClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemDidIdentifier": {
+                "type": "integer",
+                "description": "Identifier of the Data ID.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "DemDidDataElementClassRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "This reference contains the link to a data element class."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for a data Id class. It is assembled out of one or several data elements.",
+            "required": [
+              "DemDidDataElementClassRef",
+              "DemDidIdentifier"
+            ]
+          }
+        },
+        "DemEnableCondition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemEnableConditionId": {
+                "type": "integer",
+                "description": "Defines a unique enable condition Id.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "DemEnableConditionStatus": {
+                "type": "boolean",
+                "description": "Defines the inital status for enable or disable of acceptance of event reports of a diagnostic event."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for enable conditions.",
+            "required": [
+              "DemEnableConditionId",
+              "DemEnableConditionStatus"
+            ]
+          }
+        },
+        "DemEnableConditionGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemEnableConditionRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "References an enable condition.",
+                  "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemEnableCondition"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for enable condition groups.",
+            "required": [
+              "DemEnableConditionRef"
+            ]
+          }
+        },
+        "DemExtendedDataClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemExtendedDataRecordClassRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "This reference contains the link to an extended data class record.",
+                  "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemExtendedDataRecordClass"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This class contains the combinations of extended data records for an extended data class.",
+            "required": [
+              "DemExtendedDataRecordClassRef"
+            ]
+          }
+        },
+        "DemExtendedDataRecordClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemExtendedDataRecordNumber": {
+                "type": "integer",
+                "description": "This configuration parameter specifies an unique identifier for an extended data record.",
+                "minimum": 0,
+                "maximum": 253
+              },
+              "DemExtendedDataRecordUpdate": {
+                "type": "string",
+                "description": "This parameter defines the case, when the extended data record is stored/updated.",
+                "enum": [
+                  "DEM_UPDATE_RECORD_NO",
+                  "DEM_UPDATE_RECORD_YES"
+                ]
+              },
+              "DemDataElementClassRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "This reference contains the link to a data element class."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for an extended data record class.",
+            "required": [
+              "DemDataElementClassRef",
+              "DemExtendedDataRecordNumber"
+            ]
+          }
+        },
+        "DemFreezeFrameClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemDidClassRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "For OBD relevant data",
+                  "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemDidClass"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the combinations of DIDs for a non OBD relevant freeze frame class.",
+            "required": [
+              "DemDidClassRef"
+            ]
+          }
+        },
+        "DemFreezeFrameRecNumClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemFreezeFrameRecordNumber": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "description": "This parameter defines a record number for a freeze frame record. This record number is unique per freeze frame record number class.",
+                  "minimum": 1,
+                  "maximum": 254
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains a list of dedicated, different freeze frame record numbers assigned to an event. The order of record numbers in this list is assigned to the chronological order of the according freeze frame records.",
+            "required": [
+              "DemFreezeFrameRecordNumber"
+            ]
+          }
+        },
+        "DemGeneralOBD": {
+          "type": "object",
+          "properties": {
+            "DemOBDInputAcceleratorPaddleInformation": {
+              "type": "string",
+              "description": "Input variable for the accelerator paddle information, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputAmbientPressure": {
+              "type": "string",
+              "description": "Input variable for the ambient pressure, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputAmbientTemperature": {
+              "type": "string",
+              "description": "Input variable for the ambient temperature, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputDistanceInformation": {
+              "type": "string",
+              "description": "Input variable for the distance information, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputEngineSpeed": {
+              "type": "string",
+              "description": "Input variable for the engine speed, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputEngineTemperature": {
+              "type": "string",
+              "description": "Input variable for the engine temperature, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputProgrammingEvent": {
+              "type": "string",
+              "description": "Input variable for the programming event, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            },
+            "DemOBDInputVehicleSpeed": {
+              "type": "string",
+              "description": "Input variable for the vehicle speed, which is assigned to a specific data element used as interface for the Dem-internal PID calculations."
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container contains the general OBD-specific configuration (parameters) of the Dem module.",
+          "required": [
+            "DemOBDInputAcceleratorPaddleInformation",
+            "DemOBDInputAmbientPressure",
+            "DemOBDInputAmbientTemperature",
+            "DemOBDInputDistanceInformation",
+            "DemOBDInputEngineSpeed",
+            "DemOBDInputEngineTemperature",
+            "DemOBDInputProgrammingEvent",
+            "DemOBDInputVehicleSpeed"
+          ]
+        },
+        "DemGroupOfDTC": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemGroupDTCs": {
+                "type": "integer",
+                "description": "DTC value of the selected group of DTC",
+                "minimum": 0,
+                "maximum": 16777214
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuaration (parameters) for DTC groups.",
+            "required": [
+              "DemGroupDTCs"
+            ]
+          }
+        },
+        "DemIndicator": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemIndicatorID": {
+                "type": "integer",
+                "description": "Unique identifier of an indicator.",
+                "minimum": 0,
+                "maximum": 255
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for Indicators.",
+            "required": [
+              "DemIndicatorID"
+            ]
+          }
+        },
+        "DemNvRamBlockId": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemNvRamBlockIdRef": {
+                "type": "string",
+                "description": "This reference contains the link to a non-volatile memory block. For post build time configurations worst case szenario shall be used."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuaration (parameters) for a non-volatile memory block, which is used from the Dem. If no permanent storage of event memory entries is required, no block needs to be configured.",
+            "required": [
+              "DemNvRamBlockIdRef"
+            ]
+          }
+        },
+        "DemOperationCycle": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemOperationCycleType": {
+                "type": "string",
+                "description": "Operation cycles types for the Dem to be supported by cycle-state APIs.",
+                "enum": [
+                  "DEM_OPCYC_IGNITION",
+                  "DEM_OPCYC_OBD_DCY",
+                  "DEM_OPCYC_OTHER",
+                  "DEM_OPCYC_POWER",
+                  "DEM_OPCYC_TIME",
+                  "DEM_OPCYC_WARMUP"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Note that this container definition does not explicitly define a symbolic name parameter. Instead, the short name of the container will be used in the Ecu Configuration Description to specify the symbolic name of the operation cycle name.",
+            "required": [
+              "DemOperationCycleType"
+            ]
+          }
+        },
+        "DemRatioId": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemIUMPRGroup": {
+                "type": "string",
+                "description": "This parameter specifies the assigned IUMPR group of the ratio Id.",
+                "enum": [
+                  "DEM_IUMPR_BOOSTPRS",
+                  "DEM_IUMPR_CAT1",
+                  "DEM_IUMPR_CAT2",
+                  "DEM_IUMPR_EGR",
+                  "DEM_IUMPR_EGSENSOR",
+                  "DEM_IUMPR_EVAP",
+                  "DEM_IUMPR_NMHCCAT",
+                  "DEM_IUMPR_NOXADSORB",
+                  "DEM_IUMPR_NOXCAT",
+                  "DEM_IUMPR_OXS1",
+                  "DEM_IUMPR_OXS2",
+                  "DEM_IUMPR_PMFILTER",
+                  "DEM_IUMPR_PRIVATE",
+                  "DEM_IUMPR_SAIR",
+                  "DEM_IUMPR_SECOXS1",
+                  "DEM_IUMPR_SECOXS2"
+                ]
+              },
+              "DemRatioIdType": {
+                "type": "string",
+                "description": "This parameter defines whether the ratio Id will be calculated API or observer based.",
+                "enum": [
+                  "DEM_RATIO_API",
+                  "DEM_RATIO_OBSERVER"
+                ]
+              },
+              "DemDiagnosticEventRef": {
+                "type": "string",
+                "description": "This reference contains the link to a diagnostic event.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              },
+              "DemFunctionIdRef": {
+                "type": "string",
+                "description": "This reference contains the link to a function identifier within the FiM which is used as a primary FID."
+              },
+              "DemSecondaryFunctionIdRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "This reference contains the link to a function identifier within the FiM which is used as a secondary FID."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the OBD specific ratio Id configuraiton. It is related to a specific event, a FID, and an IUMPR group.",
+            "required": [
+              "DemDiagnosticEventRef",
+              "DemFunctionIdRef",
+              "DemIUMPRGroup",
+              "DemRatioIdType"
+            ]
+          }
+        },
+        "DemStorageCondition": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemStorageConditionId": {
+                "type": "integer",
+                "description": "Defines a unique storage condition Id. This parameter should not be changeable by user, because the Id should be generated by Dem itself to prevent gaps and multiple use of an Id. The storage conditions should be sequentially ordered beginning with 0 and no gaps in between.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "DemStorageConditionStatus": {
+                "type": "boolean",
+                "description": "Defines the initial status for enable or disable of storage of a diagnostic event."
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for storage conditions.",
+            "required": [
+              "DemStorageConditionId",
+              "DemStorageConditionStatus"
+            ]
+          }
+        },
+        "DemStorageConditionGroup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "DemStorageConditionRef": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "description": "References an enable condition.",
+                  "$data": "/AUTOSAR/EcucDefs/Dem/DemGeneral/DemStorageCondition"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for storage condition groups.",
+            "required": [
+              "DemStorageConditionRef"
+            ]
+          }
+        },
+        "DemDataElementClass": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "This container contains the configuration (parameters) for an internal/external data element class.",
+            "oneOf": [
+              {
+                "title": "DemExternalCSDataElementClass",
+                "type": "object",
+                "properties": {
+                  "DemDataElementDataSize": {
+                    "type": "integer",
+                    "description": "Defines the size of the data element in bytes.",
+                    "minimum": 1,
+                    "maximum": 255
+                  },
+                  "DemDataElementReadFnc": {
+                    "type": "string",
+                    "description": "In case of DemDataElementUsePort is false, this parameter defines the prototype of the C function \"ReadDataElement\" used to get the according value."
+                  },
+                  "DemDataElementUsePort": {
+                    "type": "boolean",
+                    "description": "If the parameter is set to True, a R-Port is generated, to obtain the data element (interface DataServices_<SyncDataElement>)."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) for an external client/server based data element class.",
+                "required": [
+                  "DemDataElementDataSize",
+                  "DemDataElementUsePort"
+                ]
+              },
+              {
+                "title": "DemExternalSRDataElementClass",
+                "type": "object",
+                "properties": {
+                  "DemDataElementDataSize": {
+                    "type": "integer",
+                    "description": "Defines the size of the data element in bits.",
+                    "minimum": 1,
+                    "maximum": 255
+                  },
+                  "DemDataElementInstanceRef": {
+                    "type": "string",
+                    "description": "Instance Reference to the actual OperationPrototype which shall be traced.",
+                    "$data": "VARIABLE-DATA-PROTOTYPE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) for an external sender/receiver based data element class. It defines, how the Dem can obtain the value of the data element from a SW-C, by using a sender/receiver port.",
+                "required": [
+                  "DemDataElementDataSize",
+                  "DemDataElementInstanceRef"
+                ]
+              },
+              {
+                "title": "DemInternalDataElementClass",
+                "type": "object",
+                "properties": {
+                  "DemDataElementDataSize": {
+                    "type": "integer",
+                    "description": "Defines the size of the data element in bytes.",
+                    "minimum": 1,
+                    "maximum": 255
+                  },
+                  "DemInternalDataElement": {
+                    "type": "string",
+                    "description": "This parameter defines the Dem-internal data value, which is mapped to the data element.",
+                    "enum": [
+                      "DEM_AGINGCTR",
+                      "DEM_OCCCTR",
+                      "DEM_OVFLIND",
+                      "DEM_SIGNIFICANCE"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) for an internal data element class.",
+                "required": [
+                  "DemDataElementDataSize",
+                  "DemInternalDataElement"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration (parameters) of the BSW Dem",
+      "required": [
+        "DemAgingCycleCounterProcessing",
+        "DemBswErrorBufferSize",
+        "DemClearDTCBehavior",
+        "DemDTCSuppressionSupport",
+        "DemDebounceCounterBasedSupport",
+        "DemDebounceTimeBasedSupport",
+        "DemDevErrorDetect",
+        "DemDtcStatusAvailabilityMask",
+        "DemEnableConditionSupport",
+        "DemEventCombinationSupport",
+        "DemEventDisplacementSupport",
+        "DemMaxNumberEventEntryMirror",
+        "DemMaxNumberEventEntryPermanent",
+        "DemMaxNumberEventEntryPrimary",
+        "DemMaxNumberEventEntrySecondary",
+        "DemMaxNumberPrestoredFF",
+        "DemOBDSupport",
+        "DemOccurrenceCounterProcessing",
+        "DemOperationCycle",
+        "DemOperationCycleProcessing",
+        "DemOperationCycleStatusStorage",
+        "DemPTOSupport",
+        "DemStatusBitHandlingTestFailedSinceLastClear",
+        "DemStatusBitStorageTestFailed",
+        "DemStorageConditionSupport",
+        "DemTaskTime",
+        "DemTriggerDcmReports",
+        "DemTriggerDltReports",
+        "DemTriggerFiMReports",
+        "DemTriggerMonitorInitBeforeClearOk",
+        "DemTypeOfDTCSupported",
+        "DemTypeOfFreezeFrameRecordNumeration",
+        "DemVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Dem (Diagnostic Event Manager) module.",
+  "required": [
+    "DemConfigSet",
+    "DemGeneral"
+  ]
+}

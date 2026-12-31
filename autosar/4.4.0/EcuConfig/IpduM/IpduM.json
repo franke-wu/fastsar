@@ -1,0 +1,858 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "IpduMConfig": {
+      "type": "object",
+      "properties": {
+        "IpduMMaxTxBufferSize": {
+          "type": "integer",
+          "description": "Maximum total size of all Tx buffers. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "IpduMMaxTxPathwayCnt": {
+          "type": "integer",
+          "description": "Maximum number of transmitted IPdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "IpduMContainedRxPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMContainedPduOffset": {
+                "type": "integer",
+                "description": "Static offset (in bytes) of the ContainedPdu. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "IpduMContainedRxPduLongHeaderId": {
+                "type": "integer",
+                "description": "LongHeader Id which is part of the ContainerPdu when this ContainedPdu is inside.",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "IpduMContainedRxPduShortHeaderId": {
+                "type": "integer",
+                "description": "ShortHeader Id which is part of the ContainerPdu when this ContainedPdu is inside.",
+                "minimum": 1,
+                "maximum": 16777215
+              },
+              "IpduMPduUpdateBitPosition": {
+                "type": "integer",
+                "description": "This value specifies where the PDU's Update-Bit is stored in the Container PDU (bit location of PDU's Update-Bit in the Container PDU). Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "IpduMContainedRxInContainerPduRef": {
+                "type": "string",
+                "description": "Optional reference to an IpduMContainerRxPdu this IpduMContainedRxPdu may be received in. If this IpduMContainedRxPdu shall be received in exactly one IpduMContainerRxPdu with IpduMContainerRxAcceptContainedPdu=IPDUM_ACCEPT_CONFIGURED then the IpduMContainedRxInContainerPduRef shall be defined. If this IpduMContainedRxPdu can be received in any IpduMContainerRxPdu with IpduMContainerRxAcceptContainedPdu=IPDUM_ACCEPT_ALL then the IpduMContainedRxInContainerPduRef shall NOT be defined.",
+                "$data": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMContainerRxPdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMContainerRxPdu"
+                }
+              },
+              "IpduMContainedRxPduRef": {
+                "type": "string",
+                "description": "Reference to the Pdu which represents this ContainedPdu and is used for reception indication.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a received contained Pdu.",
+            "required": [
+              "IpduMContainedRxPduRef"
+            ]
+          }
+        },
+        "IpduMContainedTxPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMContainedPduHeaderId": {
+                "type": "integer",
+                "description": "Header Id which is part of the ContainerPdu when this ContainedPdu is inside.",
+                "minimum": 1,
+                "maximum": 4294967295
+              },
+              "IpduMContainedPduOffset": {
+                "type": "integer",
+                "description": "Static offset (in bytes) of the ContainedPdu. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "IpduMContainedTxPduHandleId": {
+                "type": "integer",
+                "description": "Handle Id of the ContainedPdu.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "IpduMContainedTxPduPriority": {
+                "type": "integer",
+                "description": "Defines a priority of a ContainedTxPdu. 255 represents the lowest priority and 0 represent the highest priority.",
+                "minimum": 0,
+                "maximum": 255,
+                "default": 255
+              },
+              "IpduMPduUpdateBitPosition": {
+                "type": "integer",
+                "description": "This value specifies where the PDU's Update-Bit is stored in the Container PDU (bit location of PDU's Update-Bit in the Container PDU). Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "IpduMContainedTxPduCollectionSemantics": {
+                "type": "string",
+                "description": "Defines whether this IpduMContainedTxPdu shall be collected using a last-is-best or queued semantics.",
+                "enum": [
+                  "IPDUM_COLLECT_LAST_IS_BEST",
+                  "IPDUM_COLLECT_QUEUED"
+                ]
+              },
+              "IpduMContainedTxPduTrigger": {
+                "type": "string",
+                "description": "Defines whether this Pdu triggers the sending of the ContainerPdu.",
+                "enum": [
+                  "IPDUM_TRIGGER_ALWAYS",
+                  "IPDUM_TRIGGER_NEVER"
+                ]
+              },
+              "IpduMContainedTxPduConfirmation": {
+                "type": "boolean",
+                "description": "This Parameter determines whether for this contained I-PDU a TxConfirmation shall be provided. If set to TRUE a TxConfirmation is issued. It is not used when an I-PDU is requested using the trigger transmit API. If this Parameter is omitted, the default value shall be used.",
+                "default": false
+              },
+              "IpduMContainedTxPduSendTimeout": {
+                "type": "number",
+                "description": "Defines a ContainedPdu specific sender timeout which can reduce the ContainerPdu timer when this ContainedPdu is put inside the ContainerPdu. Defined in seconds.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "IpduMContainedTxInContainerPduRef": {
+                "type": "string",
+                "description": "Reference to the container Pdu which this contained Pdu shall be collected in.",
+                "$data": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMContainerTxPdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMContainerTxPdu"
+                }
+              },
+              "IpduMContainedTxPduRef": {
+                "type": "string",
+                "description": "Reference to the Pdu which represents this ContainedPdu and is used for transmission.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a sender ContainedPdu.",
+            "required": [
+              "IpduMContainedTxInContainerPduRef",
+              "IpduMContainedTxPduCollectionSemantics",
+              "IpduMContainedTxPduHandleId",
+              "IpduMContainedTxPduRef",
+              "IpduMContainedTxPduTrigger"
+            ]
+          }
+        },
+        "IpduMContainerRxPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMContainerHeaderSize": {
+                "type": "string",
+                "description": "Defines the layout of the header information (header id and length).",
+                "enum": [
+                  "IPDUM_HEADERTYPE_LONG",
+                  "IPDUM_HEADERTYPE_NONE",
+                  "IPDUM_HEADERTYPE_SHORT"
+                ]
+              },
+              "IpduMContainerPduProcessing": {
+                "type": "string",
+                "description": "Defines whether the handling of this ContainerPdu shall be done in the context of the caller (IMMEDIATE) or in the next call to IpduM_MainFunctionRx (DEFERRED).",
+                "enum": [
+                  "IPDUM_PROCESSING_DEFERRED",
+                  "IPDUM_PROCESSING_IMMEDIATE"
+                ]
+              },
+              "IpduMContainerRxAcceptContainedPdu": {
+                "type": "string",
+                "description": "Defines for the received IpduMContainerRxPdu whether the list of referencing IpduMContainedRxPdus (via the reference IpduMContainedPduContainerRefRx) is a closed set.",
+                "enum": [
+                  "IPDUM_ACCEPT_ALL",
+                  "IPDUM_ACCEPT_CONFIGURED"
+                ]
+              },
+              "IpduMContainerQueueSize": {
+                "type": "integer",
+                "description": "Defines a local queue for handling of each ContainerPdu. Defined in number of instances of this ContainerPdu.",
+                "minimum": 1,
+                "maximum": 255,
+                "default": 1
+              },
+              "IpduMContainerRxHandleId": {
+                "type": "integer",
+                "description": "Handle Id used by the PduR for RxIndication.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "IpduMContainerRxPduRef": {
+                "type": "string",
+                "description": "Reference to the Pdu which represents the container and is used for reception.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              },
+              "IpduMMainFunctionRxRef": {
+                "type": "string",
+                "description": "Reference to the IpduM_MainFunctionRx instance this container PDU belongs to. Mandatory, if more than one IpduM_MainFunctionRx is defined.",
+                "$data": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMMainFunctionRx",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMMainFunctionRx"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a receiver ContainerPdu which may collect several ContainedPdus.",
+            "required": [
+              "IpduMContainerHeaderSize",
+              "IpduMContainerPduProcessing",
+              "IpduMContainerRxAcceptContainedPdu",
+              "IpduMContainerRxHandleId",
+              "IpduMContainerRxPduRef"
+            ]
+          }
+        },
+        "IpduMContainerTxPdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMContainerHeaderSize": {
+                "type": "string",
+                "description": "Defines the layout of the header information (header id and length).",
+                "enum": [
+                  "IPDUM_HEADERTYPE_LONG",
+                  "IPDUM_HEADERTYPE_NONE",
+                  "IPDUM_HEADERTYPE_SHORT"
+                ]
+              },
+              "IpduMContainerTxTriggerMode": {
+                "type": "string",
+                "description": "Defines whether this ContainerPdu is fetched via trigger transmit.",
+                "enum": [
+                  "IPDUM_DIRECT",
+                  "IPDUM_TRIGGERTRANSMIT"
+                ]
+              },
+              "IpduMContainerQueueSize": {
+                "type": "integer",
+                "description": "Defines a local queue for handling of each ContainerPdu. Defined in number of instances of this ContainerPdu.",
+                "minimum": 1,
+                "maximum": 255,
+                "default": 1
+              },
+              "IpduMContainerTxHandleId": {
+                "type": "integer",
+                "description": "Handle Id used by the PduR for TxConfirmation and for TriggerTransmit of the ContainerPdu.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "IpduMContainerTxSizeThreshold": {
+                "type": "integer",
+                "description": "Defines the size threshold in bytes which, when exceeded, triggers the sending of the ContainerPdu although the maxium Pdu size (PduLength parameter of Pdu object) has not been reached yet.",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "IpduMUnusedAreasDefault": {
+                "type": "integer",
+                "description": "IpduM fills not updated areas of the Container PDU with this byte-pattern. Tags: atp.Status=draft",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "IpduMContainerTxFirstContainedPduTrigger": {
+                "type": "boolean",
+                "description": "Defines if the transmission of this IpduMContainerTxPdu shall be requested right after the first IpduMContainedTxPdu was put into it."
+              },
+              "IpduMContainerTxSendTimeout": {
+                "type": "number",
+                "description": "When this timeout expires the ContainerPdu is triggered for sending. The respective timer is started when the first Pdu is put into the ContainerPdu. Defined in seconds.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "IpduMContainerTxPduRef": {
+                "type": "string",
+                "description": "Reference to the Pdu which represents the container and is used for transmission.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              },
+              "IpduMMainFunctionTxRef": {
+                "type": "string",
+                "description": "Reference to the IpduM_MainFunctionTx instance this container PDU belongs to. Mandatory, if more than one IpduM_MainFunctionTx is defined.",
+                "$data": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMMainFunctionTx",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMMainFunctionTx"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a transmitted container Pdu.",
+            "required": [
+              "IpduMContainerHeaderSize",
+              "IpduMContainerTxFirstContainedPduTrigger",
+              "IpduMContainerTxPduRef",
+              "IpduMContainerTxTriggerMode"
+            ]
+          }
+        },
+        "IpduMMainFunctionRx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMMainRxTimeBase": {
+                "type": "number",
+                "description": "The period between successive calls to according instance of IpduM_MainFunctionRx in seconds. This parameter may be used by the IpduM generator to transform the values of the reception related timing configuration parameters of the IpduM module to internal implementation specific counter or tick values. The IpduM module's internal timing handling is implementation specific. The IpduM module (generator) may rely on the fact that IpduM_MainFunctionRx is scheduled according to the value configured here.",
+                "minimum": 0
+              },
+              "IpduMMainRxPartitionRef": {
+                "type": "string",
+                "description": "Reference to EcucPartition, where the according IpduM_MainFunction instance is assigned to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Each element of this container defines one instance IpduM_MainFunctionRx, in case multi-core distribution feature is active.",
+            "required": [
+              "IpduMMainRxTimeBase"
+            ]
+          }
+        },
+        "IpduMMainFunctionTx": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMMainTxTimeBase": {
+                "type": "number",
+                "description": "The period between successive calls to IpduM_MainFunctionTx in seconds. This parameter may be used by the IpduM generator to transform the values of the reception related timing configuration parameters of the IpduM module to internal implementation specific counter or tick values. The IpduM module's internal timing handling is implementation specific. The IpduM module (generator) may rely on the fact that IpduM_MainFunctionTx is scheduled according to the value configured here.",
+                "minimum": 0
+              },
+              "IpduMMainTxPartitionRef": {
+                "type": "string",
+                "description": "Reference to EcucPartition, where the according IpduM_MainFunction instance is assigned to.",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Each element of this container defines one instance IpduM_MainFunctionTx, in case multi-core distribution feature is active (mutual exclusive to ComTimeBase).",
+            "required": [
+              "IpduMMainTxTimeBase"
+            ]
+          }
+        },
+        "IpduMRxPathway": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMRxIndication": {
+                "type": "object",
+                "properties": {
+                  "IpduMByteOrder": {
+                    "type": "string",
+                    "description": "This parameter defines the ByteOrder for all segments (static and dynamic part) and for the selectorField within the MultiplexedPdu. The absolute position of a segment in the MultiplexedIPdu is determined by the definition of the ByteOrder parameter: If BIG_ENDIAN is specified, the SegmentPosition indicates the bit position of the most significant bit in an IPDU. If LITTLE_ENDIAN is specified, the SegmentPosition indicates the bit position of the least significant bit in an IPDU.",
+                    "enum": [
+                      "BIG_ENDIAN",
+                      "LITTLE_ENDIAN"
+                    ]
+                  },
+                  "IpduMRxHandleId": {
+                    "type": "integer",
+                    "description": "This is the I-PDU ID of the incoming I-PDU. If an incoming RxIndication's I-PDU ID matches this value then it is unpacked according to the specification in this container.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "IpduMRxIndicationPduRef": {
+                    "type": "string",
+                    "description": "Reference to the received Pdu representation in the ECU Configuration Description exchange file.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  },
+                  "IpduMRxDynamicPart": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "IpduMRxSelectorValue": {
+                          "type": "integer",
+                          "description": "This is the selector value that this container refers to.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "IpduMOutgoingDynamicPduRef": {
+                          "type": "string",
+                          "description": "When the new I-PDU is sent out it is sent with this I-PDU ID. Reference to the sent PDU representation in the ECU Configuration Description exchange file.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container contains the configuration for the dynamic part of incoming RxIndication calls. When an incoming received I-PDU's selector field matches the IpduMRxSelectorValue, the new outgoing I-PDU for the dynamic part is constructed as defined by the segments (defined in the IpduMDynamicSegment container) and sent out with the I-PDU ID referenced by IpduMOutgoingDynamicPduRef. In case no dynamic part shall be extracted from this received I-PDU this container does not exist. This use-case can occur in case a MultiplexedIPdu is received by an ECU which is only interested in the static part of the MultiplexedIPdu.",
+                      "required": [
+                        "IpduMOutgoingDynamicPduRef",
+                        "IpduMRxSelectorValue"
+                      ]
+                    }
+                  },
+                  "IpduMRxDynamicSegment": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "IpduMSegmentLength": {
+                          "type": "integer",
+                          "description": "Length of the segment in bits.",
+                          "minimum": 1,
+                          "maximum": 2032
+                        },
+                        "IpduMSegmentPosition": {
+                          "type": "integer",
+                          "description": "Segments bit position in the multiplexed Pdu.",
+                          "minimum": 0,
+                          "maximum": 2031
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The dynamic part of the multiplexed incoming I-Pdu (referenced by IpduMRxIndicationPduRef) can be separated into several segments. For each segment one IpduMRxDynamicSegment container shall be created that contains the location and the length of the segment. Please note that each configured segment will be copied into the destination I-Pdu that is referenced in the IpduMRxDynamicPart container and will be copied from the same location in the multiplexed incoming I-Pdu. The segment layout for all dynamic Parts is always identical.",
+                      "required": [
+                        "IpduMSegmentLength",
+                        "IpduMSegmentPosition"
+                      ]
+                    }
+                  },
+                  "IpduMRxStaticPart": {
+                    "type": "object",
+                    "properties": {
+                      "IpduMOutgoingStaticPduRef": {
+                        "type": "string",
+                        "description": "When the new I-PDU is sent out it is sent with this I-PDU ID. Reference to the sent Pdu representation in the ECU Configuration Description exchange file.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container contains the configuration for the static part of incoming RxIndication calls. On reception, the new outgoing I-PDU for the static part is constructed as defined by the segments (defined in the IpduMStaticSegment container) and sent out with the I-PDU ID referenced by IpduMOutgoingStaticPduRef.",
+                    "required": [
+                      "IpduMOutgoingStaticPduRef"
+                    ]
+                  },
+                  "IpduMRxStaticSegment": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "IpduMSegmentLength": {
+                          "type": "integer",
+                          "description": "Length of the segment in bits.",
+                          "minimum": 1,
+                          "maximum": 2032
+                        },
+                        "IpduMSegmentPosition": {
+                          "type": "integer",
+                          "description": "Segments bit position in the multiplexed Pdu.",
+                          "minimum": 0,
+                          "maximum": 2031
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The static part of the multiplexed incoming I-Pdu (referenced by IpduMRxIndicationPduRef) can be separated into several segments. For each segment one IpduMRxStaticSegment container shall be created that contains the location and the length of the segment. Please note that each configured segment will be copied into the destination I-Pdu that is referenced in the IpduMRxStaticPart container and will be copied from the same location in the multiplexed incoming I-Pdu.",
+                      "required": [
+                        "IpduMSegmentLength",
+                        "IpduMSegmentPosition"
+                      ]
+                    }
+                  },
+                  "IpduMSelectorField": {
+                    "type": "object",
+                    "properties": {
+                      "IpduMSelectorFieldLength": {
+                        "type": "integer",
+                        "description": "Length of the selector field in bits.",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "IpduMSelectorFieldPosition": {
+                        "type": "integer",
+                        "description": "Selector field bit position in the multiplexed Pdu. Range: 0..63 for CAN/ LIN I-PDUs, 0..511 for CAN FD I-PDUs, 0..2031 for FlexRay I-PDUs.",
+                        "minimum": 0,
+                        "maximum": 2031
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This contains the location and the length of the selector field.",
+                    "required": [
+                      "IpduMSelectorFieldLength",
+                      "IpduMSelectorFieldPosition"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration for incoming RxIndication calls.",
+                "required": [
+                  "IpduMByteOrder",
+                  "IpduMRxHandleId",
+                  "IpduMRxIndicationPduRef",
+                  "IpduMSelectorField"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters received I-PDUs by the IpduM module.",
+            "required": [
+              "IpduMRxIndication"
+            ]
+          }
+        },
+        "IpduMTxPathway": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IpduMTxRequest": {
+                "type": "object",
+                "properties": {
+                  "IpduMByteOrder": {
+                    "type": "string",
+                    "description": "This parameter defines the ByteOrder for all segments (static and dynamic part) and for the selectorField within the MultiplexedPdu. The absolute position of a segment in the MultiplexedIPdu is determined by the definition of the ByteOrder parameter: If BIG_ENDIAN is specified, the SegmentPosition indicates the bit position of the most significant bit in an IPDU. If LITTLE_ENDIAN is specified, the SegmentPosition indicates the bit position of the least significant bit in an IPDU.",
+                    "enum": [
+                      "BIG_ENDIAN",
+                      "LITTLE_ENDIAN"
+                    ]
+                  },
+                  "IpduMTxTriggerMode": {
+                    "type": "string",
+                    "description": "Selects whether to send the multiplexed I-PDU immediately or at some later date.",
+                    "enum": [
+                      "DYNAMIC_PART_TRIGGER",
+                      "NONE",
+                      "STATIC_OR_DYNAMIC_PART_TRIGGER",
+                      "STATIC_PART_TRIGGER"
+                    ]
+                  },
+                  "IpduMIPduUnusedAreasDefault": {
+                    "type": "integer",
+                    "description": "IpduM module fills not used areas of an I-PDU with this bit-pattern If this attribute is omitted the IpduM module does not fill the I-PDU.",
+                    "minimum": 0,
+                    "maximum": 255
+                  },
+                  "IpduMTxConfirmationPduId": {
+                    "type": "integer",
+                    "description": "Handle Id used by the PduR for confirmation (IpduM_TxConfirmation) and for TriggerTransmit (IpduM_TriggerTransmit). The existence of this parameter is essential for the PduR generation tool to actually find a symbolicNameValue for the OutgoingPdu.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "IpduMInitialDynamicPart": {
+                    "type": "string",
+                    "description": "Reference to the dynamic part that shall be used to initialize this multiplexed TX-I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMTxPathway/IpduMTxRequest/IpduMTxDynamicPart",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/IpduM/IpduMConfig/IpduMTxPathway/IpduMTxRequest/IpduMTxDynamicPart"
+                    }
+                  },
+                  "IpduMOutgoingPduRef": {
+                    "type": "string",
+                    "description": "Reference to the PDU defining the outgoing I-PDU. When the outgoing I-PDU is sent this is the I-PDU ID to give it. It is the IpduM I-PDU ID of the assembled I-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  },
+                  "IpduMSelectorField": {
+                    "type": "object",
+                    "properties": {
+                      "IpduMSelectorFieldLength": {
+                        "type": "integer",
+                        "description": "Length of the selector field in bits.",
+                        "minimum": 1,
+                        "maximum": 16
+                      },
+                      "IpduMSelectorFieldPosition": {
+                        "type": "integer",
+                        "description": "Selector field bit position in the multiplexed Pdu. Range: 0..63 for CAN/ LIN I-PDUs, 0..511 for CAN FD I-PDUs, 0..2031 for FlexRay I-PDUs.",
+                        "minimum": 0,
+                        "maximum": 2031
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This contains the location and the length of the selector field.",
+                    "required": [
+                      "IpduMSelectorFieldLength",
+                      "IpduMSelectorFieldPosition"
+                    ]
+                  },
+                  "IpduMTxDynamicPart": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "IpduMJitUpdate": {
+                          "type": "boolean",
+                          "description": "If configured to true fetch the data of this part Just-In-Time via the triggerTransmit API of the PduR.",
+                          "default": false
+                        },
+                        "IpduMTxDynamicConfirmation": {
+                          "type": "boolean",
+                          "description": "A transmit request can be confirmed by the lower layer. If this parameter is set to true a confirmation of the I-PDU in COM representing the dynamic part is generated."
+                        },
+                        "IpduMTxDynamicHandleId": {
+                          "type": "integer",
+                          "description": "This defines an incoming handle id. When the handle of an incoming Tx Request matches this id, the configured dynamic segments are copied and the IpduMTxTriggerMode is honored.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "IpduMTxDynamicPduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu representation in the ECU Configuration Description exchange file to be transmitted.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Configuration parameters for an instance of a TxRequest call into the IpduM. When a Tx Request with the IpduMTxDynamicHandleId is received by the IpduM, all segments (defined in the IpduMDynamicSegment container) are copied from the incoming I-PDU into the outgoing I-PDU buffer and then the send mode honored. This container is used by the dynamic part of a TxRequest configuration. Therefore, for each outgoing I-PDU there will be one instance of this container for the dynamic part.",
+                      "required": [
+                        "IpduMTxDynamicConfirmation",
+                        "IpduMTxDynamicHandleId",
+                        "IpduMTxDynamicPduRef"
+                      ]
+                    }
+                  },
+                  "IpduMTxDynamicSegment": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "IpduMSegmentLength": {
+                          "type": "integer",
+                          "description": "Length of the segment in bits.",
+                          "minimum": 1,
+                          "maximum": 2032
+                        },
+                        "IpduMSegmentPosition": {
+                          "type": "integer",
+                          "description": "Segments bit position in the multiplexed Pdu.",
+                          "minimum": 0,
+                          "maximum": 2031
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The dynamic part of the multiplexed outgoing I-Pdu (referenced by IpduMOutgoingPduRef) can be separated into several segments. For each segment one IpduMTxDynamicSegment container shall be created that contains the location and the length of the segment. Please note that each configured segment will be copied out of the source I-Pdu that is referenced in the IpduMTxDynamicPart container and will be copied to the same location in the multiplexed outgoing I-Pdu. The segment layout for all dynamic Parts is always identical.",
+                      "required": [
+                        "IpduMSegmentLength",
+                        "IpduMSegmentPosition"
+                      ]
+                    }
+                  },
+                  "IpduMTxStaticPart": {
+                    "type": "object",
+                    "properties": {
+                      "IpduMJitUpdate": {
+                        "type": "boolean",
+                        "description": "If configured to true fetch the data of this part Just-In-Time via the triggerTransmit API of the PduR.",
+                        "default": false
+                      },
+                      "IpduMTxStaticConfirmation": {
+                        "type": "boolean",
+                        "description": "A transmit request can be confirmed by the lower layer. If this parameter is set to true a confirmation of the I-PDU in COM representing the static part is generated."
+                      },
+                      "IpduMTxStaticHandleId": {
+                        "type": "integer",
+                        "description": "This defines an incoming handle id. When the handle of an incoming Tx Request matches this id, the configured static segments are copied and the IpduMTxTriggerMode is honored.",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "IpduMTxStaticPduRef": {
+                        "type": "string",
+                        "description": "Reference to the Pdu representation in the ECU Configuration Description exchange file to be transmitted.",
+                        "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Configuration parameters for an instance of a Tx_Request call into the IpduM. When a Tx Request with the IpduMTxStaticHandleId is received by the IpduM, all segments (defined in the IpduMStaticSegment container) are copied from the incoming I-PDU into the outgoing I-PDU buffer and then the send mode honored. This container is used for the static part of a TxRequest configuration. Therefore, for each outgoing I-PDU there will be one instance of this container for the static part if it exists.",
+                    "required": [
+                      "IpduMTxStaticConfirmation",
+                      "IpduMTxStaticHandleId",
+                      "IpduMTxStaticPduRef"
+                    ]
+                  },
+                  "IpduMTxStaticSegment": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "IpduMSegmentLength": {
+                          "type": "integer",
+                          "description": "Length of the segment in bits.",
+                          "minimum": 1,
+                          "maximum": 2032
+                        },
+                        "IpduMSegmentPosition": {
+                          "type": "integer",
+                          "description": "Segments bit position in the multiplexed Pdu.",
+                          "minimum": 0,
+                          "maximum": 2031
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The static part of the multiplexed outgoing I-Pdu (referenced by IpduMOutgoingPduRef) can be separated into several segments. For each segment one IpduMTxStaticSegment container shall be created that contains the location and the length of the segment. Please note that each segment in the source I-Pdu that is referenced in the IpduMTxStaticPart container will be copied to the same location in the multiplexed outgoing I-Pdu.",
+                      "required": [
+                        "IpduMSegmentLength",
+                        "IpduMSegmentPosition"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container is used to specify the configuration for Transmit requests. There will be one instance of this container for each I-PDU that can be requested for transmission (the outgoing I-PDUs) by the IpduM.",
+                "required": [
+                  "IpduMByteOrder",
+                  "IpduMInitialDynamicPart",
+                  "IpduMOutgoingPduRef",
+                  "IpduMSelectorField",
+                  "IpduMTxDynamicPart",
+                  "IpduMTxDynamicSegment",
+                  "IpduMTxTriggerMode"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Contains the configuration parameters transmitted I-PDUs by the IpduM module.",
+            "required": [
+              "IpduMTxRequest"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the sub containers of the IpduM module. * The IpduMTxPathway subcontainer includes information about sent I-PDUs. * The IpduMRxPathway includes information about received I-PDUs. * The IpduMContainerTxPdu and IpduMContainedTxPdu include information about the sending of ContainerPdus. * The IpduMContainerRxPdu and IpduMContainedRxPdu include information about the reception of ContainerPdus."
+    },
+    "IpduMGeneral": {
+      "type": "object",
+      "properties": {
+        "IpduMContainedTxPduPriorityHandling": {
+          "type": "boolean",
+          "description": "This parameter enables/disables handling of priority for IpduMContainedTxPdu's with IpduMContainedTxPduCollectionSemantics IPDUM_LAST_IS_BEST. true: enabled false: disabled",
+          "default": false
+        },
+        "IpduMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "IpduMMetaDataSupport": {
+          "type": "boolean",
+          "description": "This parameter enables/disables the support of meta-data feature. true: enabled false: disabled",
+          "default": false
+        },
+        "IpduMStaticPartExists": {
+          "type": "boolean",
+          "description": "This is to allow optimizations in the case the IpduM will never be used with a static part. Note that this is a pre-compile option. If this is set to False then it will not be possible to add static parts after compilation. True: A static part may exist. False: A static part will never exist."
+        },
+        "IpduMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Active/Deactivate the version information API. true: version information activated false: version information deactivated",
+          "default": false
+        },
+        "IpduMHeaderByteOrder": {
+          "type": "string",
+          "description": "This parameter defines the ByteOrder of the headers inside a Container I-PDU.",
+          "enum": [
+            "IPDUM_BIG_ENDIAN",
+            "IPDUM_LITTLE_ENDIAN"
+          ]
+        },
+        "IpduMMaxTransmitRetries": {
+          "type": "integer",
+          "description": "Maximum number of retries to send a container message in case PduR_IPduMTransmit returns E_NOT_OK.",
+          "minimum": 0,
+          "maximum": 65535,
+          "default": 10
+        }
+      },
+      "additionalProperties": false,
+      "description": "Contains the general configuration parameters of IpduM.",
+      "required": [
+        "IpduMDevErrorDetect",
+        "IpduMMaxTransmitRetries",
+        "IpduMStaticPartExists",
+        "IpduMVersionInfoApi"
+      ]
+    },
+    "IpduMPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "IpduMRxDirectComInvocation": {
+          "type": "boolean",
+          "description": "If set to TRUE the COM invocation optimization as defined in IPDUM140 is implemented."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container. Note that these parameters do not have any configuration class setting, since they are published information.",
+      "required": [
+        "IpduMRxDirectComInvocation"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the IpduM (Ipdu Multiplexer) module.",
+  "required": [
+    "IpduMConfig",
+    "IpduMGeneral",
+    "IpduMPublishedInformation"
+  ]
+}

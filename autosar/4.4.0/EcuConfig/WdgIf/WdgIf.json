@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "WdgIfDevice": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "WdgIfDeviceIndex": {
+            "type": "integer",
+            "description": "Represents the watchdog interface ID so that it can be referenced by the watchdog manager.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "WdgIfDriverRef": {
+            "type": "string",
+            "description": "Reference to the watchdog drivers that are controlled by the watchdog interface.",
+            "$data": "/AUTOSAR/EcucDefs/Wdg/WdgGeneral",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Wdg/WdgGeneral"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "It contains the information for the selection of a particular Watchdog device in case multiple Watchdog drivers are connected.",
+        "required": [
+          "WdgIfDeviceIndex",
+          "WdgIfDriverRef"
+        ]
+      }
+    },
+    "WdgIfGeneral": {
+      "type": "object",
+      "properties": {
+        "WdgIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "WdgIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the service returning the version information. true: Version information service enabled false: Version information service disabled",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container collects all generic watchdog interface parameters.",
+      "required": [
+        "WdgIfDevErrorDetect",
+        "WdgIfVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the WdgIf (Watchdog Interface) module.",
+  "required": [
+    "WdgIfDevice",
+    "WdgIfGeneral"
+  ]
+}

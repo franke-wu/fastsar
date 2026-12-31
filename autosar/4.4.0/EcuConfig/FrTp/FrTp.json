@@ -1,0 +1,494 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrTpDemEventParameterRefs": {
+      "type": "object",
+      "properties": {
+        "FRTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FC_ABORT_RECEIVED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FC_ABORT_RECEIVED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FC_ABORT_TRANSMITTED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FC_ABORT_TRANSMITTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FC_OVERFLOW_RECEIVED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FC_OVERFLOW_RECEIVED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FC_OVERFLOW_TRANSMITTED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FC_OVERFLOW_TRANSMITTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FRTPNAR_TIMEOUT_OCCURRED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FRTPNAR_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FRTPNAS_TIMEOUT_OCCURRED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FRTPNAS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FRTPNBR_TIMEOUT_OCCURRED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FRTPNBR_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FRTPNBS_TIMEOUT_OCCURRED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FRTPNBS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FRTPNCR_TIMEOUT_OCCURRED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FRTPNCR_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_FRTPNCS_TIMEOUT_OCCURRED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_FRTPNCS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        },
+        "FRTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED": {
+          "type": "string",
+          "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case FRTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+          "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The Event Id is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+    },
+    "FrTpGeneral": {
+      "type": "object",
+      "properties": {
+        "FrTpAckRt": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Acknowledgement and retry mechanisms. True: Acknowledge and Retry is enabled False: Acknowledge and Retry is disabled"
+        },
+        "FrTpChangeParamApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the API to change FrTp communication parameters. True: ChangeParameter API is enabled False: ChangeParameter API is disabled."
+        },
+        "FrTpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "FrTpFullDuplexEnable": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling full duplex mechanisms for all channels. True: Full duplex is enabled False: Fullduplex is disabled (Half duplex is enabled)",
+          "default": false
+        },
+        "FrTpTransmitCancellation": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling Transmit Cancellation and Receive Cancellation. True: Transmit/Receive Cancellation is enabled False: Transmit/Receive Cancellation is disabled",
+          "default": false
+        },
+        "FrTpUnknownMsgLength": {
+          "type": "boolean",
+          "description": "Preprocessor switch to support data transfer with unknown message length. True: Transmission with unknown message length is enabled False: Transmission with unknown message length is disabled"
+        },
+        "FrTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Preprocessor switch for enabling the Version info API. True: Version Info API is enabled False: Version Info API is disabled",
+          "default": false
+        },
+        "FrTpChanNum": {
+          "type": "integer",
+          "description": "Preprocessor switch for defining the number of concurrent channels the module supports. Up to 32 channels shall be definable here.",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "FrTpMainFuncCycle": {
+          "type": "number",
+          "description": "This parameter contains the calling period of the TPs Main Function. The parameter is specified in seconds.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the FlexRay Transport Protocol module.",
+      "required": [
+        "FrTpAckRt",
+        "FrTpChanNum",
+        "FrTpChangeParamApi",
+        "FrTpDevErrorDetect",
+        "FrTpFullDuplexEnable",
+        "FrTpMainFuncCycle",
+        "FrTpTransmitCancellation",
+        "FrTpUnknownMsgLength",
+        "FrTpVersionInfoApi"
+      ]
+    },
+    "FrTpMultipleConfig": {
+      "type": "object",
+      "properties": {
+        "FrTpMaxConnectionCnt": {
+          "type": "integer",
+          "description": "Maximum number of TP connections. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 18446744073709552000
+        },
+        "FrTpConnection": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpBandwidthLimitation": {
+                "type": "boolean",
+                "description": "This parameter indicates whether the connection requires a bandwidth limitation or not. If FrTpBandwidthLimitation=True the sender shall send a StartFrame always on the first PDU of a PDU-Pool."
+              },
+              "FrTpMultipleReceiverCon": {
+                "type": "boolean",
+                "description": "This parameter defines, whether this connection is an 1:1 ('false') or an 1:n ('true') connection. If data segmentation is required this parameter is used to check whether segmentation is possible or not. If the connection is 1:n segmentation is not possible and an error will occur."
+              },
+              "FrTpLa": {
+                "type": "integer",
+                "description": "This parameter defines the Local Address for the respective connection. When the local instance is the sender, this is the Source Address within the TP frame. When the local instance is the receiver, this is the Target Address within the TP frame. If this parameter is not configured, all related Rx N-SDUs must be configured to use the meta data item TARGET_ADDRESS_16, and all related Tx-N-SDUs must be configured to use the meta data item SOURCE_ADDRESS_16.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FrTpRa": {
+                "type": "integer",
+                "description": "This parameter defines the Remote Address for the respective connection. When the local instance is the sender, this is the Target Address within the TP frame. When the local instance is the receiver, this is the Source Address within the TP frame. If this parameter is not configured, all related Rx N-SDUs must be configured to use the meta data item SOURCE_ADDRESS_16, and all related Tx-N-SDUs must be configured to use the meta data item TARGET_ADDRESS_16.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "FrTpConCtrlRef": {
+                "type": "string",
+                "description": "FrTpConnectionControlReference: This parameter defines a reference to a connection control container.",
+                "$data": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpConnectionControl",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpConnectionControl"
+                }
+              },
+              "FrTpRxPduPoolRef": {
+                "type": "string",
+                "description": "This parameter defines a reference to a RxPduPool.",
+                "$data": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpRxPduPool",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpRxPduPool"
+                }
+              },
+              "FrTpTxPduPoolRef": {
+                "type": "string",
+                "description": "This parameter defines a reference to a TxPduPool.",
+                "$data": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpTxPduPool",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/FrTp/FrTpMultipleConfig/FrTpTxPduPool"
+                }
+              },
+              "FrTpRxSdu": {
+                "type": "object",
+                "properties": {
+                  "FrTpRxSduId": {
+                    "type": "integer",
+                    "description": "This unique identifier is used for change parameter request or receive cancellation from PduR to FrTp. ImplementationType: PduIdType",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrTpRxSduRef": {
+                    "type": "string",
+                    "description": "Reference to a PDU in the global PDU structure.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This parameter defines the Rx Service Data Unit Identifier (Sdu Id) which uniquely identifies a data transfer (inter-module communication) between FrTp and PDUR. This N-SDU can produce meta data items of type SOURCE_ADDRESS_16 and TARGET_ADDRESS_16.",
+                "required": [
+                  "FrTpRxSduId",
+                  "FrTpRxSduRef"
+                ]
+              },
+              "FrTpTxSdu": {
+                "type": "object",
+                "properties": {
+                  "FrTpTxSduId": {
+                    "type": "integer",
+                    "description": "This is a unique identifier for a to be transmitted message from the PduR to the FrTp. ImplementationType: PduIdType",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "FrTpTxSduRef": {
+                    "type": "string",
+                    "description": "Reference to a PDU in the global PDU structure.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This parameter defines the Tx Service Data Unit Identifier (Sdu Id) which uniquely identifies a data transfer (inter-module communication) between FrTp and PDUR. This N-SDU can consume meta data items of type SOURCE_ADDRESS_16 and TARGET_ADDRESS_16.",
+                "required": [
+                  "FrTpTxSduId",
+                  "FrTpTxSduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the connection specific parameters to transfer N-PDUs via FlexRay TP.",
+            "required": [
+              "FrTpBandwidthLimitation",
+              "FrTpConCtrlRef",
+              "FrTpMultipleReceiverCon"
+            ]
+          }
+        },
+        "FrTpConnectionControl": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpAckType": {
+                "type": "string",
+                "description": "This parameter defines the type of acknowledgement which is used for the specific channel.",
+                "enum": [
+                  "FRTP_ACK_WITH_RT",
+                  "FRTP_NO"
+                ]
+              },
+              "FrTpMaxFCWait": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of FlowControl N-PDUs with FlowState \"WAIT\"",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpMaxNbrOfNPduPerCycle": {
+                "type": "integer",
+                "description": "This parameter is part of the ISO 10681-2 protocol's FlowControl parameter \"Bandwidth Control (BC)\". It limits the number of N-Pdus the sender is allowed to transmit within a FlexRay cycle.",
+                "minimum": 0,
+                "maximum": 31
+              },
+              "FrTpMaxRn": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of retries (if retry is configured).",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "FrTpSCexp": {
+                "type": "integer",
+                "description": "This parameter is part of the ISO 10681-2 protocol's FlowControl parameter \"Bandwidth Control (BC)\". It represents the exponent to calculate the minimum number of \"Separation Cycles\" the sender has to wait for the next transmission of an FrTp N-Pdu.",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "FrTpTimeBr": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds the FrTp requires to transmit a corresponding FlowControl Frame. According to ISO 10681-2 this parameter is a performance requirement.",
+                "minimum": 0,
+                "maximum": 0.255
+              },
+              "FrTpTimeCs": {
+                "type": "number",
+                "description": "This parameter defines the time in seconds between the sending of two CFs or between the sending of a CF and LF or between the reception of a FC and sending of the next CF.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutAr": {
+                "type": "number",
+                "description": "This parameter states the timeout in seconds between the PDU transmit request of the Transport Layer to the FlexRay Interface and the corresponding confirmation of the FlexRay Interface on the receiver side (for FC or AF).",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutAs": {
+                "type": "number",
+                "description": "This parameter specifies the timeout in seconds the FrIf shall confirm a transmitted Pdu to the FrTp via the LSduR.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutBs": {
+                "type": "number",
+                "description": "This parameter defines the timeout in seconds for waiting for an FC or AF on the sender side in a 1:1 connection.",
+                "minimum": 0,
+                "maximum": 65.535
+              },
+              "FrTpTimeoutCr": {
+                "type": "number",
+                "description": "This parameter defines the timeout value in seconds a receiver is waiting for a CF or a LF.",
+                "minimum": 0,
+                "maximum": 65.535
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration parameters to control a FlexRay TP connection.",
+            "required": [
+              "FrTpAckType",
+              "FrTpMaxFCWait",
+              "FrTpMaxNbrOfNPduPerCycle",
+              "FrTpMaxRn",
+              "FrTpSCexp",
+              "FrTpTimeBr",
+              "FrTpTimeCs",
+              "FrTpTimeoutAr",
+              "FrTpTimeoutAs",
+              "FrTpTimeoutBs",
+              "FrTpTimeoutCr"
+            ]
+          }
+        },
+        "FrTpRxPduPool": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpRxPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrTpRxPduId": {
+                      "type": "integer",
+                      "description": "This is a unique identifier for a received message which is forwarded from the FrIf via the LSduR to the FrTp. ImplementationType: PduIdType",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrTpRxPduRef": {
+                      "type": "string",
+                      "description": "Reference to a PDU in the global PDU structure.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container to hold the PDU parameters. ImplementationType: PduInfoType",
+                  "required": [
+                    "FrTpRxPduId",
+                    "FrTpRxPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains all Pdus that are assigned to that Pdu Pool.",
+            "required": [
+              "FrTpRxPdu"
+            ]
+          }
+        },
+        "FrTpTxPduPool": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FrTpTxPdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "FrTpTxConfirmationPduId": {
+                      "type": "integer",
+                      "description": "Handle Id to be used by the FrIf to confirm the transmission of the FrTpTxPdu via the LSduR to the FrTp module (FrTp_TxConfirmation) and for requesting TriggerTransmit via LSduR at the FrTp module (FrTp_TriggerTransmit).",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "FrTpTxPduRef": {
+                      "type": "string",
+                      "description": "Reference to a PDU in the global PDU structure.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container to hold the PDU parameters. ImplementationType: PduInfoType",
+                  "required": [
+                    "FrTpTxConfirmationPduId",
+                    "FrTpTxPduRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains all Pdus that are assigned to that Pdu Pool.",
+            "required": [
+              "FrTpTxPdu"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR FrTp module.",
+      "required": [
+        "FrTpConnection",
+        "FrTpConnectionControl"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the FlexRay Transport Protocol module according to ISO 10681-2.",
+  "required": [
+    "FrTpGeneral",
+    "FrTpMultipleConfig"
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FrTrcvChannel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "FrTrcvChannelId": {
+            "type": "integer",
+            "description": "Unique identifier of the FlexRay Transceiver Channel.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "FrTrcvChannelUsed": {
+            "type": "boolean",
+            "description": "Shall the related FlexRay transceiver channel be used?",
+            "default": true
+          },
+          "FrTrcvControlsPowerSupply": {
+            "type": "boolean",
+            "description": "Is ECU power supply controlled by this transceiver?",
+            "default": false
+          },
+          "FrTrcvWakeupByBusUsed": {
+            "type": "boolean",
+            "description": "Is wake up by node supported? If FlexRay transceiver hardware does not support wake up by node value is always FALSE. If FlexRay transceiver hardware supports wake up by node value is TRUE or FALSE depending whether it is used or not."
+          },
+          "FrTrcvInitState": {
+            "type": "string",
+            "description": "State of FlexRay transceiver after power on. ImplementationType: FrTrcv_TrcvModeType",
+            "enum": [
+              "FRTRCV_TRCVMODE_SLEEP",
+              "FRTRCV_TRCVMODE_STANDBY"
+            ]
+          },
+          "FrTrcvMaxBaudrate": {
+            "type": "string",
+            "description": "Max baudrate for transceiver hardware type. Only used for validation purposes. Value shall be configured by configuration tool based on FRTRCV_HARDWARE_NAME and internal information about ability of this hardware typel.",
+            "enum": [
+              "FR_10M",
+              "FR_2M5",
+              "FR_5M0"
+            ]
+          },
+          "FrTrcvChannelEcucPartitionRef": {
+            "type": "string",
+            "description": "Maps one single Flexray transceiver channel to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the Flexray transceiver driver is mapped to.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          },
+          "FrTrcvIcuChannelRef": {
+            "type": "string",
+            "description": "Reference to the IcuChannel to enable/disable the interrupts for wakeups.",
+            "$data": "/AUTOSAR/EcucDefs/Icu/IcuConfigSet/IcuChannel",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Icu/IcuConfigSet/IcuChannel"
+            }
+          },
+          "FrTrcvWakeupSourceRef": {
+            "type": "string",
+            "description": "Reference to a wakeup source in the EcuM configuration. If FrTrcvWakeUpSupport is configured as FRTRCV_WAKEUP_NOT_SUPPORTED the FrTrcvWakeupSourceRef is not needed. Implementation Type: reference to EcuM_WakeupSourceType",
+            "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+            }
+          },
+          "FrTrcvAccess": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "title": "FrTrcvDioAccess",
+                "type": "object",
+                "properties": {
+                  "FrTrcvDioChannelAccess": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "FrTrcvHardwareInterfaceName": {
+                          "type": "string",
+                          "description": "FR transceiver hardware interface name. It is typically the name of a pin. From a Dio point of view it is either a port, a single channel or a channel group. Depending on this fact either FRTRCV_DIO_PORT_SYMBOLIC_NAME or FRTRCV_DIO_CHANNEL_SYMBOLIC_NAME or FRTRCV_DIO_CHANNEL_GROUP_SYMBOLIC_NAME shall reference a Dio configuration. The FR transceiver driver implementation description shall list up this name for the appropriate FR transceiver hardware."
+                        },
+                        "FrTrcvDioSymNameRef": {
+                          "type": "string",
+                          "description": "Choice Reference to a DIO Port, DIO Channel or DIO Channel Group. This reference replaces the FRTRCV_DIO_PORT_SYM_NAME, FRTRCV_DIO_CHANNEL_SYM_NAME and FRTRCV_DIO_GROUP_SYM_NAME references in the Fr Trcv SWS."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "In this Container the relation between FR transceiver hardware pin names and Dio port access information is given.",
+                      "required": [
+                        "FrTrcvDioSymNameRef",
+                        "FrTrcvHardwareInterfaceName"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container gives FR transceiver driver information about accessing ports and port pins. If a FR transceiver hardware has no Dio interface, there is no instance of this container.",
+                "required": [
+                  "FrTrcvDioChannelAccess"
+                ]
+              },
+              {
+                "title": "FrTrcvSpiSequence",
+                "type": "object",
+                "properties": {
+                  "FrTrcvSpiSequenceName": {
+                    "type": "string",
+                    "description": "Reference to a Spi sequence configuration container.",
+                    "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container gives FlexRay transceiver driver information about one SPI sequence. One SPI sequence used by FlexRay transceiver driver is in exclusive use for it. No other driver is allowed to access this sequence. FlexRay transceiver driver may use one sequence to access n FlexRay transceiver hardwares chips of the same type or n sequences are used to access one single FlexRay transceiver hardware chip. If a FlexRay transceiver hardware has no SPI interface, there is no instance of this container. Note: as ChannelIDs and JobIDs are hardlinked to the SequenceID through the SPI configuration, if the SPI configuration is modified (in particular the ChannelIDs associated to the SPI sequence FrTrcvSpiSequence refers to), FrTrcv must be compiled again to reflect the latest changes.",
+                "required": [
+                  "FrTrcvSpiSequenceName"
+                ]
+              }
+            ]
+          },
+          "FrTrcvBranchIdContainer": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "FrTrcvBranchId": {
+                  "type": "integer",
+                  "description": "Unique branch id. It is used by CDDs and internally.",
+                  "minimum": 0,
+                  "maximum": 255
+                }
+              },
+              "additionalProperties": false,
+              "description": "Only one SymbolicNameValue can be defined per container. Therefore this container is necessary.",
+              "required": [
+                "FrTrcvBranchId"
+              ]
+            }
+          },
+          "FrTrcvChannelDemEventParameterRefs": {
+            "type": "object",
+            "properties": {
+              "FRTRCV_E_FR_BUSERROR_TRCV": {
+                "type": "string",
+                "description": "Reference to configured DEM event to report \"Error Status of Class B (SPI) transceiver bus errors where TrcvIdx is the transceiver index\"",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                }
+              },
+              "FRTRCV_E_FR_ERRN_TRCV": {
+                "type": "string",
+                "description": "Reference to configured DEM event to report \"Error Status of Class A (GPIO) transceiver\"",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Container gives FlexRay transceiver driver information about a single FlexRay transceiver channel. Any FlexRay transceiver driver has such FlexRay transceiver channels.",
+        "required": [
+          "FrTrcvAccess",
+          "FrTrcvBranchIdContainer",
+          "FrTrcvChannelId",
+          "FrTrcvChannelUsed",
+          "FrTrcvControlsPowerSupply",
+          "FrTrcvInitState",
+          "FrTrcvMaxBaudrate",
+          "FrTrcvWakeupByBusUsed"
+        ]
+      }
+    },
+    "FrTrcvGeneral": {
+      "type": "object",
+      "properties": {
+        "FrTrcvDemReportErrorStatusConfiguration": {
+          "type": "string",
+          "description": "Name of a C function which substitutes Dem_SetEventStatus."
+        },
+        "FrTrcvDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "FrTrcvErrorCheckDuringCommunication": {
+          "type": "boolean",
+          "description": "Enable a functionality to check transceiver's state during communication."
+        },
+        "FrTrcvErrorCheckInInit": {
+          "type": "boolean",
+          "description": "Enable a functionality to check transceiver's state while initialization process of FrTrcv."
+        },
+        "FrTrcvVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches version information API on and off. If switched off, function need not be present in compiled code.",
+          "default": false
+        },
+        "FrTrcvIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "FrTrcvRetryCountInInit": {
+          "type": "integer",
+          "description": "Specifies the number of retry count when error occurs while initialization process of FrTrcv.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "FrTrcvMainFunctionCycleTime": {
+          "type": "number",
+          "description": "Cyclic call time for function FrTrcvMainFunction in seconds. A multiplicity of 0 indicates no calls for this function. In this case function need not be present in compiled code.",
+          "minimum": 0
+        },
+        "FrTrcvWaitTime": {
+          "type": "number",
+          "description": "Wait time for transceiver state changes in seconds.",
+          "minimum": 0,
+          "maximum": 0.000255
+        },
+        "FrTrcvTimerType": {
+          "type": "string",
+          "description": "Type of the Time Service Predefined Timer.",
+          "enum": [
+            "None",
+            "Timer_1us16bit"
+          ]
+        },
+        "FrTrcvWakeUpSupport": {
+          "type": "string",
+          "description": "Informs whether wake up is supported by polling or whether it is not supported. In case no wake up is supported by FlexRay transceiver hardware setting has to be always NO. Only in case wake up is supported by polling main function FlexRayTrcv_main has to be present in source code. In case of support for wake up either by polling wake up ability may be switched on or off for each channel of one FlexRay transceiver channel independently by FrTrcvWakeupByBusUsed.",
+          "enum": [
+            "FRTRCV_WAKEUP_BY_POLLING",
+            "FRTRCV_WAKEUP_NOT_SUPPORTED"
+          ]
+        },
+        "FrTrcvEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the Flexray transceiver driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container gives FlexRay transceiver driver basic information.",
+      "required": [
+        "FrTrcvDevErrorDetect",
+        "FrTrcvErrorCheckDuringCommunication",
+        "FrTrcvErrorCheckInInit",
+        "FrTrcvIndex",
+        "FrTrcvRetryCountInInit",
+        "FrTrcvVersionInfoApi",
+        "FrTrcvWakeUpSupport"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the FrTrcv (FlexRay Transceiver driver) module.",
+  "required": [
+    "FrTrcvChannel",
+    "FrTrcvGeneral"
+  ]
+}

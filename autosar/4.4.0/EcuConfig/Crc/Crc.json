@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CrcGeneral": {
+      "type": "object",
+      "properties": {
+        "Crc16ARCMode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC-16/ARC (polynomial 8005) calculation methods",
+          "enum": [
+            "CRC_16_ARC_HARDWARE",
+            "CRC_16_ARC_RUNTIME",
+            "CRC_16_ARC_TABLE"
+          ]
+        },
+        "Crc16Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 16-bit (CCITT) calculation methods",
+          "enum": [
+            "CRC_16_HARDWARE",
+            "CRC_16_RUNTIME",
+            "CRC_16_TABLE"
+          ]
+        },
+        "Crc32Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 32-bit (IEEE-802.3 CRC32 Ethernet Standard) calculation methods",
+          "enum": [
+            "CRC_32_HARDWARE",
+            "CRC_32_RUNTIME",
+            "CRC_32_TABLE"
+          ]
+        },
+        "Crc32P4Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 32-bit E2E Profile 4 calculation methods.",
+          "enum": [
+            "CRC_32P4_HARDWARE",
+            "CRC_32P4_RUNTIME",
+            "CRC_32P4_TABLE"
+          ]
+        },
+        "Crc32P76Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 32-bit SAE J1939-76 calculation methods. Tags: atp.Status=draft",
+          "enum": [
+            "CRC_32P76_HARDWARE",
+            "CRC_32P76_RUNTIME",
+            "CRC_32P76_TABLE"
+          ]
+        },
+        "Crc64Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 64-bit calculation methods.",
+          "enum": [
+            "CRC_64_HARDWARE",
+            "CRC_64_RUNTIME",
+            "CRC_64_TABLE"
+          ]
+        },
+        "Crc8H2FMode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 8-bit (2Fh polynomial) calculation methods",
+          "enum": [
+            "CRC_8H2F_HARDWARE",
+            "CRC_8H2F_RUNTIME",
+            "CRC_8H2F_TABLE"
+          ]
+        },
+        "Crc8Mode": {
+          "type": "string",
+          "description": "Switch to select one of the available CRC 8-bit (SAE J1850) calculation methods",
+          "enum": [
+            "CRC_8_HARDWARE",
+            "CRC_8_RUNTIME",
+            "CRC_8_TABLE"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of CRC module"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Crc (Crc routines) module.",
+  "required": [
+    "CrcGeneral"
+  ]
+}

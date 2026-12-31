@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinSMConfigSet": {
+      "type": "object",
+      "properties": {
+        "LinSMModeRequestRepetitionMax": {
+          "type": "integer",
+          "description": "Specifies the maximum amount of wakeup repetitions without a respective wakeup confirmation from the LinIf module until the LinSM module reports a runtime Error to DET. In case the channel is configured as slave it also specifies after how many retries the silence-after-wakeup is started.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "LinSMOverwritePendingScheduleRequest": {
+          "type": "boolean",
+          "description": "Select the handling of a pending schedule requests processing, if a new schedule request is requested. * FALSE: Reject a new schedule request, if a schedule request processing is pending. * TRUE: Overwrite a pending request processing with the new schedule request.",
+          "default": false
+        },
+        "LinSMChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinSMConfirmationTimeout": {
+                "type": "number",
+                "description": "Wakeup Confirmation Timeout in seconds. The timeout must be longer than a wakeup command on the bus (i.e. it is bit rate dependent).",
+                "minimum": 0
+              },
+              "LinSMSilenceAfterWakeupTimeout": {
+                "type": "number",
+                "description": "Timeout in seconds after a failed wakeup sequence until a new wakeup process is started.",
+                "minimum": 0
+              },
+              "LinSMNodeType": {
+                "type": "string",
+                "description": "Specifies the LIN node type of this channel.",
+                "enum": [
+                  "MASTER",
+                  "SLAVE"
+                ]
+              },
+              "LinSMTransceiverPassiveMode": {
+                "type": "boolean",
+                "description": "Selects STANDBY (true) or SLEEP (false) transceiver mode when entering LINSM_NO_COM."
+              },
+              "LinSMComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Unique handle to identify one certain LIN network. Reference to one of the network handles configured in the ComM.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "LinSMSchedule": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LinSMScheduleIndex": {
+                      "type": "integer",
+                      "description": "This index parameter can be used by the BswM as a SymbolicNameReference target. The LinSM just forwards the request from the BswM to LinIf. Note that the value of the LinSMScheduleIndex shall be the same as the value from the LinIf.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinSMScheduleIndexRef": {
+                      "type": "string",
+                      "description": "Reference to a schedule table in the LinIf configuration",
+                      "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The schedule references to a schedule that is located in the LinIf configuration. Moreover, the PDU groups are located in the COM configuration. Note that there are two references to PDU groups. The simple reason is that a PDU group is only allowed to contain one direction (TX or RX). Only applicable to LIN master nodes.",
+                  "required": [
+                    "LinSMScheduleIndex",
+                    "LinSMScheduleIndexRef"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Describes each LIN channel the LinSM is connected to.",
+            "required": [
+              "LinSMComMNetworkHandleRef",
+              "LinSMConfirmationTimeout",
+              "LinSMNodeType"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR LinSm module.",
+      "required": [
+        "LinSMChannel",
+        "LinSMModeRequestRepetitionMax",
+        "LinSMOverwritePendingScheduleRequest"
+      ]
+    },
+    "LinSMGeneral": {
+      "type": "object",
+      "properties": {
+        "LinSMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "LinSMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the LinSM_GetVersionInfo function ON or OFF.",
+          "default": false
+        },
+        "LinSMMainProcessingPeriod": {
+          "type": "number",
+          "description": "Fixed period that the MainFunction shall be called.",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains general parameters of LIN State Manager module.",
+      "required": [
+        "LinSMDevErrorDetect",
+        "LinSMMainProcessingPeriod",
+        "LinSMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Lin State Manager module.",
+  "required": [
+    "LinSMConfigSet",
+    "LinSMGeneral"
+  ]
+}

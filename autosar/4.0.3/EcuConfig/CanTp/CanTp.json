@@ -1,0 +1,446 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanTpConfig": {
+      "type": "object",
+      "properties": {
+        "CanTpMainFunctionPeriod": {
+          "type": "number",
+          "description": "Allow to configure the time for the MainFunction (as float in seconds). Please note: This period shall be the same as call cycle time of the periodic task were CanTp Main function is called.",
+          "minimum": 0,
+          "maximum": 0.255
+        },
+        "CanTpChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanTpChannelMode": {
+                "type": "string",
+                "description": "The CAN Transport Layer supports half and full duplex channel modes.",
+                "enum": [
+                  "CANTP_MODE_FULL_DUPLEX",
+                  "CANTP_MODE_HALF_DUPLEX"
+                ]
+              },
+              "CanTpRxNSdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanTpBs": {
+                      "type": "integer",
+                      "description": "Sets the number of N-PDUs the CanTp receiver allows the sender to send, before waiting for an authorization to continue transmission of the following N-PDUs.For further details on this parameter value see ISO 15765-2 specification.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "CanTpRxDl": {
+                      "type": "integer",
+                      "description": "Data Length Code of this RxNsdu. In case of variable message length, this value indicates the minimum data length.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanTpRxNSduId": {
+                      "type": "integer",
+                      "description": "Unique identifier user by the upper layer to call CanTp_CancelReceive, CanTp_ChangeParameter and CanTp_ReadParameter.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanTpRxWftMax": {
+                      "type": "integer",
+                      "description": "This parameter indicates how many Flow Control wait N-PDUs can be consecutively transmitted by the receiver. It is local to the node and is not transmitted inside the FC protocol data unit.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanTpNar": {
+                      "type": "number",
+                      "description": "Value in seconds of the N_Ar timeout. N_Ar is the time for transmission of a CAN frame (any N_PDU) on the receiver side.",
+                      "minimum": 0
+                    },
+                    "CanTpNbr": {
+                      "type": "number",
+                      "description": "Value in seconds of the performance requirement for (N_Br + N_Ar). N_Br is the elapsed time between the receiving indication of a FF or CF or the transmit confirmation of a FC, until the transmit request of the next FC.",
+                      "minimum": 0
+                    },
+                    "CanTpNcr": {
+                      "type": "number",
+                      "description": "Value in seconds of the N_Cr timeout. N_Cr is the time until reception of the next Consecutive Frame N_PDU.",
+                      "minimum": 0
+                    },
+                    "CanTpSTmin": {
+                      "type": "number",
+                      "description": "Sets the duration of the minimum time the CanTp sender shall wait between the transmissions of two CF N-PDUs.",
+                      "minimum": 0
+                    },
+                    "CanTpRxAddressingFormat": {
+                      "type": "string",
+                      "description": "Declares which communication addressing mode is supported for this Rx N-SDU.",
+                      "enum": [
+                        "CANTP_EXTENDED",
+                        "CANTP_MIXED",
+                        "CANTP_STANDARD"
+                      ]
+                    },
+                    "CanTpRxPaddingActivation": {
+                      "type": "string",
+                      "description": "Defines if the receive frame uses padding or not.",
+                      "enum": [
+                        "CANTP_OFF",
+                        "CANTP_ON"
+                      ]
+                    },
+                    "CanTpRxTaType": {
+                      "type": "string",
+                      "description": "Declares the communication type of this Rx N-SDU.",
+                      "enum": [
+                        "CANTP_FUNCTIONAL",
+                        "CANTP_PHYSICAL"
+                      ]
+                    },
+                    "CanTpRxNSduRef": {
+                      "type": "string",
+                      "description": "Reference to a Pdu in the COM-Stack.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                    },
+                    "CanTpNAe": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpNAe": {
+                          "type": "integer",
+                          "description": "If an RxNsdu or a TxNsdu is configured for mixed addressing",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the parameters needed to configure each RxNSdu or TxNSdu with CanTpAddressingFormat set to CanTpMixed.",
+                      "required": [
+                        "CanTpNAe"
+                      ]
+                    },
+                    "CanTpNSa": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpNSa": {
+                          "type": "integer",
+                          "description": "If an RxNSdu or a TxNSdu is configured for extended addressing format, this parameter contains the transport protocol source address's value.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the parameters needed to configure each RxNSdu or TxNSdu with CanTpAddressingFormat set to CanTpExtended.",
+                      "required": [
+                        "CanTpNSa"
+                      ]
+                    },
+                    "CanTpNTa": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpNTa": {
+                          "type": "integer",
+                          "description": "If an RxNsdu or a TxNsdu is configured for extended addressing format, this parameter contains the transport protocol target address's value.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The following parameters need to be configured for each RxNsdu or TxNsdu with the CanTpAddressingFormat set to CanTpExtended.",
+                      "required": [
+                        "CanTpNTa"
+                      ]
+                    },
+                    "CanTpRxNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpRxNPduId": {
+                          "type": "integer",
+                          "description": "The N-PDU identifier attached to the RxNsdu is identified by CanTpRxNSduId.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "CanTpRxNPduRef": {
+                          "type": "string",
+                          "description": "Reference to a Pdu in the COM-Stack.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Used for grouping of the ID of a PDU and the Reference to a PDU.",
+                      "required": [
+                        "CanTpRxNPduId",
+                        "CanTpRxNPduRef"
+                      ]
+                    },
+                    "CanTpTxFcNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpTxFcNPduConfirmationPduId": {
+                          "type": "integer",
+                          "description": "Handle Id to be used by the CanIf to confirm the transmission of the CanTpTxFcNPdu to the CanIf module.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "CanTpTxFcNPduRef": {
+                          "type": "string",
+                          "description": "Reference to a Pdu in the COM-Stack.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Used for grouping of the ID of a PDU and the Reference to a PDU.",
+                      "required": [
+                        "CanTpTxFcNPduConfirmationPduId",
+                        "CanTpTxFcNPduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The following parameters needs to be configured for each CAN N-SDU that the CanTp module receives via the CanTpChannel.",
+                  "required": [
+                    "CanTpNbr",
+                    "CanTpRxAddressingFormat",
+                    "CanTpRxDl",
+                    "CanTpRxNPdu",
+                    "CanTpRxNSduId",
+                    "CanTpRxNSduRef",
+                    "CanTpRxPaddingActivation",
+                    "CanTpRxTaType"
+                  ]
+                }
+              },
+              "CanTpTxNSdu": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "CanTpNas": {
+                      "type": "number",
+                      "description": "Value in second of the N_As timeout. N_As is the time for transmission of a CAN frame (any N_PDU) on the part of the sender.",
+                      "minimum": 0
+                    },
+                    "CanTpNbs": {
+                      "type": "number",
+                      "description": "Value in seconds of the N_Bs timeout. N_Bs is the time of transmission until reception of the next Flow Control N_PDU.",
+                      "minimum": 0
+                    },
+                    "CanTpNcs": {
+                      "type": "number",
+                      "description": "Value in seconds of the performance requirement of (N_Cs + N_As). N_Cs is the time which elapses between the transmit request of a CF N-PDU until the transmit request of the next CF N-PDU.",
+                      "minimum": 0
+                    },
+                    "CanTpTc": {
+                      "type": "boolean",
+                      "description": "switch for enabling Transmit Cancellation."
+                    },
+                    "CanTpTxAddressingFormat": {
+                      "type": "string",
+                      "description": "Declares which communication addressing format is supported for this TxNsdu.",
+                      "enum": [
+                        "CANTP_EXTENDED",
+                        "CANTP_MIXED",
+                        "CANTP_STANDARD"
+                      ]
+                    },
+                    "CanTpTxPaddingActivation": {
+                      "type": "string",
+                      "description": "Defines if the transmit frame use padding or not.",
+                      "enum": [
+                        "CANTP_OFF",
+                        "CANTP_ON"
+                      ]
+                    },
+                    "CanTpTxTaType": {
+                      "type": "string",
+                      "description": "Declares the communication type of this TxNsdu.",
+                      "enum": [
+                        "CANTP_FUNCTIONAL",
+                        "CANTP_PHYSICAL"
+                      ]
+                    },
+                    "CanTpTxDl": {
+                      "type": "integer",
+                      "description": "Data Length Code of this TxNsdu. In case of variable length message, this value indicates the minimum data length.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanTpTxNSduId": {
+                      "type": "integer",
+                      "description": "Unique identifier to a structure that contains all useful information to process the transmission of a TxNsdu.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "CanTpTxNSduRef": {
+                      "type": "string",
+                      "description": "Reference to a Pdu in the COM-Stack.",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                    },
+                    "CanTpNAe": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpNAe": {
+                          "type": "integer",
+                          "description": "If an RxNsdu or a TxNsdu is configured for mixed addressing",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the parameters needed to configure each RxNSdu or TxNSdu with CanTpAddressingFormat set to CanTpMixed.",
+                      "required": [
+                        "CanTpNAe"
+                      ]
+                    },
+                    "CanTpNSa": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpNSa": {
+                          "type": "integer",
+                          "description": "If an RxNSdu or a TxNSdu is configured for extended addressing format, this parameter contains the transport protocol source address's value.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the parameters needed to configure each RxNSdu or TxNSdu with CanTpAddressingFormat set to CanTpExtended.",
+                      "required": [
+                        "CanTpNSa"
+                      ]
+                    },
+                    "CanTpNTa": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpNTa": {
+                          "type": "integer",
+                          "description": "If an RxNsdu or a TxNsdu is configured for extended addressing format, this parameter contains the transport protocol target address's value.",
+                          "minimum": 0,
+                          "maximum": 255
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The following parameters need to be configured for each RxNsdu or TxNsdu with the CanTpAddressingFormat set to CanTpExtended.",
+                      "required": [
+                        "CanTpNTa"
+                      ]
+                    },
+                    "CanTpRxFcNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpRxFcNPduId": {
+                          "type": "integer",
+                          "description": "N-PDU identifier attached to the FC N-PDU of this TxNsdu identified by CanTpTxNSduId.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "CanTpRxFcNPduRef": {
+                          "type": "string",
+                          "description": "Reference to a Pdu in the COM-Stack.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Used for grouping of the ID of a PDU and the Reference to a PDU.",
+                      "required": [
+                        "CanTpRxFcNPduId",
+                        "CanTpRxFcNPduRef"
+                      ]
+                    },
+                    "CanTpTxNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "CanTpTxNPduConfirmationPduId": {
+                          "type": "integer",
+                          "description": "Handle Id to be used by the CanIf to confirm the transmission of the CanTpTxNPdu to the CanIf module.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "CanTpTxNPduRef": {
+                          "type": "string",
+                          "description": "Reference to a Pdu in the COM-Stack.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Used for grouping of the ID of a PDU and the Reference to a PDU.",
+                      "required": [
+                        "CanTpTxNPduConfirmationPduId",
+                        "CanTpTxNPduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "The following parameters needs to be configured for each CAN N-SDU that the CanTp module transmits via the CanTpChannel.",
+                  "required": [
+                    "CanTpNas",
+                    "CanTpTc",
+                    "CanTpTxAddressingFormat",
+                    "CanTpTxDl",
+                    "CanTpTxNPdu",
+                    "CanTpTxNSduId",
+                    "CanTpTxNSduRef",
+                    "CanTpTxPaddingActivation",
+                    "CanTpTxTaType"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the configuration parameters of the CanTp channel.",
+            "required": [
+              "CanTpChannelMode"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR CanTp module. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exist once per configuration set.",
+      "required": [
+        "CanTpChannel",
+        "CanTpMainFunctionPeriod"
+      ]
+    },
+    "CanTpGeneral": {
+      "type": "object",
+      "properties": {
+        "CanTpChangeParameterApi": {
+          "type": "boolean",
+          "description": "This parameter, if set to true, enables the CanTp_ChangeParameterRequest Api for this Module."
+        },
+        "CanTpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF"
+        },
+        "CanTpReadParameterApi": {
+          "type": "boolean",
+          "description": "This parameter, if set to true, enables the CanTp_ReadParameterApi for this module."
+        },
+        "CanTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "The function CanTp_GetVersionInfo is configurable (On/Off) by this configuration parameter."
+        },
+        "CanTpPaddingByte": {
+          "type": "integer",
+          "description": "Used for the initialization of unused bytes with a certain value",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general configuration parameters of the CanTp module.",
+      "required": [
+        "CanTpChangeParameterApi",
+        "CanTpDevErrorDetect",
+        "CanTpPaddingByte",
+        "CanTpReadParameterApi",
+        "CanTpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CanTp (CAN Transport Protocol) module.",
+  "required": [
+    "CanTpConfig",
+    "CanTpGeneral"
+  ]
+}

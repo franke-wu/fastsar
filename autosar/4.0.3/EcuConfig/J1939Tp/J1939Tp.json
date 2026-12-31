@@ -1,0 +1,386 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "J1939TpConfiguration": {
+      "type": "object",
+      "properties": {
+        "J1939TpDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "J1939TP_E_COMMUNICATION": {
+              "type": "string",
+              "description": "Reference to the DemEventParameter which shall be issued after successful or unsuccessful communication."
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be passed to the API Dem_ReportErrorStatus. The EventId is taken from the referenced DemEventParameter's DemEventId value."
+        },
+        "J1939TpRxChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939TpRxProtocolType": {
+                "type": "string",
+                "description": "Protocol type of the referencing connection, which is either BAM or CMDT.",
+                "enum": [
+                  "J1939TP_PROTOCOL_BAM",
+                  "J1939TP_PROTOCOL_CMDT"
+                ]
+              },
+              "J1939TpRxCmNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpRxCmNPduId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for communication with CanIf.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpRxCmNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame of a J1939 transport protocol session. TP.CM is used both by BAM and CMDT to initialize the connection. For CMDT, it is also used to abort the connection.",
+                "required": [
+                  "J1939TpRxCmNPduId",
+                  "J1939TpRxCmNPduRef"
+                ]
+              },
+              "J1939TpRxDtNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpRxDtNPduId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for communication with CanIf.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpRxDtNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.DT frame of a J1939 transport protocol session. TP.DT is used both by BAM and CMDT to transfer the contents of an N-SDU.",
+                "required": [
+                  "J1939TpRxDtNPduId",
+                  "J1939TpRxDtNPduRef"
+                ]
+              },
+              "J1939TpRxPg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939TpRxPgDynLength": {
+                      "type": "boolean",
+                      "description": "This flag is set to TRUE when the N-SDU refers to a PGN with variable length."
+                    },
+                    "J1939TpRxPgPGN": {
+                      "type": "integer",
+                      "description": "Defines the PGN which is represented by the N-SDU.",
+                      "minimum": 0,
+                      "maximum": 262143
+                    },
+                    "J1939TpRxDirectNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939TpRxDirectNPduId": {
+                          "type": "integer",
+                          "description": "The N-PDU identifier used for communication with CanIf.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939TpRxDirectNPduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the N-PDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This N-PDU represents the short frame that is used for a dynamic length PGN when it has a length of less that 8 bytes.",
+                      "required": [
+                        "J1939TpRxDirectNPduId",
+                        "J1939TpRxDirectNPduRef"
+                      ]
+                    },
+                    "J1939TpRxNSdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939TpRxNSduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the N-SDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container describes the parameters that are relevant for the reception of a specific N-SDU.",
+                      "required": [
+                        "J1939TpRxNSduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "J1939TpRxNSdu",
+                    "J1939TpRxPgDynLength",
+                    "J1939TpRxPgPGN"
+                  ]
+                }
+              },
+              "J1939TpTxFcNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpTxFcNPduTxConfId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for Tx confirmation from CanIf.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpTxFcNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame that is used in reverse direction for a J1939 transport protocol session using the CMDT protocol type. TP.CM in reverse direction is used for intermediate and final acknowledgement of received data and to abort the connection.",
+                "required": [
+                  "J1939TpTxFcNPduRef",
+                  "J1939TpTxFcNPduTxConfId"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container describes a reception channel of the J1939Tp module. One channel is used for all N-SDUs that share the same source address (SA) and the same destination address (BAM: DA = 0xFF, CMDT: DA != 0xFF).",
+            "required": [
+              "J1939TpRxCmNPdu",
+              "J1939TpRxDtNPdu",
+              "J1939TpRxPg",
+              "J1939TpRxProtocolType"
+            ]
+          }
+        },
+        "J1939TpTxChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939TpTxProtocolType": {
+                "type": "string",
+                "description": "Protocol type of the referencing connection, which is either BAM or CMDT.",
+                "enum": [
+                  "J1939TP_PROTOCOL_BAM",
+                  "J1939TP_PROTOCOL_CMDT"
+                ]
+              },
+              "J1939TpRxFcNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpRxFcNPduId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for communication with CanIf.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpRxFcNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame that is used in reverse direction for a J1939 transport protocol session using the CMDT protocol type. TP.CM in reverse direction is used for intermediate and final acknowledgement of received data and to abort the connection.",
+                "required": [
+                  "J1939TpRxFcNPduId",
+                  "J1939TpRxFcNPduRef"
+                ]
+              },
+              "J1939TpTxCmNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpTxCmNPduTxConfId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for Tx confirmation from CanIf.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpTxCmNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.CM frame of a J1939 transport protocol session. TP.CM is used both by BAM and CMDT to initialize the connection. For CMDT, it is also used to abort the connection.",
+                "required": [
+                  "J1939TpTxCmNPduRef",
+                  "J1939TpTxCmNPduTxConfId"
+                ]
+              },
+              "J1939TpTxDtNPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939TpTxDtNPduTxConfId": {
+                    "type": "integer",
+                    "description": "The N-PDU identifier used for Tx confirmation from CanIf.",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939TpTxDtNPduRef": {
+                    "type": "string",
+                    "description": "Reference to the Pdu object representing the N-PDU.",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This N-PDU represents the TP.DT frame of a J1939 transport protocol session. TP.DT is used both by BAM and CMDT to transfer the contents of an N-SDU.",
+                "required": [
+                  "J1939TpTxDtNPduRef",
+                  "J1939TpTxDtNPduTxConfId"
+                ]
+              },
+              "J1939TpTxPg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939TpTxPgDynLength": {
+                      "type": "boolean",
+                      "description": "This flag is set to TRUE when the N-SDU refers to a PGN with variable length."
+                    },
+                    "J1939TpTxPgPGN": {
+                      "type": "integer",
+                      "description": "Defines the PGN which is represented by the N-SDU.",
+                      "minimum": 0,
+                      "maximum": 262143
+                    },
+                    "J1939TpTxDirectNPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939TpTxDirectNPduTxConfId": {
+                          "type": "integer",
+                          "description": "The N-PDU identifier used for Tx confirmation from CanIf.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939TpTxDirectNPduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the N-PDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This N-PDU represents the short frame that is used for a dynamic length PGN when it has a length of less that 8 bytes.",
+                      "required": [
+                        "J1939TpTxDirectNPduRef",
+                        "J1939TpTxDirectNPduTxConfId"
+                      ]
+                    },
+                    "J1939TpTxNSdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939TpTxNSduId": {
+                          "type": "integer",
+                          "description": "The N-SDU identifier used for communication with PduR.",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939TpTxNSduRef": {
+                          "type": "string",
+                          "description": "Reference to the Pdu object representing the N-SDU.",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPduCollection/Pdu"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container describes the parameters that are relevant for the transmission of a specific N-SDU.",
+                      "required": [
+                        "J1939TpTxNSduId",
+                        "J1939TpTxNSduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "J1939TpTxNSdu",
+                    "J1939TpTxPgDynLength",
+                    "J1939TpTxPgPGN"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container describes a transmission channel of the J1939Tp module. One channel is used for all N-SDUs that share the same source address (SA) and the same destination address (BAM: DA = 0xFF, CMDT: DA != 0xFF).",
+            "required": [
+              "J1939TpTxCmNPdu",
+              "J1939TpTxDtNPdu",
+              "J1939TpTxPg",
+              "J1939TpTxProtocolType"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the J1939Tp module that define the communication paths. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exist once per configuration set."
+    },
+    "J1939TpGeneral": {
+      "type": "object",
+      "properties": {
+        "J1939TpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification."
+        },
+        "J1939TpVersionInfoApi": {
+          "type": "boolean",
+          "description": "The function J1939Tp_GetVersionInfo is configurable (On/Off) by this configuration parameter."
+        },
+        "J1939TpMainFunctionPeriod": {
+          "type": "number",
+          "description": "Allow to configure the time for the MainFunction (in seconds).",
+          "minimum": 0,
+          "maximum": 0.255
+        },
+        "J1939TpTxConfTimeout": {
+          "type": "number",
+          "description": "Timeout in seconds for the CanIf Tx confirmation. After this time the J1939Tp assumes that an N-PDU could not be transmitted.",
+          "minimum": 0,
+          "maximum": 65.535
+        },
+        "J1939TpMaxPacketsPerBlock": {
+          "type": "integer",
+          "description": "Maximum number of N-PDUs the J1939Tp shall send before waiting for an authorization to continue transmission of the following TP.DT frames. This parameter is only relevant the transmission of messages via CMDT. For further details on this parameter value see SAE J1939/21.",
+          "minimum": 2,
+          "maximum": 255
+        },
+        "J1939TpPacketsPerBlock": {
+          "type": "integer",
+          "description": "Number of N-PDUs the J1939Tp module allows the sender to send before waiting for an authorization to continue transmission of the following TP.DT frames. This parameter is only relevant for reception of messages via CMDT. For further details on this parameter value see SAE J1939/21.",
+          "minimum": 2,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container describes the general configuration parameters of the J1939Tp  module.",
+      "required": [
+        "J1939TpDevErrorDetect",
+        "J1939TpMainFunctionPeriod",
+        "J1939TpMaxPacketsPerBlock",
+        "J1939TpPacketsPerBlock",
+        "J1939TpTxConfTimeout",
+        "J1939TpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the J1939Tp (J1939 Transport Protocol) module.",
+  "required": [
+    "J1939TpConfiguration",
+    "J1939TpGeneral"
+  ]
+}

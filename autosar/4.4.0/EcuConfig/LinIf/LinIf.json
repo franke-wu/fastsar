@@ -1,0 +1,577 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinIfGeneral": {
+      "type": "object",
+      "properties": {
+        "LinIfBusMirroringSupported": {
+          "type": "boolean",
+          "description": "States if Bus Mirroring is enabled in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if the Bus Mirroring is not used.",
+          "default": false
+        },
+        "LinIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "LinIfMultipleDriversSupported": {
+          "type": "boolean",
+          "description": "States if multiple drivers are supported by the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if multiple drivers are not used."
+        },
+        "LinIfMultipleTrcvDriverSupported": {
+          "type": "boolean",
+          "description": "States if multiple transceiver drivers are supported by the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if multiple transceiver drivers are not used."
+        },
+        "LinIfNcOptionalRequestSupported": {
+          "type": "boolean",
+          "description": "States if the node configuration commands Assign NAD and Conditional Change NAD are supported."
+        },
+        "LinIfTpSupported": {
+          "type": "boolean",
+          "description": "States if the TP is included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if the TP is not used."
+        },
+        "LinIfTrcvDriverSupported": {
+          "type": "boolean",
+          "description": "States if transceiver driver support is included in the LIN Interface or not. The reason for this parameter is to reduce the size of LIN Interface if transceiver drivers are not used."
+        },
+        "LinIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the LinIf_GetVersionInfo function ON or OFF.",
+          "default": false
+        },
+        "LinIfPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs. Range of characters is 1.. 32."
+          }
+        },
+        "LinIfResponseErrorSignalChangedCallout": {
+          "type": "string",
+          "description": "This parameter contains the name of the callout function that is called after a response error signal change. Only applicable for LIN slave nodes."
+        },
+        "LinIfSaveConfigurationCallout": {
+          "type": "string",
+          "description": "This parameter contains the name of the callout function that is called when a save configuration node configuration command is processed by this slave node. The service is only supported when this parameter is configured. Only applicable for LIN slave nodes."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the general parameters of LIN Interface module.",
+      "required": [
+        "LinIfBusMirroringSupported",
+        "LinIfDevErrorDetect",
+        "LinIfMultipleDriversSupported",
+        "LinIfMultipleTrcvDriverSupported",
+        "LinIfNcOptionalRequestSupported",
+        "LinIfTpSupported",
+        "LinIfTrcvDriverSupported",
+        "LinIfVersionInfoApi"
+      ]
+    },
+    "LinIfGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "LinIfChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinIfBusIdleTimeoutPeriod": {
+                "type": "number",
+                "description": "Bus idle timeout in seconds. According to the LIN protocol specification, the bus idle timeout period shall be in range [4, 10] seconds.",
+                "minimum": 0.1,
+                "default": 4
+              },
+              "LinIfMainFunctionPeriod": {
+                "type": "number",
+                "description": "Defines the interval of calls to main functions per channel in seconds.",
+                "minimum": 0
+              },
+              "LinIfGotoSleepConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the goto-sleep command shall be sent.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfGotoSleepIndicationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the indication of the goto-sleep command shall be sent. Only used for LIN Slave nodes, ignored for master nodes.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfScheduleRequestConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the successfully performed schedule table change shall be sent. Only applicable to LIN master nodes.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfWakeupConfirmationUL": {
+                "type": "string",
+                "description": "This parameter defines the upper layer (UL) module to which the confirmation of the wake-up shall be sent.",
+                "enum": [
+                  "CDD",
+                  "LIN_SM"
+                ]
+              },
+              "LinIfMaxFrameCnt": {
+                "type": "integer",
+                "description": "Maximum number of Frames. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinIfScheduleChangeNextTimeBase": {
+                "type": "boolean",
+                "description": "Enables/disables the switch to a new schedule table at the start of the next time base after status check. True: LinIf selects a new schedule table in next main function. Only applicable for LIN Master nodes."
+              },
+              "LinIfCddRef": {
+                "type": "string",
+                "description": "Reference to the CDD module description. This parameter is only required when LinIfWakeupConfirmationUL, LinIfScheduleRequestConfirmationUL, LinIfGotoSleepConfirmationUL and/or LinIfGotoSleepIndicationUL is set to CDD.",
+                "$data": "ECUC-MODULE-CONFIGURATION-VALUES"
+              },
+              "LinIfChannelRef": {
+                "type": "string",
+                "description": "Reference to the channel definition in the LIN driver.",
+                "$data": "/AUTOSAR/EcucDefs/Lin/LinGlobalConfig/LinChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Lin/LinGlobalConfig/LinChannel"
+                }
+              },
+              "LinIfComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Unique handle to identify one LIN network. Reference to one of the network handles configured for the ComM.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "LinIfFrame": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LinIfChecksumType": {
+                      "type": "string",
+                      "description": "Type of checksum that the frame is using. This parameter is optional because in case of sporadic frames it should not be set.",
+                      "enum": [
+                        "CLASSIC",
+                        "ENHANCED"
+                      ]
+                    },
+                    "LinIfFrameType": {
+                      "type": "string",
+                      "description": "This parameter defines the type of frame (e.g. sporadic frame). For master nodes, all frame types are permitted. A sporadic slot may be used by a set of unconditional frames in the role of substitution frames. For slave nodes, only following types are permitted: Uncondtional, MRF, SRF, Event-triggered. An event-triggered slot may be used by a set of unconditional frames in the role of substitution frames.",
+                      "enum": [
+                        "ASSIGN",
+                        "ASSIGN_FRAME_ID_RANGE",
+                        "ASSIGN_NAD",
+                        "CONDITIONAL",
+                        "EVENT_TRIGGERED",
+                        "FREE",
+                        "MRF",
+                        "SAVE_CONFIGURATION",
+                        "SPORADIC",
+                        "SRF",
+                        "UNASSIGN",
+                        "UNCONDITIONAL"
+                      ]
+                    },
+                    "LinIfFrameId": {
+                      "type": "integer",
+                      "description": "ID of the LIN frame. The Protected ID including parity is calculated by the generation tool.",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "LinIfFrameIndex": {
+                      "type": "integer",
+                      "description": "PID index of the frame. This index is used in the AssignFrameIdentifierRange node configuration service to identify the frame(s) to which a new PID shall be assigned. It corresponds to the order of the frames in the configurable frames list in the node attributes section of the LDF / NCF of the slave node. Only relevant for LIN slave nodes.",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "LinIfFixedFrameSdu": {
+                      "type": "object",
+                      "properties": {
+                        "LinIfFixedFrameSduByte": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "LinIfFixedFrameSduBytePos": {
+                                "type": "integer",
+                                "description": "Index of the Byte in the SDU (response) 8 byte array.",
+                                "minimum": 0,
+                                "maximum": 7
+                              },
+                              "LinIfFixedFrameSduByteVal": {
+                                "type": "integer",
+                                "description": "Byte value in the SDU (response) 8-byte array.",
+                                "minimum": 0,
+                                "maximum": 255
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container represents a byte within the 8 byte array.",
+                            "required": [
+                              "LinIfFixedFrameSduBytePos",
+                              "LinIfFixedFrameSduByteVal"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "In case this is a fixed frame this is the SDU (response). This container represents an eight byte array. The Byte order shall be MSB first. Only applicable to LIN master nodes.",
+                      "required": [
+                        "LinIfFixedFrameSduByte"
+                      ]
+                    },
+                    "LinIfSubstitutionFrames": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "LinIfFramePriority": {
+                            "type": "integer",
+                            "description": "Priority of sporadic frame in a master node or of event-triggered frame in slave node.",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "LinIfSubstitutionFrameRef": {
+                            "type": "string",
+                            "description": "Reference to an unconditional Frame that is used as sporadic frame in a master node or event-triggered frame in a slave node.",
+                            "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "List of sporadic frames that can be sent in a sporadic frame slot (master node) or list of unconditional frames that can be sent in an event-triggered frame slot (slave node).",
+                        "required": [
+                          "LinIfFramePriority",
+                          "LinIfSubstitutionFrameRef"
+                        ]
+                      }
+                    },
+                    "LinIfPduDirection": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": false,
+                      "description": "Direction of the frame",
+                      "oneOf": [
+                        {
+                          "title": "LinIfInternalPdu",
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "Represents a Diagnostic or Configuration frame : no Message ID (no PduId). Only applicable to LIN master nodes. Direction of the frame"
+                        },
+                        {
+                          "title": "LinIfRxPdu",
+                          "type": "object",
+                          "properties": {
+                            "LinIfRxPduRef": {
+                              "type": "string",
+                              "description": "Reference to the PDU that is received in this frame.",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "represents a received PDU/frame Direction of the frame",
+                          "required": [
+                            "LinIfRxPduRef"
+                          ]
+                        },
+                        {
+                          "title": "LinIfSlaveToSlavePdu",
+                          "type": "object",
+                          "properties": {},
+                          "additionalProperties": false,
+                          "description": "Represents a slave-to-slave PDU/frame. Master does only send the header but doesn't receive the response. Only relevant for master nodes. Direction of the frame"
+                        },
+                        {
+                          "title": "LinIfTxPdu",
+                          "type": "object",
+                          "properties": {
+                            "LinIfTxPduId": {
+                              "type": "integer",
+                              "description": "Identifier of the Pdu for the upper layer.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "LinIfTxPduRef": {
+                              "type": "string",
+                              "description": "Reference to the PDU that is transmitted in this frame.",
+                              "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "represents a transmitted PDU/frame Direction of the frame",
+                          "required": [
+                            "LinIfTxPduId",
+                            "LinIfTxPduRef"
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Generic container for all types of LIN frames.",
+                  "required": [
+                    "LinIfFrameType"
+                  ]
+                }
+              },
+              "LinIfScheduleTable": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "LinIfResumePosition": {
+                      "type": "string",
+                      "description": "Defines where a RUN_CONTINUOUS schedule table shall proceed in case it has been interrupted by a RUN_ONCE table.",
+                      "enum": [
+                        "CONTINUE_AT_IT_POINT",
+                        "START_FROM_BEGINNING"
+                      ]
+                    },
+                    "LinIfRunMode": {
+                      "type": "string",
+                      "description": "The schedule table can be executed in two different modes.",
+                      "enum": [
+                        "RUN_CONTINUOUS",
+                        "RUN_ONCE"
+                      ]
+                    },
+                    "LinIfScheduleTableIndex": {
+                      "type": "integer",
+                      "description": "This is the unique index used by upper layers to identify a schedule. Note that the NULL_SCHEDULE for each channel must have index 0.",
+                      "minimum": 0,
+                      "maximum": 255
+                    },
+                    "LinIfEntry": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "LinIfDelay": {
+                            "type": "number",
+                            "description": "Delay to next entry in schedule table in seconds.",
+                            "minimum": 0,
+                            "maximum": 0.255
+                          },
+                          "LinIfEntryIndex": {
+                            "type": "integer",
+                            "description": "Position of the Frame Entry in the Schedule Table. The first entry index in the schedule table is 0.",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "LinIfCollisionResolvingRef": {
+                            "type": "string",
+                            "description": "Reference to the schedule table, which resolves the collision. This parameter is only used if the referenced frames are event triggered frames.",
+                            "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfScheduleTable"
+                            }
+                          },
+                          "LinIfFrameRef": {
+                            "type": "string",
+                            "description": "Reference to the frames that belong to this schedule table entry.",
+                            "$data": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/LinIf/LinIfGlobalConfig/LinIfChannel/LinIfFrame"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Describes an entry in the schedule table (also known as Frame Slot).",
+                        "required": [
+                          "LinIfDelay",
+                          "LinIfEntryIndex",
+                          "LinIfFrameRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Describes a schedule table. Each LinIfChannel may have several schedule tables. Each schedule table can only be connected to one channel. Mandatory for LIN Master nodes. The SHORT-NAME of the LinIfScheduleTable container represents the symbolic name of the schedule table.",
+                  "required": [
+                    "LinIfResumePosition",
+                    "LinIfRunMode",
+                    "LinIfScheduleTableIndex"
+                  ]
+                }
+              },
+              "LinIfTransceiverDrvConfig": {
+                "type": "object",
+                "properties": {
+                  "LinIfTrcvIdRef": {
+                    "type": "string",
+                    "description": "Logical handle of the underlying LIN transceiver to be served by the LIN Interface.",
+                    "$data": "/AUTOSAR/EcucDefs/LinTrcv/LinTrcvChannel",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/LinTrcv/LinTrcvChannel"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration parameters of each underlying LIN Transceiver Driver.",
+                "required": [
+                  "LinIfTrcvIdRef"
+                ]
+              },
+              "LinIfNodeType": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "This container defines the LIN node type of this channel.",
+                "oneOf": [
+                  {
+                    "title": "LinIfMaster",
+                    "type": "object",
+                    "properties": {
+                      "LinIfJitter": {
+                        "type": "number",
+                        "description": "The jitter specifies the differences between the maximum and minimum delay from time base tick to the header sending start point in seconds.",
+                        "minimum": 0,
+                        "maximum": 0.255
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Each Master can only be connected to one physical channel. This could be compared to the Node parameter in a LDF file. This container defines the LIN node type of this channel.",
+                    "required": [
+                      "LinIfJitter"
+                    ]
+                  },
+                  {
+                    "title": "LinIfSlave",
+                    "type": "object",
+                    "properties": {
+                      "LinIfLinProtocolVersion": {
+                        "type": "string",
+                        "description": "Defines the LIN protocol version of the slave node. This information is relevant for the LIN conformance test execution.",
+                        "enum": [
+                          "ISO17987",
+                          "LIN13",
+                          "LIN20",
+                          "LIN21",
+                          "LIN22"
+                        ]
+                      },
+                      "LinIfResponseErrorSignal": {
+                        "type": "string",
+                        "description": "Reference to the response_error signal. Mandatory for all LIN 2.x and ISO LIN slave nodes, not relevant for LIN 1.3 slave nodes.",
+                        "$data": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Com/ComConfig/ComSignal"
+                        }
+                      },
+                      "LinIfNodeConfigurationIdentification": {
+                        "type": "object",
+                        "properties": {
+                          "LinIfConfiguredNAD": {
+                            "type": "integer",
+                            "description": "Slave node configured NAD.",
+                            "minimum": 1,
+                            "maximum": 125
+                          },
+                          "LinIfFunctionId": {
+                            "type": "integer",
+                            "description": "LIN function Id.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "LinIfInitialNAD": {
+                            "type": "integer",
+                            "description": "Slave node initial NAD.",
+                            "minimum": 1,
+                            "maximum": 125
+                          },
+                          "LinIfSupplierId": {
+                            "type": "integer",
+                            "description": "LIN consortium or ISO LIN supplier Id.",
+                            "minimum": 0,
+                            "maximum": 32767
+                          },
+                          "LinIfVariantId": {
+                            "type": "integer",
+                            "description": "LIN variant Id.",
+                            "minimum": 0,
+                            "maximum": 255
+                          },
+                          "LinIfNasTimeout": {
+                            "type": "number",
+                            "description": "N_As timeout in seconds.",
+                            "minimum": 0,
+                            "maximum": 1
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container is mandatory for all LIN 2.x and ISO17987 LIN slave nodes, and ignored for LIN 1.3 slave nodes and all master nodes,",
+                        "required": [
+                          "LinIfConfiguredNAD",
+                          "LinIfFunctionId",
+                          "LinIfInitialNAD",
+                          "LinIfNasTimeout",
+                          "LinIfSupplierId",
+                          "LinIfVariantId"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Describes all parameters which are only relevant for a LIN Slave node. This container defines the LIN node type of this channel.",
+                    "required": [
+                      "LinIfLinProtocolVersion"
+                    ]
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Describes each LIN channel the LinIf is connected to.",
+            "required": [
+              "LinIfBusIdleTimeoutPeriod",
+              "LinIfChannelRef",
+              "LinIfComMNetworkHandleRef",
+              "LinIfGotoSleepConfirmationUL",
+              "LinIfMainFunctionPeriod",
+              "LinIfNodeType",
+              "LinIfWakeupConfirmationUL"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameters of the LinIf.",
+      "required": [
+        "LinIfChannel"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the LinIf (LIN Interface) module.",
+  "required": [
+    "LinIfGeneral",
+    "LinIfGlobalConfig"
+  ]
+}

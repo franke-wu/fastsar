@@ -1,0 +1,1840 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthSwtConfig": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "EthSwtArlTableEntryTimeout": {
+            "type": "number",
+            "description": "If present, this parameter specifies the timeout in seconds for removing unused entries from the ARL table of the Ethernet switch. If the parameter is not configured, entries are not removed automatically.",
+            "minimum": 1,
+            "maximum": 65535,
+            "default": 300
+          },
+          "EthSwtClockSynchronizationSupport": {
+            "type": "boolean",
+            "description": "This parameter defines, if a Ethernet switch shall enable clock synchronization with another Ethernet switch to which it is connected via uplink port. If this parameter is set to TRUE the clock synchronization between connected Ethernet switches is activated and the clocks of the Ethernet switches are synchronized. If this parameter is set to FALSE the clock synchronization between connected Ethernet switches is deactivated. This parameter shall only be set to TRUE if the Ethernet switch hardware supports clock synchronization.",
+            "default": false
+          },
+          "EthSwtDropDoubleTagged": {
+            "type": "boolean",
+            "description": "This parameter defines if a switch shall drop double tagged (Q in Q) frames. If this parameter is set to TRUE double tagged frames are dropped at all ports. If this parameter is set to FALSE, then double tagged frames are forwarded. If double tagging is used as a feature, this parameter must be set to FALSE. This parameter shall only be set to TRUE when Switch-HW supports the filtering of double tagged frames as filtering by SW is NOT possible!",
+            "default": false
+          },
+          "EthSwtIdx": {
+            "type": "integer",
+            "description": "Specifies the instance ID of the configured Ethernet Switch.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "EthSwtUsedInternalPriorityUpperValue": {
+            "type": "integer",
+            "description": "Configure the upper value of the used internal priority range in the Ethernet switch. Tags: atp.Status=draft The range of used internal priority values is defined from 0 to EthSwtUsedInternalPriorityUpperValue, where zero is the lowest and EthSwtUsedInternalPriorityUpperValue the highest internal priority value. Each priority is mapped to at least one traffic class.",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "default": 7
+          },
+          "EthSwtUsedTrafficClassUpperValue": {
+            "type": "integer",
+            "description": "Configure the upper value of the used traffic class range in the Ethernet switch. Tags: atp.Status=draft The range of used traffic classes is defined from 0 to EthSwtUsedTrafficClassUpperValue. A traffic class is associated with exactly one egress queue at an egress port.",
+            "minimum": 0,
+            "maximum": 65535,
+            "default": 7
+          },
+          "EthSwtMacAddressLearningMode": {
+            "type": "string",
+            "description": "Defines the MAC address learning mode specified by [7, IEEE802.1Q] either shared VLAN learning (SVL) or independent VLAN learning (IVL).",
+            "enum": [
+              "IVL",
+              "SVL"
+            ]
+          },
+          "EthSwtConfigEcucPartitionRef": {
+            "type": "string",
+            "description": "Maps the configuration of one single Ethernet switch to zero or one ECUC partitions. The ECUC partition referenced is a subset of the ECUC partitions where the Ethernet switch driver is mapped to.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          },
+          "EthSwtManagementEthCtrlRef": {
+            "type": "string",
+            "description": "Reference to the Ethernet controller connected to the management port where the management frames will be transmitted/received.",
+            "$data": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Eth/EthConfigSet/EthCtrlConfig"
+            }
+          },
+          "EthSwtManagementPortRef": {
+            "type": "string",
+            "description": "Reference to the port where the management CPU is connected to.",
+            "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+            }
+          },
+          "EthSwtAtsGroupInstanceTable": {
+            "type": "object",
+            "properties": {
+              "EthSwtAtsGroupInstanceEntry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthSwtAtsGroupMaximumResidenceTime": {
+                      "type": "number",
+                      "description": "The parameter defines the maximum duration limit for which frames can reside in a bridge in seconds. Tags: atp.Status=draft",
+                      "minimum": 0
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "AtsGroupInstanceEntry. Tags: atp.Status=draft",
+                  "required": [
+                    "EthSwtAtsGroupMaximumResidenceTime"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Collection of AtsGroupInstanceEntrys. Tags: atp.Status=draft"
+          },
+          "EthSwtDemEventParameterRefs": {
+            "type": "object",
+            "properties": {
+              "ETHSWT_E_ACCESS": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Ethernet Switch Access Failure\" has occurred.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                }
+              },
+              "ETHSWT_E_SYNCPORT2PHY": {
+                "type": "string",
+                "description": "Reference to the DemEventParameter which shall be issued when the error \"Ethernet switch port and the referenced Ethernet transceiver are in contradicting modes\" has occurred.",
+                "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+          },
+          "EthSwtMacForwardingTable": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "EthSwtPredefinedMacAddress": {
+                  "type": "string",
+                  "description": "Specifies a 48-bit physical addresses (MAC addresses) network byte order, which can be reached via the referenced port and if available via the referenced VLAN . Note that further addresses can be learned during runtime."
+                },
+                "EthSwtMacForwardingTablePortRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "References the ports the MAC shall be assigned to.",
+                    "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+                    }
+                  }
+                },
+                "EthSwtVlanMembershipRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "References the VLAN-IDs the MAC address shall be assigned to. Please note, this reference is used if EthSwtMacAddressLearningMode is set to IVL (independent VLAN learning).",
+                    "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtVlanMembership",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtVlanMembership"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Represents a MAC forwarding table.",
+              "required": [
+                "EthSwtMacForwardingTablePortRef",
+                "EthSwtPredefinedMacAddress"
+              ]
+            }
+          },
+          "EthSwtNvm": {
+            "type": "object",
+            "properties": {
+              "EthSwtConfigurationNvmBlockDescriptorRef": {
+                "type": "string",
+                "description": "Reference to the Nvm block description in the Nvm module configuration to store e.g. the port mirror configurations",
+                "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+                }
+              },
+              "EthSwtTableNvmBlockDescriptorRef": {
+                "type": "string",
+                "description": "Reference to the Nvm block description in the Nvm module configuration to store e.g. the learned ARL table",
+                "$data": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/NvM/NvMBlockDescriptor"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of one Ethernet Switch Nvm usage in case the module requires non volatile memory in the Ecu to store switch configuration.",
+            "required": [
+              "EthSwtConfigurationNvmBlockDescriptorRef",
+              "EthSwtTableNvmBlockDescriptorRef"
+            ]
+          },
+          "EthSwtPSCM": {
+            "type": "object",
+            "properties": {
+              "EthSwtAtsInstanceTable": {
+                "type": "object",
+                "properties": {
+                  "EthSwtAtsInstanceEntry": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "EthSwtPortATSCommitedBurstSize": {
+                          "type": "integer",
+                          "description": "Maximum token capacity of the token bucket. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 18446744073709552000
+                        },
+                        "EthSwtPortATSCommitedInformationRate": {
+                          "type": "integer",
+                          "description": "Defines the rate at which the token bucket is refilled with tokens. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 18446744073709552000
+                        },
+                        "EthSwtPortAtsSchedulerGroupRef": {
+                          "type": "string",
+                          "description": "Defines to which ATS scheduler group this ATS scheduler belongs to. Tags: atp.Status=draft",
+                          "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtAtsGroupInstanceTable/EthSwtAtsGroupInstanceEntry",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtAtsGroupInstanceTable/EthSwtAtsGroupInstanceEntry"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Configuration of an Asynchronous Traffic Scheduler configuration in the scope of the PSFP. Tags: atp.Status=draft",
+                      "required": [
+                        "EthSwtPortATSCommitedBurstSize",
+                        "EthSwtPortATSCommitedInformationRate",
+                        "EthSwtPortAtsSchedulerGroupRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "EthSwtAtsInstanceTable Tags: atp.Status=draft"
+              },
+              "EthSwtPSFP": {
+                "type": "object",
+                "properties": {
+                  "EthSwtFilterMaxSduSizeTable": {
+                    "type": "object",
+                    "properties": {
+                      "EthSwtFilterMaxSduSizeEntry": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtFilterMaxSduSize": {
+                              "type": "integer",
+                              "description": "Max Sdu size. Tags: atp.Status=draft",
+                              "minimum": 84,
+                              "maximum": 2020
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "EthSwtFilterMaxSduSizeEntry defines the maximum SDU size (size of an Ethernet packet) which is acceptable to be processed by the Ethernet switch. Tags: atp.Status=draft The value of EthSwtFilterMaxSduSizeEntry consider the size of the following parts of an Ethernet packet: * Preamble (7 byte) * SFD (start of frame delimiter) (1 byte) * Ethernet frame (Dst MAC,Src MAC, VLAN-tag, TypeField, Payload, CRC Checksum) * Minimum IPG (inter package gap) (12 byte times).",
+                          "required": [
+                            "EthSwtFilterMaxSduSize"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "EthSwtFilterMaxSduSizeTable represents a table of sdu size values, where each value (table entry) could be referenced by a EthSwtStreamFilterEntry. Tags: atp.Status=draft",
+                    "required": [
+                      "EthSwtFilterMaxSduSizeEntry"
+                    ]
+                  },
+                  "EthSwtFlowMeteringTable": {
+                    "type": "object",
+                    "properties": {
+                      "EthSwtFlowMeteringEntry": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtFlowMeterCF": {
+                              "type": "boolean",
+                              "description": "Coupling Flag that defines if unused \"green\" tokens in the first bucket are transferred to the second bucket as \"yellow\" tokens. Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021PSFPFlowMeterCF\"."
+                            },
+                            "EthSwtFlowMeteringCBS": {
+                              "type": "integer",
+                              "description": "Committed Burst Size (accepted burst size in green token bucket). Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021PSFPFlowMeterCBS\".",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "EthSwtFlowMeteringCIR": {
+                              "type": "integer",
+                              "description": "Committed Information Rate (accepted rate in green token bucket) in bits per second. Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021PSFPFlowMeterCIR\".",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "EthSwtFlowMeteringEBS": {
+                              "type": "integer",
+                              "description": "Excess burst size (accepted burst size in yellow token bucket). Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021PSFPFlowMeterEBS\".",
+                              "minimum": 0,
+                              "maximum": 255
+                            },
+                            "EthSwtFlowMeteringEIR": {
+                              "type": "integer",
+                              "description": "Excess Information Rate (accepted rate in yellow token bucket) in bits per second. Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021PSFPFlowMeterEIR\".",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            },
+                            "EthSwtFlowMeteringColorMode": {
+                              "type": "string",
+                              "description": "Parameter that defines if color-aware or color-blind mode is used. The mode indicates if a color that might be assigned at ingress is used to chose the bucket from which to take tokens; only green and yellow can be assigned; basically, in color-blind mode, all frames are treated like green frames. Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021PSFPFlowMeterCM\".",
+                              "enum": [
+                                "ETHSWT_COLOR_AWARE",
+                                "ETHSWT_COLOR_BLIND"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Configuration of a flow metering. Tags: atp.Status=draft",
+                          "required": [
+                            "EthSwtFlowMeterCF",
+                            "EthSwtFlowMeteringCBS",
+                            "EthSwtFlowMeteringCIR",
+                            "EthSwtFlowMeteringColorMode",
+                            "EthSwtFlowMeteringEBS",
+                            "EthSwtFlowMeteringEIR"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "EthSwtFlowMeteringTable represents a table of flowmeter configurations, where each flowmeter configuration (table entry) could be referenced by a EthSwtStreamFilterEntry. Tags: atp.Status=draft",
+                    "required": [
+                      "EthSwtFlowMeteringEntry"
+                    ]
+                  },
+                  "EthSwtStreamFilterTable": {
+                    "type": "object",
+                    "properties": {
+                      "EthSwtStreamFilterEntry": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtStreamFilterEntryPosition": {
+                              "type": "integer",
+                              "description": "Specifies the position as unique ID within an ordered list of EthSwtStreamFilterEntrys. The ordered list shall start with 0 and continue as linear list with no gaps. Tags: atp.Status=draft Note: The list is processed in ascending order. The instance of EthSwtStreamFilterEntry with position 0 is processed first.",
+                              "minimum": 0,
+                              "maximum": 65535
+                            },
+                            "EthSwtStreamFilterPriority": {
+                              "type": "integer",
+                              "description": "This parameter represents an assigned priority of this stream filter, which is used to detect a matching Ethernet frame. Tags: atp.Status=draft",
+                              "minimum": 0,
+                              "maximum": 7
+                            },
+                            "EthSwtAtsInstanceEntryRef": {
+                              "type": "string",
+                              "description": "Reference to an entry of an ATS table, where the entry represents a configuration for asynchronous traffic shaping. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtAtsInstanceTable/EthSwtAtsInstanceEntry",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtAtsInstanceTable/EthSwtAtsInstanceEntry"
+                              }
+                            },
+                            "EthSwtFilterMaxSduSizeRef": {
+                              "type": "string",
+                              "description": "Reference to an entry of a max-sdu-size table, where the entry represents a particular value. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtPSFP/EthSwtFilterMaxSduSizeTable/EthSwtFilterMaxSduSizeEntry",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtPSFP/EthSwtFilterMaxSduSizeTable/EthSwtFilterMaxSduSizeEntry"
+                              }
+                            },
+                            "EthSwtFlowMeteringEntryRef": {
+                              "type": "string",
+                              "description": "Reference to an entry of a flow metering table, where the entry represents a configuration for flow metering. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtPSFP/EthSwtFlowMeteringTable/EthSwtFlowMeteringEntry",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtPSFP/EthSwtFlowMeteringTable/EthSwtFlowMeteringEntry"
+                              }
+                            },
+                            "EthSwtStreamGateEntryRef": {
+                              "type": "string",
+                              "description": "Reference to an entry of a gate table, where the entry represents a configuration for a gate. Tags: atp.Status=draft",
+                              "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtPSFP/EthSwtStreamGateTable/EthSwtStreamGateEntry",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPSCM/EthSwtPSFP/EthSwtStreamGateTable/EthSwtStreamGateEntry"
+                              }
+                            },
+                            "EthSwtAssignedStreamHandle": {
+                              "type": "object",
+                              "properties": {
+                                "EthSwtStreamHandleId": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "description": "Assigned stream handle id of this stream filter, which is used for evaluation of a matching Ethernet frame. Tags: atp.Status=draft",
+                                    "minimum": 0,
+                                    "maximum": 65535
+                                  }
+                                },
+                                "EthSwtStreamHandleIdWildcard": {
+                                  "type": "boolean",
+                                  "description": "Defines whether this EthSwtAssignedStreamHandle includes the wildcard. Tags: atp.Status=draft"
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "This container represents an assigned stream handle id of this stream filter, which is used to detect a matching Ethernet frame. The EthSwtAssignedStreamHandle could represent a list of assigned stream handle ids. Tags: atp.Status=draft Additionally it could set a wildcard flag (EthSwtStreamHandleIdWildcard), where any assigned stream handle id carried by an Ethernet frame would match to this stream filter.",
+                              "required": [
+                                "EthSwtStreamHandleIdWildcard"
+                              ]
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "This container represents a stream filter, where EthSwtStreamFilterPriority and EthSwtAssignedStreamHandle are used to detect a matching Ethernet frame. Tags: atp.Status=draft",
+                          "required": [
+                            "EthSwtAssignedStreamHandle",
+                            "EthSwtStreamFilterEntryPosition",
+                            "EthSwtStreamFilterPriority"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "EthSwtStreamFilterTable represents a table of stream filter configurations, where each stream filter configuration (table entry) could reference a EthSwtFilterMaxSduSizeEntry, EthSwtFlowMeteringEntry and EthSwtStreamGateEntry. Tags: atp.Status=draft",
+                    "required": [
+                      "EthSwtStreamFilterEntry"
+                    ]
+                  },
+                  "EthSwtStreamGateTable": {
+                    "type": "object",
+                    "properties": {
+                      "EthSwtStreamGateEntry": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtStreamGateIPV": {
+                              "type": "integer",
+                              "description": "Internal Priority Value (IPV), a priority value that determines the assigned traffic class. Tags: atp.Status=draft Note: The upper value is limited by the configured used internal priority value of the this Ethernet switch (EthSwtUsedInternalPriorityUpperValue). The remaining value range shall be ignored.",
+                              "minimum": 0,
+                              "maximum": 4294967295
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Configuration of a stream gate. Tags: atp.Status=draft",
+                          "required": [
+                            "EthSwtStreamGateIPV"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "EthSwtStreamGateTable represents a table of stream gate configurations, where each stream gate configuration (table entry) could be referenced by a EthSwtStreamFilterEntry. Tags: atp.Status=draft",
+                    "required": [
+                      "EthSwtStreamGateEntry"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of Per-stream Filtering and Policing (PSFP). Tags: atp.Status=draft"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Per stream classification and metering. Tags: atp.Status=draft"
+          },
+          "EthSwtPort": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "EthSwtFramePreemptionEnable": {
+                  "type": "boolean",
+                  "description": "Configures whether frame preemption for this EthSwtPort is enabled. Tags: atp.Status=draft If the Ethernet switch hardware supports frame preemption and this parameter is set TRUE, then frame preemption for the corresponding EthSwtPort is enabled. If for some traffic class(es) EthSwtTrafficClassToPreemptionStatusAssignment at the egress port queue is additionally configured to ETHSWT_TRAFFIC_CLASS_PREEMPTABLE, then frame preemption for the respective traffic class(es) at the correponding EthSwtEgressPort is possible.",
+                  "default": false
+                },
+                "EthSwtPortTimeStampSupport": {
+                  "type": "boolean",
+                  "description": "Enables/Disables the Switch-port specific timestamping."
+                },
+                "EthSwtPortIdx": {
+                  "type": "integer",
+                  "description": "Specifies the instance ID of the configured Ethernet Switch Port.",
+                  "minimum": 0,
+                  "maximum": 255
+                },
+                "EthSwtPortInterPacketGap": {
+                  "type": "integer",
+                  "description": "This parameter defines the transmit Inter-Packet Gap (IPG) (also called interframe gap (IFG)) between transmitted Ethernet packets in \"byte times\". This parameter can only exist if the hardware and driver support setting the IPG.",
+                  "minimum": 0,
+                  "maximum": 10000,
+                  "default": 12
+                },
+                "EthSwtPortMacLayerSpeed": {
+                  "type": "string",
+                  "description": "Defines the baud rate of the MAC layer.",
+                  "enum": [
+                    "ETH_MAC_LAYER_SPEED_100M",
+                    "ETH_MAC_LAYER_SPEED_10G",
+                    "ETH_MAC_LAYER_SPEED_10M",
+                    "ETH_MAC_LAYER_SPEED_1G",
+                    "ETH_MAC_LAYER_SPEED_2500M",
+                    "ETH_MAC_LAYER_SPEED_5G"
+                  ]
+                },
+                "EthSwtPortMacLayerSubType": {
+                  "type": "string",
+                  "description": "Defines the MAC layer subtype of this EthSwtPort.",
+                  "enum": [
+                    "REDUCED",
+                    "REVERSED",
+                    "SERIAL",
+                    "STANDARD",
+                    "UNIVERSAL_SERIAL"
+                  ]
+                },
+                "EthSwtPortMacLayerType": {
+                  "type": "string",
+                  "description": "Defines the MAC layer type of this EthSwtPort.",
+                  "enum": [
+                    "ETHSWT_PORT_MAC_LAYER_TYPE_XGMII",
+                    "ETHSWT_PORT_MAC_LAYER_TYPE_XMII",
+                    "ETHSWT_PORT_MAC_LAYER_TYPE_XXGMII"
+                  ]
+                },
+                "EthSwtPortPhysicalLayerType": {
+                  "type": "string",
+                  "description": "Defines the physical layer type of this EthSwtPort.",
+                  "enum": [
+                    "ETHSWT_PORT_10000BASE_T1",
+                    "ETHSWT_PORT_1000BASE_T",
+                    "ETHSWT_PORT_1000BASE_T1",
+                    "ETHSWT_PORT_100BASE_T1",
+                    "ETHSWT_PORT_100BASE_TX",
+                    "ETHSWT_PORT_10BASE_T1S",
+                    "ETHSWT_PORT_2500BASE_T1",
+                    "ETHSWT_PORT_5000BASE_T1"
+                  ]
+                },
+                "EthSwtPortRole": {
+                  "type": "string",
+                  "description": "Set a special role of the Ethernet switch port. It is either a host port or a up link port. If not configured it is a standard port.",
+                  "enum": [
+                    "ETHSWT_HOST_PORT",
+                    "ETHSWT_UP_LINK_PORT"
+                  ]
+                },
+                "EthSwtPortTrcvRef": {
+                  "type": "string",
+                  "description": "Reference to the Ethernet transceiver driver this EthSwtPort is connected with.",
+                  "$data": "/AUTOSAR/EcucDefs/EthTrcv/EthTrcvConfigSet/EthTrcvConfig",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EthTrcv/EthTrcvConfigSet/EthTrcvConfig"
+                  }
+                },
+                "EthSwtPortEgress": {
+                  "type": "object",
+                  "properties": {
+                    "EthSwtPortDefaultTrafficClass": {
+                      "type": "integer",
+                      "description": "Represents the default traffic class assignment. All Ethernet frames, where the priority associated with this Ethernet frame is not available in a EthSwtPortTrafficClassAssignment of this egress port, are assigned to the default traffic class. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535,
+                      "default": 1
+                    },
+                    "EthSwtPortEgressLastSchedulerRef": {
+                      "type": "string",
+                      "description": "Reference to the port scheduler which is the last in the egress port structure.",
+                      "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress/EthSwtPortEgressScheduler",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress/EthSwtPortEgressScheduler"
+                      }
+                    },
+                    "EthSwtPortEgressScheduler": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortSchedulerAlgorithm": {
+                            "type": "string",
+                            "description": "Defines the scheduler algorithm.",
+                            "enum": [
+                              "ETHSWT_SCHEDULER_ENHANCED_TRAFFIC_SHAPER",
+                              "ETHSWT_SCHEDULER_STRICT_PRIORITY"
+                            ]
+                          },
+                          "EthSwtPortEgressSchedulerPredecessor": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "EthSwtPortSchedulerPredecessorOrder": {
+                                  "type": "integer",
+                                  "description": "Defines the order of the scheduler predecessors. This value has to be understood as a relative value, i.e. the value shows only the relative ordering of the elements. The highest value has the highest priority and gaps are allowed (not dense based). The values need to be unique within one EthSwtPortScheduler.",
+                                  "minimum": 0,
+                                  "maximum": 18446744073709552000
+                                },
+                                "EthSwtPortEgressPredecessorRef": {
+                                  "type": "string",
+                                  "description": "Choice reference to the scheduler predecessor."
+                                }
+                              },
+                              "additionalProperties": false,
+                              "description": "Defines an ordered list of predecessors for this scheduler.",
+                              "required": [
+                                "EthSwtPortEgressPredecessorRef",
+                                "EthSwtPortSchedulerPredecessorOrder"
+                              ]
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Represents a Scheduler in the egress port.",
+                        "required": [
+                          "EthSwtPortEgressSchedulerPredecessor",
+                          "EthSwtPortSchedulerAlgorithm"
+                        ]
+                      }
+                    },
+                    "EthSwtPortFifo": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortEgressFifoIdx": {
+                            "type": "integer",
+                            "description": "Specifies the instance ID of the fifo of the configured Ethernet switch egress port Tags: atp.Status=obsolete",
+                            "minimum": 0,
+                            "maximum": 18446744073709552000
+                          },
+                          "EthSwtPortFifoMinimumLength": {
+                            "type": "integer",
+                            "description": "FIFO minimum length in Byte. This assignment is used to configure a guaranteed size of a configured FIFO. Tags: atp.Status=obsolete",
+                            "minimum": 0,
+                            "maximum": 18446744073709552000
+                          },
+                          "EthSwtPortFifoTrafficClassAssignment": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer",
+                              "description": "Defines which traffic classes are assigned to this Fifo. Tags: atp.Status=obsolete",
+                              "minimum": 0,
+                              "maximum": 7
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Represents a Fifo in the egress port. Tags: atp.Status=obsolete",
+                        "required": [
+                          "EthSwtPortEgressFifoIdx"
+                        ]
+                      }
+                    },
+                    "EthSwtPortPriorityToTrafficClassAssignment": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortPriorityToTrafficClassAssignmentPriority": {
+                            "type": "integer",
+                            "description": "Defines the priority derived from the Ethernet frame, which is used to determine the corresponding traffic class, where this Ethernet frame shall be assigned to. The upper value range is restricted to the configured value of EthSwtUsedInternalPriorityUpperValue. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 4294967295
+                          },
+                          "EthSwtPortPriorityToTrafficClassAssignmentTrafficClass": {
+                            "type": "integer",
+                            "description": "Defines the traffic class value where an Ethernet frame, with the corresponding priority, is assigned to. The upper value range is restricted to the configured value of EthSwtUsedTrafficClassUpperValue. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 65535
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Defines a priority based traffic class assignment. All Ethernet frames with a specific priority (EthSwtPortPriorityToTrafficClassAssignmentPriority) arriving at the egress side within the forwarding process, shall be assigned to the corresponding traffic class (EthSwtPortPriorityToTrafficClassAssignmentTrafficClass). Tags: atp.Status=draft",
+                        "required": [
+                          "EthSwtPortPriorityToTrafficClassAssignmentPriority",
+                          "EthSwtPortPriorityToTrafficClassAssignmentTrafficClass"
+                        ]
+                      }
+                    },
+                    "EthSwtPortQueue": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortEgressQueueIdx": {
+                            "type": "integer",
+                            "description": "Specifies the instance ID of the queue of the configured Ethernet switch egress port. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 7
+                          },
+                          "EthSwtPortQueueMinimumLength": {
+                            "type": "integer",
+                            "description": "Queue minimum length in Byte. This assignment is used to configure a guaranteed size Tags: atp.Status=draft of a configured Queue.",
+                            "minimum": 0,
+                            "maximum": 18446744073709552000
+                          },
+                          "EthSwtPortQueueTrafficClassAssignment": {
+                            "type": "integer",
+                            "description": "Defines the traffic class where this egress port queue is assigned to. All Ethernet frames which arrive at the corresponding egress port are considered to be enqueued in this egress port queue, where the assigned traffic class of the Ethernet frame match to the assigned traffic class of this egress port queue. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "EthSwtTrafficClassToPreemptionStatusAssignment": {
+                            "type": "string",
+                            "description": "Defines the preemption status for the traffic class which is derived from the priority via EthSwtPortPriorityToTrafficClassAssignment. Tags: atp.Status=draft If this parameter is set to ETHSWT_TRAFFIC_CLASS_PREEMPTABLE, then the Ethernet frames assigned to the corresponding traffic class could be preempted within the transmission process. If set to ETHSWT_TRAFFIC_CLASS_EXPRESS, then the Ethernet frames assigned to the corresponding traffic class will never be preempted.",
+                            "enum": [
+                              "ETHSWT_TRAFFIC_CLASS_EXPRESS",
+                              "ETHSWT_TRAFFIC_CLASS_PREEMPTABLE"
+                            ]
+                          },
+                          "EthSwtPortEgressQueueTransmissionSelection": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtPortEgressQueueTransmissionSelectionAlgorithm": {
+                                "type": "string",
+                                "description": "Represents the transmission selection algorithm of an egress port queue. Tags: atp.Status=draft",
+                                "enum": [
+                                  "ETHSWT_TRANSMISSION_SELECTION_ALGORITHM_ATS",
+                                  "ETHSWT_TRANSMISSION_SELECTION_ALGORITHM_CBS",
+                                  "ETHSWT_TRANSMISSION_SELECTION_ALGORITHM_ETS",
+                                  "ETHSWT_TRANSMISSION_SELECTION_ALGORITHM_UNSHAPED"
+                                ]
+                              },
+                              "EthSwtPortEgressQueueTransmissionSelectionCBSConfig": {
+                                "type": "object",
+                                "properties": {
+                                  "EthSwtPortEgressQueueCreditBasedShaperIdleSlope": {
+                                    "type": "integer",
+                                    "description": "Defines the increase of credit in bits per second for the AVB shaper. Tags: atp.Status=draft Note: this parameter maps to IEEE802.1Q parameter \"ieee8021FqtssAdminIdleSlopeMs\" and \"ieee8021FqtssAdminIdleSlopeLs\". Note: If the value exceeds the available bandwidth according the configured EthSwtPortPhysicalLayerType, the CBS becomes ineffective.",
+                                    "minimum": 0,
+                                    "maximum": 18446744073709552000
+                                  },
+                                  "EthSwtPortEgressQueueCreditBasedShaperLowerBoundary": {
+                                    "type": "integer",
+                                    "description": "Defines the lower credit boundary for the Credit Based Shaper. Tags: atp.Status=draft",
+                                    "minimum": 0,
+                                    "maximum": 18446744073709552000
+                                  },
+                                  "EthSwtPortEgressQueueCreditBasedShaperUpperBoundary": {
+                                    "type": "integer",
+                                    "description": "Defines the upper credit boundary for the Credit Based Shaper. Tags: atp.Status=draft",
+                                    "minimum": 0,
+                                    "maximum": 18446744073709552000
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Represents the configuration of a credit based shaper transmission selection algorithm of an egress port queue. Tags: atp.Status=draft This configuration is used if the EthSwtPortEgressQueueTransmissionSelectionAlgorithm is set to ETHSWT_TRANSMISSION_SELECTION_ALGORITHM_CBS.",
+                                "required": [
+                                  "EthSwtPortEgressQueueCreditBasedShaperIdleSlope"
+                                ]
+                              },
+                              "EthSwtPortEgressQueueTransmissionSelectionETSConfig": {
+                                "type": "object",
+                                "properties": {
+                                  "EthSwtETSConfigAvailableBandwidthInPercent": {
+                                    "type": "integer",
+                                    "description": "Represents the configuration of an enhanced transmission selection algorithm for one egress port queue, where the available bandwidth is configured in percent. The percent value represents the available bandwidth for emission opportunities to transmit Ethernet frames calculated in bits. Tags: atp.Status=draft The resolution is 1%.",
+                                    "minimum": 0,
+                                    "maximum": 100,
+                                    "default": 30
+                                  },
+                                  "EthSwtETSConfigAvailableBandwidthInWeightValue": {
+                                    "type": "integer",
+                                    "description": "Represents the configuration of an enhanced transmission selection algorithm of an egress port queue, where the available bandwidth is configured as weight value. The weight value represents the number of emission opportunities to transmit Ethernet frames. Tags: atp.Status=draft",
+                                    "minimum": 1,
+                                    "maximum": 255,
+                                    "default": 1
+                                  }
+                                },
+                                "additionalProperties": false,
+                                "description": "Represents the configuration of an enhanced transmission selection algorithm of an egress port queue. This configuration is used if the EthSwtPortEgressQueueTransmissionSelectionAlgorithm is set to ETHSWT_SCHEDULER_ENHANCED_TRAFFIC_SHAPER. The subordinated configuration parameters allow to configure the ETS in different variants to support commonly used scheduler algorithms (e.g. weighted round robin). Tags: atp.Status=draft"
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Represents the transmission selection of an egress port queue. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtPortEgressQueueTransmissionSelectionAlgorithm"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Represents a Queue at the egress port. Tags: atp.Status=draft",
+                        "required": [
+                          "EthSwtPortEgressQueueIdx",
+                          "EthSwtPortEgressQueueTransmissionSelection",
+                          "EthSwtPortQueueTrafficClassAssignment",
+                          "EthSwtTrafficClassToPreemptionStatusAssignment"
+                        ]
+                      }
+                    },
+                    "EthSwtPortShaper": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortShaperIdleSlope": {
+                            "type": "integer",
+                            "description": "Defines the increase of credit in bits per second for the AVB shaper. Tags: atp.Status=obsolete",
+                            "minimum": 0,
+                            "maximum": 18446744073709552000
+                          },
+                          "EthSwtPortEgressPredecessorFifoRef": {
+                            "type": "string",
+                            "description": "Reference to the fifo which is the predecessor for this shaper. Tags: atp.Status=obsolete",
+                            "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress/EthSwtPortFifo",
+                            "$reference": {
+                              "type": "EcucReferenceDef",
+                              "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress/EthSwtPortFifo"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Represents a Shaper in the egress port. Tags: atp.Status=obsolete",
+                        "required": [
+                          "EthSwtPortEgressPredecessorFifoRef"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of one Ethernet Switch Port Egress behavior.",
+                  "required": [
+                    "EthSwtPortDefaultTrafficClass",
+                    "EthSwtPortEgressLastSchedulerRef",
+                    "EthSwtPortEgressScheduler",
+                    "EthSwtPortFifo",
+                    "EthSwtPortPriorityToTrafficClassAssignment",
+                    "EthSwtPortQueue"
+                  ]
+                },
+                "EthSwtPortIngress": {
+                  "type": "object",
+                  "properties": {
+                    "EthSwtPortIngressDefaultPriority": {
+                      "type": "integer",
+                      "description": "Default priority for ingress.",
+                      "minimum": 0,
+                      "maximum": 7,
+                      "default": 0
+                    },
+                    "EthSwtPortIngressDefaultVlan": {
+                      "type": "integer",
+                      "description": "Default VLAN for ingress.",
+                      "minimum": 0,
+                      "maximum": 4094,
+                      "default": 1
+                    },
+                    "EthSwtPortIngressDropUntagged": {
+                      "type": "boolean",
+                      "description": "Defines the ingress behavior for untagged frames.",
+                      "default": false
+                    },
+                    "EthSwtPortIngressScheduler": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "Represents a Scheduler configuration at an ingress port. Tags: atp.Status=draft"
+                      }
+                    },
+                    "EthSwtPortIngressVlanTranslationTable": {
+                      "type": "object",
+                      "properties": {
+                        "EthSwtPortIngressVlanTranslationTableEntry": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtIngressVlanId": {
+                                "type": "integer",
+                                "description": "Incoming VlanID from received frame.",
+                                "minimum": 0,
+                                "maximum": 4095
+                              },
+                              "EthSwtTranslatedVlanId": {
+                                "type": "integer",
+                                "description": "Mapped VlanID after ingress Vlan translation.",
+                                "minimum": 0,
+                                "maximum": 4095
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "This container defines the mapping between the IngressVlanID (VlanID read from the received frame upon ingress) and the corresponding TranslatedVlanID upon ingress Vlan translation."
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container defines 0..* entries of the form (IngressVlanID, TranslatedVlanID) that define the ingress Vlan translation. The IngressVlanID is the VlanID read from the incoming frame upon reception (ingress), which is replaced by the corresponding TranslatedVlanID upon ingress Vlan translation."
+                    },
+                    "EthSwtPortPolicer": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortRatePolicedByteCount": {
+                            "type": "integer",
+                            "description": "Amount of Byte Counts (excluding Header information) which can be received in a configured EthSwtPortRatePolicedTimeInterval. Tags: atp.Status=obsolete",
+                            "minimum": 1,
+                            "maximum": 18446744073709552000
+                          },
+                          "EthSwtPortRatePolicedPriority": {
+                            "type": "integer",
+                            "description": "Defines the priority which this rate policy shall be limited on. If no priority is given this rate policy is not considering priority. Tags: atp.Status=obsolete",
+                            "minimum": 0,
+                            "maximum": 7
+                          },
+                          "EthSwtPortRatePolicedTimeInterval": {
+                            "type": "number",
+                            "description": "Time interval in seconds where a configured EthSwtPortRatePolicedByteCount can be received without a rate limitation. Tags: atp.Status=obsolete",
+                            "minimum": 0
+                          },
+                          "EthSwtPortRateViolationAction": {
+                            "type": "string",
+                            "description": "Action to be taken when the rate policy criteria defined for this EthSwtPortPolicer are met. Tags: atp.Status=obsolete",
+                            "enum": [
+                              "BLOCK_SOURCE",
+                              "DROP_FRAME"
+                            ]
+                          },
+                          "EthSwtRateVlanMembershipRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "References the Vlans this rate policy shall apply to. Tags: atp.Status=obsolete If no EthSwtRateVlanMembershipRef is configured the rate policing applies only on the configured EthSwtPortRatePolicedPriority. This element is obsolete and will be removed in a future revision.",
+                              "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtVlanMembership",
+                              "$reference": {
+                                "type": "EcucReferenceDef",
+                                "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtVlanMembership"
+                              }
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Definition of Rate Policing parameters. Tags: atp.Status=obsolete",
+                        "required": [
+                          "EthSwtPortRatePolicedByteCount",
+                          "EthSwtPortRatePolicedTimeInterval",
+                          "EthSwtPortRateViolationAction"
+                        ]
+                      }
+                    },
+                    "EthSwtPortPriorityRegeneration": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "EthSwtPortPriorityRegenerationIngressPCP": {
+                            "type": "integer",
+                            "description": "PCP (VLAN-priority) in the incoming message.",
+                            "minimum": 0,
+                            "maximum": 7
+                          },
+                          "EthSwtPortPriorityRegenerationRegeneratedPriority": {
+                            "type": "integer",
+                            "description": "Message priority the incoming message will be tagged with.",
+                            "minimum": 0,
+                            "maximum": 7
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Defines a priority regeneration where the EthSwtPortPriorityRegenerationIngressPCP is replaced by EthSwtPortPriorityRegenerationRegeneratedPriority. The EthSwtPortPriorityRegeneration is mandatory and shall always be available. An EthSwtPortPriorityRegeneration shall have 8 mappings, one for each priority. Rational: an Ethernet switch always performs a priority regeneration.",
+                        "required": [
+                          "EthSwtPortPriorityRegenerationIngressPCP",
+                          "EthSwtPortPriorityRegenerationRegeneratedPriority"
+                        ]
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of one Ethernet Switch Port ingress behavior.",
+                  "required": [
+                    "EthSwtPortIngressDropUntagged",
+                    "EthSwtPortIngressVlanTranslationTable",
+                    "EthSwtPortPriorityRegeneration"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "Configuration of one Ethernet Switch Port.",
+              "required": [
+                "EthSwtFramePreemptionEnable",
+                "EthSwtPortEgress",
+                "EthSwtPortIdx",
+                "EthSwtPortIngress",
+                "EthSwtPortTimeStampSupport"
+              ]
+            }
+          },
+          "EthSwtSpi": {
+            "type": "object",
+            "properties": {
+              "EthSwtSpiSequence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthSwtSpiAccessSynchronous": {
+                      "type": "boolean",
+                      "description": "This parameter is used to define whether the access to the Spi sequence is synchronous or asynchronous. true: SPI access is synchronous. false: SPI access is asynchronous."
+                    },
+                    "EthSwtSpiSequenceName": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference to a Spi sequence configuration container.",
+                        "$data": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/Spi/SpiDriver/SpiSequence"
+                        }
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Container gives EthSwt driver information about one SPI sequence. One SPI sequence used by EthSwt driver is in exclusive use for it. No other driver is allowed to access this sequence. EthSwt driver may use one sequence to access n EthSwt hardware chips of the same type or n sequences are used to access one single EthSwt hardware chip. If a EthSwt hardware has no SPI interface, there is no instance of this container."
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of one Ethernet Switch SPI access (if SPI is used).",
+            "required": [
+              "EthSwtSpiSequence"
+            ]
+          },
+          "EthSwtStreamIdentificationTable": {
+            "type": "object",
+            "properties": {
+              "EthSwtStreamIdentificationEntry": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthSwtStreamHandleAssignment": {
+                      "type": "integer",
+                      "description": "Assigment of this stream identification to an stream filter entry. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "EthSwtStreamIdentificationPosition": {
+                      "type": "integer",
+                      "description": "Specifies the position as unique ID within an ordered list of EthSwtStreamIdentificationEntrys. The ordered list shall start with 0 and continue as linear list with no gaps. Tags: atp.Status=draft Note: The list is processed in ascending order. The instance of EthSwtStreamIdentificationEntry with position 0 is processed first.",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "EthSwtPortEgressStreamIdentificationEgressPortRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference to the egress ports this stream identification applies to. Tags: atp.Status=draft",
+                        "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress"
+                        }
+                      }
+                    },
+                    "EthSwtStreamIdentificationIngressPortRef": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "description": "Reference to the ingress ports this stream identification applies to. Tags: atp.Status=draft",
+                        "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortIngress",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortIngress"
+                        }
+                      }
+                    },
+                    "EthSwtStreamFilterAction": {
+                      "type": "object",
+                      "properties": {
+                        "EthSwtStreamFilterActionBlockSource": {
+                          "type": "boolean",
+                          "description": "Enables Blocking all frames from the MAC address. Tags: atp.Status=draft"
+                        },
+                        "EthSwtStreamFilterActionDropFrame": {
+                          "type": "boolean",
+                          "description": "Enables Drop Frame action. Tags: atp.Status=draft"
+                        },
+                        "EthSwtStreamFilterActionDestinationPortModification": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtStreamFilterActionDestinationPortModificationType": {
+                              "type": "string",
+                              "description": "Defines the method to modify the egress destination. Either overwrite or extend the egress destination. Tags: atp.Status=draft",
+                              "enum": [
+                                "ETHSWT_STREAM_EGRESS_DESTINATION_EXTEND",
+                                "ETHSWT_STREAM_EGRESS_DESTINATION_LIMIT",
+                                "ETHSWT_STREAM_EGRESS_DESTINATION_OVERWRITE"
+                              ]
+                            },
+                            "EthSwtStreamFilterActionDestinationPortModificationEgressPortRef": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "description": "Defines a set of destination ports (egress ports) used for the modification of the egress destination of an Ethernet frame. Tags: atp.Status=draft",
+                                "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress",
+                                "$reference": {
+                                  "type": "EcucReferenceDef",
+                                  "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort/EthSwtPortEgress"
+                                }
+                              }
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines the action to modify the destination port(s) determined by the frame forwarding process for an particular Ethernet frame. Either the egress destination of an Ethernet frame is extended or overwritten. Tags: atp.Status=draft",
+                          "required": [
+                            "EthSwtStreamFilterActionDestinationPortModificationEgressPortRef",
+                            "EthSwtStreamFilterActionDestinationPortModificationType"
+                          ]
+                        },
+                        "EthSwtStreamFilterActionVlanModification": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtStreamFilterActionVlanModificationVlanId": {
+                              "type": "integer",
+                              "description": "Defines the VLAN-ID to modify the existing VLAN-ID within the VLAN-tag of an Ethernet frame. Tags: atp.Status=draft",
+                              "minimum": 0,
+                              "maximum": 4094
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Defines the action to modify the VLAN-ID within a VLAN-tag of an Ethernet frame. Tags: atp.Status=draft",
+                          "required": [
+                            "EthSwtStreamFilterActionVlanModificationVlanId"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Configuration of a stream filter action. Tags: atp.Status=draft",
+                      "required": [
+                        "EthSwtStreamFilterActionBlockSource",
+                        "EthSwtStreamFilterActionDropFrame"
+                      ]
+                    },
+                    "EthSwtStreamFilterRule": {
+                      "type": "object",
+                      "properties": {
+                        "EthSwtStreamFilterEtherType": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Definition of the filter Ether Type. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 65535
+                          }
+                        },
+                        "EthSwtStreamFilterVlanId": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Definition of the filter VLAN-ID. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 4094
+                          }
+                        },
+                        "EthSwtStreamFilterVlanPriority": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "description": "Definition of the filter VLAN Priority. Tags: atp.Status=draft",
+                            "minimum": 0,
+                            "maximum": 7
+                          }
+                        },
+                        "EthSwtStreamFilterIEEE1722StreamId": {
+                          "type": "object",
+                          "properties": {
+                            "EthSwtStreamFilterStreamMacId": {
+                              "type": "string",
+                              "description": "Specifies the 48-bit physical address (MAC address) part of the IEEE1722 Stream Id."
+                            },
+                            "EthSwtStreamFilterStreamUniqueId": {
+                              "type": "integer",
+                              "description": "Specifies the 16-bit unique part of the IEEE1722 Stream Id.",
+                              "minimum": 0,
+                              "maximum": 65535,
+                              "default": 0
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Definition of the filter IEEE1722 Stream Id. Specifies a 64 bit Stream Id. Please note: According to IEEE802.1Q specification, the 48 most significant bits represents a source MAC address and the 16 least significant bits a unique id. AUTOSAR deviates from this definition and allow to have any kind of MAC address (e.g. source or destination or MAC multicast address)",
+                          "required": [
+                            "EthSwtStreamFilterStreamMacId",
+                            "EthSwtStreamFilterStreamUniqueId"
+                          ]
+                        },
+                        "EthSwtStreamFilterIPDestAddress": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterIPAddressKey": {
+                                "type": "string",
+                                "description": "IP address key pattern. Tags: atp.Status=draft"
+                              },
+                              "EthSwtStreamFilterIPAddressMask": {
+                                "type": "string",
+                                "description": "IP address mask pattern. Tags: atp.Status=draft"
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of one IP destination filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterIPAddressKey",
+                              "EthSwtStreamFilterIPAddressMask"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterIPSrcAddress": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterIPAddressKey": {
+                                "type": "string",
+                                "description": "IP address key pattern. Tags: atp.Status=draft"
+                              },
+                              "EthSwtStreamFilterIPAddressMask": {
+                                "type": "string",
+                                "description": "IP address mask pattern. Tags: atp.Status=draft"
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of one IP source filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterIPAddressKey",
+                              "EthSwtStreamFilterIPAddressMask"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterMACDestAddress": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterMACAddressKey": {
+                                "type": "string",
+                                "description": "Specifies the 48-bit physical address (MAC address) key value. Tags: atp.Status=draft"
+                              },
+                              "EthSwtStreamFilterMACAddressMask": {
+                                "type": "string",
+                                "description": "Specifies the 48-bit physical address (MAC address) mask value. Tags: atp.Status=draft"
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of one MAC destination filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterMACAddressKey",
+                              "EthSwtStreamFilterMACAddressMask"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterMACSrcAddress": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterMACAddressKey": {
+                                "type": "string",
+                                "description": "Specifies the 48-bit physical address (MAC address) key value. Tags: atp.Status=draft"
+                              },
+                              "EthSwtStreamFilterMACAddressMask": {
+                                "type": "string",
+                                "description": "Specifies the 48-bit physical address (MAC address) mask value. Tags: atp.Status=draft"
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of one MAC source filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterMACAddressKey",
+                              "EthSwtStreamFilterMACAddressMask"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterTcpDestPort": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterPortLowerValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              },
+                              "EthSwtStreamFilterPortUpperValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of a TCP destination port filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterPortLowerValue",
+                              "EthSwtStreamFilterPortUpperValue"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterTcpSrcPort": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterPortLowerValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              },
+                              "EthSwtStreamFilterPortUpperValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of a TCP source port filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterPortLowerValue",
+                              "EthSwtStreamFilterPortUpperValue"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterUdpDestPort": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterPortLowerValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              },
+                              "EthSwtStreamFilterPortUpperValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of a UDP destination port filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterPortLowerValue",
+                              "EthSwtStreamFilterPortUpperValue"
+                            ]
+                          }
+                        },
+                        "EthSwtStreamFilterUdpSrcPort": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "EthSwtStreamFilterPortLowerValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port lower value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              },
+                              "EthSwtStreamFilterPortUpperValue": {
+                                "type": "integer",
+                                "description": "Definition of the filter port upper value. Tags: atp.Status=draft",
+                                "minimum": 0,
+                                "maximum": 65535
+                              }
+                            },
+                            "additionalProperties": false,
+                            "description": "Configuration of a UDP source port filter. Tags: atp.Status=draft",
+                            "required": [
+                              "EthSwtStreamFilterPortLowerValue",
+                              "EthSwtStreamFilterPortUpperValue"
+                            ]
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Configuration of a filter rule. Tags: atp.Status=draft"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of a stream identification. Tags: atp.Status=draft",
+                  "required": [
+                    "EthSwtStreamFilterRule",
+                    "EthSwtStreamHandleAssignment",
+                    "EthSwtStreamIdentificationPosition"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of a stream identification table. Tags: atp.Status=draft"
+          },
+          "EthSwtUnknownMacDestAddressConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "EthSwtDestPortsForUnknownMulticastMacDestAddressRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "This parameter specifies the egress ports frames with unknown multicast MAC destination addresses (without a matching ARL entry) are forwarded on. Note that \"Drop Unknown Multicast\" behavior can be achieved by not referencing any EthSwtPort.",
+                    "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+                    }
+                  }
+                },
+                "EthSwtDestPortsForUnknownUnicastMacDestAddressRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "This parameter specifies the egress ports frames with unknown unicast MAC destination addresses (without a matching ARL entry) are forwarded on. Note that \"Flooding\" can be achieved by referencing all EthSwtPorts.",
+                    "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+                    }
+                  }
+                },
+                "EthSwtDestVlanForUnknownMacDestAddressRef": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Optional reference to a set of VLANs to define that the owning EthSwtUnknownMacDestAddressConfig is applicable for these VLANs only.",
+                    "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtVlanMembership",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtVlanMembership"
+                    }
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Definition to which EthSwtPorts an Ethernet frame shall be forwarded if the destination MAC address is not present in the address resolution lookup (ARL) table."
+            }
+          },
+          "EthSwtVlanMembership": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "EthSwtVlanMembershipId": {
+                  "type": "integer",
+                  "description": "Determines the VID of the virtual network this port belongs to.",
+                  "minimum": 0,
+                  "maximum": 4094
+                },
+                "EthSwtVlanMembershipPortRefEntry": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "EthSwtVlanForwardingType": {
+                        "type": "string",
+                        "description": "Defines how the message with a specific VLAN-ID at the referenced port shall be handled.",
+                        "enum": [
+                          "ETHSWT_NOT_SENT",
+                          "ETHSWT_SENT_TAGGED",
+                          "ETHSWT_SENT_UNTAGGED"
+                        ]
+                      },
+                      "EthSwtVlanMembershipPortRef": {
+                        "type": "string",
+                        "description": "Reference to one port the VLAN shall be assigned to.",
+                        "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+                        "$reference": {
+                          "type": "EcucReferenceDef",
+                          "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Determines the VLAN membership of one referenced ports to the virtual network and the according forwarding type (NOT_SENT, SENT_UNTAGGED, SENT_TAGGED).",
+                    "required": [
+                      "EthSwtVlanForwardingType",
+                      "EthSwtVlanMembershipPortRef"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false,
+              "description": "Determines the membership of this Ethernet switch and the referenced ports to the virtual network, i.e. frames with this VID can be received and transmitted via the referenced ports.",
+              "required": [
+                "EthSwtVlanMembershipId"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of one Ethernet Switch.",
+        "required": [
+          "EthSwtClockSynchronizationSupport",
+          "EthSwtDropDoubleTagged",
+          "EthSwtIdx",
+          "EthSwtMacAddressLearningMode",
+          "EthSwtPort",
+          "EthSwtUnknownMacDestAddressConfig",
+          "EthSwtUsedInternalPriorityUpperValue",
+          "EthSwtUsedTrafficClassUpperValue"
+        ]
+      }
+    },
+    "EthSwtGeneral": {
+      "type": "object",
+      "properties": {
+        "EthSwtCheckWakeupApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_CheckWakeup API."
+        },
+        "EthSwtDeletePortMirrorConfigurationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_DeletePortMirrorConfiguration API"
+        },
+        "EthSwtDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EthSwtEnableCableDiagnosticApi": {
+          "type": "boolean",
+          "description": "Enable/disable the APIs for cable diagnostic: EthSwt_RunPortCableDiagnostic, EthSwt_GetPortCableDiagnosticsResult"
+        },
+        "EthSwtEnableVlanApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_EnableVLAN API."
+        },
+        "EthSwtGetArlTableApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetArlTable API."
+        },
+        "EthSwtGetBaudRateApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetBaudRate API"
+        },
+        "EthSwtGetCfgRaw": {
+          "type": "boolean",
+          "description": "Disable /Enable support of reading raw data from switch memory"
+        },
+        "EthSwtGetCounterValuesApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetCounterValues API"
+        },
+        "EthSwtGetDuplexModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetDuplexMode API"
+        },
+        "EthSwtGetLinkStateApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetLinkState API"
+        },
+        "EthSwtGetMacLearningModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetMacLearningMode API."
+        },
+        "EthSwtGetMaxQueueBufferFillLevelApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetMaxQueueBufferFillLevel API."
+        },
+        "EthSwtGetPortCableDiagnosticsResultApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetPortCableDiagnosticsResult API"
+        },
+        "EthSwtGetPortIdentifierApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetPortIdentifier API"
+        },
+        "EthSwtGetPortMacAddrApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetPortMacAddr API."
+        },
+        "EthSwtGetPortMacAddrVlanApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetPortMacAddrVlan API."
+        },
+        "EthSwtGetPortMirrorStateApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetPortMirrorState API"
+        },
+        "EthSwtGetPortSignalQualityApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetPortSignalQuality API"
+        },
+        "EthSwtGetRxStatsApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetRxStats API."
+        },
+        "EthSwtGetSwitchIdentifierApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetSwitchIdentifier API"
+        },
+        "EthSwtGetSwitchPortModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetSwitchPortMode API"
+        },
+        "EthSwtGetSwitchPortWakeupReasonApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetSwitchPortWakeupReason API."
+        },
+        "EthSwtGetSwitchRegApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_GetSwitchReg API."
+        },
+        "EthSwtGetTxErrorCounterValuesApi": {
+          "type": "boolean",
+          "description": "Enables/Disables Eth_GetTxErrorCounterValues API.",
+          "default": false
+        },
+        "EthSwtGetTxStatsApi": {
+          "type": "boolean",
+          "description": "Enables/Disables Eth_GetTxStats API.",
+          "default": false
+        },
+        "EthSwtGlobalTimeSupportApi": {
+          "type": "boolean",
+          "description": "Enables/Disables the Global Time APIs used amongst others by Global Time Synchronization over Ethernet."
+        },
+        "EthSwtLowPowerModeSupport": {
+          "type": "boolean",
+          "description": "Disable / Enable support of low power mode.",
+          "default": false
+        },
+        "EthSwtManagementSupportApi": {
+          "type": "boolean",
+          "description": "Enables/Disables the Switch management APIs to support a Switch-port specific communication attribute access."
+        },
+        "EthSwtPersistentConfigurationResult": {
+          "type": "boolean",
+          "description": "Enables / Disables the callback API <User>_PersistentConfigurationResult."
+        },
+        "EthSwtReadMmdApi": {
+          "type": "boolean",
+          "description": "Enables/Disables EthSwt_ReadMmd",
+          "default": false
+        },
+        "EthSwtReadPortMirrorConfigurationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_ReadPortMirrorConfiguration API"
+        },
+        "EthSwtReadTrcvRegisterApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_ReadTrcvRegister API."
+        },
+        "EthSwtResetConfigurationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_ResetConfiguration API."
+        },
+        "EthSwtSetForwardingModeApi": {
+          "type": "boolean",
+          "description": "Enables /disables EthSwt_SetForwardingMode API.",
+          "default": false
+        },
+        "EthSwtSetMacLearningModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetMacLearningMode API."
+        },
+        "EthSwtSetPortLoopbackModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetPortLoopbackModeApi API"
+        },
+        "EthSwtSetPortMirrorStateApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetPortMirrorState API"
+        },
+        "EthSwtSetPortTestModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetPortTestMode API"
+        },
+        "EthSwtSetPortTxModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetPortTxModeApi API"
+        },
+        "EthSwtSetSwitchPortModeApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetSwitchPortMode API"
+        },
+        "EthSwtSetSwitchRegApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_SetSwitchReg API."
+        },
+        "EthSwtStartSwitchPortAutoNegotiationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_StartSwitchPortAutoNegotiation API"
+        },
+        "EthSwtStoreConfigurationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_StoreConfiguration API."
+        },
+        "EthSwtVerifyConfigApi": {
+          "type": "boolean",
+          "description": "Enables /disables EthSwt_VerifyConfig API.",
+          "default": false
+        },
+        "EthSwtVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables / Disables version info API.",
+          "default": false
+        },
+        "EthSwtWriteMmdApi": {
+          "type": "boolean",
+          "description": "Enables/Disables EthSwt_WriteMmd",
+          "default": false
+        },
+        "EthSwtWritePortMirrorConfigurationApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_WritePortMirrorConfiguration API"
+        },
+        "EthSwtWriteTrcvRegisterApi": {
+          "type": "boolean",
+          "description": "Enables / Disables EthSwt_WriteTrcvRegister API."
+        },
+        "EthSwtGetCfgDataRawDone": {
+          "type": "string",
+          "description": "Defines the function name for <GetCfgDataRawDone>"
+        },
+        "EthSwtLinkDownCallout": {
+          "type": "string",
+          "description": "Defines the function name for the <EthSwtLinkDownCallout> callout."
+        },
+        "EthSwtLinkUpCallout": {
+          "type": "string",
+          "description": "Defines the function name for the <EthSwtLinkUpCallout> callout."
+        },
+        "EthSwtPersistentConfigurationResultCallback": {
+          "type": "string",
+          "description": "Defines the function name for <EthSwtPersistentConfigurationResultCallback>."
+        },
+        "EthSwtIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "EthSwtMainFunctionPeriod": {
+          "type": "number",
+          "description": "The cycle time of the periodic main function of EthSwt. Defined in seconds .",
+          "minimum": 0
+        },
+        "EthSwtPublicCddHeaderFile": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Defines header files for callback functions which shall be included in case of CDDs."
+          }
+        },
+        "EthSwtEcucPartitionRef": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "Maps the Ethernet switch driver to zero or multiple ECUC partitions to make the modules API available in this partition.",
+            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of Ethernet Switch Driver module.",
+      "required": [
+        "EthSwtCheckWakeupApi",
+        "EthSwtDeletePortMirrorConfigurationApi",
+        "EthSwtDevErrorDetect",
+        "EthSwtEnableCableDiagnosticApi",
+        "EthSwtEnableVlanApi",
+        "EthSwtGetArlTableApi",
+        "EthSwtGetBaudRateApi",
+        "EthSwtGetCfgRaw",
+        "EthSwtGetCounterValuesApi",
+        "EthSwtGetDuplexModeApi",
+        "EthSwtGetLinkStateApi",
+        "EthSwtGetMacLearningModeApi",
+        "EthSwtGetMaxQueueBufferFillLevelApi",
+        "EthSwtGetPortCableDiagnosticsResultApi",
+        "EthSwtGetPortIdentifierApi",
+        "EthSwtGetPortMacAddrApi",
+        "EthSwtGetPortMirrorStateApi",
+        "EthSwtGetPortSignalQualityApi",
+        "EthSwtGetRxStatsApi",
+        "EthSwtGetSwitchIdentifierApi",
+        "EthSwtGetSwitchPortModeApi",
+        "EthSwtGetSwitchPortWakeupReasonApi",
+        "EthSwtGetSwitchRegApi",
+        "EthSwtGetTxErrorCounterValuesApi",
+        "EthSwtGetTxStatsApi",
+        "EthSwtGlobalTimeSupportApi",
+        "EthSwtIndex",
+        "EthSwtMainFunctionPeriod",
+        "EthSwtManagementSupportApi",
+        "EthSwtPersistentConfigurationResult",
+        "EthSwtReadMmdApi",
+        "EthSwtReadPortMirrorConfigurationApi",
+        "EthSwtReadTrcvRegisterApi",
+        "EthSwtResetConfigurationApi",
+        "EthSwtSetForwardingModeApi",
+        "EthSwtSetMacLearningModeApi",
+        "EthSwtSetPortLoopbackModeApi",
+        "EthSwtSetPortMirrorStateApi",
+        "EthSwtSetPortTestModeApi",
+        "EthSwtSetPortTxModeApi",
+        "EthSwtSetSwitchPortModeApi",
+        "EthSwtSetSwitchRegApi",
+        "EthSwtStartSwitchPortAutoNegotiationApi",
+        "EthSwtStoreConfigurationApi",
+        "EthSwtVerifyConfigApi",
+        "EthSwtVersionInfoApi",
+        "EthSwtWriteMmdApi",
+        "EthSwtWritePortMirrorConfigurationApi",
+        "EthSwtWriteTrcvRegisterApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the EthSwt (Ethernet Switch Driver) module.",
+  "required": [
+    "EthSwtConfig",
+    "EthSwtGeneral"
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "J1939FscpConfigSet": {
+      "type": "object",
+      "properties": {
+        "J1939FscpRxChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939FscpRxChannelComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Reference to the ComMChannel which corresponds to the J1939FscpRxChannel. This parameter is useful for the validation of the J1939Fscp configuration. Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "J1939FscpRxPg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939FscpRxInstances": {
+                      "type": "integer",
+                      "description": "Configures the maximum number of SDGs that can be received in parallel with the same PGN. This parameter is only relevant if MetaData is configured for the J1939FscpSdgRxPdu. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 64009
+                    },
+                    "J1939FscpRxSrvt": {
+                      "type": "number",
+                      "description": "This parameter sets the maximum for the Safety-Relevant Validation Time (SRVT_Maximum), which is used to determine a timeout of the corresponding SDM message after reception of an SHM message. After this timeout, the whole SDG is dropped. Tags: atp.Status=draft",
+                      "minimum": 0
+                    },
+                    "J1939FscpSdgRxPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939FscpSdgRxPduId": {
+                          "type": "integer",
+                          "description": "The PDU identifier used for RxIndication to PduR. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939FscpSdgRxPduRef": {
+                          "type": "string",
+                          "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the configuration of the PDU used to forward the received SDG to the upper layer. Tags: atp.Status=draft This PDU can produce a meta data item of type CAN_ID_32.",
+                      "required": [
+                        "J1939FscpSdgRxPduId",
+                        "J1939FscpSdgRxPduRef"
+                      ]
+                    },
+                    "J1939FscpSdmRxPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939FscpSdmRxPduId": {
+                          "type": "integer",
+                          "description": "The PDU identifier used for RxIndication from PduR. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939FscpSdmRxPduRef": {
+                          "type": "string",
+                          "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the configuration of the PDU used to receive the SDM PG. Tags: atp.Status=draft This PDU can consume a meta data item of type CAN_ID_32.",
+                      "required": [
+                        "J1939FscpSdmRxPduId",
+                        "J1939FscpSdmRxPduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Contains the configuration of the received SDM and of the upper layer PDU. Tags: atp.Status=draft",
+                  "required": [
+                    "J1939FscpRxInstances",
+                    "J1939FscpRxSrvt",
+                    "J1939FscpSdgRxPdu",
+                    "J1939FscpSdmRxPdu"
+                  ]
+                }
+              },
+              "J1939FscpShmRxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939FscpShmRxPduId": {
+                    "type": "integer",
+                    "description": "The PDU identifier used for RxIndication from PduR. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939FscpShmRxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the PDU used to receive the SHM PG. Tags: atp.Status=draft This PDU consumes a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939FscpShmRxPduId",
+                  "J1939FscpShmRxPduRef"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Physical CAN channel used for reception by J1939Fscp. Tags: atp.Status=draft",
+            "required": [
+              "J1939FscpRxChannelComMNetworkHandleRef",
+              "J1939FscpRxPg",
+              "J1939FscpShmRxPdu"
+            ]
+          }
+        },
+        "J1939FscpTxChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "J1939FscpTxChannelComMNetworkHandleRef": {
+                "type": "string",
+                "description": "Reference to the ComMChannel which corresponds to the J1939FscpTxChannel. This parameter is useful for the validation of the J1939Fscp configuration. Tags: atp.Status=draft",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "J1939FscpShmTxPdu": {
+                "type": "object",
+                "properties": {
+                  "J1939FscpShmTxPduId": {
+                    "type": "integer",
+                    "description": "The PDU identifier used for TxConfirmation to PduR. Tags: atp.Status=draft",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "J1939FscpShmTxPduRef": {
+                    "type": "string",
+                    "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                    "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                    "$reference": {
+                      "type": "EcucReferenceDef",
+                      "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Contains the configuration of the PDU used to transmit the SHM PG. Tags: atp.Status=draft This PDU produces a meta data item of type CAN_ID_32.",
+                "required": [
+                  "J1939FscpShmTxPduId",
+                  "J1939FscpShmTxPduRef"
+                ]
+              },
+              "J1939FscpTxPg": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "J1939FscpShmTxPriority": {
+                      "type": "integer",
+                      "description": "Configures the priority to be used for transmission of the SHM message. This parameter can be used to override the priority provided with MetaData from the J1939FscpSdgTxPdu. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 7
+                    },
+                    "J1939FscpTxSrvt": {
+                      "type": "number",
+                      "description": "This parameter sets the maximum for the Safety-Relevant Validation Time (SRVT_Maximum), which is used to determine a time limit for the transmission of the corresponding SDM message after transmission of an SHM message. After this time, the SDM is dropped. Tags: atp.Status=draft",
+                      "minimum": 0
+                    },
+                    "J1939FscpSdgTxPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939FscpSdgTxPduId": {
+                          "type": "integer",
+                          "description": "The PDU identifier used for Transmit from PduR. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939FscpSdgTxPduRef": {
+                          "type": "string",
+                          "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the configuration of the PDU used to accept the transmitted SDG from the upper layer. Tags: atp.Status=draft This PDU can consume a meta data item of type CAN_ID_32.",
+                      "required": [
+                        "J1939FscpSdgTxPduId",
+                        "J1939FscpSdgTxPduRef"
+                      ]
+                    },
+                    "J1939FscpSdmTxPdu": {
+                      "type": "object",
+                      "properties": {
+                        "J1939FscpSdmTxPduId": {
+                          "type": "integer",
+                          "description": "The PDU identifier used for TxConfirmation to PduR. Tags: atp.Status=draft",
+                          "minimum": 0,
+                          "maximum": 65535
+                        },
+                        "J1939FscpSdmTxPduRef": {
+                          "type": "string",
+                          "description": "Reference to the global PDU. Tags: atp.Status=draft",
+                          "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                          "$reference": {
+                            "type": "EcucReferenceDef",
+                            "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                          }
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Contains the configuration of the PDU used to transmit the SDM PG. Tags: atp.Status=draft This PDU can produce a meta data item of type CAN_ID_32.",
+                      "required": [
+                        "J1939FscpSdmTxPduId",
+                        "J1939FscpSdmTxPduRef"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Contains the configuration of the transmitted SDM and of the upper layer PDU. Tags: atp.Status=draft",
+                  "required": [
+                    "J1939FscpSdgTxPdu",
+                    "J1939FscpSdmTxPdu",
+                    "J1939FscpTxSrvt"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "Physical CAN channel used for transmission by J1939Fscp. Tags: atp.Status=draft",
+            "required": [
+              "J1939FscpShmTxPdu",
+              "J1939FscpTxChannelComMNetworkHandleRef",
+              "J1939FscpTxPg"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration parameters and sub containers of the J1939Fscp module. Tags: atp.Status=draft"
+    },
+    "J1939FscpGeneral": {
+      "type": "object",
+      "properties": {
+        "J1939FscpDevErrorDetect": {
+          "type": "boolean",
+          "description": "Enables/disables the development error detection. Tags: atp.Status=draft",
+          "default": false
+        },
+        "J1939FscpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Enables/disables the function J1939Fscp_GetVersionInfo() to get major, minor and patch version information. Tags: atp.Status=draft",
+          "default": false
+        },
+        "J1939FscpMainFunctionPeriod": {
+          "type": "number",
+          "description": "Execution cycle of J1939Fscp_MainFunction. Tags: atp.Status=draft",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration parameters of the J1939Fscp module. Tags: atp.Status=draft",
+      "required": [
+        "J1939FscpDevErrorDetect",
+        "J1939FscpMainFunctionPeriod",
+        "J1939FscpVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The J1939 Functional Safety Communication Protocol covers the handling of SHM and SDM messages for E2E protected communication according to SAE J1939-76. Tags: atp.Status=draft",
+  "required": [
+    "J1939FscpConfigSet",
+    "J1939FscpGeneral"
+  ]
+}

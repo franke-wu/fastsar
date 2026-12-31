@@ -1,0 +1,250 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "NmChannelConfig": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "NmActiveCoordinator": {
+            "type": "boolean",
+            "description": "This parameter indicates whether a NM Coordinator is an active gateway (NmActiveCoordinator = TRUE) or a passive."
+          },
+          "NmChannelSleepMaster": {
+            "type": "boolean",
+            "description": "This parameter shall be set to indicate if the sleep of this network can be absolutely decided by the local node only and that no other nodes can oppose that decision."
+          },
+          "NmPassiveModeEnabled": {
+            "type": "boolean",
+            "description": "Pre-processor switch for enabling support of Passive Mode of the <BusNm>s."
+          },
+          "NmStateReportEnabled": {
+            "type": "boolean",
+            "description": "Specifies if the NMS shall be set for the corresponding network."
+          },
+          "NmSynchronizingNetwork": {
+            "type": "boolean",
+            "description": "If this parameter is true, then this network is a synchronizing network for the NM coordination cluster which it belongs to. The network is expected to call Nm_SynchronizationPoint() at regular intervals."
+          },
+          "NmChannelId": {
+            "type": "integer",
+            "description": "This parameter holds the unique channel index value. The value shall be the same as the ComMChannelId of the ComMChannel referenced by NmComMChannelRef.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "NmCoordClusterIndex": {
+            "type": "integer",
+            "description": "If this parameter is undefined for a channel, the corresponding bus does not belong to an NM coordination cluster.",
+            "minimum": 0,
+            "maximum": 255
+          },
+          "NmShutdownDelayTimer": {
+            "type": "number",
+            "description": "This parameter defines the time in seconds which the NM Coordination algorithm shall delay the release of this channel with.",
+            "minimum": 0
+          },
+          "NmComMChannelRef": {
+            "type": "string",
+            "description": "Reference to the corresponding ComM Channel."
+          },
+          "NmStateReportSignalRef": {
+            "type": "string",
+            "description": "Reference to the signal for setting the NMS by calling Com_SendSignal for the respective channel."
+          },
+          "NmBusType": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "oneOf": [
+              {
+                "title": "NmGenericBusNmConfig",
+                "type": "object",
+                "properties": {
+                  "NmGenericBusNmPrefix": {
+                    "type": "string",
+                    "description": "The prefix which identifies the generic <BusNm>. This will be used to determine the API name to be called by Nm for the provided interfaces of the <BusNm>. This string will used for the module prefix before the \"_\" character in the API call name."
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "NmGenericBusNmPrefix"
+                ]
+              },
+              {
+                "title": "NmStandardBusNmConfig",
+                "type": "object",
+                "properties": {
+                  "NmStandardBusType": {
+                    "type": "string",
+                    "description": "Identifies the bus type of the channel for standard AUTOSAR <BusNm>s and is used to determine which set of API calls to be called by Nm for the <BusNm>s.",
+                    "enum": [
+                      "NM_BUSNM_CANNM",
+                      "NM_BUSNM_FRNM",
+                      "NM_BUSNM_LINNM",
+                      "NM_BUSNM_UDPNM"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "NmStandardBusType"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "This container contains the configuration (parameters) of the bus channel(s). The channel parameter shall be harmonized within the whole communication stack.",
+        "required": [
+          "NmBusType",
+          "NmChannelId",
+          "NmChannelSleepMaster",
+          "NmComMChannelRef",
+          "NmPassiveModeEnabled",
+          "NmShutdownDelayTimer",
+          "NmStateReportEnabled",
+          "NmSynchronizingNetwork"
+        ]
+      }
+    },
+    "NmGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "NmGlobalConstants": {
+          "type": "object",
+          "properties": {
+            "NmNumberOfChannels": {
+              "type": "integer",
+              "description": "Number of NM channels allowed within one ECU.",
+              "minimum": 1,
+              "maximum": 255
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NmNumberOfChannels"
+          ]
+        },
+        "NmGlobalFeatures": {
+          "type": "object",
+          "properties": {
+            "NmBusSynchronizationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling bus synchronization support of the <BusNm>s. This feature is required for NM Coordinator nodes only."
+            },
+            "NmCarWakeUpRxEnabled": {
+              "type": "boolean",
+              "description": "Enables or disables CWU detection.",
+              "default": false
+            },
+            "NmComControlEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Communication Control support."
+            },
+            "NmComUserDataSupport": {
+              "type": "boolean",
+              "description": "Enable/Disable setting of NMUserData via SW-C. If NmComUserDataSupport is enabled the API Nm_SetUserData shall not be available.",
+              "default": false
+            },
+            "NmCoordinatorSupportEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling NM Coordinator support.",
+              "default": false
+            },
+            "NmNodeDetectionEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Node Detection feature."
+            },
+            "NmNodeIdEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling transmission of the source node identifier in NM messages."
+            },
+            "NmPduRxIndicationEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the PDU Rx Indication."
+            },
+            "NmRemoteSleepIndEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling Remote Sleep Indication support. This feature is required for NM Coordinator nodes only."
+            },
+            "NmRepeatMsgIndEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Repeat Message Bit Indication."
+            },
+            "NmStateChangeIndEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling the Network Management state change notification."
+            },
+            "NmUserDataEnabled": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling User Data support."
+            },
+            "NmCarWakeUpCallback": {
+              "type": "string",
+              "description": "Name of the callback function to be called if Nm_CarWakeUpIndication() is called."
+            },
+            "NmGlobalCoordinatorTime": {
+              "type": "number",
+              "description": "This parameter defines the maximum shutdown time of a connected and coordinated NM-Cluster.",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NmBusSynchronizationEnabled",
+            "NmCarWakeUpRxEnabled",
+            "NmComControlEnabled",
+            "NmComUserDataSupport",
+            "NmCoordinatorSupportEnabled",
+            "NmNodeDetectionEnabled",
+            "NmNodeIdEnabled",
+            "NmPduRxIndicationEnabled",
+            "NmRemoteSleepIndEnabled",
+            "NmRepeatMsgIndEnabled",
+            "NmStateChangeIndEnabled",
+            "NmUserDataEnabled"
+          ]
+        },
+        "NmGlobalProperties": {
+          "type": "object",
+          "properties": {
+            "NmCycletimeMainFunction": {
+              "type": "number",
+              "description": "The period between successive calls to the Main Function of the NM Interface in seconds.",
+              "minimum": 0
+            },
+            "NmDevErrorDetect": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling development error detection and notification.",
+              "default": false
+            },
+            "NmVersionInfoApi": {
+              "type": "boolean",
+              "description": "Pre-processor switch for enabling Version Info API support."
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "NmCycletimeMainFunction",
+            "NmDevErrorDetect",
+            "NmVersionInfoApi"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all global configuration parameters of the Nm Interface.",
+      "required": [
+        "NmGlobalConstants",
+        "NmGlobalFeatures",
+        "NmGlobalProperties"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "The Generic Network Management Interface module",
+  "required": [
+    "NmChannelConfig",
+    "NmGlobalConfig"
+  ]
+}

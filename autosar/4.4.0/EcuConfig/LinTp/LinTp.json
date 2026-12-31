@@ -1,0 +1,284 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "LinTpGeneral": {
+      "type": "object",
+      "properties": {
+        "LinTpChangeParameterApi": {
+          "type": "boolean",
+          "description": "This parameter, if set to true, enables the LinTp_ChangeParameter Api for this Module."
+        },
+        "LinTpVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the LinTp_GetVersionInfo function ON or OFF.",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container that holds all LIN transport protocol general parameters.",
+      "required": [
+        "LinTpChangeParameterApi",
+        "LinTpVersionInfoApi"
+      ]
+    },
+    "LinTpGlobalConfig": {
+      "type": "object",
+      "properties": {
+        "LinTpMaxRxNSduCnt": {
+          "type": "integer",
+          "description": "Maximum number of NSdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "LinTpMaxTxNSduCnt": {
+          "type": "integer",
+          "description": "Maximum number of NSdus. This parameter is needed only in case of post-build loadable implementation using static memory allocation.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "LinTpChannelConfig": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinTpDropNotRequestedNad": {
+                "type": "boolean",
+                "description": "Configures if TP Frames of not requested LIN-Slaves are dropped or not. TRUE: Drop TP Frames of not requested LIN-Slaves FALSE: Keep TP Frames of not requested LIN-Slaves Only used for LIN Master nodes, ignored for slave nodes.",
+                "default": true
+              },
+              "LinTpScheduleChangeDiag": {
+                "type": "boolean",
+                "description": "Enables or disables the call of BswM_LinTp_RequestMode() to diagnostic request/response schedule. false: BswM is not called true: BswM is called Only used for LIN Master nodes, ignored for slave nodes.",
+                "default": false
+              },
+              "LinTpMaxNumberOfRespPendingFrames": {
+                "type": "integer",
+                "description": "Configures the maximum number of allowed response pending frames. Only used for LIN Master nodes, ignored for slave nodes.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinTpP2Max": {
+                "type": "number",
+                "description": "P2*max timeout when a response pending frame is expected in seconds. Note that the minimum value of LinTpP2Max shall be more than or equal to the value of LinTpP2Timing. Only used for LIN Master nodes, ignored for slave nodes.",
+                "minimum": 0.05,
+                "maximum": 10
+              },
+              "LinTpP2Timing": {
+                "type": "number",
+                "description": "Definition of the P2max timeout observation parameter in seconds. Only used for LIN Master nodes, ignored for slave nodes.",
+                "minimum": 0.05,
+                "maximum": 1
+              },
+              "LinTpChannelRef": {
+                "type": "string",
+                "description": "Index of the channel this LinTp channel belongs to.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container contains the channel specific configuration parameters of LinTp.",
+            "required": [
+              "LinTpChannelRef",
+              "LinTpDropNotRequestedNad",
+              "LinTpMaxNumberOfRespPendingFrames",
+              "LinTpP2Max",
+              "LinTpP2Timing",
+              "LinTpScheduleChangeDiag"
+            ]
+          }
+        },
+        "LinTpDemEventParameterRefs": {
+          "type": "object",
+          "properties": {
+            "LINIF_E_SCHEDULE_TABLE_SWITCH_REQUEST_NOT_ACCEPTED": {
+              "type": "string",
+              "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINIF_E_SCHEDULE_TABLE_SWITCH_REQUEST_NOT_ACCEPTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            },
+            "LINTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED": {
+              "type": "string",
+              "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_DROPPED_CONSECUTIVE_FRAMES_DETECTED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            },
+            "LINTP_E_LINTPNAS_TIMEOUT_OCCURRED": {
+              "type": "string",
+              "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_LINTPNAS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            },
+            "LINTP_E_LINTPNCR_TIMEOUT_OCCURRED": {
+              "type": "string",
+              "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_LINTPNCR_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            },
+            "LINTP_E_LINTPNCS_TIMEOUT_OCCURRED": {
+              "type": "string",
+              "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_LINTPNCS_TIMEOUT_OCCURRED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            },
+            "LINTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED": {
+              "type": "string",
+              "description": "A Reference to DemEventParameter element which shall be invoked using the API Dem_SetEventStatus in case LINTP_E_SWAPPED_CONSECUTIVE_FRAMES_RECEIVED error occurs. The EventId is taken from the referenced DemEventParameter's DemEventId symbolic value.",
+              "$data": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/Dem/DemConfigSet/DemEventParameter"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to DemEventParameter elements which shall be invoked using the API Dem_SetEventStatus in case the corresponding error occurs. The Event Id is taken from the referenced DemEventParameter's DemEventId symbolic value. The standardized errors are provided in this container and can be extended by vendor-specific error references."
+        },
+        "LinTpRxNSdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinTpNcr": {
+                "type": "number",
+                "description": "Value in seconds of the N_Cr timeout. N_Cr is the time until reception of the next Consecutive Frame N_PDU.",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "LinTpRxNSduId": {
+                "type": "integer",
+                "description": "The identifier of the Transport Protocol message. This ID will be used by upper layers to call LinTp_ChangeParameter.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinTpRxNSduNad": {
+                "type": "integer",
+                "description": "A N-SDU transported on LIN is identified using the NAD for the specific slave.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "LinTpRxNSduChannelRef": {
+                "type": "string",
+                "description": "Index of the channel this N-SDU belongs to.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "LinTpRxNSduPduRef": {
+                "type": "string",
+                "description": "Reference to the global PDU",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container exists once for each received N-SDU on any channel the node is connected to. This N-SDU produces meta data items of type LIN_NAD_8.",
+            "required": [
+              "LinTpRxNSduChannelRef",
+              "LinTpRxNSduId",
+              "LinTpRxNSduNad",
+              "LinTpRxNSduPduRef"
+            ]
+          }
+        },
+        "LinTpTxNSdu": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "LinTpMaxBufReq": {
+                "type": "integer",
+                "description": "This parameter defines the maximum number of times the LinTp should request upper layer for the Tx Buffer. It is also used to limit the number of retries for PduR_LinTpCopyTxData when no timer is active.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "LinTpTxNSduId": {
+                "type": "integer",
+                "description": "The identifier of the Transport Protocol message. This ID will be the one that is communicated with upper layers.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "LinTpTxNSduNad": {
+                "type": "integer",
+                "description": "A N-SDU transported on LIN is identified using the NAD for the specific slave.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "LinTpNas": {
+                "type": "number",
+                "description": "Value in seconds of the N_As timeout. N_As is the time for transmission of a LIN frame (any N_PDU) on the part of the sender.",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "LinTpNcs": {
+                "type": "number",
+                "description": "Value in seconds of the performance requirement of N_Cs. N_Cs is the time which elapses between the transmit request of a CF N-PDU until the transmit request of the next CF N-PDU.",
+                "minimum": 0
+              },
+              "LinTpTxNSduChannelRef": {
+                "type": "string",
+                "description": "Index of the channel this N-SDU belongs to.",
+                "$data": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/ComM/ComMConfigSet/ComMChannel"
+                }
+              },
+              "LinTpTxNSduPduRef": {
+                "type": "string",
+                "description": "Reference to the global PDU",
+                "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                "$reference": {
+                  "type": "EcucReferenceDef",
+                  "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container exists once for each transmitted N-SDU on any channel the node is connected to. This N-SDU consumes meta data items of type LIN_NAD_8.",
+            "required": [
+              "LinTpMaxBufReq",
+              "LinTpNas",
+              "LinTpTxNSduChannelRef",
+              "LinTpTxNSduId",
+              "LinTpTxNSduNad",
+              "LinTpTxNSduPduRef"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the global configuration parameters of the LinTp."
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the LIN Transport Protocol.",
+  "required": [
+    "LinTpGeneral",
+    "LinTpGlobalConfig"
+  ]
+}

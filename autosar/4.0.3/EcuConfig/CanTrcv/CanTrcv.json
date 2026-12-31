@@ -1,0 +1,304 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "CanTrcvConfigSet": {
+      "type": "object",
+      "properties": {
+        "CanTrcvSPICommRetries": {
+          "type": "integer",
+          "description": "Indicates the maximum number of communication retries in case of a failed SPI communication (applies both to timed out communication and to errors/NACK in the response data).",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "CanTrcvSPICommTimeout": {
+          "type": "integer",
+          "description": "Indicates the maximum time allowed to the CanTrcv for replying (either positively or negatively) to a SPI command.",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 0
+        },
+        "CanTrcvChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "CanTrcvChannelId": {
+                "type": "integer",
+                "description": "Unique identifier of the CAN Transceiver Channel.",
+                "minimum": 0,
+                "maximum": 255
+              },
+              "CanTrcvMaxBaudrate": {
+                "type": "integer",
+                "description": "Max baudrate for transceiver hardware type. Only used for validation purposes. Value shall be configured by configuration tool based on",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "CanTrcvChannelUsed": {
+                "type": "boolean",
+                "description": "Shall the related CAN transceiver channel be used?",
+                "default": true
+              },
+              "CanTrcvControlsPowerSupply": {
+                "type": "boolean",
+                "description": "Is ECU power supply controlled by this transceiver?",
+                "default": false
+              },
+              "CanTrcvHwPnSupport": {
+                "type": "boolean",
+                "description": "Indicates whether the HW supports the selective wake-up function",
+                "default": false
+              },
+              "CanTrcvWakeupByBusUsed": {
+                "type": "boolean",
+                "description": "Is wake up by bus supported? If CAN transceiver hardware does not support wake up by bus value is always FALSE. If CAN transceiver hardware supports wake up by bus value is TRUE or FALSE depending whether it is used or not.",
+                "default": false
+              },
+              "CanTrcvInitState": {
+                "type": "string",
+                "description": "State of CAN transceiver after call to CanTrcv_Init.",
+                "enum": [
+                  "CANTRCV_OP_MODE_NORMAL",
+                  "CANTRCV_OP_MODE_SLEEP",
+                  "CANTRCV_OP_MODE_STANDBY"
+                ]
+              },
+              "CanTrcvWakeupSourceRef": {
+                "type": "string",
+                "description": "Reference to a wakeup source in the EcuM configuration.",
+                "$data": "/AUTOSAR/EcucDefs/EcuM/EcuMConfiguration/EcuMCommonConfiguration/EcuMWakeupSource"
+              },
+              "CanTrcvAccess": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false,
+                "description": "Container gives CanTrcv Driver information about access to a single CAN transceiver.",
+                "oneOf": [
+                  {
+                    "title": "CanTrcvDioAccess",
+                    "type": "object",
+                    "properties": {
+                      "CanTrcvDioChannelAccess": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "CanTrcvHardwareInterfaceName": {
+                              "type": "string",
+                              "description": "CAN transceiver hardware interface name. It is typically the name of a pin. From a Dio point of view it is either a port, a single channel or a channel group. Depending on this fact either"
+                            },
+                            "CanTrcvDioSymNameRef": {
+                              "type": "string",
+                              "description": "Choice Reference to a DIO Port, DIO Channel or DIO Channel Group. This reference replaces the CANTRCV_DIO_PORT_SYM_NAME,  CANTRCV_DIO_CHANNEL_SYM_NAME and  CANTRCV_DIO_GROUP_SYM_NAME references in the Can Trcv SWS."
+                            }
+                          },
+                          "additionalProperties": false,
+                          "description": "Container gives DIO channel access by single Can transceiver channel.",
+                          "required": [
+                            "CanTrcvDioSymNameRef",
+                            "CanTrcvHardwareInterfaceName"
+                          ]
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Container gives CAN transceiver driver information about accessing ports and port pins. In addition relation between CAN transceiver hardware pin names and Dio port access information is given.",
+                    "required": [
+                      "CanTrcvDioChannelAccess"
+                    ]
+                  },
+                  {
+                    "title": "CanTrcvSpiSequence",
+                    "type": "object",
+                    "properties": {
+                      "CanTrcvSpiAccessSynchronous": {
+                        "type": "boolean",
+                        "description": "This parameter is used to define whether the access to the Spi sequence is synchronous or asynchronous.",
+                        "default": false
+                      },
+                      "CanTrcvSpiSequenceName": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "description": "Reference to a Spi sequence configuration container."
+                        }
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "Container gives CAN transceiver driver information about one SPI sequence."
+                  }
+                ]
+              },
+              "CanTrcvPartialNetwork": {
+                "type": "object",
+                "properties": {
+                  "CanTrcvBaudRate": {
+                    "type": "integer",
+                    "description": "Indicates the CAN Bus communication baud rate in kbps.",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "CanTrcvPnFrameCanId": {
+                    "type": "integer",
+                    "description": "CAN ID of the Wake-up Frame (WUF).",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "CanTrcvPnFrameCanIdMask": {
+                    "type": "integer",
+                    "description": "ID Mask for the selective activation of the transceiver. It is used to enableFrame Wake-up (WUF) on a group of IDs.",
+                    "minimum": 0,
+                    "maximum": 4294967295
+                  },
+                  "CanTrcvPnFrameDlc": {
+                    "type": "integer",
+                    "description": "Data Length of the Wake-up Frame (WUF).",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "CanTrcvBusErrFlag": {
+                    "type": "boolean",
+                    "description": "Indicates if the Bus Error (BUSERR) flag is managed by the BSW. This flag is set if a bus failure is detected by the transceiver.",
+                    "default": false
+                  },
+                  "CanTrcvPnCanIdIsExtended": {
+                    "type": "boolean",
+                    "description": "Indicates whether extended or standard ID is used.",
+                    "default": false
+                  },
+                  "CanTrcvPnEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether the selective wake-up function is enabled or disabled in HW.",
+                    "default": false
+                  },
+                  "CanTrcvPowerOnFlag": {
+                    "type": "boolean",
+                    "description": "Description: Indicates if the Power On Reset (POR) flag is available and is managed by the transceiver.",
+                    "default": false
+                  },
+                  "CanTrcvPnFrameDataMaskSpec": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "CanTrcvPnFrameDataMask": {
+                          "type": "integer",
+                          "description": "Defines the n byte (Byte0 = LSB) of the data payload mask to be used on the received payload in order to determine if the transceiver must be woken up by the received Wake-up Frame (WUF).",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "CanTrcvPnFrameDataMaskIndex": {
+                          "type": "integer",
+                          "description": "holds the position n in frame of the mask-part",
+                          "minimum": 0,
+                          "maximum": 7
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "Defines data payload mask to be used on the received payload in order to determine if the transceiver must be woken up by the received Wake-up Frame (WUF).",
+                      "required": [
+                        "CanTrcvPnFrameDataMask",
+                        "CanTrcvPnFrameDataMaskIndex"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Container gives CAN transceiver driver information about the configuration of Partial Networking functionality.",
+                "required": [
+                  "CanTrcvBaudRate",
+                  "CanTrcvBusErrFlag",
+                  "CanTrcvPnCanIdIsExtended",
+                  "CanTrcvPnEnabled",
+                  "CanTrcvPnFrameCanId",
+                  "CanTrcvPnFrameCanIdMask",
+                  "CanTrcvPnFrameDlc",
+                  "CanTrcvPowerOnFlag"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "Container gives CAN transceiver driver information about a single CAN",
+            "required": [
+              "CanTrcvAccess",
+              "CanTrcvChannelId",
+              "CanTrcvChannelUsed",
+              "CanTrcvControlsPowerSupply",
+              "CanTrcvHwPnSupport",
+              "CanTrcvInitState",
+              "CanTrcvMaxBaudrate"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This is the multiple configuration set container for CAN Transceiver.",
+      "required": [
+        "CanTrcvChannel",
+        "CanTrcvSPICommRetries",
+        "CanTrcvSPICommTimeout"
+      ]
+    },
+    "CanTrcvGeneral": {
+      "type": "object",
+      "properties": {
+        "CanTrcvDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches development error detection and notification on and off."
+        },
+        "CanTrcvGetVersionInfo": {
+          "type": "boolean",
+          "description": "Switches version information API on and off. If switched off, function need not be present in compiled code.",
+          "default": false
+        },
+        "CanTrcvSPICommRetries": {
+          "type": "integer",
+          "description": "Indicates the maximal number of communication retries in case of failed SPI communication (applies both to timed out communication and to errors/NACK in the response data).",
+          "minimum": 0,
+          "maximum": 255,
+          "default": 0
+        },
+        "CanTrcvSPICommTimeout": {
+          "type": "integer",
+          "description": "Indicates the maximal time allowed to the Transceiver in order to reply",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 0
+        },
+        "CanTrcvWaitCount": {
+          "type": "integer",
+          "description": "Indicates the number of wait states to change the transceiver operation mode. Transceiver hardware may need wait states for some transitions.",
+          "minimum": 0,
+          "maximum": 4294967295,
+          "default": 0
+        },
+        "CanTrcvWakeUpSupport": {
+          "type": "string",
+          "description": "Informs whether wake up is supported by polling or not supported. In case no",
+          "enum": [
+            "CANTRCV_WAKEUP_BY_POLLING",
+            "CANTRCV_WAKEUP_NOT_SUPPORTED"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "Container gives CAN transceiver driver basic information.",
+      "required": [
+        "CanTrcvDevErrorDetect",
+        "CanTrcvGetVersionInfo",
+        "CanTrcvSPICommRetries",
+        "CanTrcvSPICommTimeout",
+        "CanTrcvWaitCount",
+        "CanTrcvWakeUpSupport"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the CanTrcv (CAN Transceiver driver) module.",
+  "required": [
+    "CanTrcvConfigSet",
+    "CanTrcvGeneral"
+  ]
+}

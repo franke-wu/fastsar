@@ -1,0 +1,232 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "FiMConfigSet": {
+      "type": "object",
+      "properties": {
+        "FiMEventSummary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FiMInputSumEventRef": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "FiMOutputSumEventRef": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "description": "The summarized EventId definition record consists of a summarized event ID and a specific EventId.",
+            "required": [
+              "FiMInputSumEventRef",
+              "FiMOutputSumEventRef"
+            ]
+          }
+        },
+        "FiMFID": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FiMFunctionId": {
+                "type": "integer",
+                "description": "The configuration parameter is used as an ID which represents a functionality. FiMFunctionId is the unique identifier assigned during FIM configuration.",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container includes symbolic names of all FIDs.",
+            "required": [
+              "FiMFunctionId"
+            ]
+          }
+        },
+        "FiMInhibitionConfiguration": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FiMInhInhibitionMask": {
+                "type": "string",
+                "description": "The configuration parameter is used to specify the inhibition mask for an event - FID relation.",
+                "enum": [
+                  "FIM_LAST_FAILED",
+                  "FIM_NOT_TESTED",
+                  "FIM_TESTED",
+                  "FIM_TESTED_AND_FAILED"
+                ]
+              },
+              "FiMInhFunctionIdRef": {
+                "type": "string",
+                "$data": "/AUTOSAR/EcucDefs/FiM/FiMConfigSet/FiMFID"
+              },
+              "FiMInhEventId": {
+                "type": "object",
+                "properties": {
+                  "FiMInhRefChoice": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false,
+                    "oneOf": [
+                      {
+                        "title": "FiMInhChoiceDemRef",
+                        "type": "object",
+                        "properties": {
+                          "FiMInhEventRef": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "FiMInhEventRef"
+                        ]
+                      },
+                      {
+                        "title": "FiMInhChoiceSumRef",
+                        "type": "object",
+                        "properties": {
+                          "FiMInhSumRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "required": [
+                          "FiMInhSumRef"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "The configuration parameter is used for an existing DEM event and summarized events as well.",
+                "required": [
+                  "FiMInhRefChoice"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container includes all configuration parameters concerning the relationship between event and FID.",
+            "required": [
+              "FiMInhEventId",
+              "FiMInhFunctionIdRef",
+              "FiMInhInhibitionMask"
+            ]
+          }
+        },
+        "FiMSummaryEventId": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "FiMEventSumId": {
+                "type": "integer",
+                "description": "The summarized EventId definition record defines the existence of a summarized event with a specific name. This summarized event can be referenced in the EventSummary (as FimSummaryEventId) and Inhibition configuration (as FimInhEventId).",
+                "minimum": 0,
+                "maximum": 65535
+              }
+            },
+            "additionalProperties": false,
+            "description": "This container defines the name of a summarized event.",
+            "required": [
+              "FiMEventSumId"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the FiM module supporting multiple configuration sets."
+    },
+    "FiMGeneral": {
+      "type": "object",
+      "properties": {
+        "FiMDataFixed": {
+          "type": "boolean",
+          "description": "Enable or disable calibration of inhibit relations The scope of the parameter is to meet the requirement (FIM008) to have the option to calibrate inhibit data on the one hand side and also to provide the option to protect inhibit data for consistency reasons."
+        },
+        "FiMDevErrorDetect": {
+          "type": "boolean",
+          "description": "This configuration parameter is used to switch on or to switch off the detection of development errors during development."
+        },
+        "FiMEventUpdateTriggeredByDem": {
+          "type": "boolean",
+          "description": "This configuration parameter specifies the way FIM obtains status of EventIds."
+        },
+        "FiMVersionInfoApi": {
+          "type": "boolean",
+          "description": "This configuration parameter is used to switch on or to switch off the API to get the version information."
+        },
+        "FiMMaxEventFidLinks": {
+          "type": "integer",
+          "description": "This configuration parameter specifies the total maximum number of links between EventIds and FIDs.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "FiMMaxEventsPerFid": {
+          "type": "integer",
+          "description": "This configuration parameter specifies the maximum number of EventIds that can be linked to a single FID.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "FiMMaxFidsPerEvent": {
+          "type": "integer",
+          "description": "This configuration parameter specifies the maximum number of FIDs that can be linked to a single event.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "FiMMaxSummaryEvents": {
+          "type": "integer",
+          "description": "This configuration parameter specifies the maximum number of summarized events that can be configured.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "FiMMaxSummaryLinks": {
+          "type": "integer",
+          "description": "This configuration parameter specifies the total maximum number of links between EventIds and summarized events.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "FiMMaxTotalLinks": {
+          "type": "integer",
+          "description": "This configuration parameter specifies the total maximum number of links between EventIds and FIDs plus the number of links between EventIds and summarized events.",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "FiMTaskTime": {
+          "type": "number",
+          "description": "Allow to configure the time for the periodic cyclic task. Please note: This configuration value shall be equal to the value in the Basic Software Scheduler configuration of the RTE module.",
+          "minimum": 0,
+          "maximum": 0.1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "FiMDataFixed",
+        "FiMDevErrorDetect",
+        "FiMEventUpdateTriggeredByDem",
+        "FiMMaxEventFidLinks",
+        "FiMMaxEventsPerFid",
+        "FiMMaxFidsPerEvent",
+        "FiMMaxSummaryEvents",
+        "FiMMaxSummaryLinks",
+        "FiMMaxTotalLinks",
+        "FiMTaskTime",
+        "FiMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the FiM (Function Inhibition Manager) module.",
+  "required": [
+    "FiMConfigSet",
+    "FiMGeneral"
+  ]
+}

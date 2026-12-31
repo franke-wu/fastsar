@@ -1,0 +1,240 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "IcuConfigSet": {
+      "type": "object",
+      "properties": {
+        "IcuMaxChannel": {
+          "type": "integer",
+          "description": "This parameter contains the number of Channels configured. It will be gathered by tools during the configuration stage.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "IcuChannel": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "IcuChannelId": {
+                "type": "integer",
+                "description": "Channel Id of the ICU channel. This value will be assigned to the symbolic name derived of the IcuChannel container short name.",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              "IcuDefaultStartEdge": {
+                "type": "string",
+                "description": "Configures the default-activation-edge which shall be used for this channel if there was no activation-edge configured by the call of service Icu_SetActivationCondition().",
+                "enum": [
+                  "ICU_BOTH_EDGES",
+                  "ICU_FALLING_EDGE",
+                  "ICU_RISING_EDGE"
+                ]
+              },
+              "IcuMeasurementMode": {
+                "type": "string",
+                "description": "Configures the measurement mode of this channel.",
+                "enum": [
+                  "ICU_MODE_EDGE_COUNTER",
+                  "ICU_MODE_SIGNAL_EDGE_DETECT",
+                  "ICU_MODE_SIGNAL_MEASUREMENT",
+                  "ICU_MODE_TIMESTAMP"
+                ]
+              },
+              "IcuWakeupCapability": {
+                "type": "boolean",
+                "description": "Information about the wakeup-capability of this channel."
+              },
+              "IcuSignalEdgeDetection": {
+                "type": "object",
+                "properties": {
+                  "IcuSignalNotification": {
+                    "type": "string",
+                    "description": "Notification function for signal notification."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) in case the measurement mode is \"IcuSignalEdgeDetection\""
+              },
+              "IcuSignalMeasurement": {
+                "type": "object",
+                "properties": {
+                  "IcuSignalMeasurementProperty": {
+                    "type": "string",
+                    "description": "Configures the property that could be measured in case the mode is \"IcuSignalMeasurement\".",
+                    "enum": [
+                      "ICU_ACTIVE_TIME",
+                      "ICU_DUTY_CYCLE",
+                      "ICU_HIGH_TIME",
+                      "ICU_LOW_TIME",
+                      "ICU_PERIOD_TIME"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) in case the measurement mode is \"IcuSignalMeasurement\"",
+                "required": [
+                  "IcuSignalMeasurementProperty"
+                ]
+              },
+              "IcuTimestampMeasurement": {
+                "type": "object",
+                "properties": {
+                  "IcuTimestampMeasurementProperty": {
+                    "type": "string",
+                    "description": "Configures the handling of the buffer in case the mode is \"Timestamp\"",
+                    "enum": [
+                      "ICU_CIRCULAR_BUFFER",
+                      "ICU_LINEAR_BUFFER"
+                    ]
+                  },
+                  "IcuTimestampNotification": {
+                    "type": "string",
+                    "description": "Notification function if the number of requested timestamps"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) in case the measurement mode is \"IcuTimestamp\"",
+                "required": [
+                  "IcuTimestampMeasurementProperty"
+                ]
+              },
+              "IcuWakeup": {
+                "type": "object",
+                "properties": {
+                  "IcuChannelWakeupInfo": {
+                    "type": "string",
+                    "description": "If the wakeup-capability is true the wakeup source referenced  is transmitted to the ECU State Manager (EcuM) ."
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container contains the configuration (parameters) needed to configure a wakeup capable channel"
+              }
+            },
+            "additionalProperties": false,
+            "description": "Configuration of an individual ICU channel.",
+            "required": [
+              "IcuChannelId",
+              "IcuDefaultStartEdge",
+              "IcuMeasurementMode",
+              "IcuWakeupCapability"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container is the base for a multiple configuration set",
+      "required": [
+        "IcuChannel",
+        "IcuMaxChannel"
+      ]
+    },
+    "IcuGeneral": {
+      "type": "object",
+      "properties": {
+        "IcuDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification"
+        },
+        "IcuReportWakeupSource": {
+          "type": "boolean",
+          "description": "Switch for enabling Wakeup source reporting."
+        },
+        "IcuIndex": {
+          "type": "integer",
+          "description": "Specifies the InstanceId of this module instance. If only one instance is present it shall have the Id 0.",
+          "minimum": 0,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of general ICU parameters.",
+      "required": [
+        "IcuDevErrorDetect",
+        "IcuIndex",
+        "IcuReportWakeupSource"
+      ]
+    },
+    "IcuOptionalApis": {
+      "type": "object",
+      "properties": {
+        "IcuDeInitApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_DeInit() from the code."
+        },
+        "IcuDisableWakeupApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_DisableWakeup() from the code."
+        },
+        "IcuEdgeCountApi": {
+          "type": "boolean",
+          "description": "Adds / removes all services related to the edge counting functionality as listed below, from the code: Icu_ResetEdgeCount(), Icu_EnableEdgeCount(), Icu_DisableEdgeCount(), Icu_GetEdgeNumbers()."
+        },
+        "IcuEdgeDetectApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services related to the edge detection functionality, from the code:"
+        },
+        "IcuEnableWakeupApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_EnableWakeup() from the code."
+        },
+        "IcuGetDutyCycleValuesApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_GetDutyCycleValues() from the code."
+        },
+        "IcuGetInputStateApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_GetInputState() from the code."
+        },
+        "IcuGetTimeElapsedApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_GetTimeElapsed() from the code."
+        },
+        "IcuGetVersionInfoApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_GetVersionInfo() from the code."
+        },
+        "IcuSetModeApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_SetMode() from the code."
+        },
+        "IcuSignalMeasurementApi": {
+          "type": "boolean",
+          "description": "Adds / removes the services Icu_StartSignalMeasurement() and Icu_StopSignalMeasurement() from the code."
+        },
+        "IcuTimestampApi": {
+          "type": "boolean",
+          "description": "Adds / removes all services related to the timestamping functionality as listed below from the code: Icu_StartTimestamp(), Icu_StopTimestamp(), Icu_GetTimestampIndex()."
+        },
+        "IcuWakeupFunctionalityApi": {
+          "type": "boolean",
+          "description": "Adds / removes the service Icu_CheckWakeup() from the code."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains all configuration switches for configuring optional API services of the ICU driver.",
+      "required": [
+        "IcuDeInitApi",
+        "IcuDisableWakeupApi",
+        "IcuEdgeCountApi",
+        "IcuEdgeDetectApi",
+        "IcuEnableWakeupApi",
+        "IcuGetDutyCycleValuesApi",
+        "IcuGetInputStateApi",
+        "IcuGetTimeElapsedApi",
+        "IcuGetVersionInfoApi",
+        "IcuSetModeApi",
+        "IcuSignalMeasurementApi",
+        "IcuTimestampApi",
+        "IcuWakeupFunctionalityApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Icu (Input Capture Unit) module.",
+  "required": [
+    "IcuConfigSet",
+    "IcuGeneral",
+    "IcuOptionalApis"
+  ]
+}

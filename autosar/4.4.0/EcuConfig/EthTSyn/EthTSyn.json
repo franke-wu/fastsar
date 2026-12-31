@@ -1,0 +1,759 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EthTSynGeneral": {
+      "type": "object",
+      "properties": {
+        "EthTSynDestPhyAddr": {
+          "type": "string",
+          "description": "Destination Physical Address (MAC-Address). Destination Physical Hardware Address (MAC-Address) of EthTSyn-gPTP Frames. Input format has to match xx:xx:xx:xx:xx:xx, where x stands for a hex value between 0 and F."
+        },
+        "EthTSynDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EthTSynEnableSecurityEventReporting": {
+          "type": "boolean",
+          "description": "Switches the reporting of security events to the IdsM: - true: reporting is enabled. - false: reporting is disabled.",
+          "default": false
+        },
+        "EthTSynHardwareTimestampSupport": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the hardware time stamping functionality of the Ethernet hardware. True: Timestamp is retrieved from the Ethernet hardware False: Timestamp is retrieved from the StbM"
+        },
+        "EthTSynMasterSlaveConflictDetection": {
+          "type": "boolean",
+          "description": "Enables master / slave conflict detection and notification. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EthTSynMessageCompliance": {
+          "type": "boolean",
+          "description": "* true: IEEE 802.1AS compliant message format will be used. * false: IEEE 802.1AS message format with AUTOSAR extension will be used."
+        },
+        "EthTSynTimeValidationSupport": {
+          "type": "boolean",
+          "description": "Switches support for time validation on or off. * true: time validation is enabled. * false: time validation is disabled.",
+          "default": false
+        },
+        "EthTSynVersionInfoApi": {
+          "type": "boolean",
+          "description": "Activate/Deactivate the version information API (EthTSyn_GetVersionInfo). True: version information API activated False: version information API deactivated.",
+          "default": false
+        },
+        "EthTSynGlobalTimeRxToUplinkSwitchResidenceTime": {
+          "type": "number",
+          "description": "This parameter is specifying the default value used for the residence time of the Ethernet Switch [Ingress to Uplink]. This value is used by the EthTSyn if the calculation of the residence time failed. Unit: seconds",
+          "minimum": 0,
+          "maximum": 4,
+          "default": 0
+        },
+        "EthTSynGlobalTimeUplinkToTxSwitchResidenceTime": {
+          "type": "number",
+          "description": "This parameter is specifying the default value used for the residence time of the Ethernet Switch [Uplink to Egress]. This value is used by the EthTSyn if the calculation of the residence time failed. Unit: seconds",
+          "minimum": 0,
+          "maximum": 4,
+          "default": 0
+        },
+        "EthTSynMainFunctionPeriod": {
+          "type": "number",
+          "description": "Schedule period of the main function EthTSyn_MainFunction. Unit: seconds.",
+          "minimum": 0
+        },
+        "EthTSynMaxNumberOfTransmitRetries": {
+          "type": "integer",
+          "description": "Provide the max number of re-transmission of frames in case of transmission failure(i.e., no buffer available or driver busy). A value of 0 will disable the retry mechanism. Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 20,
+          "default": 0
+        },
+        "EthTSynSwitchMgmtRxMessageBufferCount": {
+          "type": "integer",
+          "description": "This parameter is used to determine the amount of Rx message buffers available in the EthTSyn when EthTSyn is used in a Bridge configuration.",
+          "minimum": 1,
+          "maximum": 254,
+          "default": 10
+        },
+        "EthTSynEthIfFrameType": {
+          "type": "string",
+          "description": "The chosen frame owner determines which frames (in respect to ethertype) are received. Tags: atp.Status=draft",
+          "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfFrameConfig",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfFrameConfig"
+          }
+        },
+        "EthTSynSecurityEventRefs": {
+          "type": "object",
+          "properties": {
+            "SEV_TSYN_ETH_FRESHNESS_NOT_AVAILABLE": {
+              "type": "string",
+              "description": "FV not available from FVM. Context data provides the respective domain ID.",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_TSYN_ETH_ICV_GENERATION_FAILED": {
+              "type": "string",
+              "description": "ICV generation for Follow_Up message failed. Context data provides the respective domain ID",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_TSYN_ETH_ICV_VERIFICATION_FAILED": {
+              "type": "string",
+              "description": "ICV verification for Follow_Up message failed. Context data provides the respective domain ID.",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            },
+            "SEV_TSYN_ETH_SYNC_FUP_SEQUENCE_ERROR": {
+              "type": "string",
+              "description": "Failed to receive correct sequence of SYNC and Follow_Up from the TimeMaster within (EthTSynGlobalTimeFollowUpTimeout).",
+              "$data": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/IdsM/IdsMConfiguration/IdsMEvent"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Container for the references to IdsMEvent elements representing the security events that the EthTSyn module shall report to the IdsM in case the coresponding security related event occurs (and if EthTSynEnableSecurityEventReportings set to \"true\"). The standardized security events in this container can be extended by vendor-specific security events."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container holds the general parameters of the Ethernet-specific Synchronized Time-base Manager",
+      "required": [
+        "EthTSynDestPhyAddr",
+        "EthTSynDevErrorDetect",
+        "EthTSynEnableSecurityEventReporting",
+        "EthTSynEthIfFrameType",
+        "EthTSynHardwareTimestampSupport",
+        "EthTSynMainFunctionPeriod",
+        "EthTSynMasterSlaveConflictDetection",
+        "EthTSynMaxNumberOfTransmitRetries",
+        "EthTSynMessageCompliance",
+        "EthTSynTimeValidationSupport",
+        "EthTSynVersionInfoApi"
+      ]
+    },
+    "EthTSynGlobalTimeDomain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "EthTSynFramePrio": {
+            "type": "integer",
+            "description": "This optional parameter, if present, indicates the priority of outgoing EthTSyn message (i.e., it equals the 3-bit PCP field of a tagged VLAN message). If a VLAN is not configured, this parameter is also not configured",
+            "minimum": 0,
+            "maximum": 7
+          },
+          "EthTSynGlobalTimeDomainId": {
+            "type": "integer",
+            "description": "The global time domain ID.",
+            "minimum": 0,
+            "maximum": 127
+          },
+          "EthTSynGlobalTimeDebounceTime": {
+            "type": "number",
+            "description": "This represents the configuration of a TX debounce time for Sync, Follow_Up, and pDelay messages compared to a message before with the same PDU. Unit: seconds",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "EthTSynGlobalTimeRxDebounceTime": {
+            "type": "number",
+            "description": "This represents the configuration of a RX debounce time for Sync and Follow_Up. Unit: seconds",
+            "minimum": 0,
+            "maximum": 4
+          },
+          "EthTSynClkUnitRef": {
+            "type": "string",
+            "description": "Reference to a HW clock unit in the Ethernet controller. Tags: atp.Status=draft",
+            "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController/EthIfClkUnit",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfPhysController/EthIfClkUnit"
+            }
+          },
+          "EthTSynGlobalTimeEthIfRef": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "description": "This represents the reference to the Ethernet interface taken to fetch the global time information.",
+              "$data": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController",
+              "$reference": {
+                "type": "EcucReferenceDef",
+                "destinationRef": "/AUTOSAR/EcucDefs/EthIf/EthIfConfigSet/EthIfController"
+              }
+            }
+          },
+          "EthTSynSynchronizedTimeBaseRef": {
+            "type": "string",
+            "description": "Mandatory reference to the required synchronized time-base.",
+            "$data": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMSynchronizedTimeBase"
+            }
+          },
+          "EthTSynGlobalTimeFollowUpDataIDList": {
+            "type": "object",
+            "properties": {
+              "EthTSynGlobalTimeFollowUpDataIDListElement": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "EthTSynGlobalTimeFollowUpDataIDListIndex": {
+                      "type": "integer",
+                      "description": "Index of the DataIDList for Follow_Up message ensures the identification of data elements due to CRC calculation and message authentication process.",
+                      "minimum": 0,
+                      "maximum": 15
+                    },
+                    "EthTSynGlobalTimeFollowUpDataIDListValue": {
+                      "type": "integer",
+                      "description": "Value of the DataIDList for Follow_Up message ensures the identification of data elements due to CRC calculation and message authentication process.",
+                      "minimum": 0,
+                      "maximum": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Element of the DataIDList for Follow_Up message ensures the identification of data elements due to CRC calculation and message authentication process.",
+                  "required": [
+                    "EthTSynGlobalTimeFollowUpDataIDListIndex",
+                    "EthTSynGlobalTimeFollowUpDataIDListValue"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "description": "The DataIDList for Follow_Up message ensures the identification of data elements due to CRC calculation and message authentication process.",
+            "required": [
+              "EthTSynGlobalTimeFollowUpDataIDListElement"
+            ]
+          },
+          "EthTSynPortConfig": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "EthTSynEnableTimeValidation": {
+                  "type": "boolean",
+                  "description": "Enables/disables time recording for time validation for a specific Time Domain.",
+                  "default": false
+                },
+                "EthTSynGlobalTimePortRole": {
+                  "type": "string",
+                  "description": "Parameter to set the port behavior to Time Slave, Time Master or Dynamic (Time Slave or Time Master at runtime).",
+                  "enum": [
+                    "DYNAMIC",
+                    "TIME_MASTER",
+                    "TIME_SLAVE"
+                  ]
+                },
+                "EthTSynGlobalTimeTxPeriod": {
+                  "type": "number",
+                  "description": "This represents configuration of the TX period. Unit: seconds",
+                  "minimum": 0
+                },
+                "EthTSynSwitchManagementEthSwitchPortRef": {
+                  "type": "string",
+                  "description": "In an AVB-Bridge config, this reference is used to assign the EthTSyn-Port to an Ethernet Switch-Port.",
+                  "$data": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort",
+                  "$reference": {
+                    "type": "EcucReferenceDef",
+                    "destinationRef": "/AUTOSAR/EcucDefs/EthSwt/EthSwtConfig/EthSwtPort"
+                  }
+                },
+                "EthTSynGlobalTimeRxIcvVerification": {
+                  "type": "object",
+                  "properties": {
+                    "EthTSynIcvRxLength": {
+                      "type": "integer",
+                      "description": "Length of ICV to be transmitted within Follow_Up Message on the bus (in bytes).",
+                      "minimum": 0,
+                      "maximum": 1061
+                    },
+                    "EthTSynIcvVerificationAttempts": {
+                      "type": "integer",
+                      "description": "This parameter specifies the number of ICV verification attempts that are to be carried out when the verification of the ICV failed for a given secured Follow_Up message. If zero is set, then only one ICV verification attempt is done.",
+                      "minimum": 0,
+                      "maximum": 65535,
+                      "default": 0
+                    },
+                    "EthTSynRxAuthenticationBuildAttempts": {
+                      "type": "integer",
+                      "description": "This parameter specifies the number of authentication build attempts that are to be carried out when the verification of the ICV failed for a given Follow_Up message. If zero is set, then only one ICV verification attempt is done.",
+                      "minimum": 0,
+                      "maximum": 65535,
+                      "default": 0
+                    },
+                    "EthTSynIcvVerificationBase": {
+                      "type": "string",
+                      "description": "Symmetric or asymmetric cryptography selection for the ICV generation",
+                      "enum": [
+                        "ICV_MAC",
+                        "ICV_SIGNATURE"
+                      ]
+                    },
+                    "EthTSynIcvVerificationTimeout": {
+                      "type": "number",
+                      "description": "Timeout of ICV verification (respective CSM job completion in asynchronous behavior). A value of 0 disables the ICV timeout monitoring. Unit: Seconds",
+                      "minimum": 0
+                    },
+                    "EthTSynIcvVerificationFvIdRef": {
+                      "type": "string",
+                      "description": "This represents the reference to the FV taken to verify the ICV.",
+                      "$data": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue"
+                      }
+                    },
+                    "EthTSynIcvVerificationJobRef": {
+                      "type": "string",
+                      "description": "This represents the reference to the CSM job to fetch the CSM job ID.",
+                      "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects configuration that shall be used for ICV verification.",
+                  "required": [
+                    "EthTSynIcvRxLength",
+                    "EthTSynIcvVerificationAttempts",
+                    "EthTSynIcvVerificationBase",
+                    "EthTSynIcvVerificationJobRef",
+                    "EthTSynIcvVerificationTimeout",
+                    "EthTSynRxAuthenticationBuildAttempts"
+                  ]
+                },
+                "EthTSynGlobalTimeTxIcvGeneration": {
+                  "type": "object",
+                  "properties": {
+                    "EthTSynIcvGenerationBase": {
+                      "type": "string",
+                      "description": "Symmetric or asymmetric cryptography selection for the ICV generation",
+                      "enum": [
+                        "ICV_MAC",
+                        "ICV_SIGNATURE"
+                      ]
+                    },
+                    "EthTSynIcvGenerationTimeout": {
+                      "type": "number",
+                      "description": "Timeout of ICV generation (respective CSM job completion in asynchronous behaviour). A value of 0 disables the ICV timeout monitoring. Unit: Seconds",
+                      "minimum": 0
+                    },
+                    "EthTSynIcvTxLength": {
+                      "type": "integer",
+                      "description": "Length of ICV to be transmitted within Follow_Up Message on the bus (in bytes).",
+                      "minimum": 0,
+                      "maximum": 1061
+                    },
+                    "EthTSynTxAuthenticationBuildAttempts": {
+                      "type": "integer",
+                      "description": "This parameter specifies the number of authentication build attempts that are to be carried out when the generation of the ICV failed for a given Follow_Up message. If zero is set, then only one ICV generation attempt is done.",
+                      "minimum": 0,
+                      "maximum": 65535,
+                      "default": 0
+                    },
+                    "EthTSynIcvGenerationFvIdRef": {
+                      "type": "string",
+                      "description": "This represents the reference to the FV taken to generate the ICV generation.",
+                      "$data": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/StbM/StbMFreshnessValueInformation/StbMFreshnessValue"
+                      }
+                    },
+                    "EthTSynIcvGenerationJobRef": {
+                      "type": "string",
+                      "description": "This represents the reference to the CSM job to fetch the CSM job ID.",
+                      "$data": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/Csm/CsmJobs/CsmJob"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "This container collects configuration that shall be used for ICV generation.",
+                  "required": [
+                    "EthTSynIcvGenerationBase",
+                    "EthTSynIcvGenerationJobRef",
+                    "EthTSynIcvGenerationTimeout",
+                    "EthTSynIcvTxLength",
+                    "EthTSynTxAuthenticationBuildAttempts"
+                  ]
+                },
+                "EthTSynPdelayConfig": {
+                  "type": "object",
+                  "properties": {
+                    "EthTSynGlobalTimePdelayRespEnable": {
+                      "type": "boolean",
+                      "description": "This parameter allows disabling Pdelay_Resp / Pdelay_Resp_Follow_Up transmission, if no Pdelay_Req messages are expected. FALSE: No Pdelay requests expected. Pdelay_Resp / Pdelay_Resp_Follow_Up transmission is disabled. TRUE: Pdelay requests expected. Pdelay_Resp / Pdelay_Resp_Follow_Up transmission is enabled.",
+                      "default": true
+                    },
+                    "EthTSynRateRatioEnable": {
+                      "type": "boolean",
+                      "description": "Enables/disables neighbor rate ratio calculation according to IEEE 802.1AS. Tags: atp.Status=draft"
+                    },
+                    "EthTSynGlobalTimePropagationDelay": {
+                      "type": "number",
+                      "description": "If cyclic propagation delay measurement is enabled, this parameter represents the default value of the propagation delay until the first actually measured propagation delay is available. If cyclic propagation delay measurement is disabled, this parameter replaces a measured propagation delay by a fixed value. Unit: seconds",
+                      "minimum": 0,
+                      "maximum": 4,
+                      "default": 0
+                    },
+                    "EthTSynGlobalTimeTxPdelayReqPeriod": {
+                      "type": "number",
+                      "description": "This represents configuration of the TX period for Pdelay_Req messages. A value of 0 disables the cyclic Pdelay measurement. Unit: seconds",
+                      "minimum": 0,
+                      "maximum": 4,
+                      "default": 0
+                    },
+                    "EthTSynPdelayLatencyThreshold": {
+                      "type": "number",
+                      "description": "Threshold for calculated Pdelay. If a measured Pdelay exceeds EthTSynPdelayLatencyThreshold, this value is discarded. Unit: seconds",
+                      "minimum": 0,
+                      "default": 0.00001
+                    },
+                    "EthTSynPdelayRespAndRespFollowUpTimeout": {
+                      "type": "number",
+                      "description": "Timeout value for Pdelay_Resp and Pdelay_Resp_Follow_Up after a Pdelay_Req has been transmitted resp. a Pdelay_Resp has been received. A value of 0 deactivates this timeout observation. Unit: seconds",
+                      "minimum": 0,
+                      "maximum": 4
+                    },
+                    "EthTSynRateRatioMeasurementCount": {
+                      "type": "integer",
+                      "description": "This parameter defines the number of successful pDelay measurements used to calculate the neighbor rate ratio according to IEEE 802.1AS. Tags: atp.Status=draft",
+                      "minimum": 1,
+                      "maximum": 255
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "Configuration of cyclic propagation delay measurement.",
+                  "required": [
+                    "EthTSynGlobalTimePdelayRespEnable",
+                    "EthTSynGlobalTimePropagationDelay",
+                    "EthTSynGlobalTimeTxPdelayReqPeriod",
+                    "EthTSynPdelayRespAndRespFollowUpTimeout",
+                    "EthTSynRateRatioEnable",
+                    "EthTSynRateRatioMeasurementCount"
+                  ]
+                },
+                "EthTSynRxPdu": {
+                  "type": "object",
+                  "properties": {
+                    "EthTSynRxPduId": {
+                      "type": "integer",
+                      "description": "PDU identifier used for RxIndication from LSduR. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "EthTSynRxPduRef": {
+                      "type": "string",
+                      "description": "Reference to the Pdu object representing the PDU. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "PDU used for reception. Tags: atp.Status=draft Supported MetaData entry: TIMETUPLE_TYPE_PTR",
+                  "required": [
+                    "EthTSynRxPduId",
+                    "EthTSynRxPduRef"
+                  ]
+                },
+                "EthTSynTxPdu": {
+                  "type": "object",
+                  "properties": {
+                    "EthTSynTxPduId": {
+                      "type": "integer",
+                      "description": "PDU identifier used for TxConfirmation from LSduR. Tags: atp.Status=draft",
+                      "minimum": 0,
+                      "maximum": 65535
+                    },
+                    "EthTSynTxPduRef": {
+                      "type": "string",
+                      "description": "Reference to the Pdu object representing the PDU. Tags: atp.Status=draft",
+                      "$data": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu",
+                      "$reference": {
+                        "type": "EcucReferenceDef",
+                        "destinationRef": "/AUTOSAR/EcucDefs/EcuC/EcucConfigSet/EcucPduCollection/Pdu"
+                      }
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "PDU used for transmission. Tags: atp.Status=draft",
+                  "required": [
+                    "EthTSynTxPduId",
+                    "EthTSynTxPduRef"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "description": "Configuration of the EthTSyn-Ports within the TimeDomain.",
+              "required": [
+                "EthTSynEnableTimeValidation",
+                "EthTSynPdelayConfig"
+              ]
+            }
+          },
+          "EthTSynPortRole": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": false,
+            "description": "Specifying the Role of the EthTSyn-Port (Master or Slave).",
+            "oneOf": [
+              {
+                "title": "EthTSynGlobalTimeMaster",
+                "type": "object",
+                "properties": {
+                  "EthTSynCyclicMsgResumeTime": {
+                    "type": "number",
+                    "description": "Defines the time where the 1st regular cycle time based message transmission takes place, after an immediate transmission before. Unit: seconds",
+                    "minimum": 0
+                  },
+                  "EthTSynHoldOverTime": {
+                    "type": "number",
+                    "description": "Parameter to define timeout for transmission of Sync and Follow_Up messages on Master ports in absence of reception of Sync and Follow_Up messages on Slave port.Unit: seconds",
+                    "minimum": 0,
+                    "default": 3
+                  },
+                  "EthTSynGlobalTimeTxCrcSecured": {
+                    "type": "string",
+                    "description": "This represents the configuration of whether or not CRC is supported.",
+                    "enum": [
+                      "CRC_NOT_SUPPORTED",
+                      "CRC_SUPPORTED"
+                    ]
+                  },
+                  "EthTSynImmediateTimeSync": {
+                    "type": "boolean",
+                    "description": "Enables/Disables the cyclic polling of StbM_GetTimeBaseUpdateCounter() within EthTSyn_MainFunction()."
+                  },
+                  "EthTSynTLVFollowUpICVSubTLV": {
+                    "type": "boolean",
+                    "description": "This represents the configuration of whether an AUTOSAR Follow_Up ICV Sub-TLV is used or not. - true: This represents a configuration where an AUTOSAR Follow_Up ICV Sub-TLV is used. - false: This represents a configuration where an AUTOSAR Follow_Up ICV Sub-TLV is not used."
+                  },
+                  "EthTSynTxSubTLVStatus": {
+                    "type": "boolean",
+                    "description": "Definition of whether (true) or not (false) a Sub-TLV:Status Secured or Sub-TLV:Status Not Secured shall be sent in the AUTOSAR TLV of a Follow_Up message."
+                  },
+                  "EthTSynTxSubTLVTime": {
+                    "type": "boolean",
+                    "description": "Definition of whether (true) or not (false) a Sub-TLV:Time Secured shall be sent in the AUTOSAR TLV of a Follow_Up message."
+                  },
+                  "EthTSynTxSubTLVUserData": {
+                    "type": "boolean",
+                    "description": "Definition of whether (true) or not (false) a Sub-TLV:UserData Secured or Sub-TLV:UserData Not Secured shall be sent in the AUTOSAR TLV of a Follow_Up message."
+                  },
+                  "EthTSynCrcTimeFlagsTxSecured": {
+                    "type": "object",
+                    "properties": {
+                      "EthTSynCrcCorrectionField": {
+                        "type": "boolean",
+                        "description": "correctionField from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcDomainNumber": {
+                        "type": "boolean",
+                        "description": "domainNumber from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcMessageLength": {
+                        "type": "boolean",
+                        "description": "messageLength from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcPreciseOriginTimestamp": {
+                        "type": "boolean",
+                        "description": "preciseOriginTimestamp from the Follow_Up Message Field shall be included in CRC calculation.",
+                        "default": true
+                      },
+                      "EthTSynCrcSequenceId": {
+                        "type": "boolean",
+                        "description": "sequenceId from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcSourcePortIdentity": {
+                        "type": "boolean",
+                        "description": "sourcePortIdentity from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container collects definitions which parts of the Follow_Up message elements shall be used for CRC calculation.",
+                    "required": [
+                      "EthTSynCrcCorrectionField",
+                      "EthTSynCrcDomainNumber",
+                      "EthTSynCrcMessageLength",
+                      "EthTSynCrcPreciseOriginTimestamp",
+                      "EthTSynCrcSequenceId",
+                      "EthTSynCrcSourcePortIdentity"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of a (global) time master. Each time domain is required to have exactly one global time master, but may have multiple ports acting as time (sub-) master (see Time Gateway) to relay global time from the global time master to the time slaves. The global time master may or may not exist on the configured ECU. The exact role of the port is derived implicitly. Specifying the Role of the EthTSyn-Port (Master or Slave).",
+                "required": [
+                  "EthTSynCyclicMsgResumeTime",
+                  "EthTSynGlobalTimeTxCrcSecured",
+                  "EthTSynImmediateTimeSync",
+                  "EthTSynTLVFollowUpICVSubTLV",
+                  "EthTSynTxSubTLVStatus",
+                  "EthTSynTxSubTLVTime",
+                  "EthTSynTxSubTLVUserData"
+                ]
+              },
+              {
+                "title": "EthTSynGlobalTimeSlave",
+                "type": "object",
+                "properties": {
+                  "EthTSynGlobalTimeFollowUpTimeout": {
+                    "type": "number",
+                    "description": "Timeout value of the Follow_Up message (of the subsequent Sync message). A value of 0 deactivates this timeout observation. Unit: seconds",
+                    "minimum": 0,
+                    "maximum": 4
+                  },
+                  "EthTSynGlobalTimeSequenceCounterHysteresis": {
+                    "type": "integer",
+                    "description": "EthTSynGlobalTimeSequenceCounterHysteresis specifies the number of consecutive valid message pairs that are required by the Time Slave while being in Timeout state until a Time Tuple is forwarded to the StbM.",
+                    "minimum": 0,
+                    "maximum": 15,
+                    "default": 0
+                  },
+                  "EthTSynGlobalTimeSequenceCounterJumpWidth": {
+                    "type": "integer",
+                    "description": "The SequenceCounterJumpWidth specifies the maximum allowed jump of the Sequence Counter between two consecutive Sync messages.",
+                    "minimum": 0,
+                    "maximum": 65535,
+                    "default": 0
+                  },
+                  "EthTSynRxCrcValidated": {
+                    "type": "string",
+                    "description": "Definition of whether or not validation of the CRC takes place.",
+                    "enum": [
+                      "CRC_IGNORED",
+                      "CRC_NOT_VALIDATED",
+                      "CRC_OPTIONAL",
+                      "CRC_VALIDATED"
+                    ]
+                  },
+                  "EthTSynRxIcvVerificationType": {
+                    "type": "string",
+                    "description": "This parameter controls whether or not ICV verification shall be supported.",
+                    "enum": [
+                      "ICV_IGNORED",
+                      "ICV_NOT_VERIFIED",
+                      "ICV_OPTIONAL",
+                      "ICV_VERIFIED"
+                    ]
+                  },
+                  "EthTSynRxSubTLVStatus": {
+                    "type": "boolean",
+                    "description": "Definition of whether or not a Sub-TLV:Status Secured or Sub-TLV:Status Not Secured shall be present and shall be evaluated when processing a received Follow_Up message.",
+                    "default": false
+                  },
+                  "EthTSynRxSubTLVTime": {
+                    "type": "boolean",
+                    "description": "Definition of whether or not a Sub-TLV:Time Secured shall be present and shall be evaluated when processing a received Follow_Up message",
+                    "default": false
+                  },
+                  "EthTSynRxSubTLVUserData": {
+                    "type": "boolean",
+                    "description": "Definition of whether or not a Sub-TLV:UserData Secured or Sub-TLV:UserData Not Secured shall be present and shall be evaluated when processing a received Follow_Up message",
+                    "default": false
+                  },
+                  "EthTSynCrcFlagsRxValidated": {
+                    "type": "object",
+                    "properties": {
+                      "EthTSynCrcCorrectionField": {
+                        "type": "boolean",
+                        "description": "correctionField from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcDomainNumber": {
+                        "type": "boolean",
+                        "description": "domainNumber from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcMessageLength": {
+                        "type": "boolean",
+                        "description": "messageLength from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcPreciseOriginTimestamp": {
+                        "type": "boolean",
+                        "description": "preciseOriginTimestamp from the Follow_Up Message Field shall be included in CRC calculation.",
+                        "default": true
+                      },
+                      "EthTSynCrcSequenceId": {
+                        "type": "boolean",
+                        "description": "sequenceId from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      },
+                      "EthTSynCrcSourcePortIdentity": {
+                        "type": "boolean",
+                        "description": "sourcePortIdentity from the Follow_Up Message Header shall be included in CRC calculation.",
+                        "default": false
+                      }
+                    },
+                    "additionalProperties": false,
+                    "description": "This container collects definitions which parts of the Follow_Up message elements shall be included in CRC validation.",
+                    "required": [
+                      "EthTSynCrcCorrectionField",
+                      "EthTSynCrcDomainNumber",
+                      "EthTSynCrcMessageLength",
+                      "EthTSynCrcPreciseOriginTimestamp",
+                      "EthTSynCrcSequenceId",
+                      "EthTSynCrcSourcePortIdentity"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Configuration of a time slave. Each global time domain is required to have at least one time slave. The configured ECU may or may not represent a time slave. Specifying the Role of the EthTSyn-Port (Master or Slave).",
+                "required": [
+                  "EthTSynGlobalTimeFollowUpTimeout",
+                  "EthTSynGlobalTimeSequenceCounterHysteresis",
+                  "EthTSynGlobalTimeSequenceCounterJumpWidth",
+                  "EthTSynRxCrcValidated",
+                  "EthTSynRxIcvVerificationType",
+                  "EthTSynRxSubTLVStatus",
+                  "EthTSynRxSubTLVTime",
+                  "EthTSynRxSubTLVUserData"
+                ]
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "This represents the existence of a global time domain on Ethernet. The EthTSyn module can administrate several global time domains at the same time that in itself form a hierarchy of domains and sub-domains. If the EthTSyn exists it is assumed that at least one global time domain exists.",
+        "required": [
+          "EthTSynGlobalTimeDomainId",
+          "EthTSynSynchronizedTimeBaseRef"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Synchronized Time-base Manager (StbM) module with respect to global time handling on Ethernet.",
+  "required": [
+    "EthTSynGeneral",
+    "EthTSynGlobalTimeDomain"
+  ]
+}

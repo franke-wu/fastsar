@@ -1,0 +1,1087 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "BswMConfig": {
+      "type": "object",
+      "properties": {
+        "BswMArbitration": {
+          "type": "object",
+          "properties": {
+            "BswMLogicalExpression": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMLogicalOperator": {
+                    "type": "string",
+                    "description": "This parameter specifies the logical operator to be used in the logical expression. If the expression only consists of a single condition this parameter shall not be used.",
+                    "enum": [
+                      "BSWM_AND",
+                      "BSWM_NAND",
+                      "BSWM_OR",
+                      "BSWM_XOR"
+                    ]
+                  },
+                  "BswMArgumentRef": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "This is a choice reference either to a mode condition or a sub-expression."
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container describes the logical expressions that can be used for the mode arbitration. The logical expressions are built of a set of arguments and a logical operator.",
+                "required": [
+                  "BswMArgumentRef"
+                ]
+              }
+            },
+            "BswMModeCondition": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMConditionType": {
+                    "type": "string",
+                    "description": "This parameter specifies what kind of comparison that is made for the evaluation of the mode condition.",
+                    "enum": [
+                      "BSWM_EQUALS",
+                      "BSWM_EQUALS_NOT"
+                    ]
+                  },
+                  "BswMConditionMode": {
+                    "type": "string",
+                    "description": "This parameter references the mode request port that is used for the condition.",
+                    "$data": "/AUTOSAR/EcucDefs/BswM/BswMConfig/BswMArbitration/BswMModeRequestPort"
+                  },
+                  "BswMConditionValue": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false,
+                    "description": "This container holds the parameters and references necessary to identify the mode type and the value that the mode request is compared to.",
+                    "oneOf": [
+                      {
+                        "title": "BswMBswMode",
+                        "type": "object",
+                        "properties": {
+                          "BswMBswRequestedMode": {
+                            "type": "string",
+                            "description": "This parameter contains the symbolic name (as a string) of a certain mode/state that can be requested/indicated by the BSW modules."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container defines the value and type of a mode in the BSW.",
+                        "required": [
+                          "BswMBswRequestedMode"
+                        ]
+                      },
+                      {
+                        "title": "BswMModeDeclaration",
+                        "type": "object",
+                        "properties": {
+                          "BswMModeValueRef": {
+                            "type": "string",
+                            "description": "This is a foreign reference to the Mode Declaration used for the mode requests corresponding to this condition.",
+                            "$data": "MODE-DECLARATION"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "When the mode corresponds to a mode request or mode indication interface the mode is defined by a mode declaration. The mode declarations are defined in the SW-C Template and hence a foreign reference to the corresponding Mode Declaration is used.",
+                        "required": [
+                          "BswMModeValueRef"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container describes the BswM mode conditions that can be used either by itself to form a rule or as a part of a logical expression.",
+                "required": [
+                  "BswMConditionMode",
+                  "BswMConditionType"
+                ]
+              }
+            },
+            "BswMModeRequestPort": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMRequestProcessing": {
+                    "type": "string",
+                    "description": "This parameter defines if the processing of the mode arbitration shall be done immediately when a mode request is received or if it shall be deferred to the processing of the main function of BswM.",
+                    "enum": [
+                      "BSWM_DEFERRED",
+                      "BSWM_IMMEDIATE"
+                    ]
+                  },
+                  "BswMModeInitValue": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false,
+                    "description": "This container defines the initial mode value that is used by BswM for the corresponding mode request after initialization. This container is optional and shall only be used for Mode Requests that do not already have an initial value.",
+                    "oneOf": [
+                      {
+                        "title": "BswMBswModeInitValue",
+                        "type": "object",
+                        "properties": {
+                          "BswMBswModeInitValueMode": {
+                            "type": "string",
+                            "description": "This parameter defines the initial mode value that is used by BswM for the corresponding mode request after initialization."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is the choice for a initial mode value used for the initialization of mode requests in case the request is made by a BSW module.",
+                        "required": [
+                          "BswMBswModeInitValueMode"
+                        ]
+                      },
+                      {
+                        "title": "BswMSwcModeInitValue",
+                        "type": "object",
+                        "properties": {
+                          "BswMSwcModeInitValueRef": {
+                            "type": "string",
+                            "description": "This is a foreign reference to the Mode Declaration used for the initialization of mode requests.",
+                            "$data": "MODE-DECLARATION"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is the choice for a foreign reference to the Mode Declaration used for the initialization of mode requests in case the request is made by a SW-C.",
+                        "required": [
+                          "BswMSwcModeInitValueRef"
+                        ]
+                      }
+                    ]
+                  },
+                  "BswMModeRequestSource": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false,
+                    "description": "This choice container specifies the source of the mode request or state/mode indication. The requester of a mode can be both SW-C:s and other BSW Modules, such as the bus specific State Managers.",
+                    "oneOf": [
+                      {
+                        "title": "BswMBswModeNotification",
+                        "type": "object",
+                        "properties": {
+                          "BswMBswModeDeclarationGroupPrototypeRef": {
+                            "type": "string",
+                            "description": "This is a foreign reference to the Mode Declaration Group Prototype.",
+                            "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The source of the mode request is a Bsw Module.",
+                        "required": [
+                          "BswMBswModeDeclarationGroupPrototypeRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMCanSMIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMCanSMChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the CAN channel handle that the mode request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is an indication of the current state of the CAN State Manager.",
+                        "required": [
+                          "BswMCanSMChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMComMIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMComMChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the Communication Manager channel handle that the indication corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is an indication of the current communication mode of a channel in the Communication Manager.",
+                        "required": [
+                          "BswMComMChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMComMPncRequest",
+                        "type": "object",
+                        "properties": {
+                          "BswMComMPncRef": {
+                            "type": "string",
+                            "description": "This is a reference to the Communication Manager PNC handle of the Partial Network Cluster that the request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is a request of the current communication mode of a Partial Network Cluster in the Communication Manager.",
+                        "required": [
+                          "BswMComMPncRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMDcmApplicationUpdatedIndication",
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "This is a request to update application data from the DCM. This container does not contain any parameters since there are no further configuration needed for this type of request."
+                      },
+                      {
+                        "title": "BswMDcmComModeRequest",
+                        "type": "object",
+                        "properties": {
+                          "BswMDcmComMNetwork": {
+                            "type": "string",
+                            "description": "This parameter specifies the network the request relates to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The source of the mode request is the Diagnostic Communication Manager.",
+                        "required": [
+                          "BswMDcmComMNetwork"
+                        ]
+                      },
+                      {
+                        "title": "BswMEcuMIndication",
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false,
+                        "description": "This is a notification of the current operation mode of the ECU State Manager. This container does not contain any parameters since there are no further configuration needed for this type of request."
+                      },
+                      {
+                        "title": "BswMEcuMWakeupSource",
+                        "type": "object",
+                        "properties": {
+                          "BswMEcuMWakeupSrcRef": {
+                            "type": "string",
+                            "description": "This is a reference to the ECU State Manager Wakeup Source that the indication corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is a notification of the current state of an ECU State Manager wakeup source.",
+                        "required": [
+                          "BswMEcuMWakeupSrcRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMEthSMIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMEthSMChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the Ethernet channel handle that the mode request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is an indication of the current state of the Ethernet State Manager.",
+                        "required": [
+                          "BswMEthSMChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMFrSMIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMFrSMChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the  FlexRay Cluster handle that the mode request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is an indication of the current state of the FlexRay State Manager.",
+                        "required": [
+                          "BswMFrSMChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMGenericRequest",
+                        "type": "object",
+                        "properties": {
+                          "BswMModeRequesterId": {
+                            "type": "integer",
+                            "description": "This parameters identifies the different users of the generic mode request interface.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          },
+                          "BswMRequestedModeMax": {
+                            "type": "integer",
+                            "description": "This parameter defines the upper limit for the modes requested by this mode requester.",
+                            "minimum": 0,
+                            "maximum": 65535
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This mode request originates from a requester that is not among the list of standardized mode requesters (i.e. the different resource managers).",
+                        "required": [
+                          "BswMModeRequesterId",
+                          "BswMRequestedModeMax"
+                        ]
+                      },
+                      {
+                        "title": "BswMLinSMIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMLinSMChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the LIN channel handle that the mode request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is an indication of the current state of the LIN State Manager.",
+                        "required": [
+                          "BswMLinSMChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMLinScheduleIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMLinScheduleRef": {
+                            "type": "string",
+                            "description": "This is a reference to the LIN Schedule Table handle that the mode request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is an indication of the currently active LIN Schedule Table for a specific LIN Interface.",
+                        "required": [
+                          "BswMLinScheduleRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMLinTpModeRequest",
+                        "type": "object",
+                        "properties": {
+                          "BswMLinTpChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the LIN Interface Channel that the mode"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is a LinTp mode request from the LinIf. This port corresponds to a call of the BswM_LinTp_RequestMode API.",
+                        "required": [
+                          "BswMLinTpChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMNvMJobModeIndication",
+                        "type": "object",
+                        "properties": {
+                          "BswMNvmService": {
+                            "type": "string",
+                            "description": "Identifies the Nvm job which is related to the mode request.",
+                            "enum": [
+                              "NvmReadAll",
+                              "NvmWriteAll"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Indicates the current status of the multiblock job. The job is identified via BswMNvmService, e.g. 0x0c for NvmReadAll, 0x0d for NvmWriteAll. Possible Values are:",
+                        "required": [
+                          "BswMNvmService"
+                        ]
+                      },
+                      {
+                        "title": "BswMNvMRequest",
+                        "type": "object",
+                        "properties": {
+                          "BswMNvMBlockRef": {
+                            "type": "string",
+                            "description": "This is a reference to the NvM Block Descriptor that the request corresponds to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "Via this Mode Request Source the NvM indicates the current status of the specified block. Possible Values are:",
+                        "required": [
+                          "BswMNvMBlockRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMSwcModeNotification",
+                        "type": "object",
+                        "properties": {
+                          "BswMSwcModeNotificationModeDeclarationGroupPrototypeRef": {
+                            "type": "string",
+                            "description": "This is a foreign reference to the ModeDeclarationGroupPrototype.",
+                            "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is a mode switch notification associated with a RTE switch interface.",
+                        "required": [
+                          "BswMSwcModeNotificationModeDeclarationGroupPrototypeRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMSwcModeRequest",
+                        "type": "object",
+                        "properties": {
+                          "BswMSwcModeRequestModeDeclarationGroupPrototypeRef": {
+                            "type": "string",
+                            "description": "This is a foreign reference to the ModeDeclarationGroupPrototype. As the mode request is SR-Communication the BswM shall provide a SR-Interface which corresponds to the ModeDeclarationGroupPrototype.",
+                            "$data": "MODE-DECLARATION-GROUP-PROTOTYPE"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "The source of the mode request is a SW Component.",
+                        "required": [
+                          "BswMSwcModeRequestModeDeclarationGroupPrototypeRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMWdgMRequestPartitionReset",
+                        "type": "object",
+                        "properties": {
+                          "BswMWdgMRequestPartitionResetRef": {
+                            "type": "string",
+                            "description": "This is a reference to the partition that shall be reset.",
+                            "$data": "/AUTOSAR/EcucDefs/EcuC/EcucPartitionCollection/EcucPartition"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This is a Partition Reset request from from the WdgM. This port",
+                        "required": [
+                          "BswMWdgMRequestPartitionResetRef"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Each instance of this container defines a mode request interface that is used to requests or indicate modes from/to the BswM. These interfaces are implemented as ports or as ordinary C-functions based upon if the request is made by an SW-C or a BSW module.",
+                "required": [
+                  "BswMModeRequestSource",
+                  "BswMRequestProcessing"
+                ]
+              }
+            },
+            "BswMRule": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMNestedExecutionOnly": {
+                    "type": "boolean",
+                    "description": "This parameter defines for its related Rule if the Rule is an Independent rule or a Subordinate rule;",
+                    "default": false
+                  },
+                  "BswMRuleInitState": {
+                    "type": "string",
+                    "description": "This parameter is a part of the reset/initialization behavior of BswM.",
+                    "enum": [
+                      "BSWM_FALSE",
+                      "BSWM_TRUE",
+                      "BSWM_UNDEFINED"
+                    ]
+                  },
+                  "BswMRuleExpressionRef": {
+                    "type": "string",
+                    "description": "This choice reference either references the mode condition or the logical expression that is evaluated for each rule.",
+                    "$data": "/AUTOSAR/EcucDefs/BswM/BswMConfig/BswMArbitration/BswMLogicalExpression"
+                  },
+                  "BswMRuleFalseActionList": {
+                    "type": "string",
+                    "description": "This is a reference to the action list that shall be executed when the rule is evaluated to False",
+                    "$data": "/AUTOSAR/EcucDefs/BswM/BswMConfig/BswMModeControl/BswMActionList"
+                  },
+                  "BswMRuleTrueActionList": {
+                    "type": "string",
+                    "description": "This is a reference to the action list that shall be executed when the rule is evaluated to True",
+                    "$data": "/AUTOSAR/EcucDefs/BswM/BswMConfig/BswMModeControl/BswMActionList"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Each instance of this container describes a BswM arbitration rule. The rule either consists of a simple mode condition or a more complex logical expression. This container also references the action lists that shall be invoked when the rule is evaluated to True or False.",
+                "required": [
+                  "BswMNestedExecutionOnly",
+                  "BswMRuleExpressionRef",
+                  "BswMRuleInitState"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container includes all configuration sub-containers and parameters related to the mode arbitration functionality of the BswM."
+        },
+        "BswMDataTypeMappingSets": {
+          "type": "object",
+          "properties": {
+            "BswMDataTypeMappingSetRef": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Reference to DataTypeMappingSet.",
+                "$data": "DATA-TYPE-MAPPING-SET"
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of references to DataTypeMappingSet.",
+          "required": [
+            "BswMDataTypeMappingSetRef"
+          ]
+        },
+        "BswMModeControl": {
+          "type": "object",
+          "properties": {
+            "BswMAction": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMAvailableActions": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false,
+                    "description": "Choice container including the available actions to be used in the action lists.",
+                    "oneOf": [
+                      {
+                        "title": "BswMComMAllowCom",
+                        "type": "object",
+                        "properties": {
+                          "BswMComAllowed": {
+                            "type": "boolean",
+                            "description": "The parameter BswMComMAllowChannelRef refers to a channel which will allow or block communication using the function ComM_CommunicationAllowed()."
+                          },
+                          "BswMComMAllowChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the ComM Channel for which communication shall be allowed or blocked."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters for the action to allow or to block communication for a ComM Channel. ComM_CommunicationAllowed  is called when this action is configured.",
+                        "required": [
+                          "BswMComAllowed",
+                          "BswMComMAllowChannelRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMComMModeLimitation",
+                        "type": "object",
+                        "properties": {
+                          "BswMComMLimitMode": {
+                            "type": "boolean",
+                            "description": "The function ComM_LimitChannelToNoComMode() takes in this boolean parameter to limit the channel's com mode to no-com mode."
+                          },
+                          "BswMComMLimitChannelRef": {
+                            "type": "string",
+                            "description": "This is a reference to the ComM channel for which the communication mode should be limited."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to a limitation of communication mode for a ComM Channel. ComM_LimitChannelToNoComMode is called when this action is configured.",
+                        "required": [
+                          "BswMComMLimitChannelRef",
+                          "BswMComMLimitMode"
+                        ]
+                      },
+                      {
+                        "title": "BswMComMModeSwitch",
+                        "type": "object",
+                        "properties": {
+                          "BswMComMRequestedMode": {
+                            "type": "string",
+                            "description": "This parameter specifies if the requested communication mode.",
+                            "enum": [
+                              "BSWM_FULL_COM",
+                              "BSWM_NO_COM"
+                            ]
+                          },
+                          "BswMComMUserRef": {
+                            "type": "string",
+                            "description": "This is a reference to the ComM User that is associated to the Communication channel for which the communication mode should be requested."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to a switch of communication mode for a ComM User. ComM_RequestComMode is called when this action is configured.",
+                        "required": [
+                          "BswMComMRequestedMode",
+                          "BswMComMUserRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMDeadlineMonitoringControl",
+                        "type": "object",
+                        "properties": {
+                          "BswMDisabledDMPduGroupRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "This is a reference to a PDU Group for which the Deadline Monitoring should be disabled."
+                            }
+                          },
+                          "BswMEnabledDMPduGroupRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "This is a reference to a PDU Group for which the Deadline Monitoring should be enabled."
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to enabling and disabling of deadline monitoring for one or several PDUs in COM."
+                      },
+                      {
+                        "title": "BswMEcuMGoDown",
+                        "type": "object",
+                        "properties": {
+                          "BswMEcuMUserIdRef": {
+                            "type": "string",
+                            "description": "This is a reference to a EcuM UserId."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container defines the UserId which shall be forwarded to the GoDown request.",
+                        "required": [
+                          "BswMEcuMUserIdRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMEcuMSelectShutdownTarget",
+                        "type": "object",
+                        "properties": {
+                          "BswMEcuMShutdownTargetRef": {
+                            "type": "string",
+                            "description": "This is a reference to a shutdown target."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container defines the shutdown target.",
+                        "required": [
+                          "BswMEcuMShutdownTargetRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMLinScheduleSwitch",
+                        "type": "object",
+                        "properties": {
+                          "BswMLinScheduleRef": {
+                            "type": "string",
+                            "description": "This is a reference to the LIN schedule table that the LIN SM shall change to."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to a switch of LIN schedule table. LinSM_ScheduleRequest is called when this action is configured.",
+                        "required": [
+                          "BswMLinScheduleRef"
+                        ]
+                      },
+                      {
+                        "title": "BswMNMControl",
+                        "type": "object",
+                        "properties": {
+                          "BswMNMAction": {
+                            "type": "string",
+                            "description": "This parameter specifies if the communication of the corresponding NM channel should be enabled or disabled.",
+                            "enum": [
+                              "BSWM_NM_DISABLE",
+                              "BSWM_NM_ENABLE"
+                            ]
+                          },
+                          "BswMComMNetworkHandleRef": {
+                            "type": "string",
+                            "description": "This reference points to the unique channel defined by the ComMChannel and provides access to the unique channel index value in ComMChannelId."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to enabling and disabling of Network Management communication. Disabling of NM communication can be requested by DCM.",
+                        "required": [
+                          "BswMComMNetworkHandleRef",
+                          "BswMNMAction"
+                        ]
+                      },
+                      {
+                        "title": "BswMPduGroupSwitch",
+                        "type": "object",
+                        "properties": {
+                          "BswMPduGroupSwitchReinit": {
+                            "type": "boolean",
+                            "description": "This parameter defines if the values for the parameters like periodical timer, minimum delay timer etc is retainer or reinitialized during a PDU Group Switch.",
+                            "default": false
+                          },
+                          "BswMDisabledPduGroupRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "This is a reference to a PDU Group that should be disabled."
+                            }
+                          },
+                          "BswMEnabledPduGroupRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "This is a reference to a PDU Group that should be enabled."
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes references to the PDU groups that shall be enabled and disabled. Com_IpduGroupControl is called when this action is configured.",
+                        "required": [
+                          "BswMPduGroupSwitchReinit"
+                        ]
+                      },
+                      {
+                        "title": "BswMPduRouterControl",
+                        "type": "object",
+                        "properties": {
+                          "BswPduRouterAction": {
+                            "type": "string",
+                            "description": "This parameter specifies if the routing of the corresponding PDU should be enabled or disabled.",
+                            "enum": [
+                              "BSWM_PDUR_DISABLE",
+                              "BSWM_PDUR_ENABLE"
+                            ]
+                          },
+                          "BswMPduRoutingPathGroupRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "This is a reference to the PDU Routing Path Group for which the routing in the PDU Router should be enabled or disabled."
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to enabling and disabling of routing of Routing Path Groups in the PDU Router. PduR_EnableRouting or PduR_DisableRouting is called when this action is configured.",
+                        "required": [
+                          "BswPduRouterAction"
+                        ]
+                      },
+                      {
+                        "title": "BswMRteSwitch",
+                        "type": "object",
+                        "properties": {
+                          "BswMSwitchedMode": {
+                            "type": "string",
+                            "description": "This parameter contains the integer value that corresponds to a certain mode in a Mode Declaration Group.",
+                            "$data": "MODE-DECLARATION"
+                          },
+                          "BswMRteSwitchPortRef": {
+                            "type": "string",
+                            "description": "This is a reference to the BswMSwitchPort.",
+                            "$data": "/AUTOSAR/EcucDefs/BswM/BswMConfig/BswMModeControl/BswMSwitchPort"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container defines a mode switch indication that the BswM provides to the SW-C that need to be notified about the mode switch. RTE_Switch is called when this action is configured.",
+                        "required": [
+                          "BswMRteSwitchPortRef",
+                          "BswMSwitchedMode"
+                        ]
+                      },
+                      {
+                        "title": "BswMSchMSwitch",
+                        "type": "object",
+                        "properties": {
+                          "BswMSchMSwitchedMode": {
+                            "type": "string",
+                            "description": "This parameter contains the integer value that corresponds to a certain mode in a Mode Declaration Group.",
+                            "$data": "MODE-DECLARATION"
+                          },
+                          "BswMSchMSwitchPortRef": {
+                            "type": "string",
+                            "description": "This is a reference to the BswMSwitchPort.",
+                            "$data": "/AUTOSAR/EcucDefs/BswM/BswMConfig/BswMModeControl/BswMSwitchPort"
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container defines a mode switch indication that the BswM provides to the SW-C that need to be notified about the mode switch. SchM_Switch is called when this action is configured.",
+                        "required": [
+                          "BswMSchMSwitchPortRef",
+                          "BswMSchMSwitchedMode"
+                        ]
+                      },
+                      {
+                        "title": "BswMSwitchIPduMode",
+                        "type": "object",
+                        "properties": {
+                          "BswMSwitchIPduModeValue": {
+                            "type": "boolean",
+                            "description": "This parameter defines which transmission mode shall be selected during this call."
+                          },
+                          "BswMSwitchIPduModeRef": {
+                            "type": "string",
+                            "description": "This is a reference to an I-PDU for which the transmission mode shall be set."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to the selection of the transmission mode an I-PDU to be sent by COM. Com_SwitchIpduTxMode is called when this action is configured.",
+                        "required": [
+                          "BswMSwitchIPduModeRef",
+                          "BswMSwitchIPduModeValue"
+                        ]
+                      },
+                      {
+                        "title": "BswMTriggerIPduSend",
+                        "type": "object",
+                        "properties": {
+                          "BswMTriggeredIPduRef": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "description": "This is a reference to an I-PDU that should be triggered for transmission."
+                            }
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters related to the triggering of an I-PDU to be sent by COM. Com_TriggerIPDUSend is called when this action is configured."
+                      },
+                      {
+                        "title": "BswMTriggerSlaveRTEStop",
+                        "type": "object",
+                        "properties": {
+                          "BswMCoreId": {
+                            "type": "integer",
+                            "description": "This parameter defines the identifier of the slave core that is used as input parameter for the BswM_TriggerStartUpPhase2 and BswM_TriggerSlaveRTEStop functions. The value of this parameter shall be synchronized with the OsApplicationCoreAssignment parameter.",
+                            "minimum": 0,
+                            "maximum": 18446744073709551615
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters needed to stop the RTE on a slave core. This choice shall only be chosen if multicore is used.",
+                        "required": [
+                          "BswMCoreId"
+                        ]
+                      },
+                      {
+                        "title": "BswMTriggerStartUpPhase2",
+                        "type": "object",
+                        "properties": {
+                          "BswMCoreId": {
+                            "type": "integer",
+                            "description": "This parameter defines the identifier of the slave core that is used as input parameter for the BswM_TriggerStartUpPhase2 and BswM_TriggerSlaveRTEStop functions. The value of this parameter shall be synchronized with the OsApplicationCoreAssignment parameter.",
+                            "minimum": 0,
+                            "maximum": 18446744073709551615
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all parameters needed to start phase two on a slave core. This choice shall only be chosen if multicore is used.",
+                        "required": [
+                          "BswMCoreId"
+                        ]
+                      },
+                      {
+                        "title": "BswMUserCallout",
+                        "type": "object",
+                        "properties": {
+                          "BswMUserCalloutFunction": {
+                            "type": "string",
+                            "description": "This parameter specifies the complete function call including all parameters. The parameters are specified during configuration time, and cannot be changed during run time. Any return values passed by the callout will be ignored."
+                          }
+                        },
+                        "additionalProperties": false,
+                        "description": "This container includes all details needed for a user defined function call.",
+                        "required": [
+                          "BswMUserCalloutFunction"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Each container of this type defines an action. These actions can be part of one or several action lists.",
+                "required": [
+                  "BswMAvailableActions"
+                ]
+              }
+            },
+            "BswMActionList": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMActionListExecution": {
+                    "type": "string",
+                    "description": "This parameter controls if the corresponding action list shall be executed every time the rule is evaluated or only when the result of the evaluation changes.",
+                    "enum": [
+                      "BSWM_CONDITION",
+                      "BSWM_TRIGGER"
+                    ]
+                  },
+                  "BswMActionListItem": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "BswMAbortOnFail": {
+                          "type": "boolean",
+                          "description": "This parameter defines if the execution of the action list shall be aborted if this specific action returns E_NOT_OK. Note that this is only applicable for actions that have E_NOT_OK as a possible return value.",
+                          "default": false
+                        },
+                        "BswMActionListItemIndex": {
+                          "type": "integer",
+                          "description": "This parameter defines the index of the action in the action list. It is used define in which order the actions shall be performed.",
+                          "minimum": 0,
+                          "maximum": 255
+                        },
+                        "BswMActionListItemRef": {
+                          "type": "string",
+                          "description": "The action item can either be an atomic action or a reference to another action list or rule."
+                        },
+                        "BswMReportFailToDemRef": {
+                          "type": "string",
+                          "description": "If the reference is given, the DEM event shall be reported failed if this specific action returns E_NOT_OK; it shall be reported passed if this specific action returns E_OK."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "This container defines an item in an action list.",
+                      "required": [
+                        "BswMAbortOnFail",
+                        "BswMActionListItemIndex",
+                        "BswMActionListItemRef"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Each instance of this container defines an action list that is invoked based on the BswM Rules. An action list contains a list of numbered action items to be processed. An action list can also include other action lists.",
+                "required": [
+                  "BswMActionListExecution",
+                  "BswMActionListItem"
+                ]
+              }
+            },
+            "BswMSwitchPort": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "BswMModeSwitchInterfaceRef": {
+                    "type": "string",
+                    "description": "Reference to the ModeSwitchInterface of this BswMModeSwitchPort.",
+                    "$data": "MODE-SWITCH-INTERFACE"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "This container specifies PPorts and/or providedModeDeclarationGroups, which the BswM has to create in its SWCD resp. BSWMD.",
+                "required": [
+                  "BswMModeSwitchInterfaceRef"
+                ]
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "This container includes all configuration sub-containers and parameters related to the mode control functionality of the BswM."
+        }
+      },
+      "additionalProperties": false,
+      "description": "This container contains the configuration parameters and sub containers of the AUTOSAR BswM module. This container is a MultipleConfigurationContainer, i.e. this container and its sub-containers exist once per configuration set.",
+      "required": [
+        "BswMArbitration",
+        "BswMModeControl"
+      ]
+    },
+    "BswMGeneral": {
+      "type": "object",
+      "properties": {
+        "BswMCanSMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable CanSM module related BswM API:",
+          "default": false
+        },
+        "BswMComMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable ComM module related BswM API:",
+          "default": false
+        },
+        "BswMDcmEnabled": {
+          "type": "boolean",
+          "description": "enable/disable Dcm module related BswM API:",
+          "default": false
+        },
+        "BswMDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the Development Error Detection and Notification ON or OFF.",
+          "default": false
+        },
+        "BswMEcuMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable EcuM module related BswM API:",
+          "default": false
+        },
+        "BswMEthSMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable EthSM module related BswM API:",
+          "default": false
+        },
+        "BswMFrSMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable FrSM module related BswM API:",
+          "default": false
+        },
+        "BswMGenericRequestEnabled": {
+          "type": "boolean",
+          "description": "enable/disable Generic Request related BswM API:",
+          "default": false
+        },
+        "BswMLinSMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable LinSM module related BswM API:",
+          "default": false
+        },
+        "BswMLinTPEnabled": {
+          "type": "boolean",
+          "description": "enable/disable LinTP module related BswM API:",
+          "default": false
+        },
+        "BswMNvMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable NvM module related BswM API:",
+          "default": false
+        },
+        "BswMSchMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable SchM module related BswM API:",
+          "default": false
+        },
+        "BswMVersionInfoApi": {
+          "type": "boolean",
+          "description": "Switches the possibility to read the version information with the service BswM_GetVersionInfo().",
+          "default": true
+        },
+        "BswMWdgMEnabled": {
+          "type": "boolean",
+          "description": "enable/disable WdgM module related BswM API:",
+          "default": false
+        },
+        "BswMMainFunctionPeriod": {
+          "type": "number",
+          "description": "The cycle time of the periodic main function of BswM. Defined in seconds .",
+          "minimum": 0
+        },
+        "BswMUserIncludeFiles": {
+          "type": "object",
+          "properties": {
+            "BswMUserIncludeFile": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Header file name which shall be included by the BswM."
+              }
+            }
+          },
+          "additionalProperties": false,
+          "description": "Collection of header file names which shall be included by the BswM.",
+          "required": [
+            "BswMUserIncludeFile"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration parameters of the Basic SW Mode Manager.",
+      "required": [
+        "BswMDevErrorDetect",
+        "BswMVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the BswM (Basic SW Mode Manager) module.",
+  "required": [
+    "BswMConfig",
+    "BswMGeneral"
+  ]
+}

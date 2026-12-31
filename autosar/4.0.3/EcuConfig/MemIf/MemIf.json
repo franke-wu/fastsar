@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "MemIfGeneral": {
+      "type": "object",
+      "properties": {
+        "MemIfDevErrorDetect": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable development error detection."
+        },
+        "MemIfVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information."
+        },
+        "MemIfNumberOfDevices": {
+          "type": "integer",
+          "description": "Concrete number of underlying memory abstraction modules.",
+          "minimum": 1,
+          "maximum": 255
+        }
+      },
+      "additionalProperties": false,
+      "description": "Configuration of the memory abstraction interface (Memif) module.",
+      "required": [
+        "MemIfDevErrorDetect",
+        "MemIfNumberOfDevices",
+        "MemIfVersionInfoApi"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the MemIf (Memory Abstraction Interface) module.",
+  "required": [
+    "MemIfGeneral"
+  ]
+}

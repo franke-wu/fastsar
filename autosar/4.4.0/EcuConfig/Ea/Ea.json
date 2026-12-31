@@ -1,0 +1,156 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "EaBlockConfiguration": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "EaBlockNumber": {
+            "type": "integer",
+            "description": "Block identifier (handle). 0x0000 and 0xFFFF shall not be used for block numbers (see SWS_Ea_00006). Range: min = 2^NVM_DATASET_SELECTION_BITS max = 0xFFFF -2^NVM_DATASET_SELECTION_BITS Note: Depending on the number of bits set aside for dataset selection several other block numbers shall also be left out to ease implementation.",
+            "minimum": 1,
+            "maximum": 65534
+          },
+          "EaBlockSize": {
+            "type": "integer",
+            "description": "Size of a logical block in bytes.",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "EaNumberOfWriteCycles": {
+            "type": "integer",
+            "description": "Number of write cycles required for this block.",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "EaImmediateData": {
+            "type": "boolean",
+            "description": "Marker for high priority data. true: Block contains immediate data. false: Block does not contain immediate data."
+          },
+          "EaDeviceIndex": {
+            "type": "string",
+            "description": "Reference to the device this block is stored in. Tags: atp.Status=obsolete This reference is mutually exclusive to EaMemAccAddressArea. This element is obsolete and will be removed in a future revision.",
+            "$data": "/AUTOSAR/EcucDefs/Eep/EepGeneral",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/Eep/EepGeneral"
+            }
+          },
+          "EaMemAccAddressArea": {
+            "type": "string",
+            "description": "Reference to the MemAccAddressAreaConfiguration. Tags: atp.Status=draft This reference is mutually exclusive to EaDeviceIndex.",
+            "$data": "/AUTOSAR/EcucDefs/MemAcc/MemAccAddressAreaConfiguration",
+            "$reference": {
+              "type": "EcucReferenceDef",
+              "destinationRef": "/AUTOSAR/EcucDefs/MemAcc/MemAccAddressAreaConfiguration"
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "Configuration of block specific parameters for the EEPROM abstraction module.",
+        "required": [
+          "EaBlockNumber",
+          "EaBlockSize",
+          "EaImmediateData",
+          "EaNumberOfWriteCycles"
+        ]
+      }
+    },
+    "EaGeneral": {
+      "type": "object",
+      "properties": {
+        "EaDevErrorDetect": {
+          "type": "boolean",
+          "description": "Switches the development error detection and notification on or off. * true: detection and notification is enabled. * false: detection and notification is disabled.",
+          "default": false
+        },
+        "EaPollingMode": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable and disable the polling mode for this module. true: Polling mode enabled, callback functions (provided to EEP module) disabled. false: Polling mode disabled, callback functions (provided to EEP module) enabled."
+        },
+        "EaVersionInfoApi": {
+          "type": "boolean",
+          "description": "Pre-processor switch to enable / disable the API to read out the modules version information. true: Version info API enabled. false: Version info API disabled.",
+          "default": false
+        },
+        "EaMainFunctionPeriod": {
+          "type": "number",
+          "description": "The period between successive calls to the main function in seconds.",
+          "minimum": 0
+        },
+        "EaMinimumReadPageSize": {
+          "type": "integer",
+          "description": "Minimum Page size will be a multiple of the minimum page size. Ea shall align read requests to this size. Tags: atp.Status=draft",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EaVirtualPageSize": {
+          "type": "integer",
+          "description": "The size in bytes to which logical blocks shall be aligned.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EaNvmJobEndNotification": {
+          "type": "string",
+          "description": "Mapped to the job end notification routine provided by the upper layer module (NvM_JobEndNotification)."
+        },
+        "EaNvmJobErrorNotification": {
+          "type": "string",
+          "description": "Mapped to the job error notification routine provided by the upper layer module (NvM_JobErrorNotification)."
+        },
+        "EaBufferAlignmentValue": {
+          "type": "string",
+          "description": "Parameter determines the alignment of the start address that Ea buffers need to have. Tags: atp.Status=draft Value shall be inherited from MemAccBufferAlignmentValue.",
+          "$data": "/AUTOSAR/EcucDefs/MemAcc/MemAccAddressAreaConfiguration",
+          "$reference": {
+            "type": "EcucReferenceDef",
+            "destinationRef": "/AUTOSAR/EcucDefs/MemAcc/MemAccAddressAreaConfiguration"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "General configuration of the EEPROM abstraction module. This container lists block independent configuration parameters.",
+      "required": [
+        "EaBufferAlignmentValue",
+        "EaDevErrorDetect",
+        "EaMainFunctionPeriod",
+        "EaMinimumReadPageSize",
+        "EaPollingMode",
+        "EaVersionInfoApi",
+        "EaVirtualPageSize"
+      ]
+    },
+    "EaPublishedInformation": {
+      "type": "object",
+      "properties": {
+        "EaBlockOverhead": {
+          "type": "integer",
+          "description": "Management overhead per logical block in bytes. Note: If the management overhead depends on the block size or block location a formula has to be provided that allows the configurator to calculate the management overhead correctly.",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "EaPageOverhead": {
+          "type": "integer",
+          "description": "Management overhead per page in bytes. Note: If the management overhead depends on the block size or block location a formula has to be provided that allows the configurator to calculate the management overhead correctly.",
+          "minimum": 0,
+          "maximum": 65535
+        }
+      },
+      "additionalProperties": false,
+      "description": "Additional published parameters not covered by CommonPublishedInformation container. Note that these parameters do not have any configuration class setting, since they are published information.",
+      "required": [
+        "EaBlockOverhead",
+        "EaPageOverhead"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "description": "Configuration of the Ea (EEPROM Abstraction) module. The module shall abstract from the device specific addressing scheme and segmentation and provide the upper layers with a virtual addressing scheme and segmentation as well as a 'virtually' unlimited number of erase cycles.",
+  "required": [
+    "EaBlockConfiguration",
+    "EaGeneral",
+    "EaPublishedInformation"
+  ]
+}
