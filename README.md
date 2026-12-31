@@ -2,7 +2,7 @@
 
 A browser-based AUTOSAR CP configuration toolkit — no installation, no sign-in. ARXML and YAML files are imported, parsed, edited and exported entirely in the browser; configuration data is never uploaded to a server.
 
-* **Live site**: [https://fast-sar-workbench.app.workbuddy.host/](https://fast-sar-workbench.app.workbuddy.host/) 
+* **Live site**: [https://fast-sar-workbench.app.workbuddy.host/](https://fast-sar-workbench.app.workbuddy.host/?sharecode=775JMU2CR5) 
 * **Live site**: Not China User  [https://fastsar.vercel.app/](https://fastsar.vercel.app/)
 
 **Supported AUTOSAR versions**: 4.0.3 and 4.4.0 (provided by the Config UI Editor).
